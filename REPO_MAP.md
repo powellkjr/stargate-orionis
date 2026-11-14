@@ -1,5 +1,155 @@
 # Repository Map — start here
 
+HeroSaver isolated character import lives in
+`unity/StargateOrionis/Assets/ImportTests/HeroSaver/`. Its README describes the
+Generic prefab, diagnostic scene, URP texture packing and evidence renders.
+`unity/tools/herosaver-import.py` stages the supplied handoff and checks source
+hashes with `--check`; `herosaver-inspect-blender.py` samples source UV alpha.
+Unity's **Orionis → Import Tests** menu imports/validates or opens playback.
+The diagnostic also has Idle/Walk/Crouch/LowReach and modular slots.
+`HeroSaverMotionImport.cs` configures a separate Humanoid reference with
+Unity's T-pose correction. `herosaver-modular.py` stages the modular chest,
+partial body references and character-space weapon assets. Its `--check`
+verifies source hashes and packed maps. The `Modular/` subfolder contains
+attachment prefabs, reference/motion reports and whole-leg comparison meshes.
+`HeroSaverDeformationImport.cs` upgrades thigh/shin weights across clothing
+layers and installs per-item palm pivots with grip calibration controls.
+`HeroSaverKneeImport.cs` supplies a separate knee-aligned Humanoid avatar,
+rest-preserving bindposes and a previous-preview prefab for comparison.
+These are isolated review candidates.
+The `Exports/` library adds five supplied modular sets to both preview rigs.
+`unity/tools/herosaver-exports.py` stages/checks inputs;
+`HeroSaverExportImport.cs` installs slot choices, outfit buttons and hand
+attachment prefabs. The HeroSaver README describes the review controls.
+`herosaver-appearance.py` scans full captures for head/hair/face parts and
+usable color atlases; its Blender companion exports head-bound modules.
+`HeroSaverAppearanceImport.cs` installs them and flags missing source colors.
+`Exports/appearance-manifest.json` records capture failures and pixel coverage.
+Fixed male/female bases are reviewed separately in `HeroSaver/BaseReview/`.
+`unity/tools/herosaver-bases.py` stages/checks the two approved deliveries;
+`HeroSaverBaseImport.cs` builds the isolated side-by-side scene and preserves
+source and knee-correction rig variants. Its README records body-surface and
+animation findings, including the rear-neck seam and source crouch defect.
+Its runtime viewer supports linked drag orbit/tilt, twelve live fixed views,
+UV checker and selected-bone weight colors. `HeroSaverBaseReview.Inspection.cs`
+and `BaseInspection.shader` own those temporary diagnostics;
+`HeroSaverBaseDiagnostics.cs` compares knee flexion with the original Toon rig.
+`HeroSaverSurfaceRepair.cs` plus `herosaver-surface-repair.py` create separate
+neck-joined, normal-continuous surface copies. The viewer temporarily enables
+four-influence skinning and restores the previous budget on exit. `Repairs/`
+contains the focused rest/crouch/walk seam checks and before/after evidence.
+
+November14 modular equipment batch lives in `HeroSaver/Batch20261114/`.
+`unity/tools/herosaver-batch.py` stages nine timestamp-scoped captures and URP
+maps; `HeroSaverBatchImport.cs` builds Generic assembled references and
+`ModuleCatalog.asset`. `HeroSaverBaseReview.Modules.cs` supplies outfit presets
+and per-slot swaps on the existing fixed male/female review. Source body variants
+remain references, not replacement masters; clothing fit stays provisional.
+`herosaver-grips.py` recovers original finger shapes and wrist-relative props;
+`HeroSaverCapturedGripImport.cs` links these to hand choices. The viewer applies
+static captured grips using temporary hand/glove meshes, retaining existing
+arm animation. Re-run the grip installer after regenerating the catalog.
+
+Playable weapon/armor HP integration: `docs/playable-character-combat-2026-11-07.md`.
+`character-combat-policy.json` promotes the approved proposal through
+`character-combat-projection.mjs` into bootstrap. `CharacterLoadouts` and
+`MissionCombat` use one selected primary/secondary weapon and a separate armor
+buffer; guards/commanders/Overseer use8/10/9 damage. Civilians remain unarmed.
+Save schema37 preserves old battle rules and stores wear/weapon selections for
+new battles. `CharacterCombatTests` covers replay and persistence. Run
+`node unity/tools/combat-weapon-art.mjs` to stage the five local weapon models.
+
+Historical weapon/body/HP review: `docs/character-loadout-hp-proposal-2026-11-01.md`.
+`character-loadout-balance.proposal.json` and its schema under `demos/shared/data/`
+cover six professions,21 scoped NPCs,18 bodies and19 hand-prop models plus the
+two existing physical rifle profiles. Civilians have two empty weapon slots;
+the diplomat's primary is a pistol. `demos/shared/js/character-loadout-balance.mjs`
+is the offline proposal harness. Cosmetics never grant stats. Run
+`node unity/tools/character-loadout-balance.mjs check|write-report`
+and `node --test --test-reporter=dot unity/tools/character-loadout-balance.test.mjs`.
+
+Game keyed locations, captive return and hidden-room fix:
+[October31 integration](docs/captives-keyed-movement-2026-10-31.md).
+`Domain/CaptiveRecovery.cs` stores people separately from cargo/staff, reserves
+four authored places per physical Holding and preserves custody through saves/
+replay. Holding UI and extraction use these records. Combat publication preserves
+secured Field subjects when starting another encounter. `KeyedMissionLocations`
+and `Presentation/Navigation/` consume saved markers, furniture and approach/facing
+keys; source maps stage through `game-meshy-art.mjs` into
+`Resources/GameMapArt/mission-locations.json`. Saved layouts replace fallback
+sketches, including deletions. New offline checks: `CaptiveRecoveryTests`,
+extended `MissingOperativeAuditTests` and `KeyedMovementTests`; native visual
+acceptance remains separate. Game traffic now uses the shared avoidance clock and stable ActorRoomLayout
+reservations. Both offworld maps have doubled floor area with retained character
+scale. See [room expansion and crowding fixes](docs/offworld-room-expansion-2026-11-07.md)
+for files, checks, save compatibility and remaining native acceptance. Additional
+wall furniture is the next layout pass.
+Queued door movement and runtime checkpoint recovery live in
+`Presentation/OffworldCharacterPool.cs`, `Presentation/Navigation/` and
+`Presentation/PrototypeBootstrap.Reload.cs`. `KeyedMovementTests` replays the
+Outer Yard to Main Hall to Security Hall route with a Reynolds reply. The
+checkpoint uses Editor session memory and the existing campaign codec. `OffworldFollowthroughTests`
+contains a native Play Mode walkthrough for both doors, all four actor arrivals,
+the Reynolds reply and animated facing on an in-memory campaign.
+
+Selective prop recoloring audit: `docs/recolor-candidate-audit-2026-10-31.md`
+and `artwork/recolor-candidate-audit/candidate-list.json` rank114 current models.
+The first four candidates are Medigun/Needle Gun/medic-pack reservoirs and welder
+housing. Material inventories and source views are read-only audit evidence;
+The approved25-asset implementation and nine open-gate surfaces are documented in
+`docs/prop-colors-wave1-2026-11-07.md`. Both art labs expose **Orionis > Art >
+Prop Color Lab**; saved cosmetic choices stage to labs and game. Run
+`node --test unity/tools/prop-colors.test.mjs`. Original audit evidence remains
+unchanged.
+
+Personnel3D profile coverage: `docs/personnel-profile-coverage-2026-10-31.md`.
+All54 personnel and21 authored NPCs (including every worker) have saved looks
+and model portraits. `personnel-profile-coverage.mjs audit|check|render|stage`
+finds/fills missing profiles with existing defaults and helmet-off renders,
+preserves custom images and stages exact game resources. The character lab's
+`PersonnelProfileCoverage.cs` uses disposable previews and checked per-person
+writes. The existing appearance-data test file enforces complete coverage.
+
+Latest Art Lab game promotion: [October31 integration](docs/art-lab-game-promotion-2026-10-31.md).
+`node unity/tools/game-meshy-art.mjs` stages all four prepared room packs and
+projects Science URP/catalog references without operating an Editor; `--check`
+verifies freshness. There are43 game room alternatives, including all16 new
+MeshyScience props with retained LODs and nine anchors each. Shared provisional
+choices are `demos/shared/data/map-presentation/science-prop-selections.json`;
+current lab assignments gate18 selected decorations and7 current-mission object
+models. `science-art-projection.mjs` preserves existing choices; native
+`GameMapArtBuilder` supports the same43-model catalog. Run
+`node --test unity/tools/game-meshy-art.test.mjs`. Character dependency freshness
+is checked separately with `node unity/tools/character-appearance-data.mjs check`
+(40 heads,18 bodies,32 accessories); existing appearance choices remain intact.
+New native science rendering/fit checks are in `MissionPartyDockTests`, compiled
+but not executed during this promotion. Last Transmission remains paused.
+
+Missing Operative branch/loot audit and Warehouse -> Workshop salvage:
+[implementation and verification](docs/missing-operative-audit-and-salvage.md).
+`demos/shared/data/workshop-salvage-prototype.json` is the provisional authored
+mining-component Recipe (10 M1, two ticks); its schema and
+`demos/shared/js/workshop-salvage.mjs` validate the source. Workshop item/project
+limits project from `rooms_schema.json`, preserving physical room/Group identity.
+`Domain/WorkshopSalvage.cs`, `Infrastructure/WorkshopSalvageReader.cs` and
+`Tests/EditMode/WorkshopSalvageTests.cs` cover persistent same-instance custody,
+reserved storage, sticky/manual work and capacity-blocked once-only outputs.
+`Tests/EditMode/MissingOperativeAuditTests.cs` checks quiet archive and combat
+safe/wreckage recovery routes. Run the shared projection audit with
+`node --test unity/tools/missing-operative-audit.test.mjs`; normal snapshot
+generation/check includes the new source and the exact prior cargo compatibility
+pin. Actual-control manifest navigation is in `OffworldFollowthroughTests`;
+compilation alone does not establish visual acceptance.
+
+Downed/surrendered NPC Secure actions and the first base follow-up:
+[October31 implementation record](docs/secure-captives-base-followup-2026-10-31.md).
+All Missing Operative combatants have explicit restraint Recipes; the exact
+pre-restraint mission is pinned for Save36 compatibility. Existing `CombatAction`
+state gating hides Secure until relevant. `MissingOperativeAuditTests` covers
+older-save yard captures and source-local captive status. Base follow-up fixes
+resource-header clipping, capacity-blocked salvage visibility in Operations and
+consumed-item follow prompts; Last Transmission stays paused.
+
 Authored-flow review: [generated diagram index](docs/generated/flows/README.md).
 `node tools/export-flows.mjs` exports all authored dialogue/mission processing
 and shared base processing graphs; `--render` uses local Java/PlantUML, `--check`
@@ -13,6 +163,109 @@ without a jar the required .puml export still runs. Authored source diagrams
 include unported Unity content and never imply automatic physical item routing.
 
 Independent room presentation work: `unity/OrionisRoomArtLab/README.md`.
+Offworld generator M1 lives in `demos/shared/map/generator.mjs` and the lab's
+`OffworldMapGeneratorWindow.cs`. The Node CLI is
+`unity/tools/offworld-map-generator.mjs`; `--count 100` validates 100 seeds
+for each layout pattern. Open **Orionis > Art > Offworld Map Generator** in
+the lab, or use `node unity/tools/room-art-lab.mjs map-generator` with its
+Editor open. `test-map-generator` checks both authored missions in all three
+patterns. Generation output is a topology preview with a trace envelope.
+The review and remaining import/persistence/OPEN-crossing boundaries are in
+`docs/offworld-map-generator-review-2026-11-14.md`.
+Its **Orionis > Art > Mission Map Editor** window edits authored mission room
+cells and door endpoints and places named actor destinations/furniture footprints.
+Original JSON fields survive Load/Save; schema-backed `mapPresentation` metadata
+holds room-local markers/types and exact door anchors. Save runs the existing
+mission compiler, rejects stale writes and retains a backup. The game's marker
+consumers are described in the keyed-location integration above; this lab tool
+still performs no game Editor/campaign operations.
+`node unity/tools/room-art-lab.mjs map-editor|test-map-editor|compile-status` targets
+only the verified lab; `node --test unity/tools/mission-map-editor.test.mjs` checks
+the source-backed validation gate. Unity checks: `MissionMapEditorTests`.
+**Orionis > Art > Destination Movement Test** previews independent soldier
+actors walking to map-editor draft destinations, steering ahead of corners and
+blending saved facing into their final moving approach. Walk/Idle weights fade
+with speed; exact position/facing and collision-safe route segments are preserved.
+Travel retains the selected pace; heading blending adds no braking/arrival creep.
+`ActorAvoidance` coordinates swept actor circles, furniture-safe local detours
+and yielding for blocked traffic/occupied destinations. Placement/reset reject
+overlap; unobstructed movement timing and saved facing remain intact.
+`actor-demo` opens head-on passing; `test-actor-avoidance` checks traffic,
+constrained passages, furniture clearance, destination waiting and solo timing.
+`SharedMarkerGathering` reserves four stable places: four inward-facing companions
+or an exact-position/marker-facing primary plus three companions. It adapts local
+spots along six hex spokes (60 degrees apart), skips furniture/wall-blocked
+directions, matches by route length and queues overflow; individual
+commands/removal release reservations. `gathering-demo|primary-demo|test-gathering`
+open/check disposable lab examples. No shared schema or game rules are added.
+The lab-only motion model stays inside one room. A manually advanced Playable
+uses the staged game controller. Disposable demo/actors and pause/start/reset controls
+never change missions, physical instances or campaign state. Furniture footprints
+now block lab movement with actor clearance and continuous segment tests;
+authoritative Stage navigation remains separate. The game now reuses static
+furniture/local motion math; the lab traffic coordinator remains separate. `movement-test` /
+`test-movement` on the lab helper open/check it; `DestinationMovementTests` covers
+arrival angles, concave footprints, independent actors, actual bone animation
+and cleanup. `room-art-character.mjs` stages the prefab's controller, dependent
+clips, and game map scale. Receiving trials a 2.5×2.5 interior, an occupied-bench
+passing demo, and six-worker rotation among eight stations in the lab while
+retaining one base tile.
+All23 base room types now have **Preview furnished interior** in the Room Art
+Lab and a room selector in Destination Movement Test. Standard rooms have eight
+measured work approaches and six rotating preview workers. Hallway remains a
+circulation preview. `BaseRoomFurnishings.cs` owns the provisional prop choices,
+and `InteriorPreviewGeometry.cs` shares geometry and reach calculations with
+Receiving. These disposable presets preserve saved manual art placements.
+Room rough-ins: `demos/shared/data/map-presentation/missing-operative-001.json`
+uses the existing marker schema for 56 editable furniture/approach markers in
+all10 current mission rooms. `MissionRoomRoughIn` merges without overwriting
+user markers; the map editor's **Rough in rooms** changes its draft only.
+`furnitureMarkerId` links an approach to same-room furniture; **Face linked
+furniture** authors its heading. `FurnitureNavigation` handles rotated blockers,
+clearance and bounded fine-grid routes. `test-furniture` checks collision and
+all sketch approaches; `room-rough-ins` opens the current draft's Processing
+preview without saving the mission. Last Transmission remains paused.
+Its **Add character for scale** button places a static soldier at game map scale
+using existing prop controls. `node unity/tools/room-art-character.mjs` stages
+the isolated reference dependencies; `show` adds one in the verified lab Editor.
+Warehouse game promotion: `docs/meshy-warehouse-game-handoff.md`; existing
+`game-meshy-art.mjs` and `GameMapArtBuilder` now include the Warehouse pack,
+43 total alternatives after science promotion and15 Warehouse decorations using
+current lab candidates.
+`OffworldFollowthroughTests.ResourceRailAndStatusAreScrollableAndWarehousePackRendersInTheBase`
+checks the processing viewport and storage art; its Warehouse processing-Stage
+check covers the existing mission. Next-mission work is paused by user request.
+Meshy warehouse pack: `artwork/meshy-warehouse-2026-10-28/README.md` indexes nine
+textured container/rack/scanner assets, reviewed duplicate exclusions, source/
+masters/exports and validation. Lab `Assets/RoomArtLab/Art/MeshyWarehouse/` holds
+prefabs/maps/comparison scene. `node unity/tools/meshy-furniture.mjs
+build-warehouse|validate-warehouse|show-warehouse|open-warehouse` targets only the
+lab. Seventy-five initial base/mission candidates are art metadata. New game-chat
+follow-up: `docs/meshy-warehouse-game-handoff.md`; the game promotion is complete.
+Game3D maps: `docs/game-3d-presentation.md` describes the native mesh/camera
+adapter, projected UI anchors, Meshy promotion/catalog, provisional placements,
+dialogue bridge and bounded Save36 compatibility. `MapWorldSurface.cs` replaces
+flat structural/Unit portraits in the base and mission maps; the lab stays
+independent. `node unity/tools/game-meshy-art.mjs` stages only prepared batches;
+the game Editor's GameMapArtBuilder converts/validates their URP dependencies.
+Game-chat Meshy integration handoff: `docs/meshy-assets-game-handoff.md` has a
+copyable request, exact18 prefab sources, base/mission candidate mappings,
+cleaned gate06 details, URP conversion guidance and in-game acceptance checks.
+Game copies are now promoted through the native3D adapter described above;
+Last Transmission has source-backed art previews pending its playable adapter.
+Meshy gate concepts: `artwork/meshy-concept-2026-10-28/README.md` indexes nine
+separate gates, the preserved untextured source, user-approved hanging-skirt
+cleanup, Blender masters/exports and import evidence. Lab assets are under
+`Assets/RoomArtLab/Art/MeshyGates/`; `node unity/tools/meshy-furniture.mjs
+build-gates|validate-gates|show-gates` targets only this lab. All nine have27
+initial choices across Base/Gate Room and both mission gate locations.
+Meshy furniture: `artwork/meshy-furniture-2026-10-27/README.md` indexes the
+preserved source, nine-collection Blender master, nine individual GLBs, measured
+LOD exports and validation reports. Lab prefabs/materials/comparison scene are
+under `Assets/RoomArtLab/Art/MeshyFurniture/`; `node unity/tools/meshy-furniture.mjs
+show|validate|open|build` targets only the lab. Nine items are in its right-side
+browser with33 room/mission art assignments. Game copies now use the separate
+GameMapArt catalog while the lab remains independent.
 Separate Unity6000.5.2f1 project and Editor; **Orionis > Art > Room Art Lab**
 opens an isolated Edit-mode preview. WavesA/B use primitive floor/junction/
 three-segment-wall/centered-door modules and data-derived physical/joined sizes.
@@ -47,6 +300,12 @@ hashes and catalog freshness. `PresentationArt.cs` is visual-only, with an
 Art/Schematic preference and existing-card fallbacks. Regenerate while Play is
 stopped, then restart Play after changing the shared art catalog.
 
+Latest Overseer/cargo follow-up: `docs/overseer-clearance-followup-2026-10-30.md`
+records specialist hex styling, selected-object detail restoration, code-handoff
+quest timing, medical task, portable Gate-pass dialogue and exact save migration.
+Both automatic admission and Analysis routing default on; explicit preferences
+persist. Validation is offline; the live Editor/mission is preserved.
+
 Unity Offworld follow-up: safe packages project into mission cargo from the shared
 authored physical instances. `CargoProcessingReader.cs` imports all caches for
 Analysis; `CargoPanel` has a cross-room cargo locator. Save33 persists new battle
@@ -56,9 +315,89 @@ and `DeploymentSceneTests.FullRescueReturnsToSgcAndResetAllowsReplayThroughActua
 Mission lab work-group/device/report projection is in `MissionFieldWorkflows.cs`
 and the snapshot exporter; schema34 adds sticky parallel assignments and bounded
 schema33 compatibility. `MissionDialogueView.cs` provides readable response and
-speaker controls. `Presentation/Structure/` projects the isolated lab's pure
-wall/door/CT geometry onto existing canvas maps, with no vendor assets. Base
-door cell anchors and mission CT are missing; see the structural handoff.
+speaker controls. `Presentation/Structure/` generates pure wall/door/CT geometry;
+MapWorldSurface renders it with selected Meshy art through URP. Base door sides
+are explicit presentation choices; mission CT remains unauthored.
+
+Mission party action dock: `Presentation/MissionRoomActions.cs` projects existing
+domain actions/eligibility and visible numbered targets (0 is the current room).
+`MissionPartyDock.cs` displays actor-colored number/skill hexes on party cards;
+`MissionSkillGraphic.cs` draws readable canvas-native icons and unavailable locks.
+`MissionMapView.cs` owns numbered map markers, clickable directional doors, room-name-first legend,
+lower hover details and in-place Confirm/Abort. Field work still uses the existing
+sticky reservation/save/commit APIs; party commands and dialogue responses use
+presentation confirmation. `MissionPartyDockTests` covers raycasts, hover,
+shared references, room0, abort, saved pending work and dialogue/movement. The
+existing lab, six-item and full-rescue walkthroughs exercise the new controls.
+Specialist hexes retain Unit-colored borders with gold interiors. Combat follow-ups
+appear only in their authored NPC combat context. `DialogueRules.SpeakerPresent`
+protects Talk/Respond and exposes a safe Close action for older conversations with
+departed speakers. See the5757B002 follow-up in
+`docs/overseer-clearance-followup-2026-10-30.md`.
+
+Offworld interaction follow-up: guard speech overlays the map while all replies
+remain on party cards, with full text on hover. Save35 retains the room reference
+ledger across visits/loads; exhausted numbers disappear and remain reserved.
+NPC portraits are allocated uniquely for the run in `PresentationArt` and saved
+as optional `npcPortraits` presentation metadata; catalog `portraitId` overrides
+random assignment and survives placement regeneration. `MissionSpeechAnchor`
+projects portrait speech near its speaker; Continue is on every party card.
+`MissionField.ActionVisible` removes resolved alternate access methods using
+committed door/lock state. Worker ambient motions and loot prop art are visual
+catalog projections from the existing actor archetypes. The exact pre-polish
+mission projection is pinned in `unity/tools/fixtures/mission-before-ui-polish.json`.
+`TravelReader` derives history-only speaker compatibility from that exact pin
+when only profession/tier changed; `MissionTravel` retains the original speaker
+receipt while new replies still require the current profession. Regression cases
+are in `OfficeDialogueTests.HistoricalSpeakersKeepTheirReceiptsButCannotGiveNewSpecialistReplies`.
+Offworld HUD now puts view controls on `MissionMiniMap`, objectives beside the
+map and compact resources/Gate/time in the shared top row. Continue uses the
+party's talking hex. `DialogueVariant.Knowledge` projects existing authored
+Knowledge triggers for returning task greetings. The exact predecessor is pinned
+in `unity/tools/fixtures/mission-before-hud-contacts.json`; overlapping Talk
+scenes for one NPC collapse to the most specific current context.
+Screenshot diagnostics: `docs/screenshot-debug-state.md` describes the top debug
+strip and its local immutable state records. `CampaignDebugTrace.cs` records the
+save projection and UI metadata separately from campaign saves; `DebugStatePanel`
+shows/copies the current record code/path. Base/Mission is a real Toggle in the
+right-hand clock group. Base-only Operations/Doctrine and Mission-only Team &
+equipment/Captives & Loot occupy the shared command area. Captives & Loot opens
+the known mission people, cargo and portable-record manifest; party Tool labels
+include their actual Tool tier. `Domain/MissionManifest.cs` and
+`Presentation/MissionManifestPanel.cs` implement the read-only screen.
+Character binding wave: `docs/offworld-character-bindings.md` describes the shared
+`character-model-bindings.json`, 54 Unit/16 NPC assignments, head staging,
+identity-specific prefab builder and physical equipment art adapter. Use
+`node unity/tools/character-model-bindings.mjs --stage-heads|--check` and its
+`.test.mjs`. New prefab rebuild/render verification remains pending; the game
+continues to use existing role prefabs until the user rebuilds the character art.
+`MapOrbit.cs`, `MissionMiniMap.cs` and `BaseMiniMap.cs` provide map tilt/rotation
+and minimap pan. `DoctrinePanel.cs` / `Domain/QueueDoctrine.cs` persist automatic
+versus manual processing starts; waiting jobs have Start controls in Operations.
+`Domain/CargoRouting.cs` adds the separate optional unknown-item routing doctrine:
+Compatible Containment reservation, Analysis custody/queue, then identified
+Warehouse or Equipment Storage. Analysis routing and independent automatic
+Receiving admission now both default on; explicit saved settings are preserved. Right-side Send buttons own
+storage destinations; object cards have no routing radios or retention switch.
+`CargoPanel.cs` puts progress on object cards and sorts stored items last; stable
+manifest references and destination preferences survive saves and object reset.
+No Gate address is authored: references use source mission identity as the
+explicit fallback. Resource caches retain Receiving-only unpacking. Focused
+regressions extend `RecoveredCargoTests`, `OfficeDialogueTests`,
+`ResourceProcessingTests` and the existing `OffworldFollowthroughTests` viewport
+walkthrough. Shared-data check: `node --test unity/tools/bootstrap-snapshot.test.mjs`.
+October30 interaction follow-up: [mission and cargo fixes](docs/mission-cargo-followup-2026-10-30.md).
+The shared mission authors three Overseer status objectives and office Incident
+activation on terminal tampering/attempted hidden-safe entry. Generic predicates
+resolve them in Unity; the exact predecessor mission/combat are pinned in
+`unity/tools/fixtures/*-before-status-tasks.json` for bounded save migration.
+Base geometry retains full-room units with half-cell placement (`BaseGrid.cs`).
+Shared `rooms_schema.json` authors buildable0.5×0.5 Hallway sections; no staffing,
+storage, Cores or processing. They use the shared24h shell minimum and authored
+1 power per section. Whole-square excavation and existing room sizes remain.
+Circulation sections render continuously without merging physical Room Groups.
+Planning Rotate door stores explicit cardinal sides in Save35, with half-cell
+exterior anchors; ordinary adjacent rooms never create automatic passages.
 
 Original 3D Technician proof: `artwork/technician-proof/README.md` indexes the
 Blender source/rebuild script and validation evidence. Unity assets live in
@@ -67,8 +406,147 @@ proof** regenerates the isolated overhead scene and import/animation checks.
 **Open Technician proof** opens the scene for Idle/Walk Play preview. It does not
 replace Bootstrap or add a build scene. Reference-only BTD6 assets are separate.
 
-Independent character/animation work: `unity/OrionisArtLab/README.md`. This small
-Unity project runs in its own Editor alongside the game, with separate Play mode,
+Independent character/animation work: `unity/OrionisArtLab/README.md`.
+Sixteen-head4x4 batch: `artwork/meshy-heads-2026-10-30/README.md` and
+`docs/meshy-heads-2026-10-30-handoff.md`. New IDs Generated_Head_10_Variant through
+25_Variant appear in the existing Head/personnel selectors (40 heads/18 bodies).
+Source/native GLBs and Blender masters are preserved; fitted copies use open
+native neck sleeves and the shared rig. `head-grid.mjs stage|check` stages only
+lab assets; Art Lab `build-head-grid`, `review-head-grid`, `verify-head-grid` and
+`show-head-grid` install/review the pack. Detailed review is limited to four heads.
+Head/body alignment follow-up: `artwork/meshy-heads-2026-10-30/alignment/README.md`.
+Individual jaw/nose placement and native-surface throats refine all16 working
+heads. Actual native openings are Spine-only; bone transforms/bodies stay intact.
+`export-neck-alignment`, `review-neck-reference`, `review-neck-before|after`
+provide the focused four-head/two-body rest/bent diagnostics and before/after
+measurements. Accessory fits track corrected crown height as well as depth.
+Per-source-atlas skin masks avoid mixing this pack with the earlier female atlas;
+all25 generated heads have175 slot adapters. Existing appearance/photo choices
+are unchanged;472 shared presentation dependencies are staged, no game Editor.
+Modular hair/eyewear/facial-hair batch: `docs/meshy-head-accessories-handoff.md`.
+Sixteen separated static candidates, Blender masters/source maps and fit reviews
+live in `artwork/meshy-head-accessories-2026-10-30/`; lab models/material/prefabs
+are in `Assets/Orionis/Art/GeneratedHeadAccessories/`. Use
+`node unity/tools/head-accessories.mjs stage|check` and Art Lab `build-accessories`.
+Both packs are now selectable session experiments in the existing Art Lab Head
+tab; Colors adds masked hair/beard recoloring without changing ties or eyewear.
+`artwork/head-accessory-art-lab/README.md` documents the32-entry/seven-slot catalog,
+native-head bone offsets and the requested four checks per pack. Use
+`build-head-accessory-preview` to install and `verify-head-accessory-preview` in
+lab Play. The separate personnel tool now saves seven optional accessory IDs and
+hairColor through the existing appearance schema/Save/projection flow; no automatic
+profile assignment. `verify-saved-accessories` checks four items per pack in Edit
+mode on temporary data. Shared `CharacterAccessoryLibrary.cs` attaches selected
+prefabs to the existing Head bone; its shader/runtime assets are under
+`Assets/Runtime/CharacterAppearance/`. Further fit work remains before production.
+Refined accessory positions use `artwork/head-accessory-art-lab/fit-adjustments.json`
+and the November7 limited review in `artwork/head-accessory-art-lab/viewer-pass/`.
+Manual editing uses **Orionis → Art → Accessory Fit Lab** and the inline Personnel
+button. `Assets/Editor/AccessoryFitWindow.cs` provides gizmos, numeric transforms,
+view presets and undo. `AccessoryFitStore.cs` saves per-item/shared-head overrides
+in `artwork/head-accessory-art-lab/manual-fits.json`, independent of generated fits.
+Both lab catalogs and the normal appearance save projection consume the combined
+records. Four focused checks are in `artwork/head-accessory-art-lab/manual-lab/`.
+Slot corrections calibrated on five designs propagate through
+`unity/tools/fit-head-accessories.mjs`. The GameActions viewer supports drag
+orbit/tilt, wheel zoom and Focus head. Its existing Colors tab includes active
+masked equipment/headwear paint, presets, custom hex and saved-color access.
+The fit data contains32 instance transforms and175 generated-head/slot adaptations.
+Six shared slot transforms calibrate the Personnel viewer's female-head fits.
+November9 comparisons and native glove/skin checks are in
+`artwork/head-accessory-art-lab/personnel-fit-2026-11-09/`. Native body meshes encode
+hand eligibility in vertex green. CharacterRegions protects black glove fabric
+from uniform tint while the shared hand-atlas mask selects exposed tan skin.
+`CharacterAccessoryFit.cs` applies them consistently. `fit-head-accessories.mjs`
+recreates the data from read-only `export-accessory-fit` output. Original hair
+preload: `preload-personnel-hair.mjs`, using shared model-bindings `hairStyles` and
+original portrait hairColor;54 personnel updated, other fields/NPCs preserved.
+Four saved-look portrait samples and the fit contact sheets are in the same
+artwork folder. Personnel **Capture standard portrait** shares their fixed
+three-quarter preset. `portrait-accessory-review` renders four without assignment;
+`compose_portrait_review.py` composes/checks them. Portraits force helm off; saved `helmetState` and `bareHead` distinguish
+equipment visibility from selected parts. Native aliases are in shared model
+bindings; `preload-helmet-state.mjs` preserves existing overrides. Neck-tint
+cleanup remains before bulk replacement; existing profile pictures are preserved.
+Headgear/communications companion: `docs/meshy-headgear-handoff.md` indexes16
+military/professional/advanced accessory candidates, native masters, lossless
+exports and fit reviews in `artwork/meshy-headgear-2026-10-30/`. Lab prefabs are
+under `Assets/Orionis/Art/GeneratedHeadgear/`. Use the same staging tool with
+`stage|check headgear` and Art Lab `build-headgear`. Detached microphone/instrument,
+opaque lenses and remaining head clearance work are documented; no game promotion.
+Personnel/NPC appearance authoring: `artwork/personnel-configuration/README.md`.
+**Orionis > Personnel > Configure personnel and NPCs** opens a separate Art Lab
+window for the shared54-person roster and21 authored mission NPCs.
+The window's **Original data** tab traces the simulator portrait recipe, colors,
+renderer and source JSON for each Unit. `open-personnel-source unit-30` shows
+Tabitha Godfrey's original recipe; NPCs expose their mission source without
+inventing individual portrait recipes. The atlas remains generated from shared
+`personnel-presentation.json` through `portrait-bust.mjs`.
+First-pass profile/name preload: `demos/shared/data/personnel-profile-policy.json`
+authors female face/hair reservations; `personnel-names.json` has per-Unit given
+name assignments. All54 personnel are preloaded;41 female/13 male,19 given-name
+changes, persistent IDs/surnames retained. `preload-personnel-profiles.mjs` is
+the one-time authoring utility; its focused test covers assignments, overrides,
+randomization and bounded save migration. Before-data/report/save proof are in
+`artwork/personnel-configuration/first-pass/`. Skin/clothing regions now use
+owned masks and the shared Character Color Regions shader across42 parts.
+Primary/secondary clothing controls cover all18 bodies. `BodyClothingBuilder.cs`
+prepares owned skin/clothing masks and canonical shading textures, with source
+masks, manifest and four-design evidence in
+`artwork/personnel-configuration/clothing-channels/`. Optional appearance fields
+`bodyPrimaryColor` and `bodySecondaryColor` override separate uniform/panel and
+armor/trim regions. Empty fields preserve legacy tint behavior.
+Personnel skinColor/uniformColor preload Skin tone/Clothing tint for54 profiles;
+`preload-personnel-colors.mjs` reapplies those two source colors only. Evidence
+and per-part color checks: `artwork/personnel-configuration/skin-color-pass/`.
+It reads existing model bindings as defaults and writes validated explicit appearance
+overrides to `demos/shared/data/character-appearances.json`; head/body parts,
+palettes/tints and profile selection/import/capture are independent. Saves stage
+the game projection without operating the game Editor or changing campaigns.
+`character-appearance-data.mjs stage|check` and Art Lab `build-personnel`,
+`open-personnel`, `verify-personnel` prepare/open/check this tool. Shared runtime
+assembly `Orionis.CharacterArt` supplies the library and per-actor application;
+`OffworldCharacterPool`/`PresentationArt` consume model/portrait overrides.
+Plain-head reference package: `artwork/toon-soldiers-generated-reference/README.md`
+indexes15 rest-pose2048px orthographic PNGs, neck/collar/headwear fit views and a
+source/bone/camera/hash manifest. `HeadVariantReferenceExporter.cs` creates isolated
+temporary previews; `node unity/tools/art-lab.mjs export-head-references` captures
+and `node unity/tools/head-reference-check.mjs` verifies output/source preservation.
+Upload ZIP: `artwork/toon-soldiers-head-reference-package.zip`. No generated models.
+Exact head GLB: `artwork/toon-soldiers-base-head-reference/README.md` indexes
+`toon-soldiers-base-head-reference.glb`, character-space Blender master, preserved
+skin/rig, original embedded atlas, clean roundtrip and independent glTF checks.
+Only the plain head mesh is exported; no production assets are changed.
+Matching plain body: `artwork/toon-soldiers-base-body-reference/README.md` indexes
+`toon-soldiers-base-body-reference.glb` for TS_Body_07_unequipped, separate
+character-space Blender master and geometry/UV/material/skin/rig validation.
+New Meshy character candidates: `artwork/meshy-character-candidates-2026-10-29/README.md`
+indexes nine heads and nine outfits, isolated GLB/FBX exports, native/study Blender
+masters, contact sheets and compatibility findings. All9 new bodies and9 new
+heads now use the native skeleton in the existing Head/Body tabs and mix with
+original parts independently. Fitted FBXs/meshes live in the lab's
+`Assets/Orionis/Art/GeneratedCharacters/RiggedModular/`. Batch masters, exports,
+selection/pose reports and jaw/neck close-ups are indexed in
+`artwork/meshy-character-candidates-2026-10-29/rigged-modular/README.md`.
+Current neck-fit masters/exports are in its `neck-interface-v2/` subfolder:
+working-copy lower-neck trimming, native Spine/Head overlap and matte body-neck
+skin material. `node unity/tools/art-lab.mjs review-necks` captures original/new
+parts from matched rest/rifle-ready side views with the backpack hidden.
+`node unity/tools/art-lab.mjs verify-modular` (alias `verify-candidates`) checks
+all pair selections and fitted animations; `RiggedCharacterCandidateBuilder.cs`
+binds to native bones. The old `rigged-pilot/` is historical first-body work.
+In the Character Art Lab Body tab, each original Meshy outfit is followed by
+its `Reweighted` variant. Both use the existing animation player and native
+skeleton. `node unity/tools/art-lab.mjs build-reweighted-bodies` installs the
+Blender exports from `RiggedModular/Reweighted/` into the existing scene.
+In Play mode, `node unity/tools/art-lab.mjs show-reweighted-crouch` opens the
+Body tab with the reweighted Engineer paused in `Crouch · ready`.
+Generated-head color/shine correction and prompt are recorded in the batch's
+`heads/review/skin-color-study.md`; original atlases remain unchanged.
+`node artwork/meshy-character-candidates-2026-10-29/scripts/check_candidates.mjs`
+checks artifacts/source preservation; manifests record provisional envelope transforms.
+The independent character/animation lab is a small
+Unity project. It runs in its own Editor alongside the game, with separate Play mode,
 compilation, URP forward renderer and automation descriptor. Use its own
 `Library/Pipeline/.unity-pipeline-port`; verify projectPath before commands.
 Toon Soldiers Demo evaluation and captures: `artwork/toon-soldiers-proof/`.
@@ -107,9 +585,10 @@ index, not new game-design authority. Update pointers when moving systems.
 
 1. [AGENTS.md](AGENTS.md): mandatory working rules and semantic boundaries.
 2. This map: choose the subsystem relevant to the request.
-3. [CURRENT_TASK.md](CURRENT_TASK.md): active Offworld work and milestone history.
-   Earlier entries describe past blockers; prefer its current status and newer
-   explicit user decisions. It is not a global backlog for every simulator.
+3. [CURRENT_TASK.md](CURRENT_TASK.md): current work, acceptance gates and deferred
+   scope. Completed milestones and superseded session checkpoints are linked in
+   its dated archive; they do not set current work order or live Editor state.
+   It is not a global backlog for every simulator.
 4. Read the selected subsystem's README, implementation, fixture and nearest
    tests—not every document. Inspect `git status --short` before editing.
 
@@ -244,7 +723,8 @@ Base map -> **Base planning** shows tier/staff/Core envelopes and validates a
 proposed footprint. Build executes Supply-funded work; previewing alone makes no
 state change. Manage mode upgrades physical rooms and joins/splits ordered Groups.
 `Domain/RoomGroups.cs` keeps child identity and destination-first Group staffing.
-Core installation, Group Tools, Response resolution and salvage remain pending.
+Core installation remains pending. Existing Group Tools and Response resolution
+are reused by Workshop salvage; see the focused audit below.
 New construction/upgrade orders use the shared `execution.generalWorkShare`
 policy:80% general work,20% specialists including security. `RoomConstruction`
 uses `BubbleExecution`; save28 persists sticky Actors and parallel bubble work.
@@ -352,6 +832,12 @@ Roster name selection is shared in `demos/shared/js/personnel-roster.mjs`; its
 deterministic shuffle uses the existing pools without repeating the first surname
 for a whole Profession. Automatic `Sr.`/`V.` progression suffixes are removed;
 name-only save compatibility is pinned to `unity/tools/fixtures/bootstrap-before-suffix-cleanup.json`.
+The profile/name pass also pins `unity/tools/fixtures/personnel-before-profile-preload.json`.
+Snapshot `saveCompatibility` preserves its exact pre-communications (through31)
+and pre-Hallway (through35) catalog scopes via `definitionScope`; the decoder
+resolves these before legacy snapshot fallback. This prevents a modern save from
+being checked by a pre-execution loader. `CampaignSaveTests` covers those scopes,
+strict Response validation and version limits; snapshot tests pin their hashes.
 Checks: `node --test demos/portrait-simulator/personnel-roster.test.mjs`.
 
 Separate character cutout study: [Character sheet preview](demos/character-sheet-preview/README.md),

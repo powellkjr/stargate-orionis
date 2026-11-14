@@ -1,39 +1,27 @@
 # AGENTS.md
 
-## Task Tracking Requirement
+## Task Tracking
 
-Keeping the current task updated is mandatory.
+Task tracking is part of the deliverable. Use [CURRENT_TASK.md](CURRENT_TASK.md);
+do not replace or silently abandon the existing task.
 
-Before starting work:
-- Read the current task and its acceptance criteria.
-- Confirm that the task reflects the work you're about to perform.
-- Update the task status to In Progress.
+- Before work, read the task and acceptance criteria, confirm the scope matches
+  the request, and mark the current work In Progress.
+- During work, record meaningful progress, decisions, discoveries, blockers and
+  scope changes. Keep remaining work and acceptance criteria accurate.
+- Before ending, record completed work, tests/results, blockers and the next
+  actionable step. Mark complete only when acceptance criteria are satisfied.
+- If the current task cannot be located or updated, report that explicitly.
 
-During work:
-- Update the current task when meaningful progress is made.
-- Record completed steps, decisions, discoveries, blockers, and changes in scope.
-- Keep the task's remaining work and acceptance criteria accurate.
-- Do not wait until the entire implementation is finished to update progress.
-
-Before ending a work session:
-- Update the current task with what was completed.
-- Record any tests performed and their results.
-- Identify unfinished work, blockers, and the next actionable step.
-- Mark the task complete only when its acceptance criteria have been satisfied.
-
-**Task tracking is part of the deliverable. Work is not finished until the current task reflects the actual state of the repository.**
-
-Do not create a replacement task or silently abandon the existing task. If you cannot locate or update the current task, report that explicitly.
-
-## Navigation — Read Before Broad Exploration
+## Navigation
 
 Start with [REPO_MAP.md](REPO_MAP.md) for subsystem paths, authored fixtures,
-design authorities and test commands. Then read only the implementation,
-fixtures and tests relevant to the task. Check [CURRENT_TASK.md](CURRENT_TASK.md)
-for active Offworld status; its older milestone entries are historical.
+design authorities and test commands. Then read only the relevant implementation,
+fixtures and tests. CURRENT_TASK.md records active/deferred work and links archived
+milestones; archived statuses and session checkpoints are historical.
 
 Maintain REPO_MAP.md when moving systems or changing launch/test entry points.
-The map is navigation, not an override of these rules or authored game data.
+The map does not override these rules or authored game data.
 
 ## Project
 
@@ -43,7 +31,6 @@ The simulator is used to prove architecture before production implementation. Pr
 
 ## Working Rules
 
-- Complete two concrete migration steps per implementation batch when feasible.
 - Prefer focused existing walkthroughs over additional overlapping tests. Print
   test totals and failures; avoid full passing logs and repeat runs without cause.
 - After Unity PlayMode tests, cancel residual pipeline/test-framework state and
@@ -68,17 +55,12 @@ The simulator is used to prove architecture before production implementation. Pr
 
 ## Repository Data
 
-Simulator fixture data currently lives under:
-
-```text
-demos/shared/data/
-├── theory/
-│   └── stargate_theory_simulator_import.json
-└── items/
-    └── asgard_vs_human_em_rifle_items.json
-```
-
-Treat these as simulator fixture packs for now. Do not split them into production content files unless explicitly requested.
+Shared authored schemas and data live in `demos/shared/data/`. The original
+Theory and rifle fixture packs are
+`theory/stargate_theory_simulator_import.json` and
+`items/asgard_vs_human_em_rifle_items.json` under that directory. They are part of
+the wider shared catalog, not an exhaustive inventory. Do not split these fixture
+packs into production content files unless requested.
 
 ## Authority Model
 
@@ -138,16 +120,6 @@ An item's `reality` may contain facts that are not present in its `knowledge`.
 
 Analysis normally reveals or interprets existing Reality. It does not create the physical properties being analyzed.
 
-Example:
-
-```text
-Asgard rifle Reality:
-ELECTROMAGNETIC_ACCELERATION_II_IMPLEMENTATION
-
-SGC Knowledge on initial recovery:
-may know none of that yet
-```
-
 Never expose hidden Reality merely because data exists in the item definition.
 
 ## Physical Items
@@ -168,13 +140,7 @@ An item may store:
 
 Rooms and Recipes operate on the item. The item does not contain room workflow logic.
 
-Do not hard-code:
-
-```text
-Asgard Rifle -> Receiving -> Analysis -> Workshop
-```
-
-The universal room/process systems should determine whether those operations are valid.
+Use universal room/process eligibility rather than hard-coded item routing.
 
 ## Custody and Transfer
 
@@ -194,16 +160,8 @@ including while Receiving holds temporary custody. See the October 19 storage de
 
 Transferring an item changes custody. It does not create a new object.
 
-Example:
-
-```text
-INCOMING INVENTORY
--> RECEIVING
--> ANALYSIS
--> WORKSHOP
-```
-
-must preserve the same physical item instance unless a Recipe explicitly transforms, consumes, splits, or destroys it.
+Preserve the same instance across transfers unless a Recipe explicitly
+transforms, consumes, splits or destroys it.
 
 Storage and custody capacity must remain valid. Do not temporarily exceed capacity and fix it later.
 
@@ -276,14 +234,6 @@ It may expose:
 It does not procedurally invent relationships.
 
 ## Bubble Execution Contract
-
-One executable Recipe bubble represents:
-
-```text
-one Actor
-with at most one Tool Service
-in at most one Room Service environment
-```
 
 Each bubble has at most:
 - 1 Actor/Profession requirement;
@@ -411,114 +361,16 @@ The Thesis is the thing operated on by Research.
 
 Do not transform or consume the Hypothesis into the Thesis.
 
-## Current Rifle Test
+## Rifle Fixture Reference
 
-The current end-to-end simulator test compares:
-
-```text
-ASGARD_EM_RIFLE
-HUMAN_ADVANCED_COIL_RIFLE
-```
-
-Both may physically use:
-
-```text
-ELECTROMAGNETIC_ACCELERATION_II
-```
-
-but their Knowledge state is deliberately different.
-
-### Asgard Rifle
-
-The recovered Asgard rifle begins as a physical object whose advanced Reality may be largely unknown to the SGC.
-
-It should be suitable for testing:
-
-```text
-Incoming Inventory
--> Receiving
--> Analysis
--> Workshop
--> Reverse Engineering
--> Hypothesis
--> Thesis
--> Research
-```
-
-Do not automatically grant:
-
-```text
-ASGARD implementation Patterns
-ELECTROMAGNETIC_ACCELERATION_II Knowledge
-```
-
-when the rifle enters inventory.
-
-### Human Coil Rifle
-
-The Human coil rifle is an SGC-manufactured object built from known Human Patterns and known Theory.
-
-Its identity and implementation may therefore already be recognized.
-
-Its current source Recipe is:
-
-```text
-HUMAN_ADVANCED_COIL_RIFLE_RECIPE
-```
-
-## Coil Rifle Knowledge Chain
-
-Current intended development chain:
-
-```text
-PULSED_POWER_II
-+
-ELECTROMAGNETIC_ACTUATION_II
--> authored Discovery relationship
--> EM Acceleration II Hypothesis
--> Thesis
--> Research
--> ELECTROMAGNETIC_ACCELERATION_II
-```
-
-Then:
-
-```text
-ELECTROMAGNETIC_ACCELERATION_II
-+
-HUMAN_MANUFACTURING_II
--> Pattern Hypothesis
--> Thesis
--> Research
--> HUMAN_ELECTROMAGNETIC_ACCELERATOR_PATTERN_II
-```
-
-Then:
-
-```text
-HUMAN_ADVANCED_RIFLE_PATTERN
-+
-HUMAN_ELECTROMAGNETIC_ACCELERATOR_PATTERN_II
--> authored Pattern composition
--> HUMAN_ADVANCED_COIL_RIFLE_RECIPE
-```
-
-Do not bypass these authored semantic boundaries for implementation convenience.
-
-## Specialized Workshop Services
-
-The current Human electromagnetic accelerator path uses two specialized workshop capabilities:
-
-```text
-ELECTRODYNAMICS_FABRICATION_II
-SHIELDED_ELECTRODYNAMICS_TEST_II
-```
-
-These are separate from ordinary Tier-II Human workshop tooling.
-
-Do not invent additional generic Tier-II material or metalworking Theories merely to support routine Human Tier-II fabrication.
-
-Special/exotic materials may justify separate authored capability.
+Read the shared Theory/item fixtures for the Asgard/Human rifle comparison,
+authored coil-rifle Discovery/Research/Pattern composition chain and specialized
+Workshop Services. Those values belong to authored data rather than a duplicate
+walkthrough here. Preserve the full knowledge chain; do not bypass Research,
+grant alien manufacturing Patterns on recovery, or treat specialized
+electrodynamics fabrication/test Services as ordinary Human Tier-II tooling.
+Do not invent generic Tier-II material/metalworking Theories for routine Human
+fabrication. Special/exotic materials may require separate authored capability.
 
 ## Technology Tier
 

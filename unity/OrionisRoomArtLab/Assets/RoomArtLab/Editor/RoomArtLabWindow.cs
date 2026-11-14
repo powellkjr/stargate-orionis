@@ -205,6 +205,7 @@ namespace Orionis.RoomArtLab
             EditorGUILayout.LabelField("ROOM ART LAB", EditorStyles.boldLabel);
             if (GUILayout.Button("Prop Color Lab")) Orionis.PropArt.Editor.PropColorWindow.Open();
             if (GUILayout.Button("Open Mission Map Editor")) MissionMapEditorWindow.Open();
+            if (GUILayout.Button("Offworld Map Generator")) OffworldMapGeneratorWindow.Open();
             if (GUILayout.Button("Test actor destination movement")) DestinationMovementWindow.Open();
             EditorGUILayout.HelpBox("Independent presentation preview. Doors are art test placements; no gameplay connectivity is changed.", MessageType.Info);
             if (GUILayout.Button("Reload canonical catalog")) Reload();
