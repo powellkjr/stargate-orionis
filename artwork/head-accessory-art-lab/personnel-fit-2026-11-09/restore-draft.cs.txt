@@ -1,0 +1,37 @@
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var type=typeof(Orionis.Editor.PersonnelAppearanceWindow);
+string path=System.IO.Path.GetFullPath("../../artwork/head-accessory-art-lab/personnel-fit-2026-11-09/pending-window.json");
+var rows=Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText(path));
+var windows=UnityEngine.Resources.FindObjectsOfTypeAll<Orionis.Editor.PersonnelAppearanceWindow>();
+if(windows.Length==0){Orionis.Editor.PersonnelAppearanceWindow.Open();windows=UnityEngine.Resources.FindObjectsOfTypeAll<Orionis.Editor.PersonnelAppearanceWindow>();}
+if(rows.Count!=1||windows.Length!=1)throw new System.Exception("Expected one backed-up personnel window");
+var window=windows[0];var row=rows[0];
+var current=(Orionis.CharacterArt.CharacterLook)type.GetField("look",flags).GetValue(window);
+bool currentDirty=(bool)type.GetField("dirty",flags).GetValue(window);
+bool hasNewerDraft=currentDirty&&!Newtonsoft.Json.Linq.JToken.DeepEquals(Newtonsoft.Json.Linq.JToken.FromObject(current),row["look"]);
+if(!hasNewerDraft){
+ foreach(string field in new[]{"selected","look","dirty","yaw","pitch","zoom","category","portraitMode","search","pendingPortrait"}){
+  var info=type.GetField(field,flags);info.SetValue(window,row[field].Type==Newtonsoft.Json.Linq.JTokenType.Null?null:row[field].ToObject(info.FieldType));
+ }
+ type.GetField("expected",flags).SetValue(window,row["expected"].Type==Newtonsoft.Json.Linq.JTokenType.Null?null:row["expected"].DeepClone());
+}
+type.GetField("library",flags).SetValue(window,Orionis.CharacterArt.CharacterAppearanceLibrary.Load());
+var draftLook=(Orionis.CharacterArt.CharacterLook)type.GetField("look",flags).GetValue(window);
+var oldPortrait=(UnityEngine.Texture2D)type.GetField("customPortrait",flags).GetValue(window);
+if(oldPortrait)UnityEngine.Object.DestroyImmediate(oldPortrait);
+byte[] portraitBytes=(byte[])type.GetField("pendingPortrait",flags).GetValue(window);
+if(portraitBytes==null&&!string.IsNullOrEmpty(draftLook.portraitImage)){
+ string portraitPath=System.IO.Path.GetFullPath("../../artwork/personnel-configuration/portraits/"+draftLook.portraitImage+".png");
+ if(System.IO.File.Exists(portraitPath))portraitBytes=System.IO.File.ReadAllBytes(portraitPath);
+}
+UnityEngine.Texture2D portrait=null;if(portraitBytes!=null){portrait=new UnityEngine.Texture2D(2,2);portrait.LoadImage(portraitBytes);}
+type.GetField("customPortrait",flags).SetValue(window,portrait);
+type.GetMethod("RebuildPreview",flags).Invoke(window,null);window.Repaint();
+var restored=(Orionis.CharacterArt.CharacterLook)type.GetField("look",flags).GetValue(window);
+var restoredFields=Newtonsoft.Json.Linq.JObject.FromObject(restored);
+bool preserved=hasNewerDraft||((Newtonsoft.Json.Linq.JObject)row["look"]).Properties().All(property=>Newtonsoft.Json.Linq.JToken.DeepEquals(restoredFields[property.Name],property.Value));
+if(!preserved)throw new System.Exception("Personnel draft restoration failed");
+Orionis.Editor.CharacterAppearanceBuilder.WriteDependencies(Orionis.CharacterArt.CharacterAppearanceLibrary.Load());
+var result=new Newtonsoft.Json.Linq.JObject{["draftPreserved"]=preserved,["newerDraftPreserved"]=hasNewerDraft,["dirty"]=(bool)type.GetField("dirty",flags).GetValue(window),["head"]=restored.head,["body"]=restored.body,["manifestRefreshed"]=true};
+result["colorPickerExitHandled"]=type.GetMethod("OnGUI",flags).GetMethodBody().ExceptionHandlingClauses.Any(clause=>clause.Flags==System.Reflection.ExceptionHandlingClauseOptions.Clause&&clause.CatchType==typeof(UnityEngine.ExitGUIException));
+System.IO.File.WriteAllText(System.IO.Path.ChangeExtension(path,"restoration.json"),result.ToString());return result;

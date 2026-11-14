@@ -1,0 +1,12 @@
+var library=Orionis.CharacterArt.CharacterAppearanceLibrary.Load();
+foreach(var part in library.parts.Where(part=>part.id.StartsWith("TS_Body_"))){
+ Orionis.Editor.CharacterColorRegionBuilder.ApplyVertexRegions(part.id,part.kind,part.mesh,part.bones);
+ UnityEditor.AssetDatabase.SaveAssetIfDirty(part.mesh);
+}
+var file=System.IO.Path.GetFullPath("../../artwork/head-accessory-art-lab/fit-adjustments.json");
+var data=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(file));
+var fits=data["fits"].ToObject<Orionis.CharacterArt.CharacterAccessoryFit[]>();
+var catalog=UnityEditor.AssetDatabase.LoadAssetAtPath<Orionis.ArtLab.HeadAccessoryCatalog>(Orionis.Editor.HeadAccessoryArtLabBuilder.CatalogPath);
+catalog.fits=fits;UnityEditor.EditorUtility.SetDirty(catalog);UnityEditor.AssetDatabase.SaveAssetIfDirty(catalog);
+library.accessories.fits=fits;UnityEditor.EditorUtility.SetDirty(library.accessories);UnityEditor.AssetDatabase.SaveAssetIfDirty(library.accessories);
+return new{fits=fits.Length,bodies=library.parts.Where(part=>part.id.StartsWith("TS_Body_")).Select(part=>new{part.id,gloveVertices=part.mesh.colors32.Count(color=>color.g==255)}).ToArray()};

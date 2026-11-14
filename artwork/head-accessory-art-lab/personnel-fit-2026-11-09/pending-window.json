@@ -1,0 +1,142 @@
+[
+  {
+    "selected": {
+      "kind": "units",
+      "id": "unit-1",
+      "key": "unit-1",
+      "label": "Paige Callahan",
+      "profile": "SOLDIER",
+      "presentation": "FEMALE",
+      "mission": "",
+      "group": "SOLDIER",
+      "source": {
+        "hasRecipe": true,
+        "status": "Authored simulator portrait recipe",
+        "file": "demos/shared/data/personnel-presentation.json",
+        "pointer": "/units/unit-1",
+        "portraitId": "unit-1",
+        "renderer": "bust",
+        "rendererFile": "demos/shared/portraits/portrait-bust.mjs",
+        "json": "{\n  \"favorite\": false,\n  \"portrait\": {\n    \"renderer\": \"bust\",\n    \"appearance\": {\n      \"backgroundColor\": \"#000000\",\n      \"faceStyle\": \"soft\",\n      \"skinColor\": \"#dda87f\",\n      \"hairStyle\": \"bun\",\n      \"hairColor\": \"#4a3328\",\n      \"browStyle\": \"level\",\n      \"eyeStyle\": \"wide\",\n      \"eyeColor\": \"#33414f\",\n      \"mouthStyle\": \"neutral\",\n      \"facialHairStyle\": \"none\",\n      \"uniformStyle\": \"jacket\",\n      \"uniformColor\": \"#2f3742\",\n      \"collarStyle\": \"split\",\n      \"collarColor\": \"#d1495b\",\n      \"accessories\": [\n        \"accessory-09-rectangular-glasses\"\n      ]\n    }\n  },\n  \"presentation\": \"FEMALE\"\n}",
+        "normalizedJson": "{\n  \"backgroundColor\": \"#000000\",\n  \"faceStyle\": \"soft\",\n  \"skinColor\": \"#dda87f\",\n  \"hairStyle\": \"bun\",\n  \"hairColor\": \"#4a3328\",\n  \"browStyle\": \"level\",\n  \"eyeStyle\": \"wide\",\n  \"eyeColor\": \"#33414f\",\n  \"mouthStyle\": \"neutral\",\n  \"facialHairStyle\": \"none\",\n  \"facialHairColor\": \"#4a3328\",\n  \"uniformStyle\": \"jacket\",\n  \"uniformColor\": \"#2f3742\",\n  \"collarStyle\": \"split\",\n  \"collarColor\": \"#d1495b\",\n  \"accessories\": [\n    \"accessory-09-rectangular-glasses\"\n  ]\n}",
+        "nameSource": "demos/shared/data/personnel-names.json",
+        "nameBuilder": "demos/shared/js/personnel-roster.mjs",
+        "browserNote": "Browser-only changes under sgc-personnel-presentation-v1 are separate until the simulator saves them to shared JSON.",
+        "fields": [
+          {
+            "key": "backgroundColor",
+            "value": "#000000"
+          },
+          {
+            "key": "faceStyle",
+            "value": "soft"
+          },
+          {
+            "key": "skinColor",
+            "value": "#dda87f"
+          },
+          {
+            "key": "hairStyle",
+            "value": "bun"
+          },
+          {
+            "key": "hairColor",
+            "value": "#4a3328"
+          },
+          {
+            "key": "browStyle",
+            "value": "level"
+          },
+          {
+            "key": "eyeStyle",
+            "value": "wide"
+          },
+          {
+            "key": "eyeColor",
+            "value": "#33414f"
+          },
+          {
+            "key": "mouthStyle",
+            "value": "neutral"
+          },
+          {
+            "key": "facialHairStyle",
+            "value": "none"
+          },
+          {
+            "key": "uniformStyle",
+            "value": "jacket"
+          },
+          {
+            "key": "uniformColor",
+            "value": "#2f3742"
+          },
+          {
+            "key": "collarStyle",
+            "value": "split"
+          },
+          {
+            "key": "collarColor",
+            "value": "#d1495b"
+          },
+          {
+            "key": "accessories",
+            "value": "accessory-09-rectangular-glasses"
+          }
+        ]
+      }
+    },
+    "look": {
+      "head": "Generated_Head_01_Female",
+      "body": "TS_Body_07_unequipped",
+      "headPalette": "",
+      "bodyPalette": "",
+      "headTint": "#FFFFFFFF",
+      "bodyTint": "#422F42FF",
+      "skinColor": "#7FDD8AFF",
+      "portraitId": "",
+      "portraitImage": "portrait-feab4304b0a32369f64c91bf",
+      "bareHead": "",
+      "helmetState": "on",
+      "bodyPrimaryColor": "",
+      "bodySecondaryColor": "",
+      "hair": "accessory-06-bun-hair",
+      "eyewear": "",
+      "facialHair": "",
+      "headgear": "",
+      "comms": "",
+      "faceGear": "",
+      "headband": "",
+      "hairColor": "#4A3328FF"
+    },
+    "dirty": true,
+    "yaw": 20.0,
+    "pitch": 8.0,
+    "zoom": 1.89,
+    "category": 0,
+    "portraitMode": 2,
+    "search": "",
+    "expected": {
+      "head": "Generated_Head_01_Female",
+      "body": "TS_Body_01_infantry",
+      "headPalette": "",
+      "bodyPalette": "red",
+      "headTint": "#FFFFFFFF",
+      "bodyTint": "#2F3742FF",
+      "skinColor": "#DDA87FFF",
+      "portraitId": "",
+      "portraitImage": "portrait-feab4304b0a32369f64c91bf",
+      "bareHead": "",
+      "helmetState": "on",
+      "hair": "accessory-06-bun-hair",
+      "eyewear": "",
+      "facialHair": "",
+      "headgear": "",
+      "comms": "",
+      "faceGear": "",
+      "headband": "",
+      "hairColor": "#4A3328FF"
+    },
+    "pendingPortrait": null
+  }
+]

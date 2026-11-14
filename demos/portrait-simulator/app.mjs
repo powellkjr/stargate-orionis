@@ -147,7 +147,7 @@ function bindButtons(){
     }catch(error){fail(error.message);}
   };
   $('transparent').onchange=event=>loadAppearance({...state.appearance,backgroundColor:event.target.checked?'transparent':state.background},state.label,true);
-  $('randomize').onclick=()=>loadAppearance(randomAppearance($('seed').value,state.appearance),`Randomized · seed ${$('seed').value}`,true);
+  $('randomize').onclick=()=>loadAppearance(randomAppearance($('seed').value,state.appearance,state.roster.find(u=>u.id===state.selectedUnitId)?.presentation),`Randomized · seed ${$('seed').value}`,true);
   $('reset').onclick=()=>loadAppearance(state.base,state.label);
   $('saveRoster').onclick=async()=>{
     if(!state.selectedUnitId){$('saveStatus').textContent='Select a shared roster member first.';return;}

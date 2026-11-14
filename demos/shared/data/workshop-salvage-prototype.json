@@ -1,0 +1,21 @@
+{
+  "format": "orionis-workshop-salvage-1",
+  "contentStatus": "PROVISIONAL_USER_AUTHORIZED",
+  "notes": "Small single-place mining component: forward salvage consumes the whole object into 10 M1 Material. Provisional tuning authorized October 30; no Theory/Pattern grants. One Actor, one personal/configured Tool Service, no extra Room Service.",
+  "recipes": [
+    {
+      "id": "SALVAGE_MINING_COMPONENT_PROTOTYPE",
+      "itemId": "SIM_MINING_COMPONENT",
+      "roomDefinitionId": "workshop",
+      "profession": "TECHNICIAN",
+      "minimumTier": 1,
+      "toolService": "TET1",
+      "roomService": null,
+      "durationTicks": 2,
+      "outputs": {
+        "M1": 10
+      },
+      "consumesWhole": true
+    }
+  ]
+}

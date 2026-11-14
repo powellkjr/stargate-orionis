@@ -1,0 +1,7 @@
+var view=UnityEngine.Object.FindFirstObjectByType<Orionis.ArtLab.GameActionPreview>();
+return view.sourceRenderers.OfType<UnityEngine.SkinnedMeshRenderer>()
+ .Where(renderer=>renderer.name=="Generated_Head_19_Variant"||renderer.name=="TS_Head_00_unequipped")
+ .Select(renderer=>new{renderer.name,bones=renderer.bones.Select(bone=>bone.name).ToArray(),
+   weights=renderer.sharedMesh.boneWeights.Where((weight,index)=>renderer.sharedMesh.vertices[index].y>2.30f)
+    .Select(weight=>new{bone=renderer.bones[weight.boneIndex0].name,weight=weight.weight0})
+    .GroupBy(weight=>weight.bone).Select(group=>new{bone=group.Key,count=group.Count(),min=group.Min(weight=>weight.weight),max=group.Max(weight=>weight.weight)}).ToArray()}).ToArray();

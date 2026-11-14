@@ -150,7 +150,7 @@ namespace Orionis.Domain
                 if (IsIncapacitated(state, id)) throw new InvalidOperationException("An incapacitated Unit cannot deploy.");
                 return new ExpeditionMember(id, unit.Perception, PersonnelCondition.Stamina(state, id), PersonnelCondition.Endurance(state, id), PersonnelCondition.Tools(state, id), UnitEquipment.Loadout(state, id), PersonnelCondition.Health(state, id));
             });
-            return Copy(state, new ExpeditionState(definition.Id, definition.GateStageId, state.Clock.ElapsedTicks, true, true, state.Clock.ElapsedTicks, party, MissionTravel.Initial(definition), teamId: teamId));
+            return Copy(state, new ExpeditionState(definition.Id, definition.GateStageId, state.Clock.ElapsedTicks, true, true, state.Clock.ElapsedTicks, party, MissionTravel.Initial(definition,state.Captives), teamId: teamId));
         }
         public static CampaignState ChooseGate(CampaignState state, bool keepOpen)
         {
@@ -177,6 +177,6 @@ namespace Orionis.Domain
                 false, expedition.ConnectionOpenedTick, expedition.Party, expedition.Travel, expedition.Combat, expedition.ExtractedTick, teamId: expedition.TeamId);
         }
         private static CampaignState Copy(CampaignState state, ExpeditionState expedition) =>
-            new CampaignState(state.Base, state.Random, state.Clock, state.Assignments, state.Receiving, state.Transfers, expedition, teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork);
+            new CampaignState(state.Base, state.Random, state.Clock, state.Assignments, state.Receiving, state.Transfers, expedition, teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork,captives: state.Captives);
     }
 }

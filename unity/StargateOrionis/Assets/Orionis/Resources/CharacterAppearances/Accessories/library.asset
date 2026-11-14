@@ -1,0 +1,1675 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a40ddee5642d5445acb6605c88648d6, type: 3}
+  m_Name: library
+  m_EditorClassIdentifier: Orionis.CharacterArt::Orionis.CharacterArt.CharacterAccessoryLibrary
+  parts:
+  - id: accessory-01-short-crop-hair
+    label: Short Crop Hair
+    field: hair
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 3379836460622758467, guid: 7550330ea0767404b950bc900b53a053, type: 3}
+    recolorable: 1
+  - id: accessory-02-swept-hair
+    label: Swept Hair
+    field: hair
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 3705917783494308561, guid: f0912a1dfc2632042bc2b100a615f6dd, type: 3}
+    recolorable: 1
+  - id: accessory-03-bob-hair
+    label: Bob Hair
+    field: hair
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 184349713009550971, guid: cef636d22d29b7042bda322caed61efe, type: 3}
+    recolorable: 1
+  - id: accessory-04-braid-hair
+    label: Braid Hair
+    field: hair
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 6533093625981842541, guid: bed924e3fe73ab54aa2ab3b1b5890066, type: 3}
+    recolorable: 1
+  - id: accessory-05-curly-hair
+    label: Curly Hair
+    field: hair
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 7472853977308023389, guid: e9f2ab03a4cbd3f4e8241146cc1c8d7d, type: 3}
+    recolorable: 1
+  - id: accessory-06-bun-hair
+    label: Bun Hair
+    field: hair
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 1953550365438190927, guid: 865f04761691c63468db4713095c2d35, type: 3}
+    recolorable: 1
+  - id: accessory-07-ponytail-hair
+    label: Ponytail Hair
+    field: hair
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 6743721873380230252, guid: 5d5e980328e1d4d46ad8eeae88e12440, type: 3}
+    recolorable: 1
+  - id: accessory-08-close-cropped-hair
+    label: Close Cropped Hair
+    field: hair
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 6614221505423085266, guid: 348f421cbafcef64ab2e188deea121ae, type: 3}
+    recolorable: 1
+  - id: accessory-09-rectangular-glasses
+    label: Rectangular Glasses
+    field: eyewear
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 5603573216787840695, guid: 65de4e3756113e6449df59a2713850ad, type: 3}
+    recolorable: 0
+  - id: accessory-10-round-glasses
+    label: Round Glasses
+    field: eyewear
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 9147530588301995441, guid: e690378356add6243999818c96c13c1e, type: 3}
+    recolorable: 0
+  - id: accessory-11-sunglasses
+    label: Sunglasses
+    field: eyewear
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 6529229398180869578, guid: 208540bbf4b442e458ea1bc93249bb29, type: 3}
+    recolorable: 0
+  - id: accessory-12-tactical-goggles
+    label: Tactical Goggles
+    field: eyewear
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 5881261270117406576, guid: 2f15ad20b776bbc499cc97f94542ad38, type: 3}
+    recolorable: 0
+  - id: accessory-13-lab-safety-visor
+    label: Lab Safety Visor
+    field: eyewear
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 3453752513048824282, guid: 87ce9286e733fe74d83cebca85aa66df, type: 3}
+    recolorable: 0
+  - id: accessory-14-goatee
+    label: Goatee
+    field: facialHair
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 4398801148926539345, guid: 8b4ddac4b452b4f439ebb606be0defd1, type: 3}
+    recolorable: 1
+  - id: accessory-15-short-beard
+    label: Short Beard
+    field: facialHair
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 1819557901651647143, guid: 34f2039777607804b981c28ff81f95ac, type: 3}
+    recolorable: 1
+  - id: accessory-16-full-beard
+    label: Full Beard
+    field: facialHair
+    pack: GeneratedHeadAccessories
+    prefab: {fileID: 1329072973480682444, guid: 8f9acbd6fc9241246ba637a430a86019, type: 3}
+    recolorable: 1
+  - id: headgear-01-combat-helmet
+    label: Combat Helmet
+    field: headgear
+    pack: GeneratedHeadgear
+    prefab: {fileID: 6871735145549708071, guid: a6a38af3c4fc29043998b3ac43a9df4b, type: 3}
+    recolorable: 0
+  - id: headgear-02-heavy-tactical-helmet
+    label: Heavy Tactical Helmet
+    field: headgear
+    pack: GeneratedHeadgear
+    prefab: {fileID: 475168282087075703, guid: 3a956a005cd27a948aec158c6cd62109, type: 3}
+    recolorable: 0
+  - id: headgear-03-recon-helmet
+    label: Recon Helmet
+    field: headgear
+    pack: GeneratedHeadgear
+    prefab: {fileID: 5082924928817732552, guid: f90325ee0cbc945479964891bb768044, type: 3}
+    recolorable: 0
+  - id: headgear-04-security-beret
+    label: Security Beret
+    field: headgear
+    pack: GeneratedHeadgear
+    prefab: {fileID: 5819130859744178729, guid: df916ce7c2381f04aacdcc2c660c49ab, type: 3}
+    recolorable: 0
+  - id: headgear-05-single-ear-headset
+    label: Single Ear Headset
+    field: comms
+    pack: GeneratedHeadgear
+    prefab: {fileID: 7143848545233013460, guid: e2cf6a5544494dd4d87eceaf0dd8cee2, type: 3}
+    recolorable: 0
+  - id: headgear-06-dual-ear-headset
+    label: Dual Ear Headset
+    field: comms
+    pack: GeneratedHeadgear
+    prefab: {fileID: 1250314319349354587, guid: 84d04dc5524ec8441bc6e4630979986a, type: 3}
+    recolorable: 0
+  - id: headgear-07-tactical-earpiece
+    label: Tactical Earpiece
+    field: comms
+    pack: GeneratedHeadgear
+    prefab: {fileID: 7764280809911007263, guid: c8f50826a974c0b4ca4c5b0dfc55980c, type: 3}
+    recolorable: 0
+  - id: headgear-08-diplomatic-headset
+    label: Diplomatic Headset
+    field: comms
+    pack: GeneratedHeadgear
+    prefab: {fileID: 2721041932845938482, guid: 102b7a27ddbeb6f45aec051d77c51ff1, type: 3}
+    recolorable: 0
+  - id: headgear-09-engineering-hard-hat
+    label: Engineering Hard Hat
+    field: headgear
+    pack: GeneratedHeadgear
+    prefab: {fileID: 3272024563592619175, guid: 9f782f19bf617fe449ca6c1078b99757, type: 3}
+    recolorable: 0
+  - id: headgear-10-welding-visor
+    label: Welding Visor
+    field: faceGear
+    pack: GeneratedHeadgear
+    prefab: {fileID: 8370009519279811962, guid: af50f72c256527442a6db805d867d738, type: 3}
+    recolorable: 0
+  - id: headgear-11-medical-headlamp
+    label: Medical Headlamp
+    field: headband
+    pack: GeneratedHeadgear
+    prefab: {fileID: 8909036204053350027, guid: 59f8abd433d169d459edf8a20c81d3f0, type: 3}
+    recolorable: 0
+  - id: headgear-12-scientific-sensor-headset
+    label: Scientific Sensor Headset
+    field: headband
+    pack: GeneratedHeadgear
+    prefab: {fileID: 7750846050868536740, guid: 9679bac2fc77e554fab34f3e5b69a730, type: 3}
+    recolorable: 0
+  - id: headgear-13-sensor-helmet
+    label: Sensor Helmet
+    field: headgear
+    pack: GeneratedHeadgear
+    prefab: {fileID: 1916038260026625467, guid: d15fd221f3f33c64d92569261307f31b, type: 3}
+    recolorable: 0
+  - id: headgear-14-military-respirator
+    label: Military Respirator
+    field: faceGear
+    pack: GeneratedHeadgear
+    prefab: {fileID: 4434182252101514023, guid: d5dcae92139b7e94da5d98550ac4f7fc, type: 3}
+    recolorable: 0
+  - id: headgear-15-tactical-face-shield
+    label: Tactical Face Shield
+    field: faceGear
+    pack: GeneratedHeadgear
+    prefab: {fileID: 378176197088059584, guid: 511b2d78ded93dd42bb9b8f9d88131aa, type: 3}
+    recolorable: 0
+  - id: headgear-16-offworld-exploration-helmet
+    label: Offworld Exploration Helmet
+    field: headgear
+    pack: GeneratedHeadgear
+    prefab: {fileID: 7293715565288304926, guid: 1b4b9f2619eb9834ead5ddddf36b4175, type: 3}
+    recolorable: 0
+  hairMaterial: {fileID: 2100000, guid: ac193767b72f87b41874eb22687923c9, type: 2}
+  actorToHeadRest:
+    e00: 0.0000013868039
+    e01: -0.9999998
+    e02: -0.000000018622195
+    e03: 2.1378303
+    e10: 0.0000013589812
+    e11: -0.00000004842866
+    e12: 1
+    e13: -0.020438943
+    e20: -1.0000004
+    e21: -0.0000013868063
+    e22: 0.0000013291796
+    e23: 0.0000015959037
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  fits:
+  - id: accessory-01-short-crop-hair
+    head: 
+    field: 
+    position: {x: 0, y: -0.003, z: 0.018}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.02, y: 1.1, z: 1.06}
+  - id: accessory-02-swept-hair
+    head: 
+    field: 
+    position: {x: 0.008, y: -0.016, z: 0.018}
+    rotation: {x: 0, y: 6, z: 7}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.01, y: 1.09, z: 1}
+  - id: accessory-03-bob-hair
+    head: 
+    field: 
+    position: {x: 0, y: -0.012, z: 0.022}
+    rotation: {x: 0, y: -8, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.01, y: 1.04, z: 1.04}
+  - id: accessory-04-braid-hair
+    head: 
+    field: 
+    position: {x: 0.025, y: -0.02, z: 0.065}
+    rotation: {x: 0, y: 12, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.02, y: 1.08, z: 1.06}
+  - id: accessory-05-curly-hair
+    head: 
+    field: 
+    position: {x: 0, y: -0.009, z: 0.018}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1, y: 1.04, z: 1.02}
+  - id: accessory-06-bun-hair
+    head: 
+    field: 
+    position: {x: 0.023, y: -0.018, z: 0.018}
+    rotation: {x: 0, y: 8, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.04, y: 1.12, z: 0.92}
+  - id: accessory-07-ponytail-hair
+    head: 
+    field: 
+    position: {x: 0.027, y: -0.018, z: 0.022}
+    rotation: {x: 0, y: 8, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.04, y: 1.12, z: 1.05}
+  - id: accessory-08-close-cropped-hair
+    head: 
+    field: 
+    position: {x: 0, y: -0.01, z: 0.006}
+    rotation: {x: 0, y: -6, z: 8}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.02, y: 1.1, z: 1.08}
+  - id: accessory-09-rectangular-glasses
+    head: 
+    field: 
+    position: {x: 0, y: 0.017, z: 0.017}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.32, z: 0.26}
+    scale: {x: 1, y: 1, z: 0.75}
+  - id: accessory-10-round-glasses
+    head: 
+    field: 
+    position: {x: 0, y: 0.014, z: 0.015}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.32, z: 0.26}
+    scale: {x: 1, y: 1, z: 0.78}
+  - id: accessory-11-sunglasses
+    head: 
+    field: 
+    position: {x: 0, y: 0.023, z: 0.028}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.32, z: 0.26}
+    scale: {x: 1, y: 1, z: 0.78}
+  - id: accessory-12-tactical-goggles
+    head: 
+    field: 
+    position: {x: 0, y: 0.02, z: 0.03}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.32, z: 0.26}
+    scale: {x: 1.02, y: 1, z: 0.95}
+  - id: accessory-13-lab-safety-visor
+    head: 
+    field: 
+    position: {x: 0, y: 0.018, z: 0.035}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.32, z: 0.26}
+    scale: {x: 1.02, y: 1, z: 0.95}
+  - id: accessory-14-goatee
+    head: 
+    field: 
+    position: {x: 0, y: 0, z: 0.016}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.27, z: 0.25}
+    scale: {x: 1, y: 0.77, z: 0.38}
+  - id: accessory-15-short-beard
+    head: 
+    field: 
+    position: {x: 0, y: -0.011, z: 0.025}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.27, z: 0.25}
+    scale: {x: 1, y: 0.98, z: 0.75}
+  - id: accessory-16-full-beard
+    head: 
+    field: 
+    position: {x: 0, y: -0.011, z: 0.025}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.27, z: 0.25}
+    scale: {x: 1, y: 0.98, z: 0.8}
+  - id: headgear-01-combat-helmet
+    head: 
+    field: 
+    position: {x: 0, y: 0.005, z: 0.015}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.06, y: 1.26, z: 1.05}
+  - id: headgear-02-heavy-tactical-helmet
+    head: 
+    field: 
+    position: {x: 0, y: 0.01, z: 0.005}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.03, y: 1.14, z: 1}
+  - id: headgear-03-recon-helmet
+    head: 
+    field: 
+    position: {x: 0, y: 0, z: 0.018}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.06, y: 1.32, z: 1.05}
+  - id: headgear-04-security-beret
+    head: 
+    field: 
+    position: {x: 0, y: 0.015, z: -0.01}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.03, y: 1.1, z: 1.1}
+  - id: headgear-05-single-ear-headset
+    head: 
+    field: 
+    position: {x: 0, y: -0.018, z: -0.012}
+    rotation: {x: 8, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.02}
+    scale: {x: 1.02, y: 1, z: 0.62}
+  - id: headgear-06-dual-ear-headset
+    head: 
+    field: 
+    position: {x: 0, y: -0.018, z: -0.01}
+    rotation: {x: 8, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.02}
+    scale: {x: 1.02, y: 1, z: 0.64}
+  - id: headgear-07-tactical-earpiece
+    head: 
+    field: 
+    position: {x: 0.01, y: 0, z: -0.015}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0.17, y: 2.35, z: 0.02}
+    scale: {x: 1, y: 1, z: 0.88}
+  - id: headgear-08-diplomatic-headset
+    head: 
+    field: 
+    position: {x: 0, y: -0.012, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.02}
+    scale: {x: 1.02, y: 1, z: 0.95}
+  - id: headgear-09-engineering-hard-hat
+    head: 
+    field: 
+    position: {x: 0, y: 0.055, z: 0.012}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.03, y: 1, z: 1.06}
+  - id: headgear-10-welding-visor
+    head: 
+    field: 
+    position: {x: 0, y: -0.025, z: 0.07}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.02}
+    scale: {x: 1.03, y: 1.06, z: 1.02}
+  - id: headgear-11-medical-headlamp
+    head: 
+    field: 
+    position: {x: 0, y: -0.006, z: 0.035}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.44, z: 0.02}
+    scale: {x: 1.02, y: 1, z: 1.05}
+  - id: headgear-12-scientific-sensor-headset
+    head: 
+    field: 
+    position: {x: 0, y: -0.004, z: 0.03}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.44, z: 0.02}
+    scale: {x: 1.02, y: 1, z: 1.05}
+  - id: headgear-13-sensor-helmet
+    head: 
+    field: 
+    position: {x: 0, y: 0.01, z: 0.02}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.05, y: 1.1, z: 1}
+  - id: headgear-14-military-respirator
+    head: 
+    field: 
+    position: {x: 0, y: 0.005, z: 0.025}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.27, z: 0.25}
+    scale: {x: 1.02, y: 0.98, z: 0.9}
+  - id: headgear-15-tactical-face-shield
+    head: 
+    field: 
+    position: {x: 0, y: 0, z: 0.08}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.02}
+    scale: {x: 1.03, y: 1.1, z: 1}
+  - id: headgear-16-offworld-exploration-helmet
+    head: 
+    field: 
+    position: {x: 0, y: 0, z: 0.07}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.54, z: 0.02}
+    scale: {x: 1.03, y: 1.28, z: 1.3}
+  - id: 
+    head: Generated_Head_01_Female
+    field: hair
+    position: {x: 0.002830073, y: 0, z: -0.036385305}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.1053802, y: 1, z: 1.0040987}
+  - id: 
+    head: Generated_Head_01_Female
+    field: eyewear
+    position: {x: 0.000436537, y: 0, z: -0.010078335}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1265558, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_01_Female
+    field: facialHair
+    position: {x: -0.002936676, y: 0, z: 0.012372678}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0846581, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_01_Female
+    field: headgear
+    position: {x: 0.000436537, y: 0, z: -0.011539539}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1265558, y: 1, z: 1.0068736}
+  - id: 
+    head: Generated_Head_01_Female
+    field: comms
+    position: {x: 0.000436537, y: 0, z: -0.011539539}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1265558, y: 1, z: 1.0068736}
+  - id: 
+    head: Generated_Head_01_Female
+    field: faceGear
+    position: {x: 0.000436537, y: 0, z: -0.011539539}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1265558, y: 1, z: 1.0068736}
+  - id: 
+    head: Generated_Head_01_Female
+    field: headband
+    position: {x: 0.002830073, y: 0, z: -0.036385305}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.1053802, y: 1, z: 1.0040987}
+  - id: 
+    head: Generated_Head_02_Female
+    field: hair
+    position: {x: 0.0031540396, y: 0, z: -0.036913443}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.1349899, y: 1, z: 0.9928191}
+  - id: 
+    head: Generated_Head_02_Female
+    field: eyewear
+    position: {x: 0.0033953425, y: 0, z: -0.021532863}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1303842, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_02_Female
+    field: facialHair
+    position: {x: 0.0034359754, y: 0, z: 0.00091815}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0663478, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_02_Female
+    field: headgear
+    position: {x: 0.0033953425, y: 0, z: -0.016311012}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1303842, y: 1, z: 0.97543615}
+  - id: 
+    head: Generated_Head_02_Female
+    field: comms
+    position: {x: 0.0033953425, y: 0, z: -0.016311012}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1303842, y: 1, z: 0.97543615}
+  - id: 
+    head: Generated_Head_02_Female
+    field: faceGear
+    position: {x: 0.0033953425, y: 0, z: -0.016311012}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1303842, y: 1, z: 0.97543615}
+  - id: 
+    head: Generated_Head_02_Female
+    field: headband
+    position: {x: 0.0031540396, y: 0, z: -0.036913443}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.1349899, y: 1, z: 0.9928191}
+  - id: 
+    head: Generated_Head_03_Female
+    field: hair
+    position: {x: 0.0040610586, y: 0, z: -0.034679}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.1045324, y: 1, z: 1.0078706}
+  - id: 
+    head: Generated_Head_03_Female
+    field: eyewear
+    position: {x: 0.006586078, y: 0, z: -0.007566303}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1267208, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_03_Female
+    field: facialHair
+    position: {x: 0.009233341, y: 0, z: 0.01488471}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0884804, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_03_Female
+    field: headgear
+    position: {x: 0.006586078, y: 0, z: -0.009836167}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1267208, y: 1, z: 1.0106776}
+  - id: 
+    head: Generated_Head_03_Female
+    field: comms
+    position: {x: 0.006586078, y: 0, z: -0.009836167}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1267208, y: 1, z: 1.0106776}
+  - id: 
+    head: Generated_Head_03_Female
+    field: faceGear
+    position: {x: 0.006586078, y: 0, z: -0.009836167}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1267208, y: 1, z: 1.0106776}
+  - id: 
+    head: Generated_Head_03_Female
+    field: headband
+    position: {x: 0.0040610586, y: 0, z: -0.034679}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.1045324, y: 1, z: 1.0078706}
+  - id: 
+    head: Generated_Head_04_Female
+    field: hair
+    position: {x: 0.0037628566, y: 0.0000003, z: -0.06553062}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.1395136, y: 1, z: 1.0793663}
+  - id: 
+    head: Generated_Head_04_Female
+    field: eyewear
+    position: {x: 0.0073771775, y: 0.0000003, z: -0.025859565}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1087606, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_04_Female
+    field: facialHair
+    position: {x: 0.0045555076, y: 0.0000003, z: -0.003408551}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0422214, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_04_Female
+    field: headgear
+    position: {x: 0.0073771775, y: 0.0000003, z: -0.04085333}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1087606, y: 1, z: 1.0705314}
+  - id: 
+    head: Generated_Head_04_Female
+    field: comms
+    position: {x: 0.0073771775, y: 0.0000003, z: -0.04085333}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1087606, y: 1, z: 1.0705314}
+  - id: 
+    head: Generated_Head_04_Female
+    field: faceGear
+    position: {x: 0.0073771775, y: 0.0000003, z: -0.04085333}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1087606, y: 1, z: 1.0705314}
+  - id: 
+    head: Generated_Head_04_Female
+    field: headband
+    position: {x: 0.0037628566, y: 0.0000003, z: -0.06553062}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.1395136, y: 1, z: 1.0793663}
+  - id: 
+    head: Generated_Head_05_Female
+    field: hair
+    position: {x: 0.0030540675, y: 0, z: -0.060268223}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0868975, y: 1, z: 1.0458516}
+  - id: 
+    head: Generated_Head_05_Female
+    field: eyewear
+    position: {x: 0.003282042, y: 0, z: -0.032706395}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0606886, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_05_Female
+    field: facialHair
+    position: {x: 0.003159761, y: 0, z: -0.010255381}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 0.97372997, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_05_Female
+    field: headgear
+    position: {x: 0.003282042, y: 0, z: -0.03852036}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0606886, y: 1, z: 1.0273491}
+  - id: 
+    head: Generated_Head_05_Female
+    field: comms
+    position: {x: 0.003282042, y: 0, z: -0.03852036}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0606886, y: 1, z: 1.0273491}
+  - id: 
+    head: Generated_Head_05_Female
+    field: faceGear
+    position: {x: 0.003282042, y: 0, z: -0.03852036}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0606886, y: 1, z: 1.0273491}
+  - id: 
+    head: Generated_Head_05_Female
+    field: headband
+    position: {x: 0.0030540675, y: 0, z: -0.060268223}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0868975, y: 1, z: 1.0458516}
+  - id: 
+    head: Generated_Head_06_Female
+    field: hair
+    position: {x: 0.0030217886, y: 0, z: -0.06491398}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.1394877, y: 1, z: 1.0793935}
+  - id: 
+    head: Generated_Head_06_Female
+    field: eyewear
+    position: {x: -0.0006997285, y: 0, z: -0.026665553}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1063683, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_06_Female
+    field: facialHair
+    position: {x: 0.002990946, y: 0, z: -0.00421454}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0471193, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_06_Female
+    field: headgear
+    position: {x: -0.0006997285, y: 0, z: -0.040950537}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1063683, y: 1, z: 1.0671972}
+  - id: 
+    head: Generated_Head_06_Female
+    field: comms
+    position: {x: -0.0006997285, y: 0, z: -0.040950537}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1063683, y: 1, z: 1.0671972}
+  - id: 
+    head: Generated_Head_06_Female
+    field: faceGear
+    position: {x: -0.0006997285, y: 0, z: -0.040950537}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1063683, y: 1, z: 1.0671972}
+  - id: 
+    head: Generated_Head_06_Female
+    field: headband
+    position: {x: 0.0030217886, y: 0, z: -0.06491398}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.1394877, y: 1, z: 1.0793935}
+  - id: 
+    head: Generated_Head_07_Female
+    field: hair
+    position: {x: 0.004117176, y: 0, z: -0.030779108}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0480376, y: 1, z: 1.013666}
+  - id: 
+    head: Generated_Head_07_Female
+    field: eyewear
+    position: {x: 0.005554928, y: 0, z: -0.02830121}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.99714947, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_07_Female
+    field: facialHair
+    position: {x: 0.00749667, y: 0, z: -0.02072969}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 0.94, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_07_Female
+    field: headgear
+    position: {x: 0.005554928, y: 0, z: -0.018656176}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.99714947, y: 1, z: 0.9546293}
+  - id: 
+    head: Generated_Head_07_Female
+    field: comms
+    position: {x: 0.005554928, y: 0, z: -0.018656176}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.99714947, y: 1, z: 0.9546293}
+  - id: 
+    head: Generated_Head_07_Female
+    field: faceGear
+    position: {x: 0.005554928, y: 0, z: -0.018656176}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.99714947, y: 1, z: 0.9546293}
+  - id: 
+    head: Generated_Head_07_Female
+    field: headband
+    position: {x: 0.004117176, y: 0, z: -0.030779108}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0480376, y: 1, z: 1.013666}
+  - id: 
+    head: Generated_Head_08_Female
+    field: hair
+    position: {x: 0.003870219, y: 0, z: -0.03901715}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0200862, y: 1, z: 1.0181421}
+  - id: 
+    head: Generated_Head_08_Female
+    field: eyewear
+    position: {x: 0.003420323, y: 0, z: -0.037587553}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.98442787, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_08_Female
+    field: facialHair
+    position: {x: 0.0033808686, y: 0, z: -0.029084923}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 0.94, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_08_Female
+    field: headgear
+    position: {x: 0.003420323, y: 0, z: -0.027751535}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.98442787, y: 1, z: 0.95373094}
+  - id: 
+    head: Generated_Head_08_Female
+    field: comms
+    position: {x: 0.003420323, y: 0, z: -0.027751535}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.98442787, y: 1, z: 0.95373094}
+  - id: 
+    head: Generated_Head_08_Female
+    field: faceGear
+    position: {x: 0.003420323, y: 0, z: -0.027751535}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.98442787, y: 1, z: 0.95373094}
+  - id: 
+    head: Generated_Head_08_Female
+    field: headband
+    position: {x: 0.003870219, y: 0, z: -0.03901715}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0200862, y: 1, z: 1.0181421}
+  - id: 
+    head: Generated_Head_09_Female
+    field: hair
+    position: {x: 0.0030115545, y: 0, z: -0.03057534}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0471598, y: 1, z: 1.0168791}
+  - id: 
+    head: Generated_Head_09_Female
+    field: eyewear
+    position: {x: 0.001545042, y: 0, z: -0.028384477}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.99696195, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_09_Female
+    field: facialHair
+    position: {x: -0.00062044, y: 0, z: -0.021408122}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 0.94, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_09_Female
+    field: headgear
+    position: {x: 0.001545042, y: 0, z: -0.018827893}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.99696195, y: 1, z: 0.9550454}
+  - id: 
+    head: Generated_Head_09_Female
+    field: comms
+    position: {x: 0.001545042, y: 0, z: -0.018827893}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.99696195, y: 1, z: 0.9550454}
+  - id: 
+    head: Generated_Head_09_Female
+    field: faceGear
+    position: {x: 0.001545042, y: 0, z: -0.018827893}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 0.99696195, y: 1, z: 0.9550454}
+  - id: 
+    head: Generated_Head_09_Female
+    field: headband
+    position: {x: 0.0030115545, y: 0, z: -0.03057534}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0471598, y: 1, z: 1.0168791}
+  - id: 
+    head: Generated_Head_10_Variant
+    field: hair
+    position: {x: -0.000780396, y: -0.01092166, z: 0.0007287045}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0687989, y: 1, z: 0.9408192}
+  - id: 
+    head: Generated_Head_10_Variant
+    field: eyewear
+    position: {x: 0, y: -0.01092166, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1170182, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_10_Variant
+    field: facialHair
+    position: {x: -0.000395704, y: -0.01092166, z: -0.002434209}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0906756, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_10_Variant
+    field: headgear
+    position: {x: 0, y: -0.01092166, z: 0.0016139745}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1170182, y: 1, z: 0.9924072}
+  - id: 
+    head: Generated_Head_10_Variant
+    field: comms
+    position: {x: 0, y: -0.01092166, z: 0.0016139745}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1170182, y: 1, z: 0.9924072}
+  - id: 
+    head: Generated_Head_10_Variant
+    field: faceGear
+    position: {x: 0, y: -0.01092166, z: 0.0016139745}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1170182, y: 1, z: 0.9924072}
+  - id: 
+    head: Generated_Head_10_Variant
+    field: headband
+    position: {x: -0.000780396, y: -0.01092166, z: 0.0007287045}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0687989, y: 1, z: 0.9408192}
+  - id: 
+    head: Generated_Head_11_Variant
+    field: hair
+    position: {x: 0.0003427935, y: -0.01488918, z: 0.004789998}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0430514, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_11_Variant
+    field: eyewear
+    position: {x: 0, y: -0.01488918, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0961773, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_11_Variant
+    field: facialHair
+    position: {x: 0.0003225055, y: -0.01488918, z: -0.005479976}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0853845, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_11_Variant
+    field: headgear
+    position: {x: 0, y: -0.01488918, z: 0.0009083375}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0961773, y: 1, z: 0.9957266}
+  - id: 
+    head: Generated_Head_11_Variant
+    field: comms
+    position: {x: 0, y: -0.01488918, z: 0.0009083375}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0961773, y: 1, z: 0.9957266}
+  - id: 
+    head: Generated_Head_11_Variant
+    field: faceGear
+    position: {x: 0, y: -0.01488918, z: 0.0009083375}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0961773, y: 1, z: 0.9957266}
+  - id: 
+    head: Generated_Head_11_Variant
+    field: headband
+    position: {x: 0.0003427935, y: -0.01488918, z: 0.004789998}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0430514, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_12_Variant
+    field: hair
+    position: {x: -0.0000969915, y: -0.014581, z: 0.0038779506}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0441198, y: 1, z: 0.9415672}
+  - id: 
+    head: Generated_Head_12_Variant
+    field: eyewear
+    position: {x: 0, y: -0.014581, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0959877, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_12_Variant
+    field: facialHair
+    position: {x: 0.0000881255, y: -0.014581, z: -0.005632043}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0804935, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_12_Variant
+    field: headgear
+    position: {x: 0, y: -0.014581, z: 0.000856012}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0959877, y: 1, z: 0.9959727}
+  - id: 
+    head: Generated_Head_12_Variant
+    field: comms
+    position: {x: 0, y: -0.014581, z: 0.000856012}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0959877, y: 1, z: 0.9959727}
+  - id: 
+    head: Generated_Head_12_Variant
+    field: faceGear
+    position: {x: 0, y: -0.014581, z: 0.000856012}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0959877, y: 1, z: 0.9959727}
+  - id: 
+    head: Generated_Head_12_Variant
+    field: headband
+    position: {x: -0.0000969915, y: -0.014581, z: 0.0038779506}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0441198, y: 1, z: 0.9415672}
+  - id: 
+    head: Generated_Head_13_Variant
+    field: hair
+    position: {x: 0.000572592, y: -0.01094359, z: 0.0012497085}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0688739, y: 1, z: 0.9410722}
+  - id: 
+    head: Generated_Head_13_Variant
+    field: eyewear
+    position: {x: 0, y: -0.01094359, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1185254, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_13_Variant
+    field: facialHair
+    position: {x: 0.0000814, y: -0.01094359, z: -0.002333045}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0905101, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_13_Variant
+    field: headgear
+    position: {x: 0, y: -0.01094359, z: 0.0013701915}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1185254, y: 1, z: 0.993554}
+  - id: 
+    head: Generated_Head_13_Variant
+    field: comms
+    position: {x: 0, y: -0.01094359, z: 0.0013701915}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1185254, y: 1, z: 0.993554}
+  - id: 
+    head: Generated_Head_13_Variant
+    field: faceGear
+    position: {x: 0, y: -0.01094359, z: 0.0013701915}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1185254, y: 1, z: 0.993554}
+  - id: 
+    head: Generated_Head_13_Variant
+    field: headband
+    position: {x: 0.000572592, y: -0.01094359, z: 0.0012497085}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0688739, y: 1, z: 0.9410722}
+  - id: 
+    head: Generated_Head_14_Variant
+    field: hair
+    position: {x: 0.0001961, y: 0.00023657, z: 0.002974697}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0487444, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_14_Variant
+    field: eyewear
+    position: {x: 0, y: 0.00023657, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0993221, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_14_Variant
+    field: facialHair
+    position: {x: 0.001217529, y: 0.00023657, z: 0.005838878}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0586562, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_14_Variant
+    field: headgear
+    position: {x: 0, y: 0.00023657, z: 0.0009773}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0993221, y: 1, z: 0.99540216}
+  - id: 
+    head: Generated_Head_14_Variant
+    field: comms
+    position: {x: 0, y: 0.00023657, z: 0.0009773}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0993221, y: 1, z: 0.99540216}
+  - id: 
+    head: Generated_Head_14_Variant
+    field: faceGear
+    position: {x: 0, y: 0.00023657, z: 0.0009773}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0993221, y: 1, z: 0.99540216}
+  - id: 
+    head: Generated_Head_14_Variant
+    field: headband
+    position: {x: 0.0001961, y: 0.00023657, z: 0.002974697}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0487444, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_15_Variant
+    field: hair
+    position: {x: -0.0002502355, y: -0.000086, z: 0.010367244}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0083896, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_15_Variant
+    field: eyewear
+    position: {x: 0, y: -0.000086, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0750878, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_15_Variant
+    field: facialHair
+    position: {x: 0.0027862864, y: -0.000086, z: -0.005352065}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 0.94, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_15_Variant
+    field: headgear
+    position: {x: 0, y: -0.000086, z: 0.00119026}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0750878, y: 1, z: 0.9944004}
+  - id: 
+    head: Generated_Head_15_Variant
+    field: comms
+    position: {x: 0, y: -0.000086, z: 0.00119026}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0750878, y: 1, z: 0.9944004}
+  - id: 
+    head: Generated_Head_15_Variant
+    field: faceGear
+    position: {x: 0, y: -0.000086, z: 0.00119026}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0750878, y: 1, z: 0.9944004}
+  - id: 
+    head: Generated_Head_15_Variant
+    field: headband
+    position: {x: -0.0002502355, y: -0.000086, z: 0.010367244}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0083896, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_16_Variant
+    field: hair
+    position: {x: 0.001235977, y: 0.00177223, z: 0.009654702}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0096507, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_16_Variant
+    field: eyewear
+    position: {x: 0, y: 0.00177223, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0815314, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_16_Variant
+    field: facialHair
+    position: {x: -0.0021874234, y: 0.00177223, z: -0.01092729}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 0.94, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_16_Variant
+    field: headgear
+    position: {x: 0, y: 0.00177223, z: 0.001377605}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0815314, y: 1, z: 0.9935191}
+  - id: 
+    head: Generated_Head_16_Variant
+    field: comms
+    position: {x: 0, y: 0.00177223, z: 0.001377605}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0815314, y: 1, z: 0.9935191}
+  - id: 
+    head: Generated_Head_16_Variant
+    field: faceGear
+    position: {x: 0, y: 0.00177223, z: 0.001377605}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0815314, y: 1, z: 0.9935191}
+  - id: 
+    head: Generated_Head_16_Variant
+    field: headband
+    position: {x: 0.001235977, y: 0.00177223, z: 0.009654702}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0096507, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_17_Variant
+    field: hair
+    position: {x: 0.0001489895, y: 0.00014883, z: 0.003814429}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0464356, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_17_Variant
+    field: eyewear
+    position: {x: 0, y: 0.00014883, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.098274, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_17_Variant
+    field: facialHair
+    position: {x: -0.0003494695, y: 0.00014883, z: 0.006449461}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0611917, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_17_Variant
+    field: headgear
+    position: {x: 0, y: 0.00014883, z: 0.0010848684}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.098274, y: 1, z: 0.9948962}
+  - id: 
+    head: Generated_Head_17_Variant
+    field: comms
+    position: {x: 0, y: 0.00014883, z: 0.0010848684}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.098274, y: 1, z: 0.9948962}
+  - id: 
+    head: Generated_Head_17_Variant
+    field: faceGear
+    position: {x: 0, y: 0.00014883, z: 0.0010848684}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.098274, y: 1, z: 0.9948962}
+  - id: 
+    head: Generated_Head_17_Variant
+    field: headband
+    position: {x: 0.0001489895, y: 0.00014883, z: 0.003814429}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0464356, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_18_Variant
+    field: hair
+    position: {x: -0.000520882, y: -0.01418966, z: 0.007294219}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0326334, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_18_Variant
+    field: eyewear
+    position: {x: 0, y: -0.01418966, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.070977, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_18_Variant
+    field: facialHair
+    position: {x: 0.0004379005, y: -0.01418966, z: -0.007352422}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0456214, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_18_Variant
+    field: headgear
+    position: {x: 0, y: -0.01418966, z: 0.0010526255}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.070977, y: 1, z: 0.99504787}
+  - id: 
+    head: Generated_Head_18_Variant
+    field: comms
+    position: {x: 0, y: -0.01418966, z: 0.0010526255}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.070977, y: 1, z: 0.99504787}
+  - id: 
+    head: Generated_Head_18_Variant
+    field: faceGear
+    position: {x: 0, y: -0.01418966, z: 0.0010526255}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.070977, y: 1, z: 0.99504787}
+  - id: 
+    head: Generated_Head_18_Variant
+    field: headband
+    position: {x: -0.000520882, y: -0.01418966, z: 0.007294219}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0326334, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_19_Variant
+    field: hair
+    position: {x: 0.0050108805, y: -0.01619333, z: 0.010752813}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0144283, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_19_Variant
+    field: eyewear
+    position: {x: 0, y: -0.01619333, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0686125, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_19_Variant
+    field: facialHair
+    position: {x: 0.0020697564, y: -0.01619333, z: -0.012156522}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0387996, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_19_Variant
+    field: headgear
+    position: {x: 0, y: -0.01619333, z: 0.0016932265}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0686125, y: 1, z: 0.99203444}
+  - id: 
+    head: Generated_Head_19_Variant
+    field: comms
+    position: {x: 0, y: -0.01619333, z: 0.0016932265}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0686125, y: 1, z: 0.99203444}
+  - id: 
+    head: Generated_Head_19_Variant
+    field: faceGear
+    position: {x: 0, y: -0.01619333, z: 0.0016932265}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0686125, y: 1, z: 0.99203444}
+  - id: 
+    head: Generated_Head_19_Variant
+    field: headband
+    position: {x: 0.0050108805, y: -0.01619333, z: 0.010752813}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0144283, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_20_Variant
+    field: hair
+    position: {x: -0.004913814, y: -0.01692933, z: 0.011598028}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0123866, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_20_Variant
+    field: eyewear
+    position: {x: 0, y: -0.01692933, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0660235, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_20_Variant
+    field: facialHair
+    position: {x: -0.0019063, y: -0.01692933, z: -0.01195474}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0388819, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_20_Variant
+    field: headgear
+    position: {x: 0, y: -0.01692933, z: 0.0010354145}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0660235, y: 1, z: 0.9951288}
+  - id: 
+    head: Generated_Head_20_Variant
+    field: comms
+    position: {x: 0, y: -0.01692933, z: 0.0010354145}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0660235, y: 1, z: 0.9951288}
+  - id: 
+    head: Generated_Head_20_Variant
+    field: faceGear
+    position: {x: 0, y: -0.01692933, z: 0.0010354145}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0660235, y: 1, z: 0.9951288}
+  - id: 
+    head: Generated_Head_20_Variant
+    field: headband
+    position: {x: -0.004913814, y: -0.01692933, z: 0.011598028}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0123866, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_21_Variant
+    field: hair
+    position: {x: 0.0008521975, y: -0.01400131, z: 0.007201091}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0349574, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_21_Variant
+    field: eyewear
+    position: {x: 0, y: -0.01400131, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0729631, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_21_Variant
+    field: facialHair
+    position: {x: 0.0005344, y: -0.01400131, z: -0.007548451}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0556828, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_21_Variant
+    field: headgear
+    position: {x: 0, y: -0.01400131, z: 0.000896044}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0729631, y: 1, z: 0.9957844}
+  - id: 
+    head: Generated_Head_21_Variant
+    field: comms
+    position: {x: 0, y: -0.01400131, z: 0.000896044}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0729631, y: 1, z: 0.9957844}
+  - id: 
+    head: Generated_Head_21_Variant
+    field: faceGear
+    position: {x: 0, y: -0.01400131, z: 0.000896044}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.0729631, y: 1, z: 0.9957844}
+  - id: 
+    head: Generated_Head_21_Variant
+    field: headband
+    position: {x: 0.0008521975, y: -0.01400131, z: 0.007201091}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0349574, y: 1, z: 0.94}
+  - id: 
+    head: Generated_Head_22_Variant
+    field: hair
+    position: {x: 0.0018378405, y: 0.002429, z: 0.0054229423}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0641154, y: 1, z: 0.9406093}
+  - id: 
+    head: Generated_Head_22_Variant
+    field: eyewear
+    position: {x: 0, y: 0.002429, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1281132, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_22_Variant
+    field: facialHair
+    position: {x: 0.000317417, y: 0.002429, z: -0.007249622}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0971646, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_22_Variant
+    field: headgear
+    position: {x: 0, y: 0.002429, z: 0.000818588}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1281132, y: 1, z: 0.99614877}
+  - id: 
+    head: Generated_Head_22_Variant
+    field: comms
+    position: {x: 0, y: 0.002429, z: 0.000818588}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1281132, y: 1, z: 0.99614877}
+  - id: 
+    head: Generated_Head_22_Variant
+    field: faceGear
+    position: {x: 0, y: 0.002429, z: 0.000818588}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1281132, y: 1, z: 0.99614877}
+  - id: 
+    head: Generated_Head_22_Variant
+    field: headband
+    position: {x: 0.0018378405, y: 0.002429, z: 0.0054229423}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0641154, y: 1, z: 0.9406093}
+  - id: 
+    head: Generated_Head_23_Variant
+    field: hair
+    position: {x: 0.002009742, y: -0.01011985, z: 0.0026504686}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.070716, y: 1, z: 0.9412846}
+  - id: 
+    head: Generated_Head_23_Variant
+    field: eyewear
+    position: {x: 0, y: -0.01011985, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1522791, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_23_Variant
+    field: facialHair
+    position: {x: 0.002785318, y: -0.01011985, z: -0.001523022}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.1257021, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_23_Variant
+    field: headgear
+    position: {x: 0, y: -0.01011985, z: 0.00136479}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1522791, y: 1, z: 0.9935794}
+  - id: 
+    head: Generated_Head_23_Variant
+    field: comms
+    position: {x: 0, y: -0.01011985, z: 0.00136479}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1522791, y: 1, z: 0.9935794}
+  - id: 
+    head: Generated_Head_23_Variant
+    field: faceGear
+    position: {x: 0, y: -0.01011985, z: 0.00136479}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1522791, y: 1, z: 0.9935794}
+  - id: 
+    head: Generated_Head_23_Variant
+    field: headband
+    position: {x: 0.002009742, y: -0.01011985, z: 0.0026504686}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.070716, y: 1, z: 0.9412846}
+  - id: 
+    head: Generated_Head_24_Variant
+    field: hair
+    position: {x: -0.001866251, y: -0.00373977, z: 0.003471264}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0704376, y: 1, z: 0.94474256}
+  - id: 
+    head: Generated_Head_24_Variant
+    field: eyewear
+    position: {x: 0, y: -0.00373977, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1539786, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_24_Variant
+    field: facialHair
+    position: {x: -0.0031692674, y: -0.00373977, z: -0.01058726}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.1147431, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_24_Variant
+    field: headgear
+    position: {x: 0, y: -0.00373977, z: 0.001048833}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1539786, y: 1, z: 0.9950657}
+  - id: 
+    head: Generated_Head_24_Variant
+    field: comms
+    position: {x: 0, y: -0.00373977, z: 0.001048833}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1539786, y: 1, z: 0.9950657}
+  - id: 
+    head: Generated_Head_24_Variant
+    field: faceGear
+    position: {x: 0, y: -0.00373977, z: 0.001048833}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.1539786, y: 1, z: 0.9950657}
+  - id: 
+    head: Generated_Head_24_Variant
+    field: headband
+    position: {x: -0.001866251, y: -0.00373977, z: 0.003471264}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0704376, y: 1, z: 0.94474256}
+  - id: 
+    head: Generated_Head_25_Variant
+    field: hair
+    position: {x: -0.002030968, y: 0.00249249, z: 0.005698586}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0645272, y: 1, z: 0.94256544}
+  - id: 
+    head: Generated_Head_25_Variant
+    field: eyewear
+    position: {x: 0, y: 0.00249249, z: -0.000000119}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.129081, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_25_Variant
+    field: facialHair
+    position: {x: -0.001354504, y: 0.00249249, z: -0.006950587}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.07394035}
+    scale: {x: 1.0965106, y: 1, z: 1}
+  - id: 
+    head: Generated_Head_25_Variant
+    field: headgear
+    position: {x: 0, y: 0.00249249, z: 0.0011284725}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.129081, y: 1, z: 0.9946911}
+  - id: 
+    head: Generated_Head_25_Variant
+    field: comms
+    position: {x: 0, y: 0.00249249, z: 0.0011284725}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.129081, y: 1, z: 0.9946911}
+  - id: 
+    head: Generated_Head_25_Variant
+    field: faceGear
+    position: {x: 0, y: 0.00249249, z: 0.0011284725}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.06123969}
+    scale: {x: 1.129081, y: 1, z: 0.9946911}
+  - id: 
+    head: Generated_Head_25_Variant
+    field: headband
+    position: {x: -0.002030968, y: 0.00249249, z: 0.005698586}
+    rotation: {x: 0, y: 0, z: 0}
+    pivot: {x: 0, y: 2.35, z: 0.059638336}
+    scale: {x: 1.0645272, y: 1, z: 0.94256544}

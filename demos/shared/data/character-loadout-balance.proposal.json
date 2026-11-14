@@ -1,0 +1,654 @@
+{
+  "format": "orionis-character-loadout-balance-proposal-1",
+  "status": "REVIEW_ONLY",
+  "scope": "Six profession defaults, all authored mission NPCs, current body/hand-prop options, two weapon slots and test-only HP/damage. Not imported by playable combat.",
+  "rules": {
+    "baseHp": 100,
+    "weaponSlots": [
+      "primary",
+      "secondary"
+    ],
+    "armorSlots": 1,
+    "armorModel": "SEPARATE_DEPLETING_HP_BUFFER",
+    "armorFirst": true,
+    "attacksPerAction": 1,
+    "zeroHealth": "DOWN",
+    "notes": [
+      "One selected weapon per attack; primary and secondary damage never sum.",
+      "Armor HP is spent first; overflow hits base health. No per-hit mitigation is stacked on top.",
+      "Retain damaged armor HP with its physical instance when switching wearers; equipping is not repair.",
+      "Body/head/color, profession tier and rank do not automatically grant armor or damage.",
+      "No accuracy, ammunition, range falloff, rate-of-fire, splash, status, healing, death or inventory grant is authored by this proposal."
+    ]
+  },
+  "armor": {
+    "UNARMORED": {
+      "label": "Clothing / no armor",
+      "bonusHp": 0,
+      "note": "No protection granted by ordinary clothing."
+    },
+    "CONCEALED": {
+      "label": "Concealed vest",
+      "bonusHp": 15,
+      "note": "Proposed explicit light protection under formal clothing, not inferred from a coat."
+    },
+    "LIGHT": {
+      "label": "Light field armor",
+      "bonusHp": 25,
+      "note": "Light protective field kit."
+    },
+    "STANDARD": {
+      "label": "Standard tactical armor",
+      "bonusHp": 50,
+      "note": "Torso protection for ordinary armed field/security roles."
+    },
+    "HEAVY": {
+      "label": "Heavy protective armor",
+      "bonusHp": 75,
+      "note": "Heavier visible protection; weight/mobility costs remain outside this pass."
+    }
+  },
+  "weapons": {
+    "weapon_assault_rifle_A": {
+      "label": "Assault rifle A",
+      "modelId": "weapon_assault_rifle_A",
+      "kind": "WEAPON",
+      "damage": 24,
+      "range": "RANGED",
+      "note": "Standard field rifle."
+    },
+    "weapon_assault_rifle_B": {
+      "label": "Assault rifle B",
+      "modelId": "weapon_assault_rifle_B",
+      "kind": "WEAPON",
+      "damage": 26,
+      "range": "RANGED",
+      "note": "Heavier rifle alternative; not a tier multiplier."
+    },
+    "weapon_crossbow": {
+      "label": "Crossbow",
+      "modelId": "weapon_crossbow",
+      "kind": "WEAPON",
+      "damage": 24,
+      "range": "RANGED",
+      "note": "Scout alternative; silence/ammunition rules are not assumed."
+    },
+    "weapon_flamethrower": {
+      "label": "Flamethrower",
+      "modelId": "weapon_flamethrower",
+      "kind": "WEAPON",
+      "damage": 24,
+      "range": "RANGED",
+      "note": "Specialist reserve; no invented burning or area damage."
+    },
+    "weapon_grenade_launcher": {
+      "label": "Grenade launcher",
+      "modelId": "weapon_grenade_launcher",
+      "kind": "WEAPON",
+      "damage": 42,
+      "range": "RANGED",
+      "note": "Specialist reserve; single-target test damage only."
+    },
+    "weapon_handgun": {
+      "label": "Pistol",
+      "modelId": "weapon_handgun",
+      "kind": "WEAPON",
+      "damage": 18,
+      "range": "RANGED",
+      "note": "Diplomat primary and common backup."
+    },
+    "weapon_heavy_machinegun": {
+      "label": "Heavy machine gun",
+      "modelId": "weapon_heavy_machinegun",
+      "kind": "WEAPON",
+      "damage": 34,
+      "range": "RANGED",
+      "note": "Emplaced/support reserve; not a routine carried default."
+    },
+    "weapon_knife": {
+      "label": "Knife",
+      "modelId": "weapon_knife",
+      "kind": "WEAPON",
+      "damage": 8,
+      "range": "MELEE",
+      "note": "Close defensive backup; no ranged attack."
+    },
+    "weapon_light_machinegun": {
+      "label": "Light machine gun",
+      "modelId": "weapon_light_machinegun",
+      "kind": "WEAPON",
+      "damage": 28,
+      "range": "RANGED",
+      "note": "Soldier support alternative."
+    },
+    "weapon_minigun": {
+      "label": "Minigun",
+      "modelId": "weapon_minigun",
+      "kind": "WEAPON",
+      "damage": 36,
+      "range": "RANGED",
+      "note": "Heavy support reserve; sustained-fire costs unresolved."
+    },
+    "weapon_revolver": {
+      "label": "Revolver",
+      "modelId": "weapon_revolver",
+      "kind": "WEAPON",
+      "damage": 22,
+      "range": "RANGED",
+      "note": "Sidearm alternative."
+    },
+    "weapon_rocket_launcher": {
+      "label": "Rocket launcher",
+      "modelId": "weapon_rocket_launcher",
+      "kind": "WEAPON",
+      "damage": 60,
+      "range": "RANGED",
+      "note": "Specialist reserve; blast, ammunition and vehicle rules deferred."
+    },
+    "weapon_shotgun": {
+      "label": "Shotgun",
+      "modelId": "weapon_shotgun",
+      "kind": "WEAPON",
+      "damage": 30,
+      "range": "RANGED",
+      "note": "Technician close defense; no pellet/range multiplier assumed."
+    },
+    "weapon_sniper_rifle": {
+      "label": "Sniper rifle",
+      "modelId": "weapon_sniper_rifle",
+      "kind": "WEAPON",
+      "damage": 36,
+      "range": "RANGED",
+      "note": "Scout precision primary; no automatic headshot bonus."
+    },
+    "weapon_submachinegun": {
+      "label": "Submachine gun",
+      "modelId": "weapon_submachinegun",
+      "kind": "WEAPON",
+      "damage": 20,
+      "range": "RANGED",
+      "note": "Compact medic/command weapon."
+    },
+    "weapon_medigun": {
+      "label": "Medigun",
+      "modelId": "weapon_medigun",
+      "kind": "SUPPORT_TOOL",
+      "damage": 0,
+      "range": "NONE",
+      "note": "Existing work/support prop, not an authorized attack or healing rule. Keep separate from weapon slots."
+    },
+    "weapon_needle_gun": {
+      "label": "Needle gun",
+      "modelId": "weapon_needle_gun",
+      "kind": "SUPPORT_TOOL",
+      "damage": 0,
+      "range": "NONE",
+      "note": "Existing work/support prop, not an authorized attack or healing rule. Keep separate from weapon slots."
+    },
+    "weapon_welder": {
+      "label": "Welder",
+      "modelId": "weapon_welder",
+      "kind": "WORK_TOOL",
+      "damage": 0,
+      "range": "NONE",
+      "note": "Existing work/support prop, not an authorized attack or healing rule. Keep separate from weapon slots."
+    },
+    "weapon_wrench": {
+      "label": "Wrench",
+      "modelId": "weapon_wrench",
+      "kind": "WORK_TOOL",
+      "damage": 0,
+      "range": "NONE",
+      "note": "Existing work/support prop, not an authorized attack or healing rule. Keep separate from weapon slots."
+    },
+    "ASGARD_EM_RIFLE": {
+      "label": "Recovered Asgard EM rifle",
+      "modelId": "weapon_assault_rifle_A",
+      "kind": "WEAPON",
+      "damage": 30,
+      "range": "RANGED",
+      "note": "Existing physical definition; preserve current provisional damage. Model is an existing placeholder, not an unlock or manufacturing grant."
+    },
+    "HUMAN_ADVANCED_COIL_RIFLE": {
+      "label": "Human advanced coil rifle",
+      "modelId": "weapon_assault_rifle_A",
+      "kind": "WEAPON",
+      "damage": 24,
+      "range": "RANGED",
+      "note": "Existing physical definition; preserve current provisional damage. Model is an existing placeholder, not an unlock or manufacturing grant."
+    }
+  },
+  "bodies": {
+    "Generated_Body_01_Light_Field_Technician": {
+      "label": "01 Light Field Technician",
+      "suggestedArmor": "LIGHT",
+      "note": "Light work vest and knee protection; field technician option."
+    },
+    "Generated_Body_02_Standard_Field_Engineer": {
+      "label": "02 Standard Field Engineer",
+      "suggestedArmor": "STANDARD",
+      "note": "Work vest and equipment coverage; standard engineer option."
+    },
+    "Generated_Body_03_Heavy_Maintenance_Technician": {
+      "label": "03 Heavy Maintenance Technician",
+      "suggestedArmor": "HEAVY",
+      "note": "Heavier work harness/torso protection; maintenance option."
+    },
+    "Generated_Body_04_Field_Research_Scientist": {
+      "label": "04 Field Research Scientist",
+      "suggestedArmor": "LIGHT",
+      "note": "Field vest; field scientist default."
+    },
+    "Generated_Body_05_Laboratory_Scientist": {
+      "label": "05 Laboratory Scientist",
+      "suggestedArmor": "UNARMORED",
+      "note": "Laboratory coat; no automatic armor."
+    },
+    "Generated_Body_06_Advanced_Research_Specialist": {
+      "label": "06 Advanced Research Specialist",
+      "suggestedArmor": "STANDARD",
+      "note": "Additional field torso/knee coverage; not stronger because of academic seniority."
+    },
+    "Generated_Body_07_Field_Liaison": {
+      "label": "07 Field Liaison",
+      "suggestedArmor": "CONCEALED",
+      "note": "Field liaison outfit; concealed vest only if explicitly issued."
+    },
+    "Generated_Body_08_Diplomatic_Officer": {
+      "label": "08 Diplomatic Officer",
+      "suggestedArmor": "CONCEALED",
+      "note": "Formal diplomatic coat; same protection as other concealed-vest options."
+    },
+    "Generated_Body_09_Senior_Diplomatic_Envoy": {
+      "label": "09 Senior Diplomatic Envoy",
+      "suggestedArmor": "CONCEALED",
+      "note": "Ceremonial envoy outfit; no rank-based HP increase."
+    },
+    "TS_Body_01_infantry": {
+      "label": "01 infantry",
+      "suggestedArmor": "STANDARD",
+      "note": "General field infantry armor; soldier/guard default."
+    },
+    "TS_Body_02_gunner": {
+      "label": "02 gunner",
+      "suggestedArmor": "HEAVY",
+      "note": "Heavier support silhouette; soldier alternative."
+    },
+    "TS_Body_03_scout": {
+      "label": "03 scout",
+      "suggestedArmor": "LIGHT",
+      "note": "Light reconnaissance outfit; scout default."
+    },
+    "TS_Body_04_sniper": {
+      "label": "04 sniper",
+      "suggestedArmor": "LIGHT",
+      "note": "Precision/recon silhouette; sniper alternative."
+    },
+    "TS_Body_05_engineer": {
+      "label": "05 engineer",
+      "suggestedArmor": "STANDARD",
+      "note": "Engineering field outfit; technician alternative."
+    },
+    "TS_Body_06_medic": {
+      "label": "06 medic",
+      "suggestedArmor": "LIGHT",
+      "note": "Medic field outfit; keep hands free for treatment tools."
+    },
+    "TS_Body_07_unequipped": {
+      "label": "07 unequipped",
+      "suggestedArmor": "UNARMORED",
+      "note": "Plain civilian/worker/patient clothing."
+    },
+    "TS_Body_08_trench": {
+      "label": "08 trench",
+      "suggestedArmor": "LIGHT",
+      "note": "Field coat; scientist alternative with explicitly issued light protection."
+    },
+    "TS_Body_09_general": {
+      "label": "09 general",
+      "suggestedArmor": "CONCEALED",
+      "note": "Officer coat; captain/overseer option with explicitly issued concealed vest."
+    }
+  },
+  "roles": {
+    "SOLDIER": {
+      "label": "Soldier",
+      "primary": "weapon_assault_rifle_A",
+      "secondary": "weapon_handgun",
+      "body": "TS_Body_01_infantry",
+      "armor": "STANDARD",
+      "bodyAlternatives": [
+        "TS_Body_02_gunner"
+      ],
+      "civilian": false,
+      "note": "Rifle for routine field combat, pistol backup. Heavy weapons are alternatives, not every soldier's default."
+    },
+    "SCOUT": {
+      "label": "Scout",
+      "primary": "weapon_sniper_rifle",
+      "secondary": "weapon_handgun",
+      "body": "TS_Body_03_scout",
+      "armor": "LIGHT",
+      "bodyAlternatives": [
+        "TS_Body_04_sniper"
+      ],
+      "civilian": false,
+      "note": "Long-range primary with a compact close backup; crossbow is an alternate candidate."
+    },
+    "TECHNICIAN": {
+      "label": "Technician",
+      "primary": "weapon_shotgun",
+      "secondary": "weapon_handgun",
+      "body": "Generated_Body_02_Standard_Field_Engineer",
+      "armor": "STANDARD",
+      "bodyAlternatives": [
+        "Generated_Body_01_Light_Field_Technician",
+        "Generated_Body_03_Heavy_Maintenance_Technician",
+        "TS_Body_05_engineer"
+      ],
+      "civilian": false,
+      "note": "Compact close-defense role around equipment. Welder/wrench remain work Tools, not these two weapon slots."
+    },
+    "SCIENTIST": {
+      "label": "Scientist",
+      "primary": "weapon_handgun",
+      "secondary": "weapon_knife",
+      "body": "Generated_Body_04_Field_Research_Scientist",
+      "armor": "LIGHT",
+      "bodyAlternatives": [
+        "Generated_Body_05_Laboratory_Scientist",
+        "Generated_Body_06_Advanced_Research_Specialist",
+        "TS_Body_08_trench"
+      ],
+      "civilian": false,
+      "note": "Defensive pistol with close backup; scanner/sample work remains separate. Lab-coat alternative uses no armor unless issued."
+    },
+    "MEDIC": {
+      "label": "Medic",
+      "primary": "weapon_submachinegun",
+      "secondary": "weapon_handgun",
+      "body": "TS_Body_06_medic",
+      "armor": "LIGHT",
+      "bodyAlternatives": [],
+      "civilian": false,
+      "note": "Compact defensive primary plus pistol. Medigun/needle gun remain support props; no healing or harmful injection rule invented."
+    },
+    "DIPLOMAT": {
+      "label": "Diplomat",
+      "primary": "weapon_handgun",
+      "secondary": "weapon_knife",
+      "body": "Generated_Body_07_Field_Liaison",
+      "armor": "CONCEALED",
+      "bodyAlternatives": [
+        "Generated_Body_08_Diplomatic_Officer",
+        "Generated_Body_09_Senior_Diplomatic_Envoy",
+        "TS_Body_09_general"
+      ],
+      "civilian": false,
+      "note": "User-requested pistol primary. Discreet backup, not a second conspicuous long gun."
+    },
+    "GUARD": {
+      "label": "Guard / armed salvager",
+      "primary": "weapon_assault_rifle_A",
+      "secondary": "weapon_handgun",
+      "body": "TS_Body_01_infantry",
+      "armor": "STANDARD",
+      "bodyAlternatives": [],
+      "civilian": false,
+      "note": "Preserve existing rifle identity; issue a proposed pistol backup explicitly."
+    },
+    "CAPTAIN": {
+      "label": "Captain / security commander",
+      "primary": "weapon_submachinegun",
+      "secondary": "weapon_handgun",
+      "body": "TS_Body_09_general",
+      "armor": "CONCEALED",
+      "bodyAlternatives": [
+        "TS_Body_01_infantry"
+      ],
+      "civilian": false,
+      "note": "Compact command loadout; Reynolds retains his authored rifle in the NPC-specific proposal."
+    },
+    "OVERSEER": {
+      "label": "Overseer",
+      "primary": "weapon_handgun",
+      "secondary": "weapon_knife",
+      "body": "TS_Body_09_general",
+      "armor": "CONCEALED",
+      "bodyAlternatives": [],
+      "civilian": false,
+      "note": "Pistol-centered authority/defense loadout; change from present rifle prop is a proposal only."
+    },
+    "WORKER": {
+      "label": "Worker",
+      "primary": null,
+      "secondary": null,
+      "body": "TS_Body_07_unequipped",
+      "armor": "UNARMORED",
+      "bodyAlternatives": [],
+      "civilian": true,
+      "note": "Two empty slots. A work tool does not make a civilian armed."
+    },
+    "PATIENT": {
+      "label": "Patient",
+      "primary": null,
+      "secondary": null,
+      "body": "TS_Body_07_unequipped",
+      "armor": "UNARMORED",
+      "bodyAlternatives": [],
+      "civilian": true,
+      "note": "Two empty slots; preserve DOWN/illness and current individualized appearance."
+    },
+    "RECOVERED_OPERATIVE": {
+      "label": "Injured/recovered operative",
+      "primary": null,
+      "secondary": null,
+      "body": "TS_Body_07_unequipped",
+      "armor": "UNARMORED",
+      "bodyAlternatives": [],
+      "civilian": true,
+      "note": "Two empty slots while captive/injured. No weapon is restored just by recognizing identity."
+    },
+    "CIVILIAN_MEDIC": {
+      "label": "Civilian medical expert",
+      "primary": null,
+      "secondary": null,
+      "body": "Generated_Body_05_Laboratory_Scientist",
+      "armor": "UNARMORED",
+      "bodyAlternatives": [],
+      "civilian": true,
+      "note": "Two empty slots; expertise does not imply armed field deployment."
+    }
+  },
+  "npcs": {
+    "last-transmission-001/relay-rhel-01": {
+      "label": "Commander Rhel",
+      "role": "CAPTAIN",
+      "primary": "weapon_submachinegun",
+      "secondary": "weapon_handgun",
+      "armor": "CONCEALED",
+      "body": "TS_Body_09_general",
+      "note": "Commander SMG/pistol proposal only; do not alter the paused Last Transmission mission."
+    },
+    "last-transmission-001/relay-salvager-01": {
+      "label": "Armed salvager",
+      "role": "GUARD",
+      "primary": "weapon_assault_rifle_A",
+      "secondary": "weapon_handgun",
+      "armor": "STANDARD",
+      "body": "TS_Body_01_infantry",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "last-transmission-001/relay-salvager-02": {
+      "label": "Armed salvager",
+      "role": "GUARD",
+      "primary": "weapon_assault_rifle_A",
+      "secondary": "weapon_handgun",
+      "armor": "STANDARD",
+      "body": "TS_Body_01_infantry",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "last-transmission-001/relay-taren-01": {
+      "label": "Taren",
+      "role": "RECOVERED_OPERATIVE",
+      "primary": null,
+      "secondary": null,
+      "armor": "UNARMORED",
+      "body": "TS_Body_07_unequipped",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "last-transmission-001/relay-vessa-01": {
+      "label": "Vessa",
+      "role": "WORKER",
+      "primary": null,
+      "secondary": null,
+      "armor": "UNARMORED",
+      "body": "TS_Body_07_unequipped",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/worker-yard-01": {
+      "label": "Worker",
+      "role": "WORKER",
+      "primary": null,
+      "secondary": null,
+      "armor": "UNARMORED",
+      "body": "TS_Body_07_unequipped",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/worker-yard-02": {
+      "label": "Worker",
+      "role": "WORKER",
+      "primary": null,
+      "secondary": null,
+      "armor": "UNARMORED",
+      "body": "TS_Body_07_unequipped",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/operative-01": {
+      "label": "Injured person",
+      "role": "RECOVERED_OPERATIVE",
+      "primary": null,
+      "secondary": null,
+      "armor": "UNARMORED",
+      "body": "TS_Body_07_unequipped",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/patient-01": {
+      "label": "patient outbreak",
+      "role": "PATIENT",
+      "primary": null,
+      "secondary": null,
+      "armor": "UNARMORED",
+      "body": "TS_Body_07_unequipped",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/patient-02": {
+      "label": "patient outbreak",
+      "role": "PATIENT",
+      "primary": null,
+      "secondary": null,
+      "armor": "UNARMORED",
+      "body": "TS_Body_03_scout",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/patient-03": {
+      "label": "patient outbreak",
+      "role": "PATIENT",
+      "primary": null,
+      "secondary": null,
+      "armor": "UNARMORED",
+      "body": "TS_Body_07_unequipped",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/epidemiologist-01": {
+      "label": "Medical worker",
+      "role": "CIVILIAN_MEDIC",
+      "primary": null,
+      "secondary": null,
+      "armor": "UNARMORED",
+      "body": "Generated_Body_05_Laboratory_Scientist",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/guard-holding-01": {
+      "label": "npc guard poorly trained",
+      "role": "GUARD",
+      "primary": "weapon_assault_rifle_A",
+      "secondary": "weapon_handgun",
+      "armor": "STANDARD",
+      "body": "TS_Body_01_infantry",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/guard-security-01": {
+      "label": "npc guard poorly trained",
+      "role": "GUARD",
+      "primary": "weapon_assault_rifle_A",
+      "secondary": "weapon_handgun",
+      "armor": "STANDARD",
+      "body": "TS_Body_01_infantry",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/guard-security-02": {
+      "label": "npc guard poorly trained",
+      "role": "GUARD",
+      "primary": "weapon_assault_rifle_A",
+      "secondary": "weapon_handgun",
+      "armor": "STANDARD",
+      "body": "TS_Body_01_infantry",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/reynolds-01": {
+      "label": "Reynolds",
+      "role": "CAPTAIN",
+      "primary": "weapon_assault_rifle_A",
+      "secondary": "weapon_handgun",
+      "armor": "STANDARD",
+      "body": "TS_Body_09_general",
+      "note": "Retain authored rifle; propose field armor for the security supervisor. Officer body does not automatically grant protection."
+    },
+    "missing-operative-001/mcguffin-01": {
+      "label": "McGuffin",
+      "role": "OVERSEER",
+      "primary": "weapon_handgun",
+      "secondary": "weapon_knife",
+      "armor": "CONCEALED",
+      "body": "TS_Body_09_general",
+      "note": "Propose pistol/knife in place of the current rifle prop. No change to live encounter or saved inventory."
+    },
+    "missing-operative-001/worker-holding-01": {
+      "label": "Worker",
+      "role": "WORKER",
+      "primary": null,
+      "secondary": null,
+      "armor": "UNARMORED",
+      "body": "TS_Body_07_unequipped",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/worker-processing-01": {
+      "label": "Worker",
+      "role": "WORKER",
+      "primary": null,
+      "secondary": null,
+      "armor": "UNARMORED",
+      "body": "TS_Body_07_unequipped",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/guard-yard-01": {
+      "label": "npc guard poorly trained",
+      "role": "GUARD",
+      "primary": "weapon_assault_rifle_A",
+      "secondary": "weapon_handgun",
+      "armor": "STANDARD",
+      "body": "TS_Body_01_infantry",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    },
+    "missing-operative-001/guard-yard-02": {
+      "label": "npc guard poorly trained",
+      "role": "GUARD",
+      "primary": "weapon_assault_rifle_A",
+      "secondary": "weapon_handgun",
+      "armor": "STANDARD",
+      "body": "TS_Body_01_infantry",
+      "note": "Keep current individualized body; armor is a separate explicit proposal. Existing mission condition/disposition is unchanged."
+    }
+  }
+}

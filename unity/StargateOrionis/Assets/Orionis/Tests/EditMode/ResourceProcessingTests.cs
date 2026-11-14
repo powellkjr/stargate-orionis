@@ -11,6 +11,13 @@ namespace Orionis.Tests
     public sealed class ResourceProcessingTests
     {
         private string json;
+        [Test] public void DebugObjectResetPreservesDepositsAndManifestWhileResettingOnlySelectedResourceWork()
+        {
+            var s=Return(Create());for(int n=0;n<3;n++)s.AdvanceOneTick();var item=s.State.Cargo.Single();
+            var reference=item.ManifestId;Assert.That(reference,Does.Contain("."+s.State.Expedition.ExtractedTick+"-Cargo#"),"Manifest uses return time, not field recovery time.");var stock=s.State.Construction.Supply.ToDictionary(p=>p.Key,p=>p.Value);long credit=ResourceCargo.CommittedSupply(s.State,"S1");Assert.That(credit,Is.GreaterThan(0));
+            s.ResetCargoObject(item.Id);s=Reload(s);item=s.State.Cargo.Single();
+            Assert.That(item.ManifestId,Is.EqualTo(reference));Assert.That(item.CustodyRoomId,Is.Null);Assert.That(item.ResourceWork.Committed,Is.Empty);Assert.That(s.State.Construction.Supply,Is.EquivalentTo(stock));Assert.That(s.State.Construction.ArchivedCargoSupply["S1"],Is.EqualTo(credit));
+        }
         private CampaignSession Create(bool almostFull=false,bool historical=false)
         {
             var source=JObject.Parse(File.ReadAllText("Assets/Orionis/Data/Generated/bootstrap.json"));
@@ -26,6 +33,12 @@ namespace Orionis.Tests
         }
         private void Work(CampaignSession s,string recipe){var c=MissionField.Candidates(s.State,MissionField.Requirements(s.State,recipe)).First();s.StartFieldWork(recipe,c.ActorId,c.ToolId);s.AdvanceFieldWork();}
         private CampaignSession Reload(CampaignSession s){var codec=new CampaignSaveCodec(json);return new CampaignSession(codec.Deserialize(codec.Serialize(new SavedSession(s.State,null))).Campaign,null);}
+        [Test] public void FieldInspectionUsesTheChosenQualifiedActorAndRejectsOtherCardsAtomically()
+        {
+            var s=Create();var before=s.State;Assert.Throws<InvalidOperationException>(()=>s.InspectResourceCache("unit-46"));Assert.That(s.State,Is.SameAs(before));
+            s.InspectResourceCache("unit-25");Assert.That(s.State.Cargo.Single().ResourceWork.Bubbles[0].ActorId,Is.EqualTo("unit-25"));s=Reload(s);Assert.That(s.State.Cargo.Single().ResourceWork.Bubbles[0].ActorId,Is.EqualTo("unit-25"));
+            s.InspectResourceCache("unit-25");Assert.That(s.State.Cargo.Single().ResourceWork.Bubbles[1].ActorId,Is.EqualTo("unit-25"));Assert.That(ResourceCargo.Known(s.State,s.State.Cargo.Single(),"CONVERSION"),Is.True);
+        }
         private CampaignSession Return(CampaignSession s)
         {
             s.InspectResourceCache();Assert.That(ResourceCargo.Known(s.State,s.State.Cargo.Single(),"QUALITY"),Is.True);Assert.That(ResourceCargo.Known(s.State,s.State.Cargo.Single(),"CONVERSION"),Is.False);s=Reload(s);s.InspectResourceCache();Work(s,"collect-supply-cache");

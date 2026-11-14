@@ -13,11 +13,12 @@ namespace Orionis.Application
         public static readonly System.Collections.Generic.IReadOnlyList<int> Speeds = System.Array.AsReadOnly(new[] { 1, 4, 8, 16 });
         public int Speed { get; private set; } = 1;
         public void CycleSpeed() { SetSpeed(Speeds[(System.Linq.Enumerable.ToList(Speeds).IndexOf(Speed) + 1) % Speeds.Count]); }
-        public CampaignClockController(CampaignSession session, double secondsPerTick = 3)
+        public CampaignClockController(CampaignSession session, double secondsPerTick = 3, int speed = 1)
         {
             if (double.IsNaN(secondsPerTick) || double.IsInfinity(secondsPerTick) || secondsPerTick <= 0)
                 throw new ArgumentOutOfRangeException(nameof(secondsPerTick));
-            this.session = session; this.secondsPerTick = secondsPerTick;
+            if (!System.Linq.Enumerable.Contains(Speeds, speed)) throw new ArgumentOutOfRangeException(nameof(speed));
+            this.session = session; this.secondsPerTick = secondsPerTick; Speed = speed;
         }
         public void SetPaused(bool paused)
         {

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mission-map-presentation.schema.json",
+  "title": "Mission map authoring presentation metadata",
+  "description": "Optional root-level mapPresentation. Coordinates use map cells; marker positions are local to the minimum room cell. Facing is clockwise from north. Furniture footprints support lab collision previews; no in-game movement, collision, Service or gameplay capability is granted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "markerTypes", "markers", "doorAnchors"],
+  "properties": {
+    "version": {"const": 1},
+    "markerTypes": {"type": "array", "items": {"$ref": "#/$defs/markerType"}},
+    "markers": {"type": "array", "items": {"$ref": "#/$defs/marker"}},
+    "doorAnchors": {"type": "array", "items": {"$ref": "#/$defs/anchor"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "cell": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y"],
+      "properties": {"x": {"type": "integer", "minimum": 0}, "y": {"type": "integer", "minimum": 0}}
+    },
+    "markerType": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "label", "kind", "width", "depth"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "label": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["ACTOR_DESTINATION", "FURNITURE"]},
+        "width": {"type": "number", "exclusiveMinimum": 0},
+        "depth": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "marker": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "label", "typeId", "stageId", "x", "y", "facing"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "label": {"type": "string"},
+        "typeId": {"$ref": "#/$defs/id"}, "stageId": {"$ref": "#/$defs/id"},
+        "x": {"type": "number", "minimum": 0}, "y": {"type": "number", "minimum": 0},
+        "facing": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+        "instanceId": {"$ref": "#/$defs/id"},
+        "furnitureMarkerId": {"$ref": "#/$defs/id", "description": "Optional same-room FURNITURE marker approached by this ACTOR_DESTINATION. Presentation relationship only."}
+      }
+    },
+    "anchor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["transitionId", "fromCell", "toCell"],
+      "properties": {
+        "transitionId": {"$ref": "#/$defs/id"},
+        "fromCell": {"$ref": "#/$defs/cell"}, "toCell": {"$ref": "#/$defs/cell"}
+      }
+    }
+  }
+}

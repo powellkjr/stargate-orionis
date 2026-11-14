@@ -93,7 +93,8 @@
             "tech_platform",
             "workshop",
             "ready_room",
-            "warehouse"
+            "warehouse",
+            "hallway"
           ],
           "properties": {
             "cultural_platform": {
@@ -177,6 +178,10 @@
               "minimum": 0
             },
             "warehouse": {
+              "type": "number",
+              "minimum": 0
+            },
+            "hallway": {
               "type": "number",
               "minimum": 0
             }

@@ -140,8 +140,8 @@
     "closedGateAllowsLocalUse": true
   },
   "map": {
-    "width": 9,
-    "height": 7,
+    "width": 18,
+    "height": 11,
     "orientation": "TOP_DOWN",
     "adjacency": "CARDINAL_ONLY",
     "notes": "Grid cells define geometry. Gameplay resolves at Stage level. No tactical grid movement."
@@ -152,8 +152,76 @@
       "archetypeId": "stage_gate_area",
       "cells": [
         {
-          "x": 4,
-          "y": 6
+          "x": 6,
+          "y": 8
+        },
+        {
+          "x": 7,
+          "y": 8
+        },
+        {
+          "x": 8,
+          "y": 8
+        },
+        {
+          "x": 9,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 11,
+          "y": 8
+        },
+        {
+          "x": 6,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 8,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 11,
+          "y": 9
+        },
+        {
+          "x": 6,
+          "y": 10
+        },
+        {
+          "x": 7,
+          "y": 10
+        },
+        {
+          "x": 8,
+          "y": 10
+        },
+        {
+          "x": 9,
+          "y": 10
+        },
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 11,
+          "y": 10
         }
       ],
       "initialVisibility": "VISIBLE",
@@ -175,12 +243,100 @@
       "archetypeId": "stage_room_basic",
       "cells": [
         {
-          "x": 4,
+          "x": 6,
           "y": 5
         },
         {
-          "x": 5,
+          "x": 7,
           "y": 5
+        },
+        {
+          "x": 8,
+          "y": 5
+        },
+        {
+          "x": 9,
+          "y": 5
+        },
+        {
+          "x": 10,
+          "y": 5
+        },
+        {
+          "x": 11,
+          "y": 5
+        },
+        {
+          "x": 12,
+          "y": 5
+        },
+        {
+          "x": 13,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 6
+        },
+        {
+          "x": 8,
+          "y": 6
+        },
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 11,
+          "y": 6
+        },
+        {
+          "x": 12,
+          "y": 6
+        },
+        {
+          "x": 13,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 7
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 11,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 7
+        },
+        {
+          "x": 13,
+          "y": 7
         }
       ],
       "initialVisibility": "PARTIAL",
@@ -212,11 +368,19 @@
       "archetypeId": "stage_hallway_basic",
       "cells": [
         {
-          "x": 4,
+          "x": 8,
           "y": 4
         },
         {
-          "x": 4,
+          "x": 9,
+          "y": 4
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 9,
           "y": 3
         }
       ],
@@ -243,19 +407,35 @@
       "archetypeId": "stage_medical_holding",
       "cells": [
         {
-          "x": 2,
+          "x": 4,
           "y": 3
         },
         {
-          "x": 3,
+          "x": 5,
           "y": 3
         },
         {
-          "x": 2,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 4,
           "y": 2
         },
         {
-          "x": 3,
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "x": 7,
           "y": 2
         }
       ],
@@ -305,19 +485,35 @@
       "archetypeId": "stage_processing_room",
       "cells": [
         {
-          "x": 4,
+          "x": 8,
           "y": 2
         },
         {
-          "x": 5,
+          "x": 9,
           "y": 2
         },
         {
-          "x": 4,
+          "x": 10,
+          "y": 2
+        },
+        {
+          "x": 11,
+          "y": 2
+        },
+        {
+          "x": 8,
           "y": 1
         },
         {
-          "x": 5,
+          "x": 9,
+          "y": 1
+        },
+        {
+          "x": 10,
+          "y": 1
+        },
+        {
+          "x": 11,
           "y": 1
         }
       ],
@@ -356,15 +552,27 @@
       "archetypeId": "stage_hallway_basic",
       "cells": [
         {
-          "x": 6,
+          "x": 12,
           "y": 3
         },
         {
-          "x": 7,
+          "x": 13,
           "y": 3
         },
         {
-          "x": 5,
+          "x": 14,
+          "y": 3
+        },
+        {
+          "x": 15,
+          "y": 3
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 11,
           "y": 3
         }
       ],
@@ -397,15 +605,27 @@
       "archetypeId": "stage_security_room",
       "cells": [
         {
-          "x": 7,
+          "x": 14,
           "y": 2
         },
         {
-          "x": 8,
+          "x": 15,
           "y": 2
         },
         {
-          "x": 6,
+          "x": 16,
+          "y": 2
+        },
+        {
+          "x": 17,
+          "y": 2
+        },
+        {
+          "x": 12,
+          "y": 2
+        },
+        {
+          "x": 13,
           "y": 2
         }
       ],
@@ -439,7 +659,11 @@
       "archetypeId": "stage_room_basic",
       "cells": [
         {
-          "x": 1,
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
           "y": 2
         }
       ],
@@ -460,7 +684,11 @@
       "archetypeId": "stage_room_basic",
       "cells": [
         {
-          "x": 8,
+          "x": 16,
+          "y": 1
+        },
+        {
+          "x": 17,
           "y": 1
         }
       ],
@@ -483,14 +711,6 @@
       "archetypeId": "stage_room_basic",
       "cells": [
         {
-          "x": 2,
-          "y": 0
-        },
-        {
-          "x": 3,
-          "y": 0
-        },
-        {
           "x": 4,
           "y": 0
         },
@@ -499,11 +719,43 @@
           "y": 0
         },
         {
-          "x": 2,
+          "x": 6,
+          "y": 0
+        },
+        {
+          "x": 7,
+          "y": 0
+        },
+        {
+          "x": 8,
+          "y": 0
+        },
+        {
+          "x": 9,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 11,
+          "y": 0
+        },
+        {
+          "x": 4,
           "y": 1
         },
         {
-          "x": 3,
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 7,
           "y": 1
         }
       ],
@@ -682,8 +934,8 @@
       "stageId": "stage-gate-yard",
       "overrides": {},
       "mapPosition": {
-        "x": 4.25,
-        "y": 6.35
+        "x": 9,
+        "y": 9.5
       }
     },
     {
@@ -692,8 +944,8 @@
       "stageId": "stage-outer-yard",
       "overrides": {},
       "mapPosition": {
-        "x": 4.25,
-        "y": 5.35
+        "x": 7.6,
+        "y": 6.5
       }
     },
     {
@@ -702,8 +954,8 @@
       "stageId": "stage-outer-yard",
       "overrides": {},
       "mapPosition": {
-        "x": 5.25,
-        "y": 5.35
+        "x": 12.2,
+        "y": 6.5
       }
     },
     {
@@ -719,7 +971,7 @@
         }
       },
       "mapPosition": {
-        "x": 2.25,
+        "x": 4.5,
         "y": 3.35
       }
     },
@@ -733,7 +985,7 @@
         "boundPersonId": "operative-01"
       },
       "mapPosition": {
-        "x": 3.25,
+        "x": 6.5,
         "y": 3.35
       }
     },
@@ -747,7 +999,7 @@
         }
       },
       "mapPosition": {
-        "x": 2.25,
+        "x": 4.5,
         "y": 2.35
       }
     },
@@ -761,7 +1013,7 @@
         }
       },
       "mapPosition": {
-        "x": 3.25,
+        "x": 6.5,
         "y": 2.35
       }
     },
@@ -775,7 +1027,7 @@
         }
       },
       "mapPosition": {
-        "x": 2.75,
+        "x": 5.5,
         "y": 3.35
       }
     },
@@ -787,7 +1039,7 @@
         "relationshipState": "UNKNOWN_CONTACT"
       },
       "mapPosition": {
-        "x": 3.75,
+        "x": 7.5,
         "y": 3.35
       }
     },
@@ -806,7 +1058,7 @@
         "hostility": 0
       },
       "mapPosition": {
-        "x": 2.75,
+        "x": 5.5,
         "y": 2.35
       }
     },
@@ -814,9 +1066,14 @@
       "instanceId": "medical-sample-source-01",
       "archetypeId": "medical_sample_source",
       "stageId": "stage-holding-area",
-      "overrides": {},
+      "overrides": {
+        "initialState": {
+          "containmentEstablished": false,
+          "sampleCollected": false
+        }
+      },
       "mapPosition": {
-        "x": 3.75,
+        "x": 7.5,
         "y": 2.35
       }
     },
@@ -838,7 +1095,7 @@
         }
       },
       "mapPosition": {
-        "x": 4.25,
+        "x": 8.5,
         "y": 2.35
       }
     },
@@ -859,7 +1116,7 @@
         }
       },
       "mapPosition": {
-        "x": 5.25,
+        "x": 10.5,
         "y": 2.35
       }
     },
@@ -906,7 +1163,7 @@
         ]
       },
       "mapPosition": {
-        "x": 4.25,
+        "x": 8.5,
         "y": 1.35
       }
     },
@@ -958,7 +1215,7 @@
         ]
       },
       "mapPosition": {
-        "x": 5.25,
+        "x": 10.5,
         "y": 1.35
       }
     },
@@ -977,7 +1234,7 @@
         "hostility": 0
       },
       "mapPosition": {
-        "x": 6.25,
+        "x": 12.5,
         "y": 3.35
       }
     },
@@ -996,7 +1253,7 @@
         "hostility": 0
       },
       "mapPosition": {
-        "x": 7.25,
+        "x": 14.5,
         "y": 3.35
       }
     },
@@ -1016,7 +1273,7 @@
         "hostility": 0
       },
       "mapPosition": {
-        "x": 5.25,
+        "x": 10.5,
         "y": 3.35
       }
     },
@@ -1039,7 +1296,7 @@
         "hostility": 0
       },
       "mapPosition": {
-        "x": 7.25,
+        "x": 14.5,
         "y": 2.35
       }
     },
@@ -1052,7 +1309,8 @@
         "locked": true,
         "initialState": {
           "powered": true,
-          "locked": true
+          "locked": true,
+          "tampered": false
         }
       },
       "itemId": "SIM_SECURITY_TERMINAL",
@@ -1087,7 +1345,7 @@
         ]
       },
       "mapPosition": {
-        "x": 8.25,
+        "x": 16.5,
         "y": 2.35
       }
     },
@@ -1135,7 +1393,7 @@
         ]
       },
       "mapPosition": {
-        "x": 6.25,
+        "x": 12.5,
         "y": 2.35
       }
     },
@@ -1236,7 +1494,7 @@
         ]
       },
       "mapPosition": {
-        "x": 2.25,
+        "x": 4.5,
         "y": 3.75
       }
     },
@@ -1397,7 +1655,7 @@
         ]
       },
       "mapPosition": {
-        "x": 1.25,
+        "x": 2.5,
         "y": 2.35
       }
     },
@@ -1406,7 +1664,7 @@
       "archetypeId": "npc_worker_basic",
       "stageId": "stage-holding-area",
       "mapPosition": {
-        "x": 3.25,
+        "x": 6.5,
         "y": 3.75
       }
     },
@@ -1415,7 +1673,7 @@
       "archetypeId": "npc_worker_basic",
       "stageId": "stage-processing",
       "mapPosition": {
-        "x": 4.75,
+        "x": 9.5,
         "y": 2.35
       }
     },
@@ -1455,7 +1713,7 @@
         ]
       },
       "mapPosition": {
-        "x": 8.25,
+        "x": 16.5,
         "y": 1.35
       }
     },
@@ -1495,7 +1753,7 @@
         ]
       },
       "mapPosition": {
-        "x": 8.75,
+        "x": 17.5,
         "y": 1.35
       }
     },
@@ -1514,8 +1772,8 @@
         }
       },
       "mapPosition": {
-        "x": 4.75,
-        "y": 5.35
+        "x": 8.8,
+        "y": 5.8
       }
     },
     {
@@ -1533,8 +1791,8 @@
         }
       },
       "mapPosition": {
-        "x": 5.75,
-        "y": 5.35
+        "x": 11.2,
+        "y": 5.8
       }
     },
     {
@@ -1631,7 +1889,7 @@
         "factId": "lab-search-completed"
       },
       "mapPosition": {
-        "x": 4.25,
+        "x": 8.5,
         "y": 0.35
       }
     },
@@ -1643,7 +1901,7 @@
         "playerLabel": "Instrument benches"
       },
       "mapPosition": {
-        "x": 2.4,
+        "x": 4.8,
         "y": 0.65
       }
     },
@@ -1655,7 +1913,7 @@
         "playerLabel": "Test log cabinets"
       },
       "mapPosition": {
-        "x": 3.4,
+        "x": 6.8,
         "y": 0.65
       }
     },
@@ -1667,7 +1925,7 @@
         "playerLabel": "Rig parts shelves"
       },
       "mapPosition": {
-        "x": 4.4,
+        "x": 8.8,
         "y": 0.65
       }
     },
@@ -1679,7 +1937,7 @@
         "playerLabel": "Sample racks"
       },
       "mapPosition": {
-        "x": 5.4,
+        "x": 10.8,
         "y": 0.65
       }
     },
@@ -1691,7 +1949,7 @@
         "playerLabel": "Report terminal"
       },
       "mapPosition": {
-        "x": 2.8,
+        "x": 5.6,
         "y": 0.65
       }
     },
@@ -1709,6 +1967,21 @@
         "instanceId": "lab-report-terminal-01",
         "field": "reportCreated",
         "equals": true
+      }
+    },
+    {
+      "instanceId": "gate-pass-01",
+      "archetypeId": "search_station",
+      "stageId": "stage-overseer-office",
+      "overrides": {
+        "playerLabel": "Party Gate pass"
+      },
+      "recovery": {
+        "category": "PARTY_STORAGE_WHEN_COLLECTED"
+      },
+      "revealedWhen": {
+        "type": "KNOWLEDGE_PRESENT",
+        "factId": "overseer-checks-reported"
       }
     }
   ],
@@ -1856,7 +2129,8 @@
         "minimumPerception": 6,
         "text": "The processing system is operating with an unstable damaged power feed.",
         "revealsFacts": [
-          "mining-system-power-feed-unstable"
+          "mining-system-power-feed-unstable",
+          "processing-fault-known"
         ],
         "revealsInteractionIds": [
           "target-mining-system-01"
@@ -2084,7 +2358,8 @@
       "instanceId": "medical-sample-source-01",
       "stageId": "stage-holding-area",
       "recipeInstanceIds": [
-        "collect-medical-sample"
+        "collect-medical-sample",
+        "verify-holding-containment"
       ]
     },
     {
@@ -2124,7 +2399,8 @@
       "recipeInstanceIds": [
         "question-reynolds",
         "negotiate-reynolds",
-        "intimidate-reynolds"
+        "intimidate-reynolds",
+        "restrain-reynolds-01"
       ]
     },
     {
@@ -2205,7 +2481,8 @@
       "instanceId": "equipment-crate-02",
       "stageId": "stage-hidden-store",
       "recipeInstanceIds": [
-        "collect-equipment-crate-02"
+        "collect-equipment-crate-02",
+        "inspect-hidden-store-weapon"
       ]
     },
     {
@@ -2214,7 +2491,8 @@
       "instanceId": "worker-holding-01",
       "stageId": "stage-holding-area",
       "recipeInstanceIds": [
-        "small-talk-worker-holding"
+        "small-talk-worker-holding",
+        "inquire-holding-doctor"
       ]
     },
     {
@@ -2328,6 +2606,51 @@
       "instanceId": "lab-report-terminal-01",
       "recipeInstanceIds": [
         "create-lab-report"
+      ]
+    },
+    {
+      "targetId": "target-guard-yard-01",
+      "archetypeId": "target_npc_standard",
+      "instanceId": "guard-yard-01",
+      "stageId": "stage-outer-yard",
+      "recipeInstanceIds": [
+        "restrain-guard-yard-01"
+      ]
+    },
+    {
+      "targetId": "target-guard-yard-02",
+      "archetypeId": "target_npc_standard",
+      "instanceId": "guard-yard-02",
+      "stageId": "stage-outer-yard",
+      "recipeInstanceIds": [
+        "restrain-guard-yard-02"
+      ]
+    },
+    {
+      "targetId": "target-guard-security-01",
+      "archetypeId": "target_npc_standard",
+      "instanceId": "guard-security-01",
+      "stageId": "stage-security-hall",
+      "recipeInstanceIds": [
+        "restrain-guard-security-01"
+      ]
+    },
+    {
+      "targetId": "target-guard-security-02",
+      "archetypeId": "target_npc_standard",
+      "instanceId": "guard-security-02",
+      "stageId": "stage-security-hall",
+      "recipeInstanceIds": [
+        "restrain-guard-security-02"
+      ]
+    },
+    {
+      "targetId": "target-guard-holding-01",
+      "archetypeId": "target_npc_standard",
+      "instanceId": "guard-holding-01",
+      "stageId": "stage-holding-area",
+      "recipeInstanceIds": [
+        "restrain-guard-holding-01"
       ]
     }
   ],
@@ -3062,6 +3385,12 @@
               }
             ]
           }
+        },
+        {
+          "type": "SET_INSTANCE_STATE",
+          "instanceId": "security-terminal-01",
+          "field": "tampered",
+          "value": true
         }
       ]
     },
@@ -3153,6 +3482,12 @@
               }
             ]
           }
+        },
+        {
+          "type": "SET_INSTANCE_STATE",
+          "instanceId": "security-terminal-01",
+          "field": "tampered",
+          "value": true
         }
       ]
     },
@@ -3244,6 +3579,12 @@
               }
             ]
           }
+        },
+        {
+          "type": "SET_INSTANCE_STATE",
+          "instanceId": "security-terminal-01",
+          "field": "tampered",
+          "value": true
         }
       ]
     },
@@ -4106,6 +4447,233 @@
         ],
         "outcomeText": "Compiled a detailed report from the characterized device findings. The report is now in shared party inventory."
       }
+    },
+    {
+      "recipeInstanceId": "verify-holding-containment",
+      "archetypeId": "recipe_assess_patient",
+      "targetId": "target-medical-sample-01",
+      "overrides": {
+        "minimumTier": 2,
+        "durationMinutes": 3,
+        "requiresKnowledge": [],
+        "requiresState": {
+          "type": "ALL",
+          "conditions": [
+            {
+              "type": "INSTANCE_STATE",
+              "instanceId": "patient-01",
+              "field": "condition",
+              "equals": "STABILIZED"
+            },
+            {
+              "type": "INSTANCE_STATE",
+              "instanceId": "patient-02",
+              "field": "condition",
+              "equals": "STABILIZED"
+            },
+            {
+              "type": "INSTANCE_STATE",
+              "instanceId": "patient-03",
+              "field": "condition",
+              "equals": "STABILIZED"
+            },
+            {
+              "type": "INSTANCE_STATE",
+              "instanceId": "medical-sample-source-01",
+              "field": "sampleCollected",
+              "equals": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "SET_TARGET_STATE",
+            "field": "containmentEstablished",
+            "value": true
+          },
+          {
+            "type": "ADD_KNOWLEDGE",
+            "factId": "contamination-contained"
+          },
+          {
+            "type": "ADD_KNOWLEDGE",
+            "factId": "shared-symptom-pattern"
+          }
+        ]
+      }
+    },
+    {
+      "recipeInstanceId": "inspect-hidden-store-weapon",
+      "archetypeId": "recipe_inspect_machine",
+      "targetId": "target-equipment-crate-02",
+      "overrides": {
+        "minimumTier": 1,
+        "durationMinutes": 3,
+        "effects": [
+          {
+            "type": "SET_TARGET_STATE",
+            "field": "inspected",
+            "value": true
+          },
+          {
+            "type": "ADD_KNOWLEDGE",
+            "factId": "hidden-store-item-identified"
+          }
+        ],
+        "outcomeText": "Inspection recorded: a concealed weapon is stored here. The finding can now be raised with the Overseer; mentioning his hidden stock may arouse suspicion."
+      }
+    },
+    {
+      "recipeInstanceId": "inquire-holding-doctor",
+      "archetypeId": "recipe_dialogue_talk",
+      "targetId": "target-worker-holding-01",
+      "overrides": {
+        "effects": [
+          {
+            "type": "ADD_KNOWLEDGE",
+            "factId": "doctor-missing"
+          }
+        ],
+        "outcomeText": "The doctor left after the first cases and hasn't returned. We kept the sick workers here, but nobody checked the isolation or secured the samples. Please stabilize them, collect a sample, and have your medic verify containment before you tell the Overseer it is safe."
+      }
+    },
+    {
+      "recipeInstanceId": "restrain-guard-yard-01",
+      "archetypeId": "recipe_restrain_prisoner",
+      "targetId": "target-guard-yard-01",
+      "overrides": {
+        "durationMinutes": 3,
+        "requiresState": {
+          "type": "ANY",
+          "conditions": [
+            {
+              "instanceId": "guard-yard-01",
+              "field": "combatState",
+              "equals": "DOWN"
+            },
+            {
+              "instanceId": "guard-yard-01",
+              "field": "combatState",
+              "equals": "SURRENDERED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "recipeInstanceId": "restrain-guard-yard-02",
+      "archetypeId": "recipe_restrain_prisoner",
+      "targetId": "target-guard-yard-02",
+      "overrides": {
+        "durationMinutes": 3,
+        "requiresState": {
+          "type": "ANY",
+          "conditions": [
+            {
+              "instanceId": "guard-yard-02",
+              "field": "combatState",
+              "equals": "DOWN"
+            },
+            {
+              "instanceId": "guard-yard-02",
+              "field": "combatState",
+              "equals": "SURRENDERED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "recipeInstanceId": "restrain-guard-security-01",
+      "archetypeId": "recipe_restrain_prisoner",
+      "targetId": "target-guard-security-01",
+      "overrides": {
+        "durationMinutes": 3,
+        "requiresState": {
+          "type": "ANY",
+          "conditions": [
+            {
+              "instanceId": "guard-security-01",
+              "field": "combatState",
+              "equals": "DOWN"
+            },
+            {
+              "instanceId": "guard-security-01",
+              "field": "combatState",
+              "equals": "SURRENDERED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "recipeInstanceId": "restrain-guard-security-02",
+      "archetypeId": "recipe_restrain_prisoner",
+      "targetId": "target-guard-security-02",
+      "overrides": {
+        "durationMinutes": 3,
+        "requiresState": {
+          "type": "ANY",
+          "conditions": [
+            {
+              "instanceId": "guard-security-02",
+              "field": "combatState",
+              "equals": "DOWN"
+            },
+            {
+              "instanceId": "guard-security-02",
+              "field": "combatState",
+              "equals": "SURRENDERED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "recipeInstanceId": "restrain-reynolds-01",
+      "archetypeId": "recipe_restrain_prisoner",
+      "targetId": "target-reynolds-01",
+      "overrides": {
+        "durationMinutes": 3,
+        "requiresState": {
+          "type": "ANY",
+          "conditions": [
+            {
+              "instanceId": "reynolds-01",
+              "field": "combatState",
+              "equals": "DOWN"
+            },
+            {
+              "instanceId": "reynolds-01",
+              "field": "combatState",
+              "equals": "SURRENDERED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "recipeInstanceId": "restrain-guard-holding-01",
+      "archetypeId": "recipe_restrain_prisoner",
+      "targetId": "target-guard-holding-01",
+      "overrides": {
+        "durationMinutes": 3,
+        "requiresState": {
+          "type": "ANY",
+          "conditions": [
+            {
+              "instanceId": "guard-holding-01",
+              "field": "combatState",
+              "equals": "DOWN"
+            },
+            {
+              "instanceId": "guard-holding-01",
+              "field": "combatState",
+              "equals": "SURRENDERED"
+            }
+          ]
+        }
+      }
     }
   ],
   "incidents": [
@@ -4184,7 +4752,24 @@
         "initialState": "DORMANT",
         "allowRetreat": true,
         "allowSurrender": true,
-        "activationMode": "ON_HOSTILE_ENGAGEMENT_OR_ESCALATION"
+        "activationMode": "ON_HOSTILE_ENGAGEMENT_OR_ESCALATION",
+        "activationCondition": {
+          "type": "ANY",
+          "conditions": [
+            {
+              "type": "INSTANCE_STATE",
+              "instanceId": "security-terminal-01",
+              "field": "tampered",
+              "equals": true
+            },
+            {
+              "type": "STAGE_STATE",
+              "stageId": "stage-hidden-safe",
+              "field": "visitCount",
+              "equals": 1
+            }
+          ]
+        }
       }
     },
     {
@@ -4227,25 +4812,56 @@
       "initialState": "HIDDEN",
       "playerText": "Extract the operative.",
       "completionCondition": {
-        "type": "INSTANCE_STATUS",
-        "instanceId": "operative-01",
-        "field": "partyStatus",
-        "equals": "EXTRACTED"
+        "type": "ANY",
+        "conditions": [
+          {
+            "type": "INSTANCE_STATUS",
+            "instanceId": "operative-01",
+            "field": "partyStatus",
+            "equals": "AT_GATE"
+          },
+          {
+            "type": "INSTANCE_STATUS",
+            "instanceId": "operative-01",
+            "field": "partyStatus",
+            "equals": "EXTRACTED"
+          }
+        ]
       }
     },
     {
       "objectiveId": "stabilize-medical-crisis",
       "priority": "OPTIONAL",
       "initialState": "HIDDEN",
-      "playerText": "Stabilize the medical crisis.",
+      "playerText": "Assess Holding: inspect samples and verify containment, or stabilize the patients.",
       "revealCondition": {
-        "type": "KNOWLEDGE_PRESENT",
-        "factId": "multiple-ill-patients-present"
+        "type": "ANY",
+        "conditions": [
+          {
+            "type": "KNOWLEDGE_PRESENT",
+            "factId": "multiple-ill-patients-present"
+          },
+          {
+            "type": "STAGE_STATE",
+            "stageId": "stage-holding-area",
+            "field": "visitCount",
+            "equals": 1
+          }
+        ]
       },
       "completionCondition": {
-        "type": "INCIDENT_STATE",
-        "incidentId": "incident-holding-medical",
-        "equals": "RESOLVED"
+        "type": "ANY",
+        "conditions": [
+          {
+            "type": "INCIDENT_STATE",
+            "incidentId": "incident-holding-medical",
+            "equals": "RESOLVED"
+          },
+          {
+            "type": "KNOWLEDGE_PRESENT",
+            "factId": "contamination-contained"
+          }
+        ]
       }
     },
     {
@@ -4276,6 +4892,48 @@
         "type": "ASSET_CUSTODY",
         "assetInstanceId": "evidence-archive-01",
         "equals": "RECOVERED_TO_SGC"
+      }
+    },
+    {
+      "objectiveId": "status-processing",
+      "priority": "OPTIONAL",
+      "initialState": "HIDDEN",
+      "playerText": "Get status of Processing.",
+      "revealCondition": {
+        "type": "KNOWLEDGE_PRESENT",
+        "factId": "facility-room-codes-known"
+      },
+      "completionCondition": {
+        "type": "KNOWLEDGE_PRESENT",
+        "factId": "processing-fault-known"
+      }
+    },
+    {
+      "objectiveId": "status-containment",
+      "priority": "OPTIONAL",
+      "initialState": "HIDDEN",
+      "playerText": "Get status of Containment.",
+      "revealCondition": {
+        "type": "KNOWLEDGE_PRESENT",
+        "factId": "facility-room-codes-known"
+      },
+      "completionCondition": {
+        "type": "KNOWLEDGE_PRESENT",
+        "factId": "contamination-contained"
+      }
+    },
+    {
+      "objectiveId": "status-lab",
+      "priority": "OPTIONAL",
+      "initialState": "HIDDEN",
+      "playerText": "Get status of Lab.",
+      "revealCondition": {
+        "type": "KNOWLEDGE_PRESENT",
+        "factId": "facility-room-codes-known"
+      },
+      "completionCondition": {
+        "type": "KNOWLEDGE_PRESENT",
+        "factId": "mcguffin-answer-lab-status"
       }
     }
   ],
@@ -4990,6 +5648,13 @@
           "text": "I don't know what they're doing with the sick people. They keep telling us to stay out of the way.",
           "responses": [
             {
+              "responseId": "holding-worker-doctor",
+              "text": "Where is the doctor? What happened to the patients?",
+              "source": "NEUTRAL",
+              "effects": [],
+              "nextNodeId": "holding-worker-doctor-missing"
+            },
+            {
               "responseId": "holding-worker-smalltalk",
               "text": "Where do they keep spare supplies?",
               "source": "DIPLOMAT",
@@ -5013,6 +5678,19 @@
               "endConversation": true
             }
           ]
+        },
+        {
+          "nodeId": "holding-worker-doctor-missing",
+          "speaker": "worker-holding-01",
+          "side": "RIGHT",
+          "text": "The doctor left after the first cases and hasn't returned. We kept the sick workers here, but nobody checked the isolation or secured the samples. Please stabilize them, collect a sample, and have your medic verify containment before you tell the Overseer it is safe.",
+          "effects": [
+            {
+              "type": "ADD_KNOWLEDGE",
+              "knowledgeId": "doctor-missing"
+            }
+          ],
+          "endConversation": true
         }
       ],
       "onStartEffects": [
@@ -5087,9 +5765,16 @@
                   "delta": 25
                 }
               ],
-              "endConversation": true
+              "nextNodeId": "holding-guard-authority"
             }
           ]
+        },
+        {
+          "nodeId": "holding-guard-authority",
+          "speaker": "guard-holding-01",
+          "side": "RIGHT",
+          "text": "The Overseer ordered the restrictions. No one leaves Holding until the medical situation is safe and he signs a Gate pass. Ask him if you want the order changed.",
+          "endConversation": true
         }
       ]
     },
@@ -5148,10 +5833,61 @@
                 }
               ],
               "endConversation": true
+            },
+            {
+              "responseId": "operative-give-gate-pass",
+              "text": "The Overseer cleared us. Take this Gate pass and leave with us.",
+              "source": "NEUTRAL",
+              "conditions": [
+                {
+                  "type": "ASSET_CUSTODY",
+                  "assetInstanceId": "gate-pass-01",
+                  "equals": "PARTY_STORAGE"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "HAND_OVER_PARTY_ITEM",
+                  "instanceId": "gate-pass-01",
+                  "recipientId": "operative-01"
+                },
+                {
+                  "type": "SET_EVAC_STATE",
+                  "instanceId": "operative-01",
+                  "value": "READY_TO_EVACUATE"
+                },
+                {
+                  "type": "ACTIVATE_OBJECTIVE",
+                  "objectiveId": "extract-operative"
+                },
+                {
+                  "type": "ADD_KNOWLEDGE",
+                  "knowledgeId": "operative-contacted"
+                },
+                {
+                  "type": "MARK_ROUTE_SOCIAL_PASSAGE",
+                  "stageId": "stage-holding-area",
+                  "value": true
+                },
+                {
+                  "type": "MARK_ROUTE_SOCIAL_PASSAGE",
+                  "stageId": "stage-outer-yard",
+                  "value": true
+                }
+              ],
+              "nextNodeId": "operative-pass-accepted"
             }
           ]
+        },
+        {
+          "nodeId": "operative-pass-accepted",
+          "speaker": "operative-01",
+          "side": "RIGHT",
+          "text": "A signed pass. Good. The guards can check this instead of asking questions. Once the patients are safe and the route is clear, send me to the Gate.",
+          "endConversation": true
         }
-      ]
+      ],
+      "onStartEffectsUnlessKnowledge": "overseer-checks-reported"
     },
     {
       "dialogueSceneId": "dialogue-processing-worker",
@@ -5317,6 +6053,26 @@
               "endConversation": true
             }
           ]
+        },
+        {
+          "nodeId": "reynolds-task-return",
+          "speaker": "reynolds-01",
+          "side": "RIGHT",
+          "text": "Back on the overseer’s checks? Holding, Processing, and the analysis lab are down the hall. Keep the corridors clear.",
+          "responses": [
+            {
+              "responseId": "reynolds-task-checking",
+              "text": "We are still checking those rooms.",
+              "source": "NEUTRAL",
+              "endConversation": true
+            },
+            {
+              "responseId": "reynolds-task-reporting",
+              "text": "We are taking an update to the overseer.",
+              "source": "NEUTRAL",
+              "endConversation": true
+            }
+          ]
         }
       ],
       "startWhen": {
@@ -5332,6 +6088,13 @@
             "enteredFromStage": "stage-overseer-office"
           },
           "startNodeId": "reynolds-return"
+        },
+        {
+          "variantId": "already-briefed",
+          "when": {
+            "knowledge": "facility-room-codes-known"
+          },
+          "startNodeId": "reynolds-task-return"
         }
       ]
     },
@@ -5373,7 +6136,9 @@
                 "knowledgeAll": [
                   "contamination-contained",
                   "doctor-missing"
-                ]
+                ],
+                "profession": "MEDIC",
+                "minimumTier": 1
               },
               "effects": [
                 {
@@ -5382,7 +6147,7 @@
                   "delta": 25
                 }
               ],
-              "nextNodeId": "mcguffin-processing-question"
+              "nextNodeId": "mcguffin-doctor-reaction"
             },
             {
               "responseId": "mcguffin-containment-deflect",
@@ -5444,7 +6209,9 @@
               "text": "The secondary fault is isolated. The line is stable for now.",
               "source": "TECHNICIAN",
               "requirements": {
-                "knowledge": "processing-fault-known"
+                "knowledge": "processing-fault-known",
+                "profession": "TECHNICIAN",
+                "minimumTier": 1
               },
               "effects": [
                 {
@@ -5476,12 +6243,7 @@
               "responseId": "mcguffin-processing-unbriefed",
               "text": "We still need to inspect Processing.",
               "source": "NEUTRAL",
-              "effects": [
-                {
-                  "type": "ADD_KNOWLEDGE",
-                  "knowledgeId": "facility-room-codes-known"
-                }
-              ],
+              "effects": [],
               "nextNodeId": "mcguffin-room-codes"
             }
           ]
@@ -5522,7 +6284,9 @@
               "text": "The readings diverged during the extraction cycle.",
               "source": "SCIENTIST",
               "requirements": {
-                "knowledge": "mcguffin-answer-lab-status"
+                "knowledge": "mcguffin-answer-lab-status",
+                "profession": "SCIENTIST",
+                "minimumTier": 1
               },
               "effects": [
                 {
@@ -5554,12 +6318,7 @@
               "responseId": "mcguffin-lab-unbriefed",
               "text": "We have not reviewed the lab evidence yet.",
               "source": "NEUTRAL",
-              "effects": [
-                {
-                  "type": "ADD_KNOWLEDGE",
-                  "knowledgeId": "facility-room-codes-known"
-                }
-              ],
+              "effects": [],
               "nextNodeId": "mcguffin-room-codes"
             }
           ]
@@ -5621,6 +6380,17 @@
             "cases": [
               {
                 "when": {
+                  "suspicionBelow": 100,
+                  "knowledgeAll": [
+                    "contamination-contained",
+                    "processing-fault-known",
+                    "mcguffin-answer-lab-status"
+                  ]
+                },
+                "nextNodeId": "mcguffin-checks-complete"
+              },
+              {
+                "when": {
                   "suspicionBelow": 100
                 },
                 "nextNodeId": "mcguffin-cover-maintained"
@@ -5645,7 +6415,7 @@
           "nodeId": "mcguffin-cover-maintained",
           "speaker": "mcguffin-01",
           "side": "RIGHT",
-          "text": "Fine. Get the report to me when it's ready.",
+          "text": "Fine. Continue the checks I assigned you. Keep me informed.",
           "effects": [
             {
               "type": "EMIT_EVENT",
@@ -5763,6 +6533,18 @@
             {
               "type": "ADD_KNOWLEDGE",
               "knowledgeId": "facility-room-codes-known"
+            },
+            {
+              "type": "ACTIVATE_OBJECTIVE",
+              "objectiveId": "status-processing"
+            },
+            {
+              "type": "ACTIVATE_OBJECTIVE",
+              "objectiveId": "status-containment"
+            },
+            {
+              "type": "ACTIVATE_OBJECTIVE",
+              "objectiveId": "status-lab"
             }
           ],
           "endConversation": true
@@ -5833,8 +6615,59 @@
           "nodeId": "mcguffin-report-suspicious",
           "speaker": "mcguffin-01",
           "side": "RIGHT",
-          "text": "This is far too detailed for a mercenary squad. These pulse-cycle conclusions would require specialist testing—or taking the device apart. Who are you really working for?",
+          "text": "This is far too detailed for a mercenary squad. These pulse-cycle conclusions would require specialist testing—or taking the device apart. I'll keep this report. Your cover story is wearing thin.",
           "nextNodeId": "mcguffin-suspicion-check"
+        },
+        {
+          "nodeId": "mcguffin-task-return",
+          "speaker": "mcguffin-01",
+          "side": "RIGHT",
+          "text": "You’re back. What did you find in Holding, Processing, and the analysis lab?",
+          "responses": [
+            {
+              "responseId": "mcguffin-task-report",
+              "text": "We have an update on the checks you assigned.",
+              "source": "NEUTRAL",
+              "nextNodeId": "mcguffin-opening"
+            },
+            {
+              "responseId": "mcguffin-task-working",
+              "text": "The checks are still underway. We will return with the findings.",
+              "source": "NEUTRAL",
+              "endConversation": true
+            }
+          ]
+        },
+        {
+          "nodeId": "mcguffin-doctor-reaction",
+          "speaker": "mcguffin-01",
+          "side": "RIGHT",
+          "text": "The doctor left without reporting? I ordered him to remain until the contamination was contained. If it is safe now, he is free to leave. Bring him your Gate pass when I clear the party. Now, what happened in Processing?",
+          "nextNodeId": "mcguffin-processing-question"
+        },
+        {
+          "nodeId": "mcguffin-checks-complete",
+          "speaker": "mcguffin-01",
+          "side": "RIGHT",
+          "text": "That accounts for Holding, Processing and the lab. Your assigned checks are complete. Take the findings back through the Gate; report there for your next patrol assignment. With the contamination contained, the doctor is free to leave too. I have written a Gate pass for your party. Give it to him so he can leave with you.",
+          "effects": [
+            {
+              "type": "ADD_KNOWLEDGE",
+              "knowledgeId": "overseer-checks-reported"
+            },
+            {
+              "type": "ADD_TO_PARTY_STORAGE",
+              "instanceId": "gate-pass-01"
+            }
+          ],
+          "endConversation": true
+        },
+        {
+          "nodeId": "mcguffin-dismissed",
+          "speaker": "mcguffin-01",
+          "side": "RIGHT",
+          "text": "Your checks are signed off and your party is cleared for the Gate. The doctor may leave with you. Your next assignment is at the checkpoint.",
+          "endConversation": true
         }
       ],
       "startWhen": {
@@ -5844,6 +6677,20 @@
         }
       },
       "variants": [
+        {
+          "variantId": "checks-already-accepted",
+          "when": {
+            "knowledge": "overseer-checks-reported"
+          },
+          "startNodeId": "mcguffin-dismissed"
+        },
+        {
+          "variantId": "assigned-checks-return",
+          "when": {
+            "knowledge": "facility-room-codes-known"
+          },
+          "startNodeId": "mcguffin-task-return"
+        },
         {
           "variantId": "processing-entry",
           "when": {
@@ -5858,8 +6705,7 @@
           },
           "startNodeId": "mcguffin-security-entry"
         }
-      ],
-      "onStartEffects": []
+      ]
     },
     {
       "dialogueSceneId": "dialogue-yard-checkpoint",

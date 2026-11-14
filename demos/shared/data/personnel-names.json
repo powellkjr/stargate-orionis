@@ -98,7 +98,18 @@
         "Slugger",
         "Lockdown",
         "LastStand"
-      ]
+      ],
+      "assignments": {
+        "unit-1": "Paige",
+        "unit-2": "Blake",
+        "unit-3": "Jillian",
+        "unit-4": "Morgan",
+        "unit-5": "Sydney",
+        "unit-6": "Brooke",
+        "unit-7": "Connor",
+        "unit-8": "Ashley",
+        "unit-9": "Brett"
+      }
     },
     "scout": {
       "first": [
@@ -154,7 +165,18 @@
         "Sidewinder",
         "QuietFeet",
         "FarSight"
-      ]
+      ],
+      "assignments": {
+        "unit-10": "River",
+        "unit-11": "Hazel",
+        "unit-12": "Briar",
+        "unit-13": "Heather",
+        "unit-14": "Laurel",
+        "unit-15": "Clay",
+        "unit-16": "Meadow",
+        "unit-17": "Glenn",
+        "unit-18": "Forrest"
+      }
     },
     "technician": {
       "first": [
@@ -210,7 +232,18 @@
         "Fixit",
         "Crosswire",
         "Overclock"
-      ]
+      ],
+      "assignments": {
+        "unit-19": "Dorothy",
+        "unit-20": "Winifred",
+        "unit-21": "Beatrice",
+        "unit-22": "Ernest",
+        "unit-23": "Gilbert",
+        "unit-24": "Edith",
+        "unit-25": "Walter",
+        "unit-26": "Florence",
+        "unit-27": "Harriet"
+      }
     },
     "scientist": {
       "first": [
@@ -229,7 +262,8 @@
         "Rupert",
         "Tabitha",
         "Victor",
-        "Wilhelmina"
+        "Wilhelmina",
+        "Adelaide"
       ],
       "last": [
         "Ainsworth",
@@ -266,7 +300,18 @@
         "DeepThought",
         "Outlier",
         "WhatIf"
-      ]
+      ],
+      "assignments": {
+        "unit-28": "Millicent",
+        "unit-29": "Wilhelmina",
+        "unit-30": "Tabitha",
+        "unit-31": "Henrietta",
+        "unit-32": "Cecily",
+        "unit-33": "Adelaide",
+        "unit-34": "Frances",
+        "unit-35": "Rosalind",
+        "unit-36": "Eleanor"
+      }
     },
     "medic": {
       "first": [
@@ -322,7 +367,18 @@
         "NightShift",
         "Lifeboat",
         "OnCall"
-      ]
+      ],
+      "assignments": {
+        "unit-37": "Abigail",
+        "unit-38": "Leah",
+        "unit-39": "Hannah",
+        "unit-40": "Jacob",
+        "unit-41": "Chloe",
+        "unit-42": "Emma",
+        "unit-43": "Natalie",
+        "unit-44": "Olivia",
+        "unit-45": "Stella"
+      }
     },
     "diplomat": {
       "first": [
@@ -378,7 +434,18 @@
         "GoodFaith",
         "Terms",
         "Closer"
-      ]
+      ],
+      "assignments": {
+        "unit-46": "Anastasia",
+        "unit-47": "Lavinia",
+        "unit-48": "Cordelia",
+        "unit-49": "Maximilian",
+        "unit-50": "Evangeline",
+        "unit-51": "Genevieve",
+        "unit-52": "Isadora",
+        "unit-53": "Valentina",
+        "unit-54": "Reginald"
+      }
     }
   },
   "populationProvenance": {
@@ -588,5 +655,14 @@
     "randomSeed": null,
     "replay": "Retain accepted ordered nickname arrays for exact replay; the prompt repeats the method, not exact output.",
     "presentation": "Optional display example: {first} \"{nickname}\" {last}. Keep nickname separate from personal-name fields. Assignment and rendering are not implemented by this manifest addition."
+  },
+  "profileAssignmentProvenance": {
+    "date": "2026-10-29",
+    "method": "Explicit per-Unit first-name assignments aligned to user-authored portrait presentation conventions; surnames and persistent IDs retained.",
+    "additionalGivenNames": {
+      "scientist": [
+        "Adelaide"
+      ]
+    }
   }
 }

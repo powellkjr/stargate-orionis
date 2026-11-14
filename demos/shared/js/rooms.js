@@ -60,7 +60,7 @@ function normalizeRoom(room) {
   const footprint = form.footprint ?? {};
   const width = footprint.width ?? 1;
   const height = footprint.height ?? 1;
-  assert(isPositiveInteger(width) && isPositiveInteger(height), `${id}: form.footprint width and height must be positive integers.`);
+  assert(Number.isInteger(width*2) && width>0 && Number.isInteger(height*2) && height>0, `${id}: form.footprint width and height must be positive half-cell steps.`);
   const renderMode = form.renderMode ?? "tiled";
   assert(["tiled", "continuous"].includes(renderMode), `${id}: form.renderMode must be tiled or continuous.`);
 

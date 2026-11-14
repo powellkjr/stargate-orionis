@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,7 +19,16 @@ namespace Orionis.Presentation
             return UnitLabel(unit, state.Base.Mission) + "\nHealth " + Orionis.Domain.PersonnelCondition.Health(state, id) +
                 " / Stamina " + Orionis.Domain.PersonnelCondition.Stamina(state, id) + "\n" + string.Join(" / ", tools) + "\n" + EquipmentLabel(state, id);
         }
-        public static string EquipmentLabel(Orionis.Domain.CampaignState state, string unitId) => EquipmentLabel(Orionis.Domain.UnitEquipment.Loadout(state, unitId));
+        public static string EquipmentLabel(Orionis.Domain.CampaignState state, string unitId)
+        {
+            var kit=Orionis.Domain.CharacterLoadouts.Party(state,unitId);
+            if(kit==null)return EquipmentLabel(Orionis.Domain.UnitEquipment.Loadout(state,unitId));
+            int hp=kit.ArmorHp;
+            if(state.Expedition?.Party.Any(p=>p.UnitId==unitId)==true&&Orionis.Domain.MissionCombat.Inspect(state).PartyArmor.TryGetValue(unitId,out int worn))hp=worn;
+            return "Primary: "+(kit.Primary==null?"empty":kit.Primary.Label+" / "+kit.Primary.Damage+" damage")+
+                "\nSecondary: "+(kit.Secondary==null?"empty":kit.Secondary.Label+" / "+kit.Secondary.Damage+" damage")+
+                "\nArmor: "+kit.ArmorId+" / "+hp+" of "+kit.ArmorMax+" HP";
+        }
         public static string EquipmentLabel(System.Collections.Generic.IEnumerable<Orionis.Domain.MissionEquipment> equipment)
         {
             var gear = System.Linq.Enumerable.ToList(equipment);

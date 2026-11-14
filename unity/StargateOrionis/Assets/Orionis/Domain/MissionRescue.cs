@@ -33,7 +33,7 @@ namespace Orionis.Domain
             if (c.Kind == "KNOWLEDGE_PRESENT") return s.Expedition.Travel.Knowledge.Contains(c.Id);
             if (c.Kind == "INCIDENT_STATE") return (c.Id == s.Base.Care.IncidentId ? MissionCare.Resolved(s) :
                 s.Base.Combat.Encounters.Any(i => i.Id == c.Id && MissionCombat.GuardsClear(s, i.StageId))) && c.Value == "RESOLVED";
-            if (c.Kind == "STAGE_STATE") return false; // Social-passage work is not yet ported; no clearance is granted.
+            if (c.Kind == "STAGE_STATE") return c.Field=="socialPassage"&&DialogueRules.SocialPassage(s,c.Id)==(c.Value=="true");
             var patient = s.Base.Care.Recipes.SingleOrDefault(r => r.SubjectId == c.Id);
             if (patient != null && c.Field == "condition") return MissionCare.Condition(s, patient) == c.Value;
             var subject = s.Expedition.Travel.Field.Subjects.SingleOrDefault(x => x.Id == c.Id);
@@ -74,7 +74,7 @@ namespace Orionis.Domain
             if (s.Base.Rescue != null && subjects.Any(x => x.Id == s.Base.Rescue.SubjectId && x.Evacuation == "EXTRACTED")) objectives[s.Base.Rescue.Requirements.Id] = "COMPLETED";
             var travel = MissionField.With(t, new MissionFieldState(subjects, objectives, f.Observed, null, f.Completed));
             return new CampaignState(s.Base, s.Random, s.Clock, s.Assignments, s.Receiving, s.Transfers,
-                new ExpeditionState(e.MissionId, e.StageId, e.StartedTick, false, false, e.ConnectionOpenedTick, e.Party, travel, e.Combat, s.Clock.ElapsedTicks, teamId: e.TeamId), teams: s.Teams, cargo: s.Cargo, personnel: s.Personnel, construction: s.Construction, cores: s.Cores, workforce: s.Workforce, completedWork: s.CompletedWork);
+                new ExpeditionState(e.MissionId, e.StageId, e.StartedTick, false, false, e.ConnectionOpenedTick, e.Party, travel, e.Combat, s.Clock.ElapsedTicks, teamId: e.TeamId), teams: s.Teams, cargo: s.Cargo, personnel: s.Personnel, construction: s.Construction, cores: s.Cores, workforce: s.Workforce, completedWork: s.CompletedWork,captives: s.Captives);
         }
     }
 }

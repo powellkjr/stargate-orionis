@@ -47,7 +47,9 @@ namespace Orionis.Domain
                     bool handlingWork = handling != null && state.Base.Handling?.Step.Id == move.WorkStepId && handling.ActorId == move.UnitId && handling.Ticks > 0 && handling.Ticks < state.Base.Handling.Step.DurationTicks;
                     var analysis = state.Cargo.SingleOrDefault(i => i.Id == move.WorkInstanceId)?.Examination;
                     bool analysisWork = analysis != null && state.Base.Processing?.Step.Id == move.WorkStepId && analysis.ActorId == move.UnitId && analysis.Ticks > 0 && analysis.Ticks < state.Base.Processing.Step.DurationTicks;
-                    if (!handlingWork && !analysisWork && (progress == null || step == null || progress.Ticks <= 0 || progress.Ticks >= step.DurationTicks))
+                    var salvageItem=state.Cargo.SingleOrDefault(i=>i.Id==move.WorkInstanceId);var salvage=salvageItem?.Workshop;var recipe=salvage==null?null:WorkshopSalvage.Recipe(state,salvageItem);
+                    bool salvageWork=salvage!=null&&recipe?.Id==move.WorkStepId&&salvage.ActorId==move.UnitId&&salvage.Ticks>0&&salvage.Ticks<recipe.DurationTicks;
+                    if (!salvageWork && !handlingWork && !analysisWork && (progress == null || step == null || progress.Ticks <= 0 || progress.Ticks >= step.DurationTicks))
                         throw new InvalidOperationException("Finish-step transfer must reference this Actor's unfinished personal work.");
                 }
                 else throw new InvalidOperationException("Only pending next-tick or finish-step transfers are stored.");
@@ -73,22 +75,23 @@ namespace Orionis.Domain
                 p.ActorId == unitId && p.Ticks > 0 && p.Ticks < state.Base.Receiving.Steps.Single(s => s.Id == p.StepId).DurationTicks));
             var handlingItem = state.Cargo.FirstOrDefault(i => i.Handling?.ActorId == unitId && !CargoHandling.Completed(i) && i.Handling.Ticks > 0);
             var analysisItem = state.Cargo.FirstOrDefault(i => i.Examination?.ActorId == unitId && CargoExamination.Active(i) && i.Examination.Ticks > 0);
-            if (source == null || source.RoomInstanceId == roomId || timing == StaffTransferTiming.Now || timing == StaffTransferTiming.FinishStep && order == null && handlingItem == null && analysisItem == null)
+            var salvageItem=state.Cargo.FirstOrDefault(i=>i.Workshop?.ActorId==unitId&&WorkshopSalvage.Active(i)&&i.Workshop.Ticks>0&&i.Workshop.Ticks<WorkshopSalvage.Recipe(state,i).DurationTicks);
+            if (source == null || source.RoomInstanceId == roomId || timing == StaffTransferTiming.Now || timing == StaffTransferTiming.FinishStep && order == null && handlingItem == null && analysisItem == null && salvageItem==null)
             {
                 var assignments = state.Assignments.Where(a => a.UnitId != unitId).Append(new StaffAssignment(unitId, roomId));
-                return new CampaignState(state.Base, state.Random, state.Clock, assignments, state.Receiving, otherMoves, state.Expedition, teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork);
+                return new CampaignState(state.Base, state.Random, state.Clock, assignments, state.Receiving, otherMoves, state.Expedition, teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork,captives: state.Captives);
             }
             state.Clock.AdvanceOneTick(); // Future-boundary requests must be representable by the campaign clock.
             var progress = order?.Progress.First(p => p.ActorId == unitId && p.Ticks > 0 && p.Ticks < state.Base.Receiving.Steps.Single(s => s.Id == p.StepId).DurationTicks);
             otherMoves.Add(new StaffTransfer(unitId, source.RoomInstanceId, roomId, timing, state.Clock.ElapsedTicks,
-                timing == StaffTransferTiming.FinishStep ? order?.InstanceId ?? handlingItem?.Id ?? analysisItem?.Id : null,
-                timing == StaffTransferTiming.FinishStep ? progress?.StepId ?? (handlingItem != null ? state.Base.Handling.Step.Id : state.Base.Processing.Step.Id) : null));
-            return new CampaignState(state.Base, state.Random, state.Clock, state.Assignments, state.Receiving, otherMoves, state.Expedition, teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork);
+                timing == StaffTransferTiming.FinishStep ? order?.InstanceId ?? handlingItem?.Id ?? analysisItem?.Id ?? salvageItem?.Id : null,
+                timing == StaffTransferTiming.FinishStep ? progress?.StepId ?? (handlingItem != null ? state.Base.Handling.Step.Id : analysisItem!=null?state.Base.Processing.Step.Id:WorkshopSalvage.Recipe(state,salvageItem).Id) : null));
+            return new CampaignState(state.Base, state.Random, state.Clock, state.Assignments, state.Receiving, otherMoves, state.Expedition, teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork,captives: state.Captives);
         }
         public static CampaignState Cancel(CampaignState state, string unitId)
         {
             if (!state.Transfers.Any(t => t.UnitId == unitId)) throw new ArgumentException("This Unit has no planned move.");
-            return new CampaignState(state.Base, state.Random, state.Clock, state.Assignments, state.Receiving, state.Transfers.Where(t => t.UnitId != unitId), state.Expedition, teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork);
+            return new CampaignState(state.Base, state.Random, state.Clock, state.Assignments, state.Receiving, state.Transfers.Where(t => t.UnitId != unitId), state.Expedition, teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork,captives: state.Captives);
         }
         // Resolve work first, then due transfers, and validate the complete result before publishing one tick.
         internal static CampaignState CommitTick(CampaignState previous, CampaignClock clock, IReadOnlyList<ReceivingOrder> work, ExpeditionState expedition = null, IReadOnlyList<RecoveredItem> cargo = null, ConstructionState construction = null)
@@ -96,7 +99,8 @@ namespace Orionis.Domain
             var assignments = previous.Assignments.ToList(); var remaining = previous.Transfers.ToList();
             foreach (var move in previous.Transfers.OrderBy(t => t.UnitId, StringComparer.Ordinal))
             {
-                bool due = move.Timing == StaffTransferTiming.NextTick || (previous.Base.Processing?.Step.Id == move.WorkStepId ?
+                bool due = move.Timing == StaffTransferTiming.NextTick || (previous.Base.Salvage.Any(r=>r.Id==move.WorkStepId)?(cargo??previous.Cargo).Single(i=>i.Id==move.WorkInstanceId).Workshop.Ticks>=previous.Base.Salvage.Single(r=>r.Id==move.WorkStepId).DurationTicks:
+                    previous.Base.Processing?.Step.Id == move.WorkStepId ?
                     (cargo ?? previous.Cargo).Single(i => i.Id == move.WorkInstanceId).Examination.CompletedTick != null : previous.Base.Handling?.Step.Id == move.WorkStepId ?
                     (cargo ?? previous.Cargo).Single(i => i.Id == move.WorkInstanceId).Handling.CompletedTick != null :
                     work.Single(o => o.InstanceId == move.WorkInstanceId).Progress.Single(p => p.StepId == move.WorkStepId).Ticks == previous.Base.Receiving.Steps.Single(s => s.Id == move.WorkStepId).DurationTicks);
@@ -105,7 +109,7 @@ namespace Orionis.Domain
                 assignments.Add(new StaffAssignment(move.UnitId, move.DestinationRoomId));
                 remaining.Remove(move);
             }
-            return new CampaignState(previous.Base, previous.Random, clock, assignments, work, remaining, Expeditions.AtTick(expedition ?? previous.Expedition, clock), teams: previous.Teams, cargo: cargo ?? previous.Cargo, personnel: previous.Personnel, construction: construction ?? previous.Construction, cores: previous.Cores, workforce: previous.Workforce, completedWork: previous.CompletedWork);
+            return new CampaignState(previous.Base, previous.Random, clock, assignments, work, remaining, Expeditions.AtTick(expedition ?? previous.Expedition, clock), teams: previous.Teams, cargo: cargo ?? previous.Cargo, personnel: previous.Personnel, construction: construction ?? previous.Construction, cores: previous.Cores, workforce: previous.Workforce, completedWork: previous.CompletedWork,captives: previous.Captives);
         }
     }
 }

@@ -112,7 +112,7 @@ export function compileMission(input,catalog) {
   for(const i of m.instances)if(Object.hasOwn(i,'npcState')&&!validNpcState(i.npcState))fail(`${i.instanceId}.npcState`,'expected disposition and suspicion/hostility in 0..100');
   function validateNpcConditions(value,path){
     if(!value||typeof value!=='object')return;
-    if(value.type==='STAGE_STATE'&&(!indexes.stages[value.stageId]||!['socialPassage','securityState'].includes(value.field)||!Object.hasOwn(value,'equals')))fail(path,'invalid Stage condition');
+    if(value.type==='STAGE_STATE'&&(!indexes.stages[value.stageId]||!['socialPassage','securityState','visitCount'].includes(value.field)||!Object.hasOwn(value,'equals')))fail(path,'invalid Stage condition');
     if(value.type==='ITEM_STATE'&&(!indexes.instances[value.instanceId]?.itemId||typeof value.field!=='string'||!Object.hasOwn(value,'equals')))fail(path,'invalid physical item condition');
     if(value.type==='TRANSITION_STATE'&&(!indexes.transitions[value.transitionId]||!['OPEN','CLOSED','LOCKED'].includes(value.equals)))fail(path,'invalid transition condition');
     if(value.type==='NPC_STATE'){

@@ -1,0 +1,67 @@
+string folder=System.IO.Path.GetFullPath("../../artwork/personnel-configuration/clothing-channels");
+var library=Orionis.CharacterArt.CharacterAppearanceLibrary.Load();
+var shader=UnityEngine.Shader.Find("Orionis/Character Color Regions");
+if(UnityEditor.ShaderUtil.GetShaderMessages(shader).Any(message=>message.severity.ToString()=="Error"))throw new System.Exception("Character shader failed");
+var reports=new Newtonsoft.Json.Linq.JArray();
+foreach(string id in new[]{"TS_Body_09_general","TS_Body_01_infantry","Generated_Body_05_Laboratory_Scientist","Generated_Body_09_Senior_Diplomatic_Envoy"}){
+ var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+ UnityEngine.RenderTexture target=null;UnityEngine.Texture2D image=null;var active=UnityEngine.RenderTexture.active;
+ try{
+  var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/Toon_Soldiers/ToonSoldiers_2/prefabs/ToonSoldiers_infantry.prefab");
+  var model=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab,scene);
+  foreach(var behaviour in model.GetComponentsInChildren<UnityEngine.Behaviour>(true))behaviour.enabled=false;
+  foreach(var renderer in model.GetComponentsInChildren<UnityEngine.Renderer>(true))renderer.enabled=false;
+  var look=new Orionis.CharacterArt.CharacterLook{head="Generated_Head_03_Female",body=id,skinColor="#DDA87FFF"};
+  Orionis.Editor.CharacterAppearanceStore.Validate(look,library);library.Apply(model,look);
+  foreach(var transform in model.GetComponentsInChildren<UnityEngine.Transform>(true))transform.gameObject.layer=28;
+  var body=model.GetComponentsInChildren<UnityEngine.SkinnedMeshRenderer>().Single(renderer=>renderer.name=="Configured body");
+  if(body.sharedMaterials.Any(material=>material.GetFloat("_ApplyPrimary")!=0||material.GetFloat("_ApplySecondary")!=0))throw new System.Exception("Old appearance activated new color overrides");
+  var go=new UnityEngine.GameObject("Clothing channel camera");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,scene);
+  var camera=go.AddComponent<UnityEngine.Camera>();camera.enabled=false;camera.orthographic=true;camera.orthographicSize=1.55f;camera.nearClipPlane=.01f;camera.farClipPlane=20;
+  camera.cullingMask=1<<28;camera.overrideSceneCullingMask=UnityEditor.SceneManagement.EditorSceneManager.GetSceneCullingMask(scene);
+  camera.clearFlags=UnityEngine.CameraClearFlags.SolidColor;camera.backgroundColor=new UnityEngine.Color(.075f,.09f,.115f);
+  var center=new UnityEngine.Vector3(0,1.32f,0);camera.transform.position=center+new UnityEngine.Vector3(.12f,.15f,1).normalized*5;camera.transform.LookAt(center);
+  foreach(var angle in new[]{new UnityEngine.Vector3(30,-145,0),new UnityEngine.Vector3(15,35,0)}){
+   var lightObject=new UnityEngine.GameObject("Channel check light");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(lightObject,scene);
+   var light=lightObject.AddComponent<UnityEngine.Light>();light.type=UnityEngine.LightType.Directional;light.intensity=angle.x==30?.9f:.4f;light.cullingMask=1<<28;lightObject.transform.rotation=UnityEngine.Quaternion.Euler(angle);
+  }
+  target=new UnityEngine.RenderTexture(640,640,24);target.Create();image=new UnityEngine.Texture2D(640,640,UnityEngine.TextureFormat.RGB24,false);camera.targetTexture=target;
+  UnityEngine.Color Color(string hex){UnityEngine.ColorUtility.TryParseHtmlString(hex,out var color);return UnityEngine.QualitySettings.activeColorSpace==UnityEngine.ColorSpace.Linear?color.linear:color;}
+  UnityEngine.Color32[] Capture(string label,int debug=0){
+   foreach(var material in body.sharedMaterials)material.SetFloat("_DebugSkin",debug);
+   camera.Render();UnityEngine.RenderTexture.active=target;image.ReadPixels(new UnityEngine.Rect(0,0,640,640),0,0);image.Apply();
+   System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder,id+"-"+label+".png"),image.EncodeToPNG());return image.GetPixels32();
+  }
+  var baseline=Capture("original");
+  foreach(var material in body.sharedMaterials){material.SetFloat("_ApplyPrimary",1);material.SetColor("_PrimaryColor",Color("#EF641D"));}
+  var primaryOnly=Capture("primary-orange");
+  foreach(var material in body.sharedMaterials){material.SetFloat("_ApplyPrimary",0);material.SetFloat("_ApplySecondary",1);material.SetColor("_SecondaryColor",Color("#227AD8"));}
+  var secondaryOnly=Capture("secondary-blue");
+  foreach(var material in body.sharedMaterials){material.SetFloat("_ApplySecondary",0);material.SetColor("_SkinColor",Color("#73DD5C"));}
+  var skinOnly=Capture("green-skin");
+  foreach(var material in body.sharedMaterials){material.SetFloat("_ApplyPrimary",1);material.SetFloat("_ApplySecondary",1);}
+  var both=Capture("both-colors-green-skin");var alternatePalette=both;
+  if(id.StartsWith("TS_")){
+   var maps=body.sharedMaterials.Select(material=>material.GetTexture("_BaseMap")).ToArray();
+   var white=library.palettes.Single(palette=>palette.id=="white").material.GetTexture("_BaseMap");
+   foreach(var material in body.sharedMaterials)material.SetTexture("_BaseMap",white);
+   alternatePalette=Capture("alternate-source-palette");
+   for(int material=0;material<body.sharedMaterials.Length;material++)body.sharedMaterials[material].SetTexture("_BaseMap",maps[material]);
+  }
+  var primaryMask=Capture("primary-mask",3);var secondaryMask=Capture("secondary-mask",4);var gloveMask=Capture("glove-mask",2);
+  int Difference(UnityEngine.Color32 a,UnityEngine.Color32 b)=>System.Math.Max(System.Math.Abs(a.r-b.r),System.Math.Max(System.Math.Abs(a.g-b.g),System.Math.Abs(a.b-b.b)));
+  bool White(UnityEngine.Color32 color)=>color.r>253&&color.g>253&&color.b>253;
+  int primaryChanged=0,secondaryChanged=0,clothPixels=0,maxPrimaryLeak=0,maxSecondaryLeak=0,maxSkinLeak=0,maxGloveChange=0,maxPaletteChange=0;
+  for(int index=0;index<baseline.Length;index++){
+   if(White(primaryMask[index])){if(Difference(baseline[index],primaryOnly[index])>15)primaryChanged++;maxSecondaryLeak=System.Math.Max(maxSecondaryLeak,Difference(baseline[index],secondaryOnly[index]));}
+   if(White(secondaryMask[index])){if(Difference(baseline[index],secondaryOnly[index])>15)secondaryChanged++;maxPrimaryLeak=System.Math.Max(maxPrimaryLeak,Difference(baseline[index],primaryOnly[index]));}
+   if(White(primaryMask[index])||White(secondaryMask[index])){clothPixels++;maxSkinLeak=System.Math.Max(maxSkinLeak,Difference(baseline[index],skinOnly[index]));maxPaletteChange=System.Math.Max(maxPaletteChange,Difference(both[index],alternatePalette[index]));}
+   if(White(gloveMask[index]))maxGloveChange=System.Math.Max(maxGloveChange,System.Math.Max(Difference(baseline[index],primaryOnly[index]),System.Math.Max(Difference(baseline[index],secondaryOnly[index]),Difference(baseline[index],skinOnly[index]))));
+  }
+  if(primaryChanged<100||secondaryChanged<100||maxPrimaryLeak>3||maxSecondaryLeak>3||maxSkinLeak>3||maxGloveChange>3||maxPaletteChange>3)throw new System.Exception(id+" channel separation failed "+primaryChanged+" / "+secondaryChanged+" / "+maxPrimaryLeak+" / "+maxSecondaryLeak+" / "+maxSkinLeak+" / "+maxGloveChange+" / palette "+maxPaletteChange);
+  reports.Add(new Newtonsoft.Json.Linq.JObject{["id"]=id,["primaryChangedPixels"]=primaryChanged,["secondaryChangedPixels"]=secondaryChanged,["clothPixels"]=clothPixels,["maxPrimaryLeakByte"]=maxPrimaryLeak,["maxSecondaryLeakByte"]=maxSecondaryLeak,["maxSkinLeakByte"]=maxSkinLeak,["maxGloveChangeByte"]=maxGloveChange,["maxPaletteChangeByte"]=maxPaletteChange,["passed"]=true});
+ }finally{
+  UnityEngine.RenderTexture.active=active;if(image)UnityEngine.Object.DestroyImmediate(image);if(target){target.Release();UnityEngine.Object.DestroyImmediate(target);}UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
+ }
+}
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"checks.json"),reports.ToString());return new{passed=true,designs=reports.Count};

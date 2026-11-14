@@ -36,11 +36,10 @@ namespace Orionis.Tests
             try
             {
                 yield return null;Button("Load prototype").onClick.Invoke();yield return null;yield return null;
-                Assert.That(root.GetComponentsInChildren<Button>().Count(x=>x.name=="map-action-response-yard-ignore"),Is.EqualTo(1));
-                Assert.That(root.GetComponentsInChildren<Button>().Any(x=>x.name.StartsWith("map-action-response-yard-ignore-actor-")),Is.False);
-                Button("map-action-response-yard-ignore").onClick.Invoke();yield return null;
-                Assert.That(b.Session.State.Expedition.Travel.SceneId,Is.Not.Null,"Selecting a shared response must not commit it.");
-                Button("map-action-response-yard-ignore-actor-unit-6").onClick.Invoke();yield return null;
+                Assert.That(root.GetComponentsInChildren<MissionPartyActionButton>().Any(a=>a.ActionId=="response-yard-ignore"),Is.True,"Every response is offered on qualifying party cards.");
+                Button("party-action-response-yard-ignore-actor-unit-6").onClick.Invoke();yield return null;
+                Assert.That(b.Session.State.Expedition.Travel.SceneId,Is.Not.Null,"Selecting an Actor must wait for confirmation.");
+                Button("party-confirm-unit-6").onClick.Invoke();yield return null;
                 Fight("incident-yard-guards");b.Session.MoveParty("door-yard-to-mainhall");Work("hack-door-mainhall-to-holding");b.Session.MoveParty("door-mainhall-to-holding");
                 yield return null;yield return null;yield return new WaitForSecondsRealtime(1);
                 float standing=Guard().GetBoneTransform(HumanBodyBones.Head).position.y;
@@ -50,45 +49,41 @@ namespace Orionis.Tests
                 foreach(var id in b.Session.State.Expedition.Party.Select(p=>p.UnitId).Append("npc/guard-holding-01"))
                 {
                     var render=root.GetComponentsInChildren<Transform>().Single(t=>t.name=="Offworld render "+id);
-                    var camera=render.GetComponentInChildren<Camera>();var weapon=render.GetComponentsInChildren<Transform>().First(t=>t.name=="weapon_assault_rifle_A").GetComponentInChildren<MeshFilter>().transform;
-                    var origin=camera.WorldToViewportPoint(weapon.position);var muzzle=camera.WorldToViewportPoint(weapon.position+weapon.TransformDirection(Vector3.left));
+                    var weapon=render.GetComponentsInChildren<Transform>().First(t=>t.name=="weapon_assault_rifle_A").GetComponentInChildren<MeshFilter>().transform;
                     Assert.That(pool.TryPosition(pool.CombatTarget(id).StartsWith("unit-")?pool.CombatTarget(id):"npc/"+pool.CombatTarget(id),out var aimAt),Is.True);
                     Assert.That(pool.TryPosition(id,out var from),Is.True);var delta=aimAt-from;
-                    Assert.That(Vector2.Angle(new Vector2(muzzle.x-origin.x,muzzle.y-origin.y),new Vector2(delta.x,-delta.y)),Is.LessThan(2),id+": the rendered rifle barrel must point at its actual target on the map.");
+                    Assert.That(Vector3.Angle(Vector3.ProjectOnPlane(weapon.TransformDirection(Vector3.left),Vector3.up),new Vector3(delta.x,0,-delta.y)),Is.LessThan(2),id+": the actual3D rifle barrel aims at its living target.");
                 }
                 while(MissionCombat.Active(b.Session.State)!=null)b.Session.AdvanceCombatRound();
                 yield return null;yield return null;yield return new WaitForSecondsRealtime(1);
                 Assert.That(Guard().GetCurrentAnimatorStateInfo(0).IsName("Down"),Is.True);
                 Assert.That(Guard().GetBoneTransform(HumanBodyBones.Head).position.y,Is.LessThan(standing-.4f),"Down must visibly lower the guard, not merely select an Animator state.");
                 Button("Save prototype").onClick.Invoke();Button("Load prototype").onClick.Invoke();yield return null;yield return null;yield return new WaitForSecondsRealtime(1);
-                Assert.That(Guard().GetCurrentAnimatorStateInfo(0).IsName("Down"),Is.True,"Down survives pool replacement.");
+                Assert.That(Guard().GetCurrentAnimatorStateInfo(0).IsName("Down"),Is.True,"Down survives pool replacement.");Assert.That(Guard().GetCurrentAnimatorStateInfo(0).normalizedTime,Is.GreaterThanOrEqualTo(.99f),"A newly rebuilt defeated rig starts settled.");
                 Work("small-talk-worker-holding");Work(b.Session.State.Base.Cargo.Reveal.Id);b.Session.MoveParty("door-stage-hidden-store");yield return null;yield return null;
                 Assert.That(root.GetComponentsInChildren<Transform>().Any(t=>t.name=="Map NPC equipment-crate-02"),Is.True);
-                Button("map-action-action-collect-equipment-crate-02").onClick.Invoke();yield return null;
-                Assert.That(b.Session.State.Expedition.Travel.Field.Work,Is.Null);
-                var choice=Button("map-action-action-collect-equipment-crate-02-actor-unit-6");var chosenPoint=choice.transform.localPosition;Assert.That(ColorUtility.TryParseHtmlString(b.Session.State.Base.Units.Single(u=>u.Id=="unit-6").Color,out var actorColor),Is.True);
+                int retired=root.GetComponentsInChildren<MissionTargetReference>().Single(t=>t.TargetId=="equipment-crate-02").ReferenceNumber;var choice=Button("party-action-action-collect-equipment-crate-02-actor-unit-6");var chosenPoint=choice.transform.position;Assert.That(ColorUtility.TryParseHtmlString(b.Session.State.Base.Units.Single(u=>u.Id=="unit-6").Color,out var actorColor),Is.True);
                 Assert.That(choice.GetComponent<MapActionHex>().BorderColor,Is.EqualTo(actorColor));choice.onClick.Invoke();yield return null;
-                Assert.That(Button("map-action-Complete field work").transform.localPosition,Is.EqualTo(chosenPoint));Assert.That(Button("map-action-Cancel field work").transform.localPosition,Is.Not.EqualTo(chosenPoint));
-                Assert.That(Button("map-action-Complete field work").GetComponent<MapActionHex>().BorderColor,Is.EqualTo(actorColor));
-                Button("map-action-Complete field work").onClick.Invoke();yield return null;yield return null;
+                Assert.That(Button("party-confirm-unit-6").transform.position,Is.EqualTo(chosenPoint));Assert.That(Button("party-abort-unit-6").transform.position,Is.Not.EqualTo(chosenPoint));
+                Button("party-confirm-unit-6").onClick.Invoke();yield return null;yield return null;
                 Assert.That(b.Session.State.Expedition.Travel.Field.Completed.Any(w=>w.RecipeId=="collect-equipment-crate-02"),Is.True);
-                Assert.That(b.Session.State.Cargo,Is.Empty,"Marking a crate must not place its contents in SGC or party storage.");
+                Assert.That(b.Session.State.Cargo,Is.Empty,"Marking a crate must not place its contents in SGC or party storage.");Assert.That(root.GetComponentsInChildren<MissionTargetReference>().Any(t=>t.TargetId=="equipment-crate-02"),Is.False,"Exhausted references disappear while the physical crate remains at its source.");Assert.That(b.Session.MissionReferences.Values.Any(v=>v.TryGetValue("equipment-crate-02",out int number)&&number==retired),Is.True);
                 Assert.That(root.GetComponentsInChildren<Transform>().Any(t=>t.name=="Map NPC equipment-crate-02"),Is.True,"Marked crates remain at their source.");
-                Assert.That(root.GetComponentsInChildren<Button>().Any(x=>x.name=="map-action-action-collect-equipment-crate-02"),Is.False);
+                Assert.That(root.GetComponentsInChildren<Button>().Any(x=>x.name=="party-action-action-collect-equipment-crate-02-actor-unit-6"),Is.False);
                 b.Session.MoveParty("door-stage-hidden-store");b.Session.MoveParty("door-mainhall-to-holding");
                 Work("hack-door-mainhall-to-processing");b.Session.MoveParty("door-mainhall-to-processing");Work("isolate-mining-power");Work("hack-door-processing-to-lab");b.Session.MoveParty("door-processing-to-lab");yield return null;yield return null;
-                Assert.That(Button("map-action-move-door-processing-to-lab"),Is.Not.Null,"Analysis lab must render its return route without lookup errors.");
+                Assert.That(Button("map-target-door-processing-to-lab"),Is.Not.Null,"Analysis lab must render its return route without lookup errors.");
                 Assert.That(root.GetComponentsInChildren<Transform>().Single(t=>t.name=="Map NPC lab-search-station-1").GetComponent<Image>(),Is.Not.Null,"A blank prefab profile must render a generic object marker.");
-                b.Session.MoveParty("door-processing-to-lab");Work("inquire-worker-processing");b.Session.MoveParty("door-processing-to-office");b.Session.MoveParty("door-stage-hidden-safe");yield return null;yield return null;
-                foreach(var id in new[]{"safe-intel-01","safe-loot-01"}){Assert.That(root.GetComponentsInChildren<Transform>().Single(t=>t.name=="Map NPC "+id).GetComponent<Image>(),Is.Not.Null);var mark=Button("map-action-action-collect-"+id);Canvas.ForceUpdateCanvases();var rect=(RectTransform)mark.transform;var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center))},hits);Assert.That(hits.FirstOrDefault().gameObject?.GetComponentInParent<Button>(),Is.SameAs(mark),"Safe package action must receive mouse input: "+id);mark.onClick.Invoke();yield return null;Button("map-action-action-collect-"+id+"-actor-unit-6").onClick.Invoke();yield return null;Button("map-action-Complete field work").onClick.Invoke();yield return null;yield return null;}
-                b.Session.MoveParty("door-stage-hidden-safe");b.Session.MoveParty("door-processing-to-office");b.Session.MoveParty("door-mainhall-to-processing");b.Session.MoveParty("door-yard-to-mainhall");b.Session.MoveParty("door-gate-to-yard");yield return null;yield return null;
-                var dial=Button("map-action-Redial Gate");var position=dial.transform.localPosition;
-                Assert.That(root.GetComponentsInChildren<Button>().Any(x=>x.name=="map-action-Extract to SGC"),Is.False);
-                dial.onClick.Invoke();yield return null;yield return null;
-                Assert.That(root.GetComponentsInChildren<Button>().Any(x=>x.name=="map-action-Redial Gate"),Is.False);
-                Assert.That(Button("map-action-Extract to SGC").transform.localPosition,Is.EqualTo(position));
+                b.Session.MoveParty("door-processing-to-lab");Work("inquire-worker-processing");b.Session.MoveParty("door-processing-to-office");b.Session.Respond("mcguffin-entry-neutral","unit-6");b.Session.Respond("mcguffin-containment-play-dumb","unit-46");b.Session.Respond("mcguffin-processing-unbriefed","unit-6");b.Session.ContinueConversation();b.Session.MoveParty("door-stage-hidden-safe");yield return null;yield return null;
+                foreach(var id in new[]{"safe-intel-01","safe-loot-01"}){Assert.That(root.GetComponentsInChildren<Transform>().Single(t=>t.name=="Map NPC "+id).GetComponent<Image>(),Is.Not.Null);var mark=Button("party-action-action-collect-"+id+"-actor-unit-6");Canvas.ForceUpdateCanvases();var rect=(RectTransform)mark.transform;var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center))},hits);Assert.That(hits.FirstOrDefault().gameObject?.GetComponentInParent<Button>(),Is.SameAs(mark),"Safe package action must receive mouse input: "+id);mark.onClick.Invoke();yield return null;Button("party-confirm-unit-6").onClick.Invoke();yield return null;yield return null;}
+                b.Session.MoveParty("door-stage-hidden-safe");b.Session.Respond("mcguffin-containment-play-dumb","unit-46");b.Session.Respond("mcguffin-processing-unbriefed","unit-6");b.Session.ContinueConversation();b.Session.MoveParty("door-processing-to-office");b.Session.MoveParty("door-mainhall-to-processing");b.Session.MoveParty("door-yard-to-mainhall");b.Session.MoveParty("door-gate-to-yard");yield return null;yield return null;
+                var dial=Button("party-action-Redial Gate-actor-unit-6");var position=dial.transform.localPosition;
+                Assert.That(root.GetComponentsInChildren<Button>().Any(x=>x.name=="party-action-Extract to SGC-actor-unit-6"),Is.False);
+                dial.onClick.Invoke();yield return null;Button("party-confirm-unit-6").onClick.Invoke();yield return null;yield return null;
+                Assert.That(root.GetComponentsInChildren<Button>().Any(x=>x.name=="party-action-Redial Gate-actor-unit-6"),Is.False);
+                Assert.That(Button("party-action-Extract to SGC-actor-unit-6").transform.localPosition,Is.EqualTo(position));
                 Assert.That(MissionCare.Resolved(b.Session.State),Is.False);
-                Button("map-action-Extract to SGC").onClick.Invoke();yield return null;Button("Confirm extraction to SGC").onClick.Invoke();yield return null;
+                Button("party-action-Extract to SGC-actor-unit-6").onClick.Invoke();yield return null;Button("party-confirm-unit-6").onClick.Invoke();yield return null;Button("Confirm extraction to SGC").onClick.Invoke();yield return null;
                 Assert.That(b.Session.State.Cargo.Select(i=>i.Id),Is.EquivalentTo(b.Session.State.Base.Cargo.Caches.Where(c=>RecoveredCargo.CacheRevealed(b.Session.State,c)).SelectMany(c=>c.Items).Select(i=>i.Id)),"For now all marked crates extract, without the later per-item selection/route wave.");
                 if(Button("Pause clock").GetComponentInChildren<Text>().text=="Pause")Button("Pause clock").onClick.Invoke();
                 var workers=b.Session.State.Base.Receiving.Workers;var technician=workers.First(w=>w.Qualifications.ContainsKey("TECHNICIAN")&&w.ToolServices.Contains("TET1"));var scientists=workers.Where(w=>w.Qualifications.ContainsKey("SCIENTIST")&&w.ToolServices.Contains("SCT1")).Take(2).ToArray();
@@ -121,15 +116,15 @@ namespace Orionis.Tests
                 yield return null;Button("Load prototype").onClick.Invoke();yield return null;yield return null;
                 var markers=root.GetComponentsInChildren<OffworldMapUnit>();Assert.That(markers.Length,Is.GreaterThan(0));
                 var pool=OffworldCharacterPool.For(b,Create());Assert.That(pool.TryPosition("unit-25",out _),Is.False);
-                foreach(var marker in markers){marker.SendMessage("LateUpdate");Assert.That(marker.GetComponent<RawImage>().texture,Is.Null);}
+                foreach(var marker in markers){marker.SendMessage("LateUpdate");Assert.That(marker.GetComponent<RawImage>()?.texture,Is.Null);}
                 Button("Load prototype").onClick.Invoke();yield return null;yield return null;
                 Assert.That(root.GetComponentsInChildren<Canvas>().Count(c=>c.name=="Orionis UI"),Is.EqualTo(1));
-                Button("map-action-Extract to SGC").onClick.Invoke();yield return null;
+                Button("party-action-Extract to SGC-actor-unit-6").onClick.Invoke();yield return null;Button("party-confirm-unit-6").onClick.Invoke();yield return null;
                 var modal=root.GetComponentInChildren<MissionExtractionPanel>();Assert.That(modal,Is.Not.Null);Assert.That(modal.GetComponent<Canvas>().overrideSorting,Is.True);
                 Canvas.ForceUpdateCanvases();var hits=new List<RaycastResult>();var pointer=new PointerEventData(EventSystem.current){position=RectTransformUtility.WorldToScreenPoint(null,modal.GetComponent<RectTransform>().position)};EventSystem.current.RaycastAll(pointer,hits);
                 Assert.That(hits.Count,Is.GreaterThan(0));Assert.That(hits[0].gameObject.transform.IsChildOf(modal.transform)||hits[0].gameObject==modal.gameObject,Is.True,"Extraction must receive input above the map.");
                 Button("Cancel extraction").onClick.Invoke();Assert.That(modal.gameObject.activeSelf,Is.False);yield return null;
-                Button("map-action-Extract to SGC").onClick.Invoke();yield return null;Button("Confirm extraction to SGC").onClick.Invoke();yield return null;
+                Button("party-action-Extract to SGC-actor-unit-6").onClick.Invoke();yield return null;Button("party-confirm-unit-6").onClick.Invoke();yield return null;Button("Confirm extraction to SGC").onClick.Invoke();yield return null;
                 Assert.That(b.Session.State.Expedition.Returned,Is.True);Assert.That(root.GetComponentInChildren<MissionExtractionPanel>(),Is.Null);
                 Assert.That(b.Session.State.Cargo.Select(i=>i.Id),Is.EquivalentTo(s.State.Base.Cargo.Caches.Where(c=>RecoveredCargo.CacheRevealed(s.State,c)).SelectMany(c=>c.Items).Select(i=>i.Id)));
                 Button("Open Receiving queue").onClick.Invoke();yield return null;
@@ -158,11 +153,11 @@ namespace Orionis.Tests
             {
                 root.AddComponent<BasePlanningPanel>().Bind(s,()=>{});
                 Button Button(string name)=>root.GetComponentsInChildren<Button>(true).Single(b=>b.name==name);
-                void Cell(int x,int y)=>Button("Plan cell "+x+" "+y).onClick.Invoke();
-                var room=s.State.Base.Rooms.First();Cell(room.Col,room.Row);Assert.That(root.GetComponentsInChildren<Text>().Any(t=>t.text.Contains(room.Definition.Name)),Is.True);Assert.That(Button("Clear selected rock").gameObject.activeSelf,Is.False);
+                void Cell(float x,float y)=>Button("Plan cell "+x+" "+y).onClick.Invoke();
+                var room=s.State.Base.Rooms.First();Cell(room.Col,room.Row);Button("Rotate planned door").onClick.Invoke();Assert.That(s.BaseDoors.ContainsKey(room.Id),Is.True);Assert.That(root.GetComponentsInChildren<Transform>().Any(t=>t.name=="Planned door direction"),Is.True);Assert.That(root.GetComponentsInChildren<Text>().Any(t=>t.text.Contains(room.Definition.Name)),Is.True);Assert.That(Button("Clear selected rock").gameObject.activeSelf,Is.False);
                 bool Occupied(int x,int y)=>s.State.Base.Rooms.Any(r=>x>=r.Col&&x<r.Col+r.Definition.Width&&y>=r.Row&&y<r.Row+r.Definition.Height);
                 var cells=(from y in Enumerable.Range(0,s.State.Base.Planning.Rows) from x in Enumerable.Range(0,s.State.Base.Planning.Columns) where !Occupied(x,y) select new{x,y}).ToArray();var rock=cells.First(c=>!RoomConstruction.IsClear(s.State,c.x,c.y));Cell(rock.x,rock.y);Assert.That(Button("Clear selected rock").gameObject.activeSelf,Is.True);Assert.That(root.transform.Find("Construction carousel").gameObject.activeSelf,Is.False);Button("Clear selected rock").onClick.Invoke();Assert.That(s.State.Construction.Clearings.Count,Is.EqualTo(1));Assert.That(Button("Clear selected rock").interactable,Is.False);
-                var free=cells.First(c=>RoomConstruction.IsClear(s.State,c.x,c.y));Cell(free.x,free.y);Assert.That(root.transform.Find("Construction carousel").gameObject.activeSelf,Is.True);Assert.That(Button("Build room").gameObject.activeSelf,Is.False);Button("Plan room communications").onClick.Invoke();Assert.That(Button("Build room").gameObject.activeSelf,Is.False);Cell(free.x,free.y);Assert.That(Button("Build room").gameObject.activeSelf,Is.True);Assert.That(Button("Build room").interactable,Is.True);double stock=s.State.Construction.Supply["S1"];Button("Build room").onClick.Invoke();Assert.That(s.State.Construction.Sites.Count,Is.EqualTo(1),root.transform.Find("Placement status").GetComponentInChildren<Text>().text);Assert.That(s.State.Construction.Supply["S1"],Is.EqualTo(stock-24));Assert.That(Button("Build room").gameObject.activeSelf,Is.False);
+                var free=cells.First(c=>RoomConstruction.IsClear(s.State,c.x,c.y));Cell(free.x,free.y);Assert.That(root.transform.Find("Construction carousel").gameObject.activeSelf,Is.True);Assert.That(Button("Build room").gameObject.activeSelf,Is.False);Button("Plan room communications").onClick.Invoke();Assert.That(Button("Build room").gameObject.activeSelf,Is.False);Cell(free.x,free.y);Assert.That(Button("Build room").gameObject.activeSelf,Is.True);Assert.That(Button("Build room").interactable,Is.True);Button("Rotate planned door").onClick.Invoke();int side=s.BaseDoors.Count;double stock=s.State.Construction.Supply["S1"];Button("Build room").onClick.Invoke();Assert.That(s.State.Construction.Sites.Count,Is.EqualTo(1),root.transform.Find("Placement status").GetComponentInChildren<Text>().text);Assert.That(s.State.Construction.Supply["S1"],Is.EqualTo(stock-24));Assert.That(s.BaseDoors.ContainsKey(s.State.Construction.Sites.Last().RoomId),Is.True);Assert.That(Button("Build room").gameObject.activeSelf,Is.False);
             }
             finally{UnityEngine.Object.DestroyImmediate(root);}
         }

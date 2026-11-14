@@ -1,0 +1,12 @@
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var window=UnityEngine.Resources.FindObjectsOfTypeAll<Orionis.Editor.AccessoryFitWindow>().Single();
+var type=window.GetType();
+var draft=(Orionis.CharacterArt.CharacterAccessoryFit)type.GetField("draft",flags).GetValue(window);
+Orionis.Editor.AccessoryFitStore.ApplyToCatalogs();
+var report=new Newtonsoft.Json.Linq.JObject{
+ ["open"]=true,["head"]=draft.head,["accessory"]=draft.id,["draft"]=Newtonsoft.Json.Linq.JObject.Parse(UnityEngine.JsonUtility.ToJson(draft)),
+ ["hasDraftChanges"]=window.hasUnsavedChanges,["catalogsRefreshed"]=true,
+ ["savedManualFileExists"]=System.IO.File.Exists(Orionis.Editor.AccessoryFitStore.DataPath)
+};
+System.IO.File.WriteAllText(System.IO.Path.GetFullPath("../../artwork/head-accessory-art-lab/manual-lab/final-state.json"),report.ToString());
+return report;

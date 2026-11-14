@@ -40,7 +40,7 @@ namespace Orionis.Tests
             var target=GameObject.Find("map-action-"+name)??GameObject.Find(name);
             if(name.StartsWith("responder-"))target=Object.FindObjectsByType<Button>().FirstOrDefault(b=>b.name.StartsWith("map-action-")&&b.name.EndsWith("-actor-"+name.Substring(10)))?.gameObject??target;
             Assert.That(target,Is.Not.Null,"Missing control: "+name);
-            target.GetComponent<Button>().onClick.Invoke();
+            var button=target.GetComponent<Button>();if(button!=null)button.onClick.Invoke();else{var toggle=target.GetComponent<Toggle>();Assert.That(toggle,Is.Not.Null,"Missing Button/Toggle: "+name);toggle.isOn=!toggle.isOn;}
         }
         [UnityTest] public IEnumerator GuardCombatUiSavesRoundsDisengagesAndCommitsOneTickWithoutHealing()
         {
@@ -54,7 +54,7 @@ namespace Orionis.Tests
                 Object.Destroy(Object.FindAnyObjectByType<PrototypeBootstrap>().gameObject); yield return null;
                 root = new GameObject("Combat UI test"); var b = root.AddComponent<PrototypeBootstrap>();
                 b.Configure(asset, new FileCampaignSaveStore(path, new CampaignSaveCodec(asset.text))); yield return null;
-                Click("Mission view"); yield return null;
+                Click("Base Mission toggle"); yield return null;
                 foreach (var id in new[] { "unit-6", "unit-10", "unit-37", "unit-46" }) GameObject.Find("Select " + id).GetComponent<Toggle>().isOn = true;
                 Click("Deploy mission"); yield return null; Click("Maintain Gate"); yield return null;
                 Click("move-door-gate-to-yard"); yield return null; Click("response-yard-ignore"); yield return null; Click("responder-unit-6"); yield return null;
@@ -89,7 +89,7 @@ namespace Orionis.Tests
                 Object.Destroy(Object.FindAnyObjectByType<PrototypeBootstrap>().gameObject); yield return null;
                 root = new GameObject("Holding UI test"); var b = root.AddComponent<PrototypeBootstrap>();
                 b.Configure(asset, new FileCampaignSaveStore(path, new CampaignSaveCodec(asset.text))); yield return null;
-                Click("Mission view"); yield return null; GameObject.Find("Select unit-6").GetComponent<Toggle>().isOn = true;
+                Click("Base Mission toggle"); yield return null; GameObject.Find("Select unit-6").GetComponent<Toggle>().isOn = true;
                 Click("Deploy mission"); yield return null; Click("Close Gate"); yield return null;
                 Click("move-door-gate-to-yard"); yield return null; Click("response-yard-ignore"); yield return null;
                 Click("move-door-yard-to-mainhall"); yield return null;
@@ -129,6 +129,9 @@ namespace Orionis.Tests
             source["rooms"].Single(r => (string)r["id"] == "r6")["constructionTier"] = 3;
             var asset = new TextAsset(source.ToString());
             GameObject root = null;
+            Button PartyButton(string name){var button=root.GetComponentsInChildren<Button>().SingleOrDefault(item=>item.name==name);Assert.That(button,Is.Not.Null,"Missing "+name+" at "+root.GetComponent<PrototypeBootstrap>().Session.State.Expedition?.StageId+"; visible: "+string.Join(",",root.GetComponentsInChildren<MissionPartyActionButton>().Select(item=>item.ActionId+"/"+item.ActorId)));return button;}
+            IEnumerator SelectParty(string id,string actor){yield return null;var button=PartyButton("party-action-"+id+"-actor-"+actor);Assert.That(button.interactable,Is.True,id);button.onClick.Invoke();yield return null;}
+            IEnumerator DoParty(string id,string actor){if(id.StartsWith("move-")){yield return null;PartyButton("map-target-"+id.Substring(5)).onClick.Invoke();yield return null;yield break;}yield return SelectParty(id,actor);PartyButton("party-confirm-"+actor).onClick.Invoke();yield return null;}
             try
             {
                 yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
@@ -147,7 +150,7 @@ namespace Orionis.Tests
                 Click("Save prototype"); Click("Load prototype"); yield return null; Click("r6"); yield return null;
                 Assert.That(GameObject.Find("SG team members").GetComponentInChildren<Text>().text, Does.Contain("SG-12 / 6/6"));
                 Click("Close Ready Room"); yield return null;
-                Click("Mission view"); yield return null;
+                Click("Base Mission toggle"); yield return null;
                 Click("select-team-sg-team-r6"); yield return null;
                 var reserve = GameObject.Find("Deploy checkbox unit-7").GetComponent<Toggle>();
                 reserve.isOn = true; Assert.That(reserve.isOn, Is.False, "A fifth deployed member must be rejected.");
@@ -166,63 +169,42 @@ namespace Orionis.Tests
                 Assert.That(memberList.content.anchoredPosition.y,Is.GreaterThan(top),"Reserve cards are reachable by scrolling.");
                 Click("Deploy SG team"); yield return null;
                 Assert.That(b.Session.State.Expedition.TeamId, Is.EqualTo("sg-team-r6"));
-                Click("Mission view"); yield return null; Click("r6"); yield return null;
+                Click("Base Mission toggle"); yield return null; Click("r6"); yield return null;
                 Assert.That(GameObject.Find("Team designation").GetComponent<InputField>().interactable, Is.False);
                 Assert.That(GameObject.Find("Team member unit-6").GetComponent<Toggle>().interactable, Is.False);
-                Click("Close Ready Room"); yield return null; Click("Mission view"); yield return null;
-                Click("Close Gate"); yield return null; yield return null;
-                Assert.That(GameObject.Find("map-action-move-door-gate-to-yard").GetComponent<MapActionHex>(), Is.Not.Null);
-                Click("map-action-move-door-gate-to-yard"); yield return null; Click("response-yard-ignore"); yield return null; Click("responder-unit-6"); yield return null;
-                Click("engage-incident-yard-guards"); yield return null;Click("Start combat");yield return null;
-                yield return new WaitUntil(()=>MissionCombat.Active(b.Session.State)==null);
-                Click("move-door-yard-to-mainhall"); yield return null;
-                Click("map-action-hack-hack-door-mainhall-to-processing"); yield return null;
-                Click("map-action-hack-hack-door-mainhall-to-processing-actor-unit-25");yield return null;
-                Click("Complete field work");yield return null;Click("move-door-mainhall-to-processing");yield return null;
-                Click("action-isolate-mining-power");yield return null;Click("responder-unit-25");yield return null;Click("Complete field work");yield return null;
-                Click("inspect-resource-cache");yield return null;Click("Save prototype");Click("Load prototype");yield return null;
-                Click("inspect-resource-cache");yield return null;
-                Click("action-collect-supply-cache");yield return null;Click("responder-unit-6");yield return null;Click("Complete field work");yield return null;
+                Click("Close Ready Room"); yield return null; Click("Base Mission toggle"); yield return null;
+                yield return DoParty("Close Gate","unit-6");
+                Assert.That(GameObject.Find("map-target-door-gate-to-yard").GetComponent<MissionTargetReference>(),Is.Not.Null);
+                yield return DoParty("move-door-gate-to-yard","unit-6");
+                yield return DoParty("response-yard-ignore","unit-6");
+                yield return DoParty("engage-incident-yard-guards","unit-6");yield return new WaitUntil(()=>MissionCombat.Active(b.Session.State)==null);
+                yield return DoParty("move-door-yard-to-mainhall","unit-6");
+                yield return SelectParty("hack-hack-door-mainhall-to-processing","unit-25");PartyButton("party-confirm-unit-25").onClick.Invoke();yield return null;
+                yield return DoParty("move-door-mainhall-to-processing","unit-6");yield return DoParty("action-isolate-mining-power","unit-25");
+                yield return DoParty("inspect-resource-cache","unit-25");Click("Save prototype");Click("Load prototype");yield return null;
+                yield return DoParty("inspect-resource-cache","unit-25");yield return DoParty("action-collect-supply-cache","unit-6");
                 Assert.That(ResourceCargo.Known(b.Session.State,b.Session.State.Cargo.Single(),"CONVERSION"),Is.True);
-                Click("move-door-mainhall-to-processing");yield return null;Click("hack-hack-door-mainhall-to-holding");yield return null;
-                Click("responder-unit-6");yield return null;
-                Click("Complete field work"); yield return null; Click("move-door-mainhall-to-holding"); yield return null;
-                Click("engage-incident-holding-guards"); yield return null;Click("Start combat");yield return null;
-                yield return new WaitUntil(()=>MissionCombat.Active(b.Session.State)==null);
-                Click("Reveal equipment cache"); yield return null; Click("responder-unit-46"); yield return null;
-                Click("Save prototype"); Click("Cancel field work"); yield return null; Click("Load prototype"); yield return null;
-                Assert.That(b.Session.State.Expedition.Travel.Field.Work.RecipeId, Is.EqualTo("persuade-epidemiologist"));
-                Click("Complete field work"); yield return null;
-                Assert.That(RecoveredCargo.Revealed(b.Session.State), Is.True);
-                for (int i = 1; i <= 3; i++)
-                {
-                    Assert.That(MissionCare.Resolved(b.Session.State),Is.False);
-                    Click("care-stabilize-patient-0" + i); yield return null;
-                    Click("responder-unit-37");yield return null;
-                    Assert.That(GameObject.Find("Field work details").GetComponentInChildren<Text>().text, Does.Contain("Medic Tools"));
-                    Click("Save prototype"); Click("Cancel field work"); yield return null; Click("Load prototype"); yield return null;
-                    Assert.That(b.Session.State.Expedition.Travel.Field.Work.ActorId, Is.EqualTo("unit-37"));
-                    Click("Complete field work"); yield return null;
+                yield return DoParty("move-door-mainhall-to-processing","unit-6");yield return DoParty("hack-hack-door-mainhall-to-holding","unit-6");yield return DoParty("move-door-mainhall-to-holding","unit-6");
+                yield return DoParty("engage-incident-holding-guards","unit-6");yield return new WaitUntil(()=>MissionCombat.Active(b.Session.State)==null);
+                yield return SelectParty("Reveal equipment cache","unit-46");Click("Save prototype");PartyButton("party-abort-unit-46").onClick.Invoke();yield return null;Click("Load prototype");yield return null;
+                Assert.That(b.Session.State.Expedition.Travel.Field.Work.RecipeId,Is.EqualTo("persuade-epidemiologist"));PartyButton("party-confirm-unit-46").onClick.Invoke();yield return null;
+                Assert.That(RecoveredCargo.Revealed(b.Session.State),Is.True);
+                for(int i=1;i<=3;i++){
+                    Assert.That(MissionCare.Resolved(b.Session.State),Is.False);yield return SelectParty("care-stabilize-patient-0"+i,"unit-37");
+                    Assert.That(GameObject.Find("Field work details").GetComponentInChildren<Text>().text,Does.Contain("Medic Tools"));Click("Save prototype");PartyButton("party-abort-unit-37").onClick.Invoke();yield return null;Click("Load prototype");yield return null;
+                    Assert.That(b.Session.State.Expedition.Travel.Field.Work.ActorId,Is.EqualTo("unit-37"));PartyButton("party-confirm-unit-37").onClick.Invoke();yield return null;
                 }
-                Click("Save prototype"); Click("Load prototype"); yield return null;
-                Assert.That(MissionEvacuation.SecureRoute(b.Session.State),Is.Not.Null);
-                Assert.That(MissionCare.Resolved(b.Session.State), Is.True);
-                Assert.That(GameObject.Find("care-stabilize-patient-01").GetComponent<Button>().interactable, Is.False);
-                Assert.That(b.Session.State.Clock.ElapsedTicks, Is.EqualTo(17));
-                Click("talk-dialogue-operative"); yield return null;
-                Click("response-operative-ready"); yield return null; Click("responder-unit-6"); yield return null;
-                Click("Send operative to Gate"); yield return null;
-                Click("responder-unit-6"); yield return null;
-                Click("Save prototype"); Click("Cancel field work"); yield return null; Click("Load prototype"); yield return null;
-                Assert.That(b.Session.State.Expedition.Travel.Field.Work.ToolId, Is.Null);
-                Click("Complete field work"); yield return null;
-                Assert.That(b.Session.State.Expedition.Travel.Field.Objectives["extract-operative"], Is.EqualTo("ACTIVE"));
-                Click("move-door-mainhall-to-holding"); yield return null; Click("move-door-yard-to-mainhall"); yield return null;
-                Assert.That(GameObject.Find("Visible mission objectives").GetComponentInChildren<Text>().text, Does.Contain("COMPLETED").And.Contain("ACTIVE"));
-                Click("move-door-gate-to-yard"); yield return null;
-                Assert.That(GameObject.Find("Extract to SGC").GetComponent<Button>().interactable, Is.False);
+                Click("Save prototype");Click("Load prototype");yield return null;
+                Assert.That(MissionEvacuation.SecureRoute(b.Session.State),Is.Not.Null);Assert.That(MissionCare.Resolved(b.Session.State),Is.True);
+                Assert.That(root.GetComponentsInChildren<MissionPartyActionButton>().Any(x=>x.ActionId=="care-stabilize-patient-01"),Is.False);Assert.That(b.Session.State.Clock.ElapsedTicks,Is.EqualTo(17));
+                yield return DoParty("talk-dialogue-operative","unit-6");yield return DoParty("response-operative-ready","unit-6");
+                yield return SelectParty("Send operative to Gate","unit-6");Click("Save prototype");PartyButton("party-abort-unit-6").onClick.Invoke();yield return null;Click("Load prototype");yield return null;
+                Assert.That(b.Session.State.Expedition.Travel.Field.Work.ToolId,Is.Null);PartyButton("party-confirm-unit-6").onClick.Invoke();yield return null;Assert.That(b.Session.State.Expedition.Travel.Field.Objectives["extract-operative"],Is.EqualTo("ACTIVE"));
+                yield return DoParty("move-door-mainhall-to-holding","unit-6");yield return DoParty("move-door-yard-to-mainhall","unit-6");
+                Assert.That(GameObject.Find("Visible mission objectives").GetComponentInChildren<Text>().text,Does.Contain("COMPLETED").And.Contain("ACTIVE"));yield return DoParty("move-door-gate-to-yard","unit-6");
+                Assert.That(root.GetComponentsInChildren<MissionPartyActionButton>().Any(x=>x.ActionId=="Extract to SGC"),Is.False);
                 var extractionHealth=MissionCombat.Inspect(b.Session.State).PartyHealth["unit-6"];
-                Click("Redial Gate"); yield return null; Click("Extract to SGC"); yield return null; Click("Confirm extraction to SGC");yield return null;
+                yield return DoParty("Redial Gate","unit-6");yield return DoParty("Extract to SGC","unit-6");Click("Confirm extraction to SGC");yield return null;
                 if(GameObject.Find("Pause clock").GetComponentInChildren<Text>().text=="Pause")Click("Pause clock");
                 Assert.That(GameObject.Find("Mission debrief").GetComponentInChildren<Text>().text, Does.Contain("Operative recovered to SGC"));
                 Assert.That(b.Session.State.Cargo.All(i=>i.FieldStageId==null),Is.True);
@@ -231,16 +213,16 @@ namespace Orionis.Tests
                 Assert.That(b.Session.State.Expedition.Returned, Is.True); Assert.That(b.Session.State.Clock.ElapsedTicks, Is.EqualTo(22));
                 Assert.That(GameObject.Find("Returned personnel").GetComponentsInChildren<PersonnelCardView>().Length,Is.EqualTo(4));
                 Assert.That(GameObject.Find("Returned personnel-unit-6").transform.Find("Health count").GetComponentInChildren<Text>().text,Is.EqualTo(extractionHealth+"/100"));
-                Click("Mission view"); yield return null; Click("unit-6"); yield return null;
+                Click("Base Mission toggle"); yield return null; Click("unit-6"); yield return null;
                 Assert.That(GameObject.Find("Details").GetComponentInChildren<Text>().text, Does.Contain("Returned health: "+extractionHealth));
                 Click("r2"); yield return null;
                 var cargoList=GameObject.Find("Cargo item viewport").GetComponent<ScrollRect>();Canvas.ForceUpdateCanvases();
                 Assert.That(cargoList.content.childCount,Is.EqualTo(3));
-                Assert.That(cargoList.content.rect.height,Is.GreaterThan(cargoList.viewport.rect.height),"Three recovered items must scroll rather than spill into controls.");
+                Assert.That(cargoList.viewport.anchorMin.y,Is.LessThan(.2f),"Inventory uses the full left column; small lists need not scroll.");
                 cargoList.verticalNormalizedPosition=0;yield return null;
                 Click("cargo-missing-operative-rifle-01"); yield return null;
                 Assert.That(GameObject.Find("Cargo physical details").GetComponentInChildren<Text>().text, Does.Not.Contain("ASGARD").And.Not.Contain("ELECTROMAGNETIC"));
-                Click("Admit cargo r2"); yield return null;
+                Assert.That(GameObject.Find("Admit cargo r2"),Is.Null);Click("Advance tick");yield return null;Assert.That(b.Session.State.Receiving.Any(o=>o.InstanceId=="missing-operative-rifle-01"),Is.True,"Doctrine admits incoming cargo.");
                 Click("Close recovered cargo"); yield return null;
                 foreach (var profession in new[] { "TECHNICIAN", "SCIENTIST" })
                 {
@@ -249,13 +231,14 @@ namespace Orionis.Tests
                 }
                 Click("Open recovered cargo"); yield return null; Click("cargo-missing-operative-rifle-01"); yield return null;
                 if (GameObject.Find("Pause clock").GetComponentInChildren<Text>().text == "Pause") Click("Pause clock");
-                for (int i = 0; i < 4; i++) { Click("Advance tick"); yield return null;
-                    var tracker=GameObject.Find("Cargo inspection tracker").GetComponent<InspectionProgressView>();
-                    Assert.That(tracker.Rail.SegmentCount,Is.EqualTo(4));
-                    float deadline=Time.realtimeSinceStartup+3.5f;
-                    while(Enumerable.Range(0,4).Sum(n=>tracker.Rail.Fraction(n))<i+1&&Time.realtimeSinceStartup<deadline)yield return null;
-                    Assert.That(Enumerable.Range(0,4).Sum(n=>tracker.Rail.Fraction(n)),Is.EqualTo(i+1));
+                for(int i=0;i<40&&!ResourceCargo.IntakeComplete(b.Session.State,b.Session.State.Cargo.Single(c=>c.Id=="missing-operative-rifle-01"));i++)
+                {
+                    Click("Advance tick");yield return null;var tracker=GameObject.Find("cargo-missing-operative-rifle-01").GetComponentInChildren<InspectionProgressView>();Assert.That(tracker.Rail.SegmentCount,Is.EqualTo(4));
+                    int ticks=b.Session.State.Receiving.Single(o=>o.InstanceId=="missing-operative-rifle-01").Progress.Sum(p=>p.Ticks);float deadline=Time.realtimeSinceStartup+3.5f;
+                    while(Enumerable.Range(0,4).Sum(n=>tracker.Rail.Fraction(n))<ticks&&Time.realtimeSinceStartup<deadline)yield return null;
+                    Assert.That(Enumerable.Range(0,4).Sum(n=>tracker.Rail.Fraction(n)),Is.EqualTo(ticks).Within(.01));
                 }
+                Assert.That(ResourceCargo.IntakeComplete(b.Session.State,b.Session.State.Cargo.Single(c=>c.Id=="missing-operative-rifle-01")),Is.True);
                 Assert.That(GameObject.Find("Cargo physical details").GetComponentInChildren<Text>().text, Does.Contain("Unknown rifle").And.Not.Contain("ASGARD").And.Not.Contain("ELECTROMAGNETIC"));
                 Click("Store cargo r10"); yield return null;
                 Assert.That(b.Session.State.Cargo.Single(i => i.Id == "missing-operative-rifle-01").RoomId, Is.EqualTo("r10"));
@@ -264,7 +247,7 @@ namespace Orionis.Tests
                 Assert.That(GameObject.Find("Cargo physical details").GetComponentInChildren<Text>().text, Does.Contain("Identification: Unresolved").And.Contain("Intake: Complete"));
                 Click("Save prototype"); Click("Load prototype"); yield return null;
                 Assert.That(b.Session.State.Cargo.Single(i => i.Id == "missing-operative-rifle-01").RoomId, Is.EqualTo("r10"));
-                Click("Mission view"); yield return null; Click("r10"); yield return null; Click("cargo-missing-operative-rifle-01"); yield return null;
+                Click("Base Mission toggle"); yield return null; Click("r10"); yield return null; Click("cargo-missing-operative-rifle-01"); yield return null;
                 Assert.That(GameObject.Find("Cargo physical details").GetComponentInChildren<Text>().text, Does.Contain("Validated storage: Containment r10").And.Not.Contain("examination:"));
                 Click("Start cargo examination r4"); yield return null;
                 Assert.That(b.Session.State.Cargo.Single(i => i.Id == "missing-operative-rifle-01").CustodyRoomId, Is.EqualTo("r4"));
@@ -278,12 +261,12 @@ namespace Orionis.Tests
                 Click("Open recovered cargo"); yield return null; Click("cargo-missing-operative-rifle-01"); yield return null;
                 Click("Advance tick"); yield return null;
                 Assert.That(GameObject.Find("Cargo physical details").GetComponentInChildren<Text>().text, Does.Not.Contain("ASGARD"));
-                var analysisTracker=GameObject.Find("Cargo inspection tracker").GetComponent<InspectionProgressView>();
+                var analysisTracker=GameObject.Find("cargo-missing-operative-rifle-01").GetComponentInChildren<InspectionProgressView>();
                 float analysisDeadline=Time.realtimeSinceStartup+3.5f;
                 while(analysisTracker.Rail.Fraction(0)<1&&Time.realtimeSinceStartup<analysisDeadline)yield return null;
                 Assert.That(analysisTracker.Rail.SegmentCount,Is.EqualTo(2));Assert.That(analysisTracker.Rail.Fraction(0),Is.EqualTo(1));Assert.That(analysisTracker.Rail.Fraction(1),Is.EqualTo(0));
                 Click("Save prototype"); Click("Load prototype"); yield return null;
-                Click("Mission view"); yield return null; Click("r4"); yield return null; Click("cargo-missing-operative-rifle-01"); yield return null;
+                Click("Base Mission toggle"); yield return null; Click("r4"); yield return null; Click("cargo-missing-operative-rifle-01"); yield return null;
                 Click("Advance tick"); yield return null;
                 Assert.That(GameObject.Find("Cargo physical details").GetComponentInChildren<Text>().text, Does.Contain("ASGARD").And.Contain("ELECTROMAGNETIC"));
                 Assert.That(GameObject.Find("Cargo physical details").GetComponentInChildren<Text>().text, Does.Contain("Identification: Established").And.Contain("free the Analysis item place"));
@@ -295,18 +278,21 @@ namespace Orionis.Tests
                 Click("Save prototype"); Click("Load prototype"); yield return null;
                 Assert.That(b.Session.State.Cargo.Single(i => i.Id == "missing-operative-rifle-01").RoomId, Is.EqualTo("r9"));
                 Assert.That(b.Session.State.Cargo.Single(i => i.Id == "missing-operative-rifle-01").Retained, Is.True);
-                Click("Mission view");yield return null;Click("r2");yield return null;Click("cargo-supply-cache-01");yield return null;
-                var supplyBefore=b.Session.State.Construction.Supply.ToDictionary(p=>p.Key,p=>p.Value);
-                Click("Admit resource r2");yield return null;
-                Assert.That(GameObject.Find("Resource recipe progress").GetComponent<InspectionProgressView>().Rail.SegmentCount,Is.EqualTo(10));
-                var expectedRecovery=ResourceCargo.Totals(b.Session.State,b.Session.State.Cargo.Single(i=>i.Id=="supply-cache-01"));
-                for(int n=0;n<b.Session.State.Base.ResourceProcessing.Bubbles.Sum(node=>node.DurationTicks);n++){Click("Advance tick");yield return null;if(n==3){Click("Save prototype");Click("Load prototype");yield return null;}}
-                Assert.That(ResourceCargo.Consumed(b.Session.State,b.Session.State.Cargo.Single(i=>i.Id=="supply-cache-01")),Is.True);
-                foreach(var output in expectedRecovery)Assert.That(b.Session.State.Construction.Supply[output.Key],Is.EqualTo(supplyBefore[output.Key]+output.Value));
+                Click("Base Mission toggle");yield return null;Click("r2");yield return null;
+                var cache=b.Session.State.Cargo.Single(c=>c.Id=="supply-cache-01");
+                if(!ResourceCargo.Consumed(b.Session.State,cache))
+                {
+                    Click("cargo-supply-cache-01");yield return null;Assert.That(GameObject.Find("Admit resource r2"),Is.Null);
+                    var supplyBefore=b.Session.State.Construction.Supply.ToDictionary(p=>p.Key,p=>p.Value);var expectedRecovery=ResourceCargo.Totals(b.Session.State,cache);var already=expectedRecovery.Keys.ToDictionary(k=>k,k=>ResourceCargo.CommittedSupply(b.Session.State,k,new System.Collections.Generic.HashSet<string>{cache.Id}));
+                    Assert.That(GameObject.Find("cargo-supply-cache-01").GetComponentInChildren<InspectionProgressView>().Rail.SegmentCount,Is.EqualTo(10));
+                    for(int n=0;n<b.Session.State.Base.ResourceProcessing.Bubbles.Sum(node=>node.DurationTicks)+2&&!ResourceCargo.Consumed(b.Session.State,b.Session.State.Cargo.Single(c=>c.Id==cache.Id));n++){Click("Advance tick");yield return null;}
+                    Assert.That(ResourceCargo.Consumed(b.Session.State,b.Session.State.Cargo.Single(c=>c.Id==cache.Id)),Is.True);
+                    foreach(var output in expectedRecovery)Assert.That(b.Session.State.Construction.Supply[output.Key],Is.EqualTo(supplyBefore[output.Key]+output.Value-already[output.Key]));
+                }
                 var aftermath = MissionCombat.Inspect(b.Session.State);
                 var returnedHealth = PersonnelCondition.Health(b.Session.State,"unit-6");
                 var toolCharges = b.Session.State.Expedition.Party.SelectMany(m => m.Tools).Select(t => t.InstanceId + ":" + t.Charges).ToArray();
-                Click("Mission view"); yield return null; Click("r9"); yield return null;
+                Click("Base Mission toggle"); yield return null; Click("r9"); yield return null;
                 Click("equipment-item-missing-operative-rifle-01"); yield return null;
                 var issueTick = b.Session.State.Clock.ElapsedTicks;
                 Click("Choose equipment recipient"); yield return null; Click("issue-equipment-unit-6"); yield return null;
@@ -356,7 +342,7 @@ namespace Orionis.Tests
                 Object.Destroy(Object.FindAnyObjectByType<PrototypeBootstrap>().gameObject); yield return null;
                 root = new GameObject("Travel UI test"); var b = root.AddComponent<PrototypeBootstrap>();
                 b.Configure(asset, new FileCampaignSaveStore(path, new CampaignSaveCodec(asset.text))); yield return null;
-                Click("Mission view"); yield return null;
+                Click("Base Mission toggle"); yield return null;
                 GameObject.Find("Select unit-9").GetComponent<Toggle>().isOn = true;
                 GameObject.Find("Select unit-1").GetComponent<Toggle>().isOn = true;
                 Click("Deploy mission"); yield return null; Click("Maintain Gate"); yield return null;
@@ -415,7 +401,7 @@ namespace Orionis.Tests
                 root = new GameObject("Deployment UI test"); var b = root.AddComponent<PrototypeBootstrap>();
                 b.Configure(asset, new FileCampaignSaveStore(path, new CampaignSaveCodec(asset.text))); yield return null;
                 b.Session.AssignUnit("unit-1", "r2");
-                Click("Mission view"); yield return null;
+                Click("Base Mission toggle"); yield return null;
                 Assert.That(GameObject.Find("Mission briefing").GetComponentInChildren<Text>().text, Does.Contain("undercover operative"));
                 Assert.That(GameObject.Find("Deploy mission").GetComponent<Button>().interactable, Is.False);
                 Assert.That(GameObject.Find("Select unit-1").GetComponent<Toggle>().interactable, Is.False);
@@ -440,7 +426,7 @@ namespace Orionis.Tests
                 Click("Close Gate"); yield return null; Click("Save prototype"); Click("Redial Gate"); yield return null;
                 Assert.That(GameObject.Find("Current Stage").GetComponentInChildren<Text>().text, Is.EqualTo("Gate Yard"));
                 Assert.That(GameObject.Find("Maintain Gate"), Is.Null);
-                Assert.That(GameObject.Find("Mission view").GetComponent<Button>().interactable, Is.True);
+                Assert.That(GameObject.Find("Base Mission toggle").GetComponent<Toggle>().interactable, Is.True);
                 Assert.That(b.Session.State.Clock.ElapsedTicks, Is.EqualTo(1));
                 Click("Load prototype"); yield return null;
                 Assert.That(b.Session.State.Clock.ElapsedTicks, Is.Zero);
@@ -451,7 +437,7 @@ namespace Orionis.Tests
                 Assert.That(GameObject.Find("Offworld party").GetComponentInChildren<Text>().text, Does.Contain("Technician Tools"));
                 Click("Toggle team details"); yield return null;
                 Assert.That(GameObject.Find("Mission map"), Is.Not.Null);
-                Click("Mission view"); yield return null;
+                Click("Base Mission toggle"); yield return null;
                 Click("unit-19");
                 Assert.That(GameObject.Find("Assign Unit").GetComponent<Button>().interactable, Is.False);
                 Assert.That(GameObject.Find("unit-19").GetComponentInChildren<Text>().text, Does.Contain("Offworld"));

@@ -5,7 +5,7 @@ namespace Orionis.Domain
 {
     public sealed class ResourceProcessingCatalog
     {
-        public string InstanceId,ItemId,RecipeId,StageId,RoomDefinitionId,Payload,Family,Policy,InitialName,HazardInstanceId,HazardField;
+        public string InstanceId,ItemId,RecipeId,StageId,RoomDefinitionId,Payload,Family,Policy,InitialName,HazardInstanceId,HazardField,MissionId;
         public int ConversionStat;
         public bool LegacyHandling;
         public int[] Tiers;
@@ -14,12 +14,28 @@ namespace Orionis.Domain
     }
     public static class ResourceCargo
     {
-        public static bool IsResource(CampaignState s,RecoveredItem item)=>s.Base.ResourceProcessing?.InstanceId==item.Id;
+        public static bool IsPrimary(CampaignState s,RecoveredItem item)=>s.Base.ResourceProcessing?.InstanceId==item.Id;
+        public static bool Unpackable(CampaignState s,RecoveredItem item)=>item!=null&&s.Base.ResourceProcessing!=null&&s.Base.Processing.UnpackingItemIds.Contains(RecoveredCargo.Catalog(s).Incoming.Single(i=>i.Id==item.Id).DefinitionId);
+        public static bool IsResource(CampaignState s,RecoveredItem item)=>IsPrimary(s,item)||item.ResourceWork!=null&&Unpackable(s,item);
+        public static bool IntakeComplete(CampaignState s,RecoveredItem item)=>s.Receiving.Any(o=>o.InstanceId==item.Id&&ReceivingWork.IsComplete(RecoveredCargo.Catalog(s),o));
+        public static CampaignState QueueUnpacking(CampaignState s)
+        {
+            foreach(var item in s.Cargo.Where(i=>Unpackable(s,i)&&i.ResourceWork==null&&IntakeComplete(s,i)&&s.Base.Rooms.Any(r=>r.Id==i.CustodyRoomId&&r.Definition.Id==s.Base.ResourceProcessing.RoomDefinitionId)).ToArray())s=Unpack(s,item.Id,item.CustodyRoomId);
+            return s;
+        }
+        public static ResourceProcessingCatalog Catalog(ResourceProcessingCatalog source,string id,string payload)=>source==null||id==source.InstanceId?source:new ResourceProcessingCatalog{InstanceId=id,Payload=payload,MissionId=source.MissionId,RecipeId=source.RecipeId,ItemId=source.ItemId,StageId=source.StageId,RoomDefinitionId=source.RoomDefinitionId,Family=source.Family,Policy=source.Policy,ConversionStat=source.ConversionStat,Tiers=source.Tiers,Bubbles=source.Bubbles,InitialName=source.InitialName,Incoming=source.Incoming,LegacyHandling=source.LegacyHandling};
+        public static ResourceProcessingCatalog Catalog(CampaignState s,RecoveredItem item)=>Catalog(s.Base.ResourceProcessing,item.Id,item.Payload);
+        public static CampaignState Unpack(CampaignState s,string id,string roomId)
+        {
+            var item=s.Cargo.Single(i=>i.Id==id);if(!Unpackable(s,item)||item.ResourceWork!=null||!IntakeComplete(s,item)||item.EquippedUnitId!=null||item.Handling!=null&&!CargoHandling.Completed(item)||s.Base.Rooms.Single(r=>r.Id==roomId).Definition.Id!=s.Base.ResourceProcessing.RoomDefinitionId)throw new InvalidOperationException("Complete Receiving intake and select a Receiving room for unpacking.");
+            return RecoveredCargo.Replace(s,s.Cargo.Select(i=>i==item?i.WithExamination(CargoExamination.Completed(i)?i.Examination:null).WithResource(new RecipeWorkState(s.Base.ResourceProcessing.Bubbles.Select(_=>new ClearingBubbleWork())),null).InCustody(roomId):i));
+        }
         public static bool Consumed(CampaignState s,RecoveredItem item)=>IsResource(s,item)&&item.ResourceWork?.Committed.Count==s.Base.ResourceProcessing.Bubbles.Count;
         public static bool Known(CampaignState s,RecoveredItem item,string fact)=>item.ResourceWork!=null&&item.ResourceWork.Committed.Any(i=>s.Base.ResourceProcessing.Bubbles[i].Reveals.Contains(fact));
         public static string Name(CampaignState s,RecoveredItem item)
         {
             var d=s.Base.ResourceProcessing;
+            if(!IsPrimary(s,item))return RecoveredCargo.Catalog(s).Incoming.Single(i=>i.Id==item.Id).ReceivingName+(Consumed(s,item)?" / unpacked":" / unpacking");
             if(!Known(s,item,"QUALITY"))return d.InitialName;
             return ResourceCargoEconomy.Band(s.Base.CargoEconomy.SizeBands,d.Bubbles.Count).Id+" "+ResourceCargoEconomy.Band(s.Base.CargoEconomy.QualityBands,d.ConversionStat).Id+" "+string.Join("/",d.Tiers.OrderByDescending(t=>t).Select(t=>"S"+t))+" Supply cache";
         }
@@ -37,21 +53,21 @@ namespace Orionis.Domain
         public static bool Collected(CampaignState s)=>s.Expedition?.Travel?.Field?.Completed.Any(w=>s.Base.Mission.Travel.Field.Actions.Any(a=>a.Id==w.RecipeId&&a.Effects.Any(e=>e.Type=="CARRY_TARGET"&&e.InstanceId==s.Base.ResourceProcessing.InstanceId)))==true;
         public static CampaignState Recover(CampaignState s)
         {
-            var item=s.Cargo.Single(i=>IsResource(s,i));
+            var item=s.Cargo.Single(i=>IsPrimary(s,i));
             if(item.FieldStageId==null||s.Expedition?.Returned!=true||!Collected(s))throw new InvalidOperationException("Mark the cache for extraction and return to SGC.");
-            return RecoveredCargo.Replace(s,s.Cargo.Select(i=>i==item?i.WithResource(i.ResourceWork,null):i));
+            return RecoveredCargo.Replace(s,s.Cargo.Select(i=>i==item?i.WithResource(i.ResourceWork,null).WithManifest(null):i));
         }
-        public static CampaignState InspectField(CampaignState s)
+        public static CampaignState InspectField(CampaignState s,string actorId=null)
         {
             MissionCombat.RequireFree(s,true);
             if(s.Expedition==null||s.Expedition.Returned||s.Expedition.StageId!=s.Base.ResourceProcessing.StageId||s.Expedition.GateChoicePending||s.Expedition.Travel.SceneId!=null||s.Expedition.Travel.Field.Work!=null)throw new InvalidOperationException("Inspect the local cache outside other mission work.");
-            var item=s.Cargo.SingleOrDefault(i=>IsResource(s,i))??Create(s);
+            var item=s.Cargo.SingleOrDefault(i=>IsPrimary(s,i))??Create(s);
             if(item.FieldStageId==null||Consumed(s,item))throw new InvalidOperationException("This cache has already left the field.");
             int index=Enumerable.Range(0,s.Base.ResourceProcessing.Bubbles.Count).FirstOrDefault(i=>!item.ResourceWork.Committed.Contains(i));
             if(s.Base.ResourceProcessing.Bubbles[index].OutputWeight!=0)throw new InvalidOperationException("Field inspection is complete. Collect the physical cache.");
             var node=s.Base.ResourceProcessing.Bubbles[index];
             var req=new FieldRequirements(node.Id,node.Profession,node.MinimumTier,0,node.ToolService,0,node.DurationTicks);
-            var candidate=MissionField.Candidates(s,req).FirstOrDefault();
+            var candidate=MissionField.Candidates(s,req).FirstOrDefault(c=>actorId==null||c.ActorId==actorId);
             if(candidate.ActorId==null)throw new InvalidOperationException("Needs a qualified "+node.Profession+" with equipped "+node.ToolService+".");
             // Validate first, advance the shared campaign transaction, then commit
             // the same physical instance's work. Exceptions publish no state.
@@ -74,15 +90,28 @@ namespace Orionis.Domain
             var core=RoomCores.Provider(s,item.CustodyRoomId,s.Base.ResourceProcessing.ItemId,"RECOVERY");
             return core==null?s.Base.Cores.T0HighTierPercent:RoomCores.Definition(s,core).HighTierPercent;
         }
+        public static string OutputFamily(CampaignState s,RecoveredItem item)
+        {
+            // Calculated outcomes are immutable, including historical Supply outputs.
+            var resource=item.ResourceWork?.Outcomes.Values.SelectMany(o=>o.Keys).FirstOrDefault();
+            return resource!=null?s.Base.CargoEconomy.FamilyFor(resource):IsPrimary(s,item)?s.Base.ResourceProcessing.Family:s.Base.Processing.UnpackingFamily;
+        }
+        public static long StockCapacity(CampaignState s,string family)
+        {
+            var classes=s.Base.CargoEconomy.ResourceClasses(family);
+            var category=s.Base.Planning.ResourceClasses.Single(p=>p.Value.Any(classes.Contains)).Key;
+            return s.Base.Rooms.Where(r=>s.Base.Storage.Find(r.Definition.Id)?.Categories.Contains(category)==true).Sum(r=>(long)s.Base.Storage.Find(r.Definition.Id).CapacityByTier[r.ConstructionTier]);
+        }
         public static IReadOnlyDictionary<string,long> Totals(CampaignState s,RecoveredItem item)
-        {var d=s.Base.ResourceProcessing;return s.Base.CargoEconomy.WildYield(d.Bubbles.Count,d.ConversionStat,d.Family,d.Tiers,SelectedAllocation(s,item));}
+        {var d=s.Base.ResourceProcessing;return s.Base.CargoEconomy.WildYield(d.Bubbles.Count,d.ConversionStat,OutputFamily(s,item),d.Tiers,SelectedAllocation(s,item));}
         public static string AllocationLabel(CampaignState s,RecoveredItem item)=>s.Cores==null?"BALANCED (provisional default; no Core)":SelectedAllocation(s,item)+"% high-tier / "+(100-SelectedAllocation(s,item))+"% low-tier";
         public static string BlockedReason(CampaignState s,RecoveredItem item)
         {
             if(Consumed(s,item))return "Complete";
             if(item.FieldStageId!=null)return "Recover this cache to base first.";
             if(item.CustodyRoomId==null)return "Waiting for admission to Receiving.";
-            if(item.ResourceWork.Outcomes.Keys.Any(i=>!item.ResourceWork.Committed.Contains(i)))return "Waiting for free Supply Storage capacity; deposits are preserved.";
+            if(QueueDoctrine.Waiting(s,"resource",item.Id,item.RecoveredTick.ToString(),item.ResourceWork.Opened))return QueueDoctrine.WaitingMessage;
+            if(item.ResourceWork.Outcomes.Keys.Any(i=>!item.ResourceWork.Committed.Contains(i)))return "Waiting for free "+OutputFamily(s,item).ToLowerInvariant()+" storage capacity; calculated deposits are preserved.";
             if(RoomCores.HoldsNewWork(s,item.CustodyRoomId))return "Waiting for Core reconfiguration.";
             var equipment=RoomCores.HandlingBlocker(s,item.CustodyRoomId);if(equipment!=null)return equipment;
             if(!BaseWork.Workers(s,item.CustodyRoomId,"UNTRAINED",0).Any())return "Waiting for Receiving staff (any profession).";
@@ -96,33 +125,33 @@ namespace Orionis.Domain
         {
             construction=s.Construction;if(s.Base.ResourceProcessing==null||s.Construction==null)return cargo;
             var setup=s.Base.ResourceProcessing;var supply=s.Construction.Supply.ToDictionary(p=>p.Key,p=>p.Value);
-            long capacity=s.Base.Rooms.Where(r=>r.Definition.Id==s.Base.Construction.SupplyStorageDefinitionId).Sum(r=>(long)s.Base.Storage.Find(r.Definition.Id).CapacityByTier[r.ConstructionTier]);
             double reserved=s.Construction.Clearings.Where(o=>!o.Completed).Sum(o=>s.Base.Construction.RockSupply-o.CreditedSupply);
             var result=cargo.Select(item=>
             {
                 if(!IsResource(s,item)||Consumed(s,item)||item.FieldStageId!=null||item.CustodyRoomId==null)return item;
+                if(!retryOnly&&QueueDoctrine.Waiting(s,"resource",item.Id,item.RecoveredTick.ToString(),item.ResourceWork.Opened))return item;
                 if(!retryOnly&&(RoomCores.HoldsNewWork(s,item.CustodyRoomId)||RoomCores.HandlingBlocker(s,item.CustodyRoomId)!=null))return item;
                 bool anotherOpen=cargo.Any(i=>i!=item&&IsResource(s,i)&&i.ResourceWork?.Opened==true&&!Consumed(s,i)&&i.CustodyRoomId==item.CustodyRoomId);
-                var totals=Totals(s,item);
+                var totals=Totals(s,item);var family=OutputFamily(s,item);var classes=s.Base.CargoEconomy.ResourceClasses(family);long capacity=StockCapacity(s,family);
                 var work=BubbleExecution.Advance(setup.Bubbles,item.ResourceWork,clock.ElapsedTicks,busy,i=>!anotherOpen||setup.Bubbles[i].OutputWeight==0,
                     (i,sticky)=>retryOnly?null:Actor(s,item.CustodyRoomId,setup.Bubbles[i],sticky,busy),
                     i=>setup.Bubbles[i].OutputWeight==0?new Dictionary<string,long>():ResourceCargoEconomy.BubbleShare(totals,setup.Bubbles.Select(n=>n.OutputWeight).ToArray(),i).ToDictionary(p=>p.Key,p=>p.Value),
-                    (i,outputs)=>{if(outputs.Keys.Any(k=>!supply.ContainsKey(k))||supply.Values.Sum()+outputs.Values.Sum()+reserved>capacity+.000001)return false;foreach(var output in outputs)supply[output.Key]+=output.Value;return true;});
+                    (i,outputs)=>{if(outputs.Keys.Any(k=>!classes.Contains(k))||supply.Where(p=>classes.Contains(p.Key)).Sum(p=>p.Value)+outputs.Values.Sum()+(family==setup.Family?reserved:0)>capacity+.000001)return false;foreach(var output in outputs){supply.TryGetValue(output.Key,out var old);supply[output.Key]=old+output.Value;}return true;});
                 if(work.Opened&&!work.AllocationHighTierPercent.HasValue)work=new RecipeWorkState(work.Bubbles,work.Committed,work.Outcomes.ToDictionary(p=>p.Key,p=>p.Value),work.Opened,SelectedAllocation(s,item));
-                var updated=item.WithResource(work,null);return work.Committed.Count==setup.Bubbles.Count?updated.InCustody(null):updated;
+                var updated=item.WithResource(work,null);return work.Committed.Count==setup.Bubbles.Count?new RecoveredItem(item.Id,item.SourceContainerId,item.SourceMissionId,item.RecoveredTick,item.Payload,null,item.Handling,item.Retained,item.Examination,resourceWork:work,manifestId:item.ManifestId,destination:item.Destination):updated;
             }).ToList();
             construction=new ConstructionState(supply,s.Construction.Sites,s.Construction.Excavated,s.Construction.Groups,s.Construction.Clearings,s.Construction.ArchivedCargoSupply.ToDictionary(p=>p.Key,p=>p.Value));return result.AsReadOnly();
         }
         public static CampaignState Retry(CampaignState s)
         {
             var cargo=Advance(s,s.Clock,new HashSet<string>(),s.Cargo,out var construction,true);
-            return new CampaignState(s.Base,s.Random,s.Clock,s.Assignments,s.Receiving,s.Transfers,s.Expedition,s.Teams,cargo,s.Personnel,construction, cores: s.Cores, workforce: s.Workforce, completedWork: s.CompletedWork);
+            return new CampaignState(s.Base,s.Random,s.Clock,s.Assignments,s.Receiving,s.Transfers,s.Expedition,s.Teams,cargo,s.Personnel,construction, cores: s.Cores, workforce: s.Workforce, completedWork: s.CompletedWork,captives: s.Captives);
         }
         public static long CommittedSupply(CampaignState s,string resource,ISet<string> instances=null)=>s.Cargo.Where(i=>(instances==null||instances.Contains(i.Id))&&IsResource(s,i)&&i.ResourceWork!=null).Sum(i=>i.ResourceWork.Committed.Sum(n=>i.ResourceWork.Outcomes.TryGetValue(n,out var output)&&output.TryGetValue(resource,out long value)?value:0));
         public static void Validate(CampaignState s,RecoveredItem item)
         {
             var d=s.Base.ResourceProcessing;var work=item.ResourceWork;
-            if(item.Payload!=d.Payload||item.SourceContainerId!=d.InstanceId||item.SourceMissionId!=s.Base.Mission.Id||work==null||work.Bubbles.Count!=d.Bubbles.Count||work.Committed.Distinct().Count()!=work.Committed.Count||work.Committed.Any(i=>i<0||i>=d.Bubbles.Count)||item.RecoveredTick<0||item.RecoveredTick>s.Clock.ElapsedTicks||item.EquippedUnitId!=null||item.Examination!=null||item.Handling!=null||item.RoomId!=null||item.FieldStageId!=null&&item.FieldStageId!=d.StageId||item.CustodyRoomId!=null&&s.Base.Rooms.Single(r=>r.Id==item.CustodyRoomId).Definition.Id!=d.RoomDefinitionId)throw new InvalidOperationException("Invalid physical resource cargo, work or custody.");
+            if((IsPrimary(s,item)?item.Payload!=d.Payload||item.SourceContainerId!=d.InstanceId:!Unpackable(s,item)||!s.Base.Cargo.Payloads.TryGetValue(item.Id,out var original)||item.Payload!=original)||item.SourceMissionId!=(IsPrimary(s,item)?d.MissionId??s.Base.Mission.Id:s.Base.Cargo.Caches.Single(c=>c.ContainerId==item.SourceContainerId).MissionId??s.Base.Mission.Id)||work==null||work.Bubbles.Count!=d.Bubbles.Count||work.Committed.Distinct().Count()!=work.Committed.Count||work.Committed.Any(i=>i<0||i>=d.Bubbles.Count)||item.RecoveredTick<0||item.RecoveredTick>s.Clock.ElapsedTicks||item.EquippedUnitId!=null||(IsPrimary(s,item)&&(item.Examination!=null||item.Handling!=null||item.RoomId!=null))||item.FieldStageId!=null&&item.FieldStageId!=d.StageId||item.CustodyRoomId!=null&&s.Base.Rooms.Single(r=>r.Id==item.CustodyRoomId).Definition.Id!=d.RoomDefinitionId)throw new InvalidOperationException("Invalid physical resource cargo, work or custody.");
             var expected=Totals(s,item);var actors=new HashSet<string>();
             if(work.AllocationHighTierPercent.HasValue&&(work.AllocationHighTierPercent<0||work.AllocationHighTierPercent>100||!work.Opened))throw new InvalidOperationException("Invalid persisted recovery allocation.");
             if(work.Outcomes.Keys.Any(i=>i<0||i>=d.Bubbles.Count||!work.Bubbles[i].CompletedTick.HasValue)||work.Opened!=work.Bubbles.Where((b,i)=>d.Bubbles[i].OutputWeight>0).Any(b=>b.Ticks>0))throw new InvalidOperationException("Invalid resource outcome history.");

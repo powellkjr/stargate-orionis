@@ -27,6 +27,8 @@ namespace Orionis.Domain
             policies=new System.Collections.ObjectModel.ReadOnlyDictionary<string,int>(new Dictionary<string,int>(allocationPolicies));QualityBands=quality.ToList().AsReadOnly();SizeBands=sizes.ToList().AsReadOnly();
             if(scale<=0||tierWeights.Count!=3||tierWeights.Values.Any(w=>w<=0)||policies.Values.Any(p=>p<0||p>100)||QualityBands.Count!=4||SizeBands.Count!=4)throw new ArgumentException("Invalid shared cargo economy.");
         }
+        public IReadOnlyList<string> ResourceClasses(string family)=>Array.AsReadOnly(families[family]);
+        public string FamilyFor(string resource)=>families.Single(p=>p.Value.Contains(resource)).Key;
         public int PolicyShare(string policy)=>policies.TryGetValue(policy,out int share)?share:throw new ArgumentException("Unknown cargo policy.");
         public static CargoValueBand Band(IReadOnlyList<CargoValueBand> bands,int value)=>bands.SingleOrDefault(b=>value>=b.Minimum&&value<=b.Maximum)??throw new ArgumentOutOfRangeException(nameof(value),"Value outside authored cargo bands.");
         public IReadOnlyDictionary<string,long> WildYield(int recipeBubbleCount,int conversionStat,string family,IEnumerable<int> eligibleTiers,string policy)

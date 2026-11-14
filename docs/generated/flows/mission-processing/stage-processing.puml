@@ -30,8 +30,9 @@ rectangle "enter-code-door-processing-to-lab\nTarget: door-processing-to-lab / t
 rectangle "State prerequisite\ntype: ALL\nconditions:\n  - \n    type: KNOWLEDGE_PRESENT\n    factId: facility-room-codes-known\n  - \n    type: TRANSITION_STATE\n    transitionId: door-processing-to-lab\n    equals: LOCKED" as n59aa6fddb5697e58c131 #FFF1CC
 rectangle "obs-processing-radiation\nPassive observation\nminimumTier: 1\nminimumPerception: 5\npresentationType: OBJECT_OUTLINE\nimplemented: true\nvisibleIn:\n  - VISIBLE\nrequiresKnowledge:\n  []\nrevealsFacts:\n  - processing-radiation-hazard-confirmed\nstageId: stage-processing\nsubjectInstanceId: radiation-source-01\nprofession: SCIENTIST\ntext: Readings indicate hazardous radiation around the processing\nequipment.\nrequiredToolService: SCT1" as n3a3a2f69d13170cc4c46 #DAEDEB
 rectangle "Knowledge / processing-radiation-hazard-confirmed" as n1d58516743d26282474d #FFF1CC
-rectangle "obs-processing-machine-damage\nPassive observation\nminimumTier: 1\nminimumPerception: 6\npresentationType: OBJECT_OUTLINE\nimplemented: true\nvisibleIn:\n  - VISIBLE\nrequiresKnowledge:\n  []\nrevealsFacts:\n  - mining-system-power-feed-unstable\nstageId: stage-processing\nsubjectInstanceId: mining-system-01\nprofession: TECHNICIAN\ntext: The processing system is operating with an unstable damaged\npower feed.\nrevealsInteractionIds:\n  - target-mining-system-01" as nde200e0c889ed05661d3 #DAEDEB
+rectangle "obs-processing-machine-damage\nPassive observation\nminimumTier: 1\nminimumPerception: 6\npresentationType: OBJECT_OUTLINE\nimplemented: true\nvisibleIn:\n  - VISIBLE\nrequiresKnowledge:\n  []\nrevealsFacts:\n  - mining-system-power-feed-unstable\n  - processing-fault-known\nstageId: stage-processing\nsubjectInstanceId: mining-system-01\nprofession: TECHNICIAN\ntext: The processing system is operating with an unstable damaged\npower feed.\nrevealsInteractionIds:\n  - target-mining-system-01" as nde200e0c889ed05661d3 #DAEDEB
 rectangle "Knowledge / mining-system-power-feed-unstable" as nb7e0dc59d35520ee822e #FFF1CC
+rectangle "Knowledge / processing-fault-known" as n2e4842d8e0c7384dfd18 #FFF1CC
 rectangle "obs-processing-nonstandard-tech\nPassive observation\nminimumTier: 1\nminimumPerception: 8\npresentationType: OBJECT_OUTLINE\nimplemented: true\nvisibleIn:\n  - VISIBLE\nrequiresKnowledge:\n  []\nrevealsFacts:\n  - advanced-mining-technology-confirmed\nstageId: stage-processing\nsubjectInstanceId: mining-system-01\nprofession: SCIENTIST\ntext: The extraction system uses technology beyond what is expected\nfor this mining operation.\ncreatesDiscoveryId: discovery-advanced-mining-tech" as n0f9e2b69f495bcb1c54d #DAEDEB
 rectangle "Knowledge / advanced-mining-technology-confirmed" as n99d392f2319e0cb49f07 #FFF1CC
 nffb80bfbfbe996d6140c --> ndf05a218dc085aecf33a : "records question"
@@ -42,6 +43,7 @@ n53ad9c7db65e9b612439 ..> nac85a472d0ce7a1742e7 : "requires state"
 n59aa6fddb5697e58c131 ..> n0c8c810dae1f7a614dc5 : "requires state"
 n3a3a2f69d13170cc4c46 --> n1d58516743d26282474d : "reveals"
 nde200e0c889ed05661d3 --> nb7e0dc59d35520ee822e : "reveals"
+nde200e0c889ed05661d3 --> n2e4842d8e0c7384dfd18 : "reveals"
 n0f9e2b69f495bcb1c54d --> n99d392f2319e0cb49f07 : "reveals"
 nb36bc93f94da674a4b33 --> ne409a78755c5d40b8a86 : "sets matching state"
 nb36bc93f94da674a4b33 --> n751fac45a0fbfb9127e3 : "sets matching state"

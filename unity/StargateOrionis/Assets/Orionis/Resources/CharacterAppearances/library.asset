@@ -1,0 +1,1402 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93d1e6c0370809447a3b2eade33efdee, type: 3}
+  m_Name: library
+  m_EditorClassIdentifier: Assembly-CSharp::Orionis.CharacterArt.CharacterAppearanceLibrary
+  parts:
+  - id: TS_Body_01_infantry
+    kind: body
+    mesh: {fileID: 4300000, guid: 68d73cc72b4c7d048a72a9062acc406c, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 65e33464fce6380439e420ffcf9848e9, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Pelvis
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 R Clavicle
+    - Bip001 L Clavicle
+    paletteCompatible: 1
+  - id: TS_Body_02_gunner
+    kind: body
+    mesh: {fileID: 4300000, guid: 749e7cc0898241f4c94fa4ab4149a301, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 9e70d5d0a10c95843987f607c0ab2daa, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Pelvis
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 L Thigh
+    - Bip001 R Foot
+    - Bip001 L Foot
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - Bip001 L Calf
+    paletteCompatible: 1
+  - id: TS_Body_03_scout
+    kind: body
+    mesh: {fileID: 4300000, guid: 8257c7395e7865145b312bc812a50ac5, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a6e4222653419754b8f17603a5967f26, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Pelvis
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 L Thigh
+    - Bip001 R Foot
+    - Bip001 L Foot
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - Bip001 L Calf
+    paletteCompatible: 1
+  - id: TS_Body_04_sniper
+    kind: body
+    mesh: {fileID: 4300000, guid: 952e4739cd5059247a5bfc79ea8b8bfe, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b1bb419aa8004854997f15beedd25bdc, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Pelvis
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    paletteCompatible: 1
+  - id: TS_Body_05_engineer
+    kind: body
+    mesh: {fileID: 4300000, guid: 3d308ca19ef5baa42a1e2281c92c2795, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a52c8c300b1c6c641aa214d2a588d610, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 R UpperArm
+    - Bip001 Spine
+    - Bip001 R Thigh
+    - Bip001 R Clavicle
+    - Bip001 L Thigh
+    - Bip001 L UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 L Calf
+    - Bip001 L Clavicle
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - Bip001 L Foot
+    paletteCompatible: 1
+  - id: TS_Body_06_medic
+    kind: body
+    mesh: {fileID: 4300000, guid: cd504475b9e6f164290509de7f2d9990, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 35471f45895e0d54585758e62c2996f6, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Pelvis
+    - Bip001 R UpperArm
+    - Bip001 R Clavicle
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 L Thigh
+    - Bip001 R Foot
+    - Bip001 L UpperArm
+    - Bip001 L Clavicle
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - Bip001 L Calf
+    - Bip001 L Foot
+    paletteCompatible: 1
+  - id: TS_Body_07_unequipped
+    kind: body
+    mesh: {fileID: 4300000, guid: 26815417d4e05a946979984a2303f262, type: 2}
+    materials:
+    - {fileID: 2100000, guid: d3fd0fe1dec50d14681960f732f9bb05, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Pelvis
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 L Thigh
+    - Bip001 R Foot
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - Bip001 L Calf
+    - Bip001 L Foot
+    paletteCompatible: 1
+  - id: TS_Body_08_trench
+    kind: body
+    mesh: {fileID: 4300000, guid: d2f3fefecf3aa404b9999fcf90a90c70, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 54dc8e28d9619d7459560d1adca2792f, type: 2}
+    bones:
+    - Bip001 R Thigh
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 R UpperArm
+    - Bip001 R Clavicle
+    - Bip001 L Thigh
+    - Bip001 R Calf
+    - Bip001 L Calf
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - Bip001 R Foot
+    - Bip001 L UpperArm
+    - Bip001 L Clavicle
+    - Bip001 L Foot
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    paletteCompatible: 1
+  - id: TS_Body_09_general
+    kind: body
+    mesh: {fileID: 4300000, guid: e73e7f30fad7fd342821f7f2350f9cc6, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 478b05830a460da4ab62cdfae943fd31, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 R Thigh
+    - Bip001 Pelvis
+    - Bip001 R UpperArm
+    - Bip001 R Clavicle
+    - Bip001 Head
+    - Bip001 Neck
+    - Bip001 L Clavicle
+    - Bip001 L Thigh
+    - Bip001 R Calf
+    - Bip001 R Hand
+    - Bip001 R Forearm
+    - Bip001 L UpperArm
+    - Bip001 L Calf
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - Bip001 R Foot
+    - Bip001 L Foot
+    - Bip001 R Toe0
+    - Bip001 L Toe0
+    paletteCompatible: 1
+  - id: TS_Head_00_unequipped
+    kind: head
+    mesh: {fileID: 4300000, guid: bb5f361cdb3db664581d3ca9d1bdaf63, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 549742540f193f1419a90eac1179db82, type: 2}
+    bones:
+    - Bip001 Head
+    - Bip001 Spine
+    paletteCompatible: 1
+  - id: TS_Head_01_infantry
+    kind: head
+    mesh: {fileID: 4300000, guid: deeb6c013bac5f24b91a8236001d6e8a, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 04995138881e18147b8bd624ac04b7f7, type: 2}
+    bones:
+    - Bip001 Head
+    - Bip001 Spine
+    paletteCompatible: 1
+  - id: TS_Head_02_Scout
+    kind: head
+    mesh: {fileID: 4300000, guid: 959024b48b360264eac63132e208d036, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b340cd8a25dc621438084a1908d6758f, type: 2}
+    bones:
+    - Bip001 Head
+    - Bip001 Spine
+    paletteCompatible: 1
+  - id: TS_Head_04_sniper
+    kind: head
+    mesh: {fileID: 4300000, guid: 0c2623e48a6403b4ca623077f48b8416, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 47da864118e62c54f83496c76a040201, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Head
+    paletteCompatible: 1
+  - id: TS_Head_05_engineer
+    kind: head
+    mesh: {fileID: 4300000, guid: 4bb4466d132c0004ea67302cd4d9e6c9, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 25c09417a930ff2478afd7284a7a17ad, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Head
+    paletteCompatible: 1
+  - id: TS_Head_06_medic_A
+    kind: head
+    mesh: {fileID: 4300000, guid: c1151b346fa3ec045b95544ad2272194, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 31c4d43cd52179d4abd9be1e4a6340a7, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Head
+    paletteCompatible: 1
+  - id: TS_Head_07_medic_B
+    kind: head
+    mesh: {fileID: 4300000, guid: 6a60774f99fc44e47b7514f0ae945ca5, type: 2}
+    materials:
+    - {fileID: 2100000, guid: dd669a30b2c1c67459dddf813655e9be, type: 2}
+    bones:
+    - Bip001 Head
+    - Bip001 Spine
+    paletteCompatible: 1
+  - id: TS_Head_08_beret
+    kind: head
+    mesh: {fileID: 4300000, guid: 39484a644f3fb174aadbfe5da212d0e0, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 982fe6089d3f61c4aaa59f3bf84c00a5, type: 2}
+    bones:
+    - Bip001 Head
+    - Bip001 Spine
+    paletteCompatible: 1
+  - id: TS_Head_09_general
+    kind: head
+    mesh: {fileID: 4300000, guid: fd7df84881aed8148b7ceb451b7d71d8, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 2ac00dfa54731a849b47d90426927058, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Head
+    paletteCompatible: 1
+  - id: TS_Head_10_glasses
+    kind: head
+    mesh: {fileID: 4300000, guid: 6a474bbee4a86f94db7356e1e2f779b5, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 82bbf1a41b869884dadb739989929261, type: 2}
+    bones:
+    - Bip001 Head
+    - Bip001 Spine
+    paletteCompatible: 1
+  - id: TS_Head_11_gasmask
+    kind: head
+    mesh: {fileID: 4300000, guid: d7e540bc4d75ffb47bafa2c26d3fe64c, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 1c4f44bf692209f47af7e20dc7ddc463, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Head
+    paletteCompatible: 1
+  - id: TS_Head_12_gasmask_helmet
+    kind: head
+    mesh: {fileID: 4300000, guid: 7d88402a90e070745b334c3148ebad48, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 2bc8e8bfbcd6d96448262ae254f9685a, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Head
+    paletteCompatible: 1
+  - id: TS_Head_13_gasmask_general
+    kind: head
+    mesh: {fileID: 4300000, guid: 1d6463143127b7c45b00c510d9f671ed, type: 2}
+    materials:
+    - {fileID: 2100000, guid: fec2273556dca7e4cb804185ff17e4aa, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Head
+    paletteCompatible: 1
+  - id: TS_Head_14_gasmask_medic
+    kind: head
+    mesh: {fileID: 4300000, guid: 6d130856eabb92247a1154c3b579ba3a, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a170794c30038e341b94c3d84eefe4c9, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Head
+    paletteCompatible: 1
+  - id: TS_Head_15_gunner_only
+    kind: head
+    mesh: {fileID: 4300000, guid: 344aaba40a1240d4aafe4f1ef79050e7, type: 2}
+    materials:
+    - {fileID: 2100000, guid: e82d51e23f743ec4699cac41b603eae1, type: 2}
+    bones:
+    - Bip001 Spine
+    - Bip001 Head
+    paletteCompatible: 1
+  - id: Generated_Body_01_Light_Field_Technician
+    kind: body
+    mesh: {fileID: 4300000, guid: e29e37505a23ef44ea2fe275c559f5c7, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 167492acb5fc16c40860a3b8d3004d3b, type: 2}
+    - {fileID: 2100000, guid: 35b0ccd272cd3474ab750c9bec05b245, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Body_02_Standard_Field_Engineer
+    kind: body
+    mesh: {fileID: 4300000, guid: 6146078af247b6b48a29754d91b27596, type: 2}
+    materials:
+    - {fileID: 2100000, guid: fbde5b0d13ac1f4448bff31374ab990c, type: 2}
+    - {fileID: 2100000, guid: 9c96268bef5ca2649aa7f904a6d1f0cf, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Body_03_Heavy_Maintenance_Technician
+    kind: body
+    mesh: {fileID: 4300000, guid: e0cc4602a567a874e8a0ad83f0065fc9, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 2eb394851cb5374428abfb7825050497, type: 2}
+    - {fileID: 2100000, guid: b793a317a5ef3ff4e91ec95c8753c380, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Body_04_Field_Research_Scientist
+    kind: body
+    mesh: {fileID: 4300000, guid: 1e1d3133b33238340bfe0d45e2e2c3fb, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 5b23e4676e0a8304d8f1d14de34379f9, type: 2}
+    - {fileID: 2100000, guid: 6edd822ab0ebbf84f97cb37d91b33b38, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Body_05_Laboratory_Scientist
+    kind: body
+    mesh: {fileID: 4300000, guid: 0d39516d0886be6448178c012fca1efe, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b54306141acdb9a4386a7901fa20e4d4, type: 2}
+    - {fileID: 2100000, guid: e0d890f9b9a87d84cac7ea63302c02a1, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Body_06_Advanced_Research_Specialist
+    kind: body
+    mesh: {fileID: 4300000, guid: b6cd138beccbaa2498a4b0f56055b102, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 9331f0e1bced53949a276616e3cfc846, type: 2}
+    - {fileID: 2100000, guid: 2faf182186ca9dc40abc71b4bce95b86, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Body_07_Field_Liaison
+    kind: body
+    mesh: {fileID: 4300000, guid: 635f73a4f8d103f48ab7d963b1e8a5e2, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 6f767707179b29242a6b641c931515bc, type: 2}
+    - {fileID: 2100000, guid: 3d17885e2bd391f4e87c9fa45dacb0da, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Body_08_Diplomatic_Officer
+    kind: body
+    mesh: {fileID: 4300000, guid: c63bcbfdffbbddd489f392058b1e9f7c, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 3b269e9fd049aee4680a7be2ecc78d6b, type: 2}
+    - {fileID: 2100000, guid: f2bc9103407558c419d92eec0e3a247f, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_01_Female
+    kind: head
+    mesh: {fileID: 4300000, guid: 426acf45a4f2ad648a7d4ed26e872f4b, type: 2}
+    materials:
+    - {fileID: 2100000, guid: dc87fd75ebc790c43b3d383b71c63356, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_02_Female
+    kind: head
+    mesh: {fileID: 4300000, guid: 3adfc87d951193146be0844b1c21f5a7, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 737d4319ab210fc4d9e8ca4a77b129a0, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_03_Female
+    kind: head
+    mesh: {fileID: 4300000, guid: 2a7578be2004c644e940ed538031ea26, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 19fc0cc618450eb448b2942232be6622, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_04_Female
+    kind: head
+    mesh: {fileID: 4300000, guid: 22c14fd4ea465c6479818ce3cb2332df, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b23349edccd956042840ab216769dcb2, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_05_Female
+    kind: head
+    mesh: {fileID: 4300000, guid: 084528cbba931854281e1243ee02bf52, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 05cff573931efee42b39c14362ad6dbb, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_06_Female
+    kind: head
+    mesh: {fileID: 4300000, guid: d89e3fddbab375649a762f166cbf253e, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 785aaeeaeb6d52f4e8eb068b4227189e, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_07_Female
+    kind: head
+    mesh: {fileID: 4300000, guid: bb76e640725e4264ea9b23b4a5cc69f0, type: 2}
+    materials:
+    - {fileID: 2100000, guid: c3aed8ecbbe4ce3468cdf0d163ceeaa5, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_08_Female
+    kind: head
+    mesh: {fileID: 4300000, guid: 3b6dd2cc23dfe2648855b951176e50a0, type: 2}
+    materials:
+    - {fileID: 2100000, guid: ff5611e30f442384b895612a7945d77c, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_09_Female
+    kind: head
+    mesh: {fileID: 4300000, guid: b7ccb0194d76b794a900e944ba4ddd8e, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 79a03a4edc8e95c4e95614eac15aa1b5, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Body_09_Senior_Diplomatic_Envoy
+    kind: body
+    mesh: {fileID: 4300000, guid: bf2fa4db65ba17544ad7b8476fee6d6e, type: 2}
+    materials:
+    - {fileID: 2100000, guid: e36b19d9c89e899468dff91a3946715c, type: 2}
+    - {fileID: 2100000, guid: b75d7bd1df10f644eb896059eab1ef41, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_10_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: 173c2e0ac2b1f644fa610342e12ab1ee, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 89c5c71bd28dca740be8aacbe5e5375f, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_11_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: 8925b07829754a145ae6b9ba55cfa09f, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 5dc18a49ca6809441abeccb004ff2bc5, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_12_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: d9efb6d38694634408285bc80ae61a79, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 7aed9261c055def459a6be152602d3c1, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_13_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: 8b0d08bd00c883045a6f09a397129b9f, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 5ca2673b6a010ed43900563963e5749f, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_14_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: 10300e53a18b4a840ac6ae71ab7005bb, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 1d8885ee54b040a45bbf501930104847, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_15_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: 5cc1b0e435a3f7c48a2a82e32a8efdb6, type: 2}
+    materials:
+    - {fileID: 2100000, guid: d7015d0d89cd83c4eabc00922cc3cc3c, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_16_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: e90bbeec57782b0479d74ed22c020b88, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 148b0e78acbd5a24f9615c93b0e06d02, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_17_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: dd89973671659044394c966b2d5c64ba, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 0ac425276e893784c8a5f05d7777f982, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_18_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: a1c464fbdaeb2c44599b97add8333329, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 13f70f0047560144eb15557e0cf34d3f, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_19_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: 1a666f36527ff3f43a34db8dbdfa2dcc, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 2dc2915a6be632f45970ad5fe6269a3c, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_20_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: 622e82c05172b2f47a66a7ab7476459f, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 78d143fe210651846bb31e74ac037ba4, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_21_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: 22b5a404a01aa8042bd24817f85c6712, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 30cc4c4c9095a1c4194826292b2ff83d, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_22_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: 3d6f04289f2f6954789d4b0299af09ab, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 12fbe0df83264744f9cdc16e67cff83f, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_23_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: 30ca30de85233414d816aa9243448719, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 8e3762415ab4f4242828bf4fd67178a8, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_24_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: f515af08b3d96cc4aaff97acc49aea72, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 21cc3630480c3174a87429315c84f214, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  - id: Generated_Head_25_Variant
+    kind: head
+    mesh: {fileID: 4300000, guid: 438cb91a60e0df7448f32842d5053cf7, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 28f1e065a87cb284abfe73c4e6a48d67, type: 2}
+    bones:
+    - Bip001 Pelvis
+    - Bip001 Spine
+    - Bip001 Neck
+    - Bip001 Head
+    - Bip001 L Clavicle
+    - Bip001 L UpperArm
+    - Bip001 L Forearm
+    - Bip001 L Hand
+    - WeaponContainer_L
+    - Bip001 R Clavicle
+    - Bip001 R UpperArm
+    - Bip001 R Forearm
+    - Bip001 R Hand
+    - WeaponContainer
+    - Backpack_container
+    - Bip001 L Thigh
+    - Bip001 L Calf
+    - Bip001 L Foot
+    - Bip001 L Toe0
+    - Bip001 R Thigh
+    - Bip001 R Calf
+    - Bip001 R Foot
+    - Bip001 R Toe0
+    paletteCompatible: 0
+  palettes:
+  - id: black
+    material: {fileID: 2100000, guid: fbc007adea94cc94aa16858b37e3bdf3, type: 2}
+  - id: blue
+    material: {fileID: 2100000, guid: 94d0f165676eff74089d9af230b2cb97, type: 2}
+  - id: brown
+    material: {fileID: 2100000, guid: 3e6b953f13e0a6443a459f02f19667a2, type: 2}
+  - id: green
+    material: {fileID: 2100000, guid: 17f5a8b719d3ea047a159554e058bff2, type: 2}
+  - id: grey
+    material: {fileID: 2100000, guid: c802bb8653e580e41a3dc8e13efca706, type: 2}
+  - id: olive
+    material: {fileID: 2100000, guid: 32d1d8aac996b2e46a759df312472e26, type: 2}
+  - id: red
+    material: {fileID: 2100000, guid: a1f88e3704ffe6a4fb89fbe642abf1b3, type: 2}
+  - id: white
+    material: {fileID: 2100000, guid: 86033a48d8674164c8378139f774a303, type: 2}
+  - id: yellow
+    material: {fileID: 2100000, guid: 752902d2a39bd3c49a93158fcfafdf10, type: 2}
+  accessories: {fileID: 11400000, guid: d738f0a263874c641ba34e62c04456c1, type: 2}

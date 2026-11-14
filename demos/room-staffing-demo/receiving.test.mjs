@@ -121,16 +121,22 @@ test('UI drops append once on occupied slots and queue background; room switchin
  for(const room of ['material_storage','supply_storage','ration_storage']){
   ctx.selectedRoom=room;vm.runInContext('loadRoom(selectedRoom)',ctx);
   const quantities=vm.runInContext('roomTabs().map(tab=>tabQuantity(tab))',ctx);
-  assert(quantities.every(value=>value>=1000 && value<=4000));
-  assert(quantities.reduce((sum,n)=>sum+n,0)<=4000);
+  const storage=read('rooms_schema.json').find(r=>r.identity.id===room).rules.storage;
+  const capacity=storage.progression[0];
+  assert.equal(vm.runInContext('slotCountFromConfig(roomTabs()[0].quantity.capacity)',ctx),capacity);
+  const ranges=vm.runInContext('roomTabs().map(tab=>tab.quantity.initialRange)',ctx);
+  assert(quantities.every((value,index)=>value>=0 && value<=ranges[index][1]));
+  if(ranges.reduce((sum,range)=>sum+range[0],0)<=capacity)assert(quantities.every((value,index)=>value>=ranges[index][0]));
+  assert(quantities.reduce((sum,n)=>sum+n,0)<=capacity);
   vm.runInContext('for(let i=0;i<100;i++)adjustQuantity(roomTabs()[0],"increase")',ctx);
-  assert(vm.runInContext('quantityTotal(roomTabs()[0])<=4000',ctx));
+  assert(vm.runInContext('quantityTotal(roomTabs()[0])',ctx)<=capacity);
   vm.runInContext('for(let i=0;i<100;i++)adjustQuantity(roomTabs()[0],"destroy")',ctx);
   assert(vm.runInContext('tabQuantity(roomTabs()[0])>=0',ctx));
   quantities.splice(0,quantities.length,...vm.runInContext('roomTabs().map(tab=>tabQuantity(tab))',ctx));
 
   vm.runInContext('currentCt=3;currentLayout="2x2"',ctx);
-  assert(vm.runInContext('roomTabs().every(tab=>slotCountFromConfig(tab.quantity.capacity)===8000)',ctx));
+  ctx.expectedStorageCapacity=storage.progression[2];
+  assert(vm.runInContext('roomTabs().every(tab=>slotCountFromConfig(tab.quantity.capacity)===expectedStorageCapacity)',ctx));
   vm.runInContext('loadRoom("analysis");loadRoom(selectedRoom)',ctx);
   assert.equal(JSON.stringify(vm.runInContext('roomTabs().map(tab=>tabQuantity(tab))',ctx)),JSON.stringify(quantities));
  }

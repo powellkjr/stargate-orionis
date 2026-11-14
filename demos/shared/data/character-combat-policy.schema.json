@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approved character combat policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "contentStatus",
+    "defaults",
+    "baseHp",
+    "npcDamageByRole",
+    "notes"
+  ],
+  "properties": {
+    "format": {
+      "const": "orionis-character-combat-policy-1"
+    },
+    "contentStatus": {
+      "const": "APPROVED_PROVISIONAL"
+    },
+    "defaults": {
+      "const": "character-loadout-balance.proposal.json"
+    },
+    "baseHp": {
+      "const": 100
+    },
+    "npcDamageByRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "GUARD",
+        "CAPTAIN",
+        "OVERSEER"
+      ],
+      "properties": {
+        "GUARD": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "CAPTAIN": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "OVERSEER": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

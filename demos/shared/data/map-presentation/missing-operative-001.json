@@ -1,0 +1,794 @@
+{
+  "version": 1,
+  "markerTypes": [
+    {
+      "id": "rough-approach",
+      "label": "Interaction position",
+      "kind": "ACTOR_DESTINATION",
+      "width": 0.18,
+      "depth": 0.18
+    },
+    {
+      "id": "rough-gate",
+      "label": "Gate platform",
+      "kind": "FURNITURE",
+      "width": 1.5,
+      "depth": 0.7
+    },
+    {
+      "id": "rough-cargo",
+      "label": "Cargo stack",
+      "kind": "FURNITURE",
+      "width": 0.6,
+      "depth": 0.45
+    },
+    {
+      "id": "rough-table",
+      "label": "Small table",
+      "kind": "FURNITURE",
+      "width": 0.55,
+      "depth": 0.3
+    },
+    {
+      "id": "rough-wall",
+      "label": "Wall console",
+      "kind": "FURNITURE",
+      "width": 0.2,
+      "depth": 0.4
+    },
+    {
+      "id": "rough-bed",
+      "label": "Patient bed",
+      "kind": "FURNITURE",
+      "width": 0.35,
+      "depth": 0.65
+    },
+    {
+      "id": "rough-rack",
+      "label": "Sample rack",
+      "kind": "FURNITURE",
+      "width": 0.22,
+      "depth": 0.4
+    },
+    {
+      "id": "rough-machine",
+      "label": "Machine footprint",
+      "kind": "FURNITURE",
+      "width": 0.65,
+      "depth": 0.65
+    },
+    {
+      "id": "rough-cache",
+      "label": "Cache container",
+      "kind": "FURNITURE",
+      "width": 0.45,
+      "depth": 0.4
+    },
+    {
+      "id": "rough-tray",
+      "label": "Component tray",
+      "kind": "FURNITURE",
+      "width": 0.4,
+      "depth": 0.25
+    },
+    {
+      "id": "rough-counter",
+      "label": "Checkpoint counter",
+      "kind": "FURNITURE",
+      "width": 1.1,
+      "depth": 0.2
+    },
+    {
+      "id": "rough-cabinet",
+      "label": "Archive cabinet",
+      "kind": "FURNITURE",
+      "width": 0.4,
+      "depth": 0.25
+    },
+    {
+      "id": "rough-desk",
+      "label": "Office desk",
+      "kind": "FURNITURE",
+      "width": 0.65,
+      "depth": 0.35
+    },
+    {
+      "id": "rough-terminal",
+      "label": "Terminal console",
+      "kind": "FURNITURE",
+      "width": 0.3,
+      "depth": 0.25
+    },
+    {
+      "id": "rough-safe",
+      "label": "Small safe/cabinet",
+      "kind": "FURNITURE",
+      "width": 0.25,
+      "depth": 0.25
+    },
+    {
+      "id": "rough-crate",
+      "label": "Equipment crate",
+      "kind": "FURNITURE",
+      "width": 0.45,
+      "depth": 0.35
+    },
+    {
+      "id": "rough-bench",
+      "label": "Lab bench",
+      "kind": "FURNITURE",
+      "width": 0.65,
+      "depth": 0.35
+    },
+    {
+      "id": "rough-mount",
+      "label": "Rifle mount bench",
+      "kind": "FURNITURE",
+      "width": 0.6,
+      "depth": 0.25
+    },
+    {
+      "id": "rough-report",
+      "label": "Report console",
+      "kind": "FURNITURE",
+      "width": 0.5,
+      "depth": 0.3
+    }
+  ],
+  "markers": [
+    {
+      "id": "rough-gate-platform",
+      "label": "Gate platform (sketch)",
+      "typeId": "rough-gate",
+      "stageId": "stage-gate-yard",
+      "x": 3,
+      "y": 1.5,
+      "facing": 0,
+      "instanceId": "gate-01"
+    },
+    {
+      "id": "rough-gate-use",
+      "label": "Gate approach",
+      "typeId": "rough-approach",
+      "stageId": "stage-gate-yard",
+      "x": 3,
+      "y": 2.1,
+      "facing": 0,
+      "instanceId": "gate-01",
+      "furnitureMarkerId": "rough-gate-platform"
+    },
+    {
+      "id": "rough-yard-stack-1",
+      "label": "Worker 1 cargo stack (sketch)",
+      "typeId": "rough-cargo",
+      "stageId": "stage-outer-yard",
+      "x": 1.6,
+      "y": 1,
+      "facing": 0
+    },
+    {
+      "id": "rough-yard-worker-1",
+      "label": "Worker 1 station",
+      "typeId": "rough-approach",
+      "stageId": "stage-outer-yard",
+      "x": 1.6,
+      "y": 1.55,
+      "facing": 0,
+      "instanceId": "worker-yard-01",
+      "furnitureMarkerId": "rough-yard-stack-1"
+    },
+    {
+      "id": "rough-yard-stack-2",
+      "label": "Worker 2 cargo stack (sketch)",
+      "typeId": "rough-cargo",
+      "stageId": "stage-outer-yard",
+      "x": 6.2,
+      "y": 1,
+      "facing": 0
+    },
+    {
+      "id": "rough-yard-worker-2",
+      "label": "Worker 2 station",
+      "typeId": "rough-approach",
+      "stageId": "stage-outer-yard",
+      "x": 6.2,
+      "y": 1.55,
+      "facing": 0,
+      "instanceId": "worker-yard-02",
+      "furnitureMarkerId": "rough-yard-stack-2"
+    },
+    {
+      "id": "rough-yard-checkpoint",
+      "label": "Yard checkpoint table (sketch)",
+      "typeId": "rough-table",
+      "stageId": "stage-outer-yard",
+      "x": 4,
+      "y": 0.45,
+      "facing": 0
+    },
+    {
+      "id": "rough-yard-guard-1",
+      "label": "West guard position",
+      "typeId": "rough-approach",
+      "stageId": "stage-outer-yard",
+      "x": 3.35,
+      "y": 0.65,
+      "facing": 72.8973,
+      "instanceId": "guard-yard-01",
+      "furnitureMarkerId": "rough-yard-checkpoint"
+    },
+    {
+      "id": "rough-yard-guard-2",
+      "label": "East guard position",
+      "typeId": "rough-approach",
+      "stageId": "stage-outer-yard",
+      "x": 4.65,
+      "y": 0.65,
+      "facing": 287.1027,
+      "instanceId": "guard-yard-02",
+      "furnitureMarkerId": "rough-yard-checkpoint"
+    },
+    {
+      "id": "rough-hall-console",
+      "label": "Hall wall console (sketch)",
+      "typeId": "rough-wall",
+      "stageId": "stage-main-hall",
+      "x": 0.16,
+      "y": 0.4,
+      "facing": 0
+    },
+    {
+      "id": "rough-hall-console-use",
+      "label": "Hall console approach",
+      "typeId": "rough-approach",
+      "stageId": "stage-main-hall",
+      "x": 0.5,
+      "y": 0.4,
+      "facing": 270,
+      "furnitureMarkerId": "rough-hall-console"
+    },
+    {
+      "id": "rough-bed-1",
+      "label": "Patient 1 bed (sketch)",
+      "typeId": "rough-bed",
+      "stageId": "stage-holding-area",
+      "x": 0.3,
+      "y": 0.45,
+      "facing": 0,
+      "instanceId": "patient-01"
+    },
+    {
+      "id": "rough-bed-1-care",
+      "label": "Patient 1 care position",
+      "typeId": "rough-approach",
+      "stageId": "stage-holding-area",
+      "x": 0.75,
+      "y": 0.45,
+      "facing": 270,
+      "instanceId": "patient-01",
+      "furnitureMarkerId": "rough-bed-1"
+    },
+    {
+      "id": "rough-bed-2",
+      "label": "Patient 2 bed (sketch)",
+      "typeId": "rough-bed",
+      "stageId": "stage-holding-area",
+      "x": 2.5,
+      "y": 0.45,
+      "facing": 0,
+      "instanceId": "patient-02"
+    },
+    {
+      "id": "rough-bed-2-care",
+      "label": "Patient 2 care position",
+      "typeId": "rough-approach",
+      "stageId": "stage-holding-area",
+      "x": 2.95,
+      "y": 0.45,
+      "facing": 270,
+      "instanceId": "patient-02",
+      "furnitureMarkerId": "rough-bed-2"
+    },
+    {
+      "id": "rough-bed-3",
+      "label": "Patient 3 bed (sketch)",
+      "typeId": "rough-bed",
+      "stageId": "stage-holding-area",
+      "x": 0.3,
+      "y": 1.4,
+      "facing": 0,
+      "instanceId": "patient-03"
+    },
+    {
+      "id": "rough-bed-3-care",
+      "label": "Patient 3 care position",
+      "typeId": "rough-approach",
+      "stageId": "stage-holding-area",
+      "x": 0.75,
+      "y": 1.4,
+      "facing": 270,
+      "instanceId": "patient-03",
+      "furnitureMarkerId": "rough-bed-3"
+    },
+    {
+      "id": "rough-sample-rack",
+      "label": "Medical sample rack (sketch)",
+      "typeId": "rough-rack",
+      "stageId": "stage-holding-area",
+      "x": 3.75,
+      "y": 1.35,
+      "facing": 0,
+      "instanceId": "medical-sample-source-01"
+    },
+    {
+      "id": "rough-sample-use",
+      "label": "Sample collection position",
+      "typeId": "rough-approach",
+      "stageId": "stage-holding-area",
+      "x": 3.3,
+      "y": 1.35,
+      "facing": 90,
+      "instanceId": "medical-sample-source-01",
+      "furnitureMarkerId": "rough-sample-rack"
+    },
+    {
+      "id": "rough-operative-talk",
+      "label": "Operative conversation position",
+      "typeId": "rough-approach",
+      "stageId": "stage-holding-area",
+      "x": 2.5,
+      "y": 1.75,
+      "facing": 0,
+      "instanceId": "operative-01",
+      "furnitureMarkerId": "rough-operative-bed"
+    },
+    {
+      "id": "rough-mining-machine",
+      "label": "Mining system (sketch)",
+      "typeId": "rough-machine",
+      "stageId": "stage-processing",
+      "x": 1.1,
+      "y": 1.3,
+      "facing": 0,
+      "instanceId": "mining-system-01"
+    },
+    {
+      "id": "rough-machine-use",
+      "label": "Worker machine position",
+      "typeId": "rough-approach",
+      "stageId": "stage-processing",
+      "x": 1.1,
+      "y": 0.65,
+      "facing": 180,
+      "instanceId": "worker-processing-01",
+      "furnitureMarkerId": "rough-mining-machine"
+    },
+    {
+      "id": "rough-supply-cache",
+      "label": "Supply cache (sketch)",
+      "typeId": "rough-cache",
+      "stageId": "stage-processing",
+      "x": 3,
+      "y": 0.35,
+      "facing": 0,
+      "instanceId": "supply-cache-01"
+    },
+    {
+      "id": "rough-cache-use",
+      "label": "Cache collection position",
+      "typeId": "rough-approach",
+      "stageId": "stage-processing",
+      "x": 3,
+      "y": 0.85,
+      "facing": 0,
+      "instanceId": "supply-cache-01",
+      "furnitureMarkerId": "rough-supply-cache"
+    },
+    {
+      "id": "rough-component-tray",
+      "label": "Mining component tray (sketch)",
+      "typeId": "rough-tray",
+      "stageId": "stage-processing",
+      "x": 0.9,
+      "y": 0.3,
+      "facing": 0,
+      "instanceId": "advanced-component-01"
+    },
+    {
+      "id": "rough-component-use",
+      "label": "Component recovery position",
+      "typeId": "rough-approach",
+      "stageId": "stage-processing",
+      "x": 1.4,
+      "y": 0.3,
+      "facing": 270,
+      "instanceId": "advanced-component-01",
+      "furnitureMarkerId": "rough-component-tray"
+    },
+    {
+      "id": "rough-isolation-panel",
+      "label": "Isolation panel (sketch)",
+      "typeId": "rough-wall",
+      "stageId": "stage-processing",
+      "x": 3.8,
+      "y": 0.8,
+      "facing": 0,
+      "instanceId": "radiation-source-01"
+    },
+    {
+      "id": "rough-isolation-use",
+      "label": "Isolation control position",
+      "typeId": "rough-approach",
+      "stageId": "stage-processing",
+      "x": 3.1999999999999997,
+      "y": 0.8,
+      "facing": 90,
+      "instanceId": "radiation-source-01",
+      "furnitureMarkerId": "rough-isolation-panel"
+    },
+    {
+      "id": "rough-security-counter",
+      "label": "Checkpoint counter (sketch)",
+      "typeId": "rough-counter",
+      "stageId": "stage-security-hall",
+      "x": 3,
+      "y": 0.16,
+      "facing": 0
+    },
+    {
+      "id": "rough-security-supervisor",
+      "label": "Supervisor conversation",
+      "typeId": "rough-approach",
+      "stageId": "stage-security-hall",
+      "x": 3,
+      "y": 0.8,
+      "facing": 0,
+      "instanceId": "reynolds-01",
+      "furnitureMarkerId": "rough-security-counter"
+    },
+    {
+      "id": "rough-security-guard-west",
+      "label": "West guard position",
+      "typeId": "rough-approach",
+      "stageId": "stage-security-hall",
+      "x": 1.0,
+      "y": 0.75,
+      "facing": 90,
+      "instanceId": "guard-security-01"
+    },
+    {
+      "id": "rough-security-guard-east",
+      "label": "East guard position",
+      "typeId": "rough-approach",
+      "stageId": "stage-security-hall",
+      "x": 5.2,
+      "y": 0.6,
+      "facing": 270,
+      "instanceId": "guard-security-02"
+    },
+    {
+      "id": "rough-office-archive",
+      "label": "Evidence cabinet (sketch)",
+      "typeId": "rough-cabinet",
+      "stageId": "stage-overseer-office",
+      "x": 0.35,
+      "y": 0.2,
+      "facing": 0,
+      "instanceId": "evidence-archive-01"
+    },
+    {
+      "id": "rough-office-archive-use",
+      "label": "Evidence cabinet approach",
+      "typeId": "rough-approach",
+      "stageId": "stage-overseer-office",
+      "x": 0.35,
+      "y": 0.7,
+      "facing": 0,
+      "instanceId": "evidence-archive-01",
+      "furnitureMarkerId": "rough-office-archive"
+    },
+    {
+      "id": "rough-office-desk",
+      "label": "Overseer desk (sketch)",
+      "typeId": "rough-desk",
+      "stageId": "stage-overseer-office",
+      "x": 3,
+      "y": 0.25,
+      "facing": 0
+    },
+    {
+      "id": "rough-office-desk-use",
+      "label": "Overseer desk approach",
+      "typeId": "rough-approach",
+      "stageId": "stage-overseer-office",
+      "x": 3,
+      "y": 0.8,
+      "facing": 0,
+      "instanceId": "mcguffin-01",
+      "furnitureMarkerId": "rough-office-desk"
+    },
+    {
+      "id": "rough-office-terminal",
+      "label": "Security terminal (sketch)",
+      "typeId": "rough-terminal",
+      "stageId": "stage-overseer-office",
+      "x": 5.1,
+      "y": 0.2,
+      "facing": 0,
+      "instanceId": "security-terminal-01"
+    },
+    {
+      "id": "rough-office-terminal-use",
+      "label": "Security terminal approach",
+      "typeId": "rough-approach",
+      "stageId": "stage-overseer-office",
+      "x": 5.1,
+      "y": 0.7,
+      "facing": 0,
+      "instanceId": "security-terminal-01",
+      "furnitureMarkerId": "rough-office-terminal"
+    },
+    {
+      "id": "rough-store-crate",
+      "label": "Equipment crate (sketch)",
+      "typeId": "rough-crate",
+      "stageId": "stage-hidden-store",
+      "x": 0.9,
+      "y": 0.28,
+      "facing": 0,
+      "instanceId": "equipment-crate-02"
+    },
+    {
+      "id": "rough-store-crate-use",
+      "label": "Equipment crate collection",
+      "typeId": "rough-approach",
+      "stageId": "stage-hidden-store",
+      "x": 0.9,
+      "y": 0.8,
+      "facing": 0,
+      "instanceId": "equipment-crate-02",
+      "furnitureMarkerId": "rough-store-crate"
+    },
+    {
+      "id": "rough-safe-intel",
+      "label": "Intel cabinet (sketch)",
+      "typeId": "rough-safe",
+      "stageId": "stage-hidden-safe",
+      "x": 0.25,
+      "y": 0.22,
+      "facing": 0,
+      "instanceId": "safe-intel-01"
+    },
+    {
+      "id": "rough-safe-intel-use",
+      "label": "Intel recovery position",
+      "typeId": "rough-approach",
+      "stageId": "stage-hidden-safe",
+      "x": 0.25,
+      "y": 0.65,
+      "facing": 0,
+      "instanceId": "safe-intel-01",
+      "furnitureMarkerId": "rough-safe-intel"
+    },
+    {
+      "id": "rough-safe-supplies",
+      "label": "Supplies cabinet (sketch)",
+      "typeId": "rough-safe",
+      "stageId": "stage-hidden-safe",
+      "x": 1.75,
+      "y": 0.22,
+      "facing": 0,
+      "instanceId": "safe-loot-01"
+    },
+    {
+      "id": "rough-safe-supplies-use",
+      "label": "Supplies recovery position",
+      "typeId": "rough-approach",
+      "stageId": "stage-hidden-safe",
+      "x": 1.75,
+      "y": 0.65,
+      "facing": 0,
+      "instanceId": "safe-loot-01",
+      "furnitureMarkerId": "rough-safe-supplies"
+    },
+    {
+      "id": "rough-lab-bench-1",
+      "label": "Search bench 1 (sketch)",
+      "typeId": "rough-bench",
+      "stageId": "stage-analysis-lab",
+      "x": 0.45,
+      "y": 0.45,
+      "facing": 0,
+      "instanceId": "lab-search-station-1"
+    },
+    {
+      "id": "rough-lab-search-1",
+      "label": "Search station 1 position",
+      "typeId": "rough-approach",
+      "stageId": "stage-analysis-lab",
+      "x": 0.45,
+      "y": 0.95,
+      "facing": 0,
+      "instanceId": "lab-search-station-1",
+      "furnitureMarkerId": "rough-lab-bench-1"
+    },
+    {
+      "id": "rough-lab-bench-2",
+      "label": "Search bench 2 (sketch)",
+      "typeId": "rough-bench",
+      "stageId": "stage-analysis-lab",
+      "x": 2.9,
+      "y": 0.45,
+      "facing": 0,
+      "instanceId": "lab-search-station-2"
+    },
+    {
+      "id": "rough-lab-search-2",
+      "label": "Search station 2 position",
+      "typeId": "rough-approach",
+      "stageId": "stage-analysis-lab",
+      "x": 2.9,
+      "y": 0.95,
+      "facing": 0,
+      "instanceId": "lab-search-station-2",
+      "furnitureMarkerId": "rough-lab-bench-2"
+    },
+    {
+      "id": "rough-lab-bench-3",
+      "label": "Search bench 3 (sketch)",
+      "typeId": "rough-bench",
+      "stageId": "stage-analysis-lab",
+      "x": 4.9,
+      "y": 0.3,
+      "facing": 0,
+      "instanceId": "lab-search-station-3"
+    },
+    {
+      "id": "rough-lab-search-3",
+      "label": "Search station 3 position",
+      "typeId": "rough-approach",
+      "stageId": "stage-analysis-lab",
+      "x": 4.9,
+      "y": 0.75,
+      "facing": 0,
+      "instanceId": "lab-search-station-3",
+      "furnitureMarkerId": "rough-lab-bench-3"
+    },
+    {
+      "id": "rough-lab-bench-4",
+      "label": "Search bench 4 (sketch)",
+      "typeId": "rough-bench",
+      "stageId": "stage-analysis-lab",
+      "x": 6.9,
+      "y": 0.3,
+      "facing": 0,
+      "instanceId": "lab-search-station-4"
+    },
+    {
+      "id": "rough-lab-search-4",
+      "label": "Search station 4 position",
+      "typeId": "rough-approach",
+      "stageId": "stage-analysis-lab",
+      "x": 6.9,
+      "y": 0.75,
+      "facing": 0,
+      "instanceId": "lab-search-station-4",
+      "furnitureMarkerId": "rough-lab-bench-4"
+    },
+    {
+      "id": "rough-rifle-mount",
+      "label": "Mounted rifle bench (sketch)",
+      "typeId": "rough-mount",
+      "stageId": "stage-analysis-lab",
+      "x": 3,
+      "y": 1.55,
+      "facing": 0,
+      "instanceId": "lab-mounted-rifle-01"
+    },
+    {
+      "id": "rough-rifle-analysis",
+      "label": "Mounted rifle work position",
+      "typeId": "rough-approach",
+      "stageId": "stage-analysis-lab",
+      "x": 3,
+      "y": 1.1,
+      "facing": 180,
+      "instanceId": "lab-mounted-rifle-01",
+      "furnitureMarkerId": "rough-rifle-mount"
+    },
+    {
+      "id": "rough-report-console",
+      "label": "Report console (sketch)",
+      "typeId": "rough-report",
+      "stageId": "stage-analysis-lab",
+      "x": 1.4,
+      "y": 1.55,
+      "facing": 0,
+      "instanceId": "lab-report-terminal-01"
+    },
+    {
+      "id": "rough-report-use",
+      "label": "Report terminal position",
+      "typeId": "rough-approach",
+      "stageId": "stage-analysis-lab",
+      "x": 1.4,
+      "y": 1.1,
+      "facing": 180,
+      "instanceId": "lab-report-terminal-01",
+      "furnitureMarkerId": "rough-report-console"
+    },
+    {
+      "id": "rough-mining-readings-use",
+      "label": "Mining equipment work position",
+      "typeId": "rough-approach",
+      "stageId": "stage-processing",
+      "x": 1.8,
+      "y": 1.3,
+      "facing": 270,
+      "instanceId": "mining-system-01",
+      "furnitureMarkerId": "rough-mining-machine"
+    },
+    {
+      "id": "rough-operative-bed",
+      "label": "Operative bedside",
+      "typeId": "rough-bed",
+      "stageId": "stage-holding-area",
+      "x": 2.9,
+      "y": 1.65,
+      "facing": 0,
+      "instanceId": "operative-01"
+    },
+    {
+      "id": "rough-holding-nursing-table",
+      "label": "Holding work table",
+      "typeId": "rough-table",
+      "stageId": "stage-holding-area",
+      "x": 1.5,
+      "y": 1.8,
+      "facing": 0
+    },
+    {
+      "id": "rough-holding-nursing-use",
+      "label": "Holding worker position",
+      "typeId": "rough-approach",
+      "stageId": "stage-holding-area",
+      "x": 1.5,
+      "y": 1.36,
+      "facing": 180,
+      "instanceId": "worker-holding-01",
+      "furnitureMarkerId": "rough-holding-nursing-table"
+    },
+    {
+      "id": "rough-holding-equipment",
+      "label": "Sealed equipment crate",
+      "typeId": "rough-cache",
+      "stageId": "stage-holding-area",
+      "x": 0.85,
+      "y": 1.76,
+      "facing": 0,
+      "instanceId": "equipment-crate-01"
+    },
+    {
+      "id": "rough-holding-equipment-use",
+      "label": "Sealed crate approach",
+      "typeId": "rough-approach",
+      "stageId": "stage-holding-area",
+      "x": 1.1,
+      "y": 1.25,
+      "facing": 270,
+      "instanceId": "equipment-crate-01",
+      "furnitureMarkerId": "rough-holding-equipment"
+    },
+    {
+      "id": "rough-operative-transmitter",
+      "label": "Personal transmitter",
+      "typeId": "rough-terminal",
+      "stageId": "stage-holding-area",
+      "x": 2.5,
+      "y": 1.27,
+      "facing": 0,
+      "instanceId": "operative-transmitter-01"
+    }
+  ],
+  "doorAnchors": []
+}

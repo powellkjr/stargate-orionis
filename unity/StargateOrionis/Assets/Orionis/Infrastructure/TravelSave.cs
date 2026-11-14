@@ -23,6 +23,7 @@ namespace Orionis.Infrastructure
         private sealed class Line
         {
             [JsonRequired] public string sceneId, entryId;
+            [JsonProperty(NullValueHandling=NullValueHandling.Ignore)] public long? tick;
             [JsonProperty(Required = Required.AllowNull)] public string actorId;
         }
         public static JObject Write(TravelState t) => t == null ? null : JObject.FromObject(new Record
@@ -30,12 +31,13 @@ namespace Orionis.Infrastructure
             visits = t.Visits.Select(p => new Visit { stageId = p.Key, count = p.Value }).ToList(), openDoors = t.OpenDoors.ToList(), knowledge = t.Knowledge.ToList(),
             npcs = t.Npcs.Select(n => new Npc { id = n.Id, disposition = n.Disposition, suspicion = n.Suspicion, hostility = n.Hostility }).ToList(),
             startedConversations = t.StartedConversations.ToList(), sceneId = t.SceneId, nodeId = t.NodeId,
-            history = t.History.Select(l => new Line { sceneId = l.SceneId, entryId = l.EntryId, actorId = l.ActorId }).ToList(), field = FieldSave.Write(t.Field)
+            history = t.History.Select(l => new Line { sceneId = l.SceneId, entryId = l.EntryId, actorId = l.ActorId,tick=l.Tick }).ToList(), field = FieldSave.Write(t.Field)
         });
-        public static TravelState Read(JObject token, MissionDefinition mission, string[] legacyNpcIds = null,string[] expandedNpcIds=null,string[] priorSubjects=null)
+        public static TravelState Read(JObject token, MissionDefinition mission, string[] legacyNpcIds = null,string[] expandedNpcIds=null,string[] priorSubjects=null,string[] priorObjectives=null)
         {
             if (mission.Travel == null && token == null) return null;
             if (mission.Travel == null || token == null) throw new FormatException("Missing mission travel state or definition.");
+            if(token["history"]?.Any(l=>l["tick"]!=null&&l["tick"].Type!=JTokenType.Integer)==true)throw new FormatException("Dialogue event ticks must be integers.");
             var r = token.ToObject<Record>(JsonSerializer.Create(new JsonSerializerSettings { MissingMemberHandling = MissingMemberHandling.Error }));
             if (legacyNpcIds != null)
             {
@@ -56,8 +58,8 @@ namespace Orionis.Infrastructure
                 return new MissionNpc(n.id, d.StageId, d.Label, n.disposition, n.suspicion, n.hostility);
             });
             return new TravelState(r.visits.ToDictionary(v => v.stageId, v => v.count), r.openDoors, r.knowledge, npcs, r.startedConversations,
-                r.sceneId, r.nodeId, r.history.Select(l => new ConversationLine(l.sceneId, l.entryId, l.actorId)),
-                legacyNpcIds == null ? FieldSave.Read(r.field, mission.Travel.Field,priorSubjects) : MissionField.Initial(mission.Travel.Field));
+                r.sceneId, r.nodeId, r.history.Select(l => new ConversationLine(l.sceneId, l.entryId, l.actorId,l.tick)),
+                legacyNpcIds == null ? FieldSave.Read(r.field, mission.Travel.Field,priorSubjects,priorObjectives) : MissionField.Initial(mission.Travel.Field));
         }
     }
 }

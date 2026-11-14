@@ -1,0 +1,1039 @@
+{
+  "sets": [
+    {
+      "name": "female-modular",
+      "parts": [
+        {
+          "name": "chest",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/chest-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/chest-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/chest-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/chest-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/chest-metallic-smoothness.png"
+          },
+          "file": "chest.fbx",
+          "socket": null,
+          "vertices": 3137
+        },
+        {
+          "name": "itemR",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/itemR-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/itemR-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/itemR-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/itemR-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/itemR-metallic-smoothness.png"
+          },
+          "file": "itemR-character-space.fbx",
+          "socket": "hand.R",
+          "vertices": 1796
+        },
+        {
+          "name": "itemL",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/itemL-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/itemL-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/itemL-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/itemL-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/itemL-metallic-smoothness.png"
+          },
+          "file": "itemL-character-space.fbx",
+          "socket": "hand.L",
+          "vertices": 363
+        },
+        {
+          "name": "bodyUpper",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/bodyUpper-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/bodyUpper-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/bodyUpper-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/bodyUpper-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/bodyUpper-metallic-smoothness.png"
+          },
+          "file": "bodyUpper.fbx",
+          "socket": null,
+          "vertices": 7029
+        },
+        {
+          "name": "bodyLower",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/bodyLower-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/bodyLower-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/bodyLower-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/bodyLower-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/female-modular/Textures/bodyLower-metallic-smoothness.png"
+          },
+          "file": "bodyLower.fbx",
+          "socket": null,
+          "vertices": 4015
+        }
+      ],
+      "files": [
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\chest.fbx",
+          "target": "female-modular/Source/chest.fbx",
+          "sha256": "ffb8e8b3e1802d3f4adf035e43eb7566669c1cd8d1340e7e6ee2c65a1911bcb3"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\chest-colorAtlasMap.png",
+          "target": "female-modular/Textures/chest-colorAtlasMap.png",
+          "sha256": "33f009417e7e38865e1e5ea590dbbff1bd91dafe1509909f054e519eb875cb6d"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\chest-emissiveAtlasMap.png",
+          "target": "female-modular/Textures/chest-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\chest-metallic.png",
+          "target": "female-modular/Textures/chest-metallic.png",
+          "sha256": "706377f17c9a53aba1d4588cad08157a27e069185fa3761ff377692c903ec67b"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\chest-roughness.png",
+          "target": "female-modular/Textures/chest-roughness.png",
+          "sha256": "ea5d2d1b7b048bf4536e34c433014df5ad208e98bf921c13f0693342cc01be37"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\itemR-character-space.fbx",
+          "target": "female-modular/Source/itemR-character-space.fbx",
+          "sha256": "17a4c5ec49627c4e431633fc57e67a5fc8ba2226de42d15c695c4d33c6221757"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\itemR-colorAtlasMap.png",
+          "target": "female-modular/Textures/itemR-colorAtlasMap.png",
+          "sha256": "88b3bb02d03bbddfccc4291f21999420f870ddcff4f23993231b4d2efc343267"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\itemR-emissiveAtlasMap.png",
+          "target": "female-modular/Textures/itemR-emissiveAtlasMap.png",
+          "sha256": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\itemR-metallic.png",
+          "target": "female-modular/Textures/itemR-metallic.png",
+          "sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\itemR-roughness.png",
+          "target": "female-modular/Textures/itemR-roughness.png",
+          "sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\itemL-character-space.fbx",
+          "target": "female-modular/Source/itemL-character-space.fbx",
+          "sha256": "c37699419db717bbe8dd5ca3532eaa0967ffc2e2870e836c952964e7f920634b"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\itemL-colorAtlasMap.png",
+          "target": "female-modular/Textures/itemL-colorAtlasMap.png",
+          "sha256": "63de09a717e9e018942bddb9a204e2b3e21851bece3e8a6b1500a89222037b07"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\itemL-emissiveAtlasMap.png",
+          "target": "female-modular/Textures/itemL-emissiveAtlasMap.png",
+          "sha256": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\itemL-metallic.png",
+          "target": "female-modular/Textures/itemL-metallic.png",
+          "sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\itemL-roughness.png",
+          "target": "female-modular/Textures/itemL-roughness.png",
+          "sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\bodyUpper.fbx",
+          "target": "female-modular/Source/bodyUpper.fbx",
+          "sha256": "7045f839eefd4b5bc3f80da280a1414de9d1a642ea8afc8ecc2f7442c52e3700"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\bodyUpper-colorAtlasMap.png",
+          "target": "female-modular/Textures/bodyUpper-colorAtlasMap.png",
+          "sha256": "64c84ac3b0c8bf941b20569c95d9e51780e07c6a216d2bd1d25a71125f1b2e16"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\bodyUpper-emissiveAtlasMap.png",
+          "target": "female-modular/Textures/bodyUpper-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\bodyUpper-metallic.png",
+          "target": "female-modular/Textures/bodyUpper-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\bodyUpper-roughness.png",
+          "target": "female-modular/Textures/bodyUpper-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\bodyLower.fbx",
+          "target": "female-modular/Source/bodyLower.fbx",
+          "sha256": "63fe4dd9f4b931364f820ef272e5d7c52dc06aaf2454c7e7a94c46c14149f970"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\bodyLower-colorAtlasMap.png",
+          "target": "female-modular/Textures/bodyLower-colorAtlasMap.png",
+          "sha256": "b1a44e69a77c6612b41b61dd698fe790cd992bec5a434ea1297fca763beb681c"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\bodyLower-emissiveAtlasMap.png",
+          "target": "female-modular/Textures/bodyLower-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\bodyLower-metallic.png",
+          "target": "female-modular/Textures/bodyLower-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\textures\\bodyLower-roughness.png",
+          "target": "female-modular/Textures/bodyLower-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\compatibility.json",
+          "target": "female-modular/Source/compatibility.json",
+          "sha256": "4a68f11393bcf759acf7e9271d47650e7ff6a7daf71fcf0b3d1cecd106853c4b"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\female-modular\\blender-validation.json",
+          "target": "female-modular/Source/blender-validation.json",
+          "sha256": "6af48a9f851148c47f197fe0960ab136cad27dbea413942e38adc4868677078e"
+        }
+      ]
+    },
+    {
+      "name": "my-character",
+      "parts": [
+        {
+          "name": "chest",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/chest-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/chest-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/chest-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/chest-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/chest-metallic-smoothness.png"
+          },
+          "file": "chest.fbx",
+          "socket": null,
+          "vertices": 9532
+        },
+        {
+          "name": "itemR",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/itemR-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/itemR-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/itemR-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/itemR-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/itemR-metallic-smoothness.png"
+          },
+          "file": "itemR-character-space.fbx",
+          "socket": "hand.R",
+          "vertices": 4883
+        },
+        {
+          "name": "itemL",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/itemL-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/itemL-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/itemL-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/itemL-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/itemL-metallic-smoothness.png"
+          },
+          "file": "itemL-character-space.fbx",
+          "socket": "hand.L",
+          "vertices": 363
+        },
+        {
+          "name": "bodyUpper",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/bodyUpper-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/bodyUpper-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/bodyUpper-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/bodyUpper-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/bodyUpper-metallic-smoothness.png"
+          },
+          "file": "bodyUpper.fbx",
+          "socket": null,
+          "vertices": 7029
+        },
+        {
+          "name": "bodyLower",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/bodyLower-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/bodyLower-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/bodyLower-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/bodyLower-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character/Textures/bodyLower-metallic-smoothness.png"
+          },
+          "file": "bodyLower.fbx",
+          "socket": null,
+          "vertices": 4015
+        }
+      ],
+      "files": [
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\chest.fbx",
+          "target": "my-character/Source/chest.fbx",
+          "sha256": "4a12ffd9fb8770e89ed3eea99a0ed7a95b70e53fef428b1e2014caba91a617b7"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\chest-colorAtlasMap.png",
+          "target": "my-character/Textures/chest-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\chest-emissiveAtlasMap.png",
+          "target": "my-character/Textures/chest-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\chest-metallic.png",
+          "target": "my-character/Textures/chest-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\chest-roughness.png",
+          "target": "my-character/Textures/chest-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\itemR-character-space.fbx",
+          "target": "my-character/Source/itemR-character-space.fbx",
+          "sha256": "1d9701119b2ba96e8b1a82cc9f7d56fdf0d3c8d45622f6bb49541385a2cba752"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\itemR-colorAtlasMap.png",
+          "target": "my-character/Textures/itemR-colorAtlasMap.png",
+          "sha256": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\itemR-emissiveAtlasMap.png",
+          "target": "my-character/Textures/itemR-emissiveAtlasMap.png",
+          "sha256": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\itemR-metallic.png",
+          "target": "my-character/Textures/itemR-metallic.png",
+          "sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\itemR-roughness.png",
+          "target": "my-character/Textures/itemR-roughness.png",
+          "sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\itemL-character-space.fbx",
+          "target": "my-character/Source/itemL-character-space.fbx",
+          "sha256": "cbbb8b2352718c28b76fc95bf51af4ec62c6f6c1cb7792747ef3a85318b69514"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\itemL-colorAtlasMap.png",
+          "target": "my-character/Textures/itemL-colorAtlasMap.png",
+          "sha256": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\itemL-emissiveAtlasMap.png",
+          "target": "my-character/Textures/itemL-emissiveAtlasMap.png",
+          "sha256": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\itemL-metallic.png",
+          "target": "my-character/Textures/itemL-metallic.png",
+          "sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\itemL-roughness.png",
+          "target": "my-character/Textures/itemL-roughness.png",
+          "sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\bodyUpper.fbx",
+          "target": "my-character/Source/bodyUpper.fbx",
+          "sha256": "24869e18cdfa28435c20dbc71250bd73d696c96d9a3e943cd65882864c5be2bb"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\bodyUpper-colorAtlasMap.png",
+          "target": "my-character/Textures/bodyUpper-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\bodyUpper-emissiveAtlasMap.png",
+          "target": "my-character/Textures/bodyUpper-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\bodyUpper-metallic.png",
+          "target": "my-character/Textures/bodyUpper-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\bodyUpper-roughness.png",
+          "target": "my-character/Textures/bodyUpper-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\bodyLower.fbx",
+          "target": "my-character/Source/bodyLower.fbx",
+          "sha256": "e29b79c1ec285deaf504edb03a135636d7ed18899dd6bdda808855c6da6a1cf2"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\bodyLower-colorAtlasMap.png",
+          "target": "my-character/Textures/bodyLower-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\bodyLower-emissiveAtlasMap.png",
+          "target": "my-character/Textures/bodyLower-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\bodyLower-metallic.png",
+          "target": "my-character/Textures/bodyLower-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\textures\\bodyLower-roughness.png",
+          "target": "my-character/Textures/bodyLower-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\compatibility.json",
+          "target": "my-character/Source/compatibility.json",
+          "sha256": "21207f4c89debdbc7efc635caf38cf60c4e88cd828704681619291bc13f72f3d"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character\\blender-validation.json",
+          "target": "my-character/Source/blender-validation.json",
+          "sha256": "22e1e6cb1f6c869f28a5bc88c11f93cd7cf2ee0b8a9976a1acf9e4a11026872b"
+        }
+      ]
+    },
+    {
+      "name": "my-character2",
+      "parts": [
+        {
+          "name": "chest",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/chest-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/chest-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/chest-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/chest-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/chest-metallic-smoothness.png"
+          },
+          "file": "chest.fbx",
+          "socket": null,
+          "vertices": 5705
+        },
+        {
+          "name": "itemR",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/itemR-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/itemR-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/itemR-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/itemR-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/itemR-metallic-smoothness.png"
+          },
+          "file": "itemR-character-space.fbx",
+          "socket": "hand.R",
+          "vertices": 6082
+        },
+        {
+          "name": "itemL",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/itemL-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/itemL-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/itemL-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/itemL-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/itemL-metallic-smoothness.png"
+          },
+          "file": "itemL-character-space.fbx",
+          "socket": "hand.L",
+          "vertices": 3791
+        },
+        {
+          "name": "bodyUpper",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/bodyUpper-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/bodyUpper-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/bodyUpper-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/bodyUpper-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/bodyUpper-metallic-smoothness.png"
+          },
+          "file": "bodyUpper.fbx",
+          "socket": null,
+          "vertices": 7029
+        },
+        {
+          "name": "bodyLower",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/bodyLower-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/bodyLower-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/bodyLower-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/bodyLower-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character2/Textures/bodyLower-metallic-smoothness.png"
+          },
+          "file": "bodyLower.fbx",
+          "socket": null,
+          "vertices": 4015
+        }
+      ],
+      "files": [
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\chest.fbx",
+          "target": "my-character2/Source/chest.fbx",
+          "sha256": "5323302aea879fd5922cf5a5b686ac6f14d3e30be45e5f7a0eca979ccdc6c940"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\chest-colorAtlasMap.png",
+          "target": "my-character2/Textures/chest-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\chest-emissiveAtlasMap.png",
+          "target": "my-character2/Textures/chest-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\chest-metallic.png",
+          "target": "my-character2/Textures/chest-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\chest-roughness.png",
+          "target": "my-character2/Textures/chest-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\itemR-character-space.fbx",
+          "target": "my-character2/Source/itemR-character-space.fbx",
+          "sha256": "218963ae04189f3ed50a0bdc4c67fe61cfbaee37e1add59f8c6ed540506becaf"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\itemR-colorAtlasMap.png",
+          "target": "my-character2/Textures/itemR-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\itemR-emissiveAtlasMap.png",
+          "target": "my-character2/Textures/itemR-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\itemR-metallic.png",
+          "target": "my-character2/Textures/itemR-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\itemR-roughness.png",
+          "target": "my-character2/Textures/itemR-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\itemL-character-space.fbx",
+          "target": "my-character2/Source/itemL-character-space.fbx",
+          "sha256": "4d0173b975b7984ca2e487a80f288eb2b5d1f450da61c2a312d382e5471db9bf"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\itemL-colorAtlasMap.png",
+          "target": "my-character2/Textures/itemL-colorAtlasMap.png",
+          "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\itemL-emissiveAtlasMap.png",
+          "target": "my-character2/Textures/itemL-emissiveAtlasMap.png",
+          "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\itemL-metallic.png",
+          "target": "my-character2/Textures/itemL-metallic.png",
+          "sha256": "0f4b1668d119f77ceb6b86645573f088ab2341d7b284314d5df0be7226ea5d91"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\itemL-roughness.png",
+          "target": "my-character2/Textures/itemL-roughness.png",
+          "sha256": "0f4b1668d119f77ceb6b86645573f088ab2341d7b284314d5df0be7226ea5d91"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\bodyUpper.fbx",
+          "target": "my-character2/Source/bodyUpper.fbx",
+          "sha256": "a534d7967da5f2f509ee54c36447880555144f33a2af3aff3b3d2183afdff075"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\bodyUpper-colorAtlasMap.png",
+          "target": "my-character2/Textures/bodyUpper-colorAtlasMap.png",
+          "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\bodyUpper-emissiveAtlasMap.png",
+          "target": "my-character2/Textures/bodyUpper-emissiveAtlasMap.png",
+          "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\bodyUpper-metallic.png",
+          "target": "my-character2/Textures/bodyUpper-metallic.png",
+          "sha256": "0f4b1668d119f77ceb6b86645573f088ab2341d7b284314d5df0be7226ea5d91"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\bodyUpper-roughness.png",
+          "target": "my-character2/Textures/bodyUpper-roughness.png",
+          "sha256": "0f4b1668d119f77ceb6b86645573f088ab2341d7b284314d5df0be7226ea5d91"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\bodyLower.fbx",
+          "target": "my-character2/Source/bodyLower.fbx",
+          "sha256": "d4c0205d4c11bdeec4a8370e8f1782b1057d4df255d1205812841607105a7787"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\bodyLower-colorAtlasMap.png",
+          "target": "my-character2/Textures/bodyLower-colorAtlasMap.png",
+          "sha256": "996677aadc77549c4a0d7d535498dfb0e9e33c121e89b8f414e187a84ed6129c"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\bodyLower-emissiveAtlasMap.png",
+          "target": "my-character2/Textures/bodyLower-emissiveAtlasMap.png",
+          "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\bodyLower-metallic.png",
+          "target": "my-character2/Textures/bodyLower-metallic.png",
+          "sha256": "0f4b1668d119f77ceb6b86645573f088ab2341d7b284314d5df0be7226ea5d91"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\textures\\bodyLower-roughness.png",
+          "target": "my-character2/Textures/bodyLower-roughness.png",
+          "sha256": "0f4b1668d119f77ceb6b86645573f088ab2341d7b284314d5df0be7226ea5d91"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\compatibility.json",
+          "target": "my-character2/Source/compatibility.json",
+          "sha256": "33bc192978292095dc52cf2e937fac7c6c99253839fff55faa9693ea56169355"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character2\\blender-validation.json",
+          "target": "my-character2/Source/blender-validation.json",
+          "sha256": "3fceb0315424ce093e6bb53559726bb9d59171784f4db32a3e436a05c8e96d00"
+        }
+      ]
+    },
+    {
+      "name": "my-character3",
+      "parts": [
+        {
+          "name": "chest",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/chest-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/chest-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/chest-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/chest-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/chest-metallic-smoothness.png"
+          },
+          "file": "chest.fbx",
+          "socket": null,
+          "vertices": 1640
+        },
+        {
+          "name": "itemR",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/itemR-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/itemR-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/itemR-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/itemR-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/itemR-metallic-smoothness.png"
+          },
+          "file": "itemR-character-space.fbx",
+          "socket": "hand.R",
+          "vertices": 889
+        },
+        {
+          "name": "itemL",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/itemL-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/itemL-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/itemL-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/itemL-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/itemL-metallic-smoothness.png"
+          },
+          "file": "itemL-character-space.fbx",
+          "socket": "hand.L",
+          "vertices": 1039
+        },
+        {
+          "name": "bodyUpper",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/bodyUpper-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/bodyUpper-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/bodyUpper-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/bodyUpper-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/bodyUpper-metallic-smoothness.png"
+          },
+          "file": "bodyUpper.fbx",
+          "socket": null,
+          "vertices": 7029
+        },
+        {
+          "name": "bodyLower",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/bodyLower-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/bodyLower-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/bodyLower-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/bodyLower-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character3/Textures/bodyLower-metallic-smoothness.png"
+          },
+          "file": "bodyLower.fbx",
+          "socket": null,
+          "vertices": 4015
+        }
+      ],
+      "files": [
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\chest.fbx",
+          "target": "my-character3/Source/chest.fbx",
+          "sha256": "35cb0c9a0405a97f8d9f21ed0d8d7bf6887e006635fd6c75979e28017c918f0c"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\chest-colorAtlasMap.png",
+          "target": "my-character3/Textures/chest-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\chest-emissiveAtlasMap.png",
+          "target": "my-character3/Textures/chest-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\chest-metallic.png",
+          "target": "my-character3/Textures/chest-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\chest-roughness.png",
+          "target": "my-character3/Textures/chest-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\itemR-character-space.fbx",
+          "target": "my-character3/Source/itemR-character-space.fbx",
+          "sha256": "2b8b4bb3154c2e487ae60f7e1fc905dbbf7ee26d3c03e4808ec557df81b72a45"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\itemR-colorAtlasMap.png",
+          "target": "my-character3/Textures/itemR-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\itemR-emissiveAtlasMap.png",
+          "target": "my-character3/Textures/itemR-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\itemR-metallic.png",
+          "target": "my-character3/Textures/itemR-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\itemR-roughness.png",
+          "target": "my-character3/Textures/itemR-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\itemL-character-space.fbx",
+          "target": "my-character3/Source/itemL-character-space.fbx",
+          "sha256": "4e94e9d2e0a12a0230606779420ee20f36f60cd8e5efe01983971137bce3f743"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\itemL-colorAtlasMap.png",
+          "target": "my-character3/Textures/itemL-colorAtlasMap.png",
+          "sha256": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\itemL-emissiveAtlasMap.png",
+          "target": "my-character3/Textures/itemL-emissiveAtlasMap.png",
+          "sha256": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\itemL-metallic.png",
+          "target": "my-character3/Textures/itemL-metallic.png",
+          "sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\itemL-roughness.png",
+          "target": "my-character3/Textures/itemL-roughness.png",
+          "sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\bodyUpper.fbx",
+          "target": "my-character3/Source/bodyUpper.fbx",
+          "sha256": "ad7cdb93a7c1c97568239ef124b2932f7363823363d3b17998246a89c688ab45"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\bodyUpper-colorAtlasMap.png",
+          "target": "my-character3/Textures/bodyUpper-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\bodyUpper-emissiveAtlasMap.png",
+          "target": "my-character3/Textures/bodyUpper-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\bodyUpper-metallic.png",
+          "target": "my-character3/Textures/bodyUpper-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\bodyUpper-roughness.png",
+          "target": "my-character3/Textures/bodyUpper-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\bodyLower.fbx",
+          "target": "my-character3/Source/bodyLower.fbx",
+          "sha256": "ec3935161ed131f4cc536505dc896a9513332ddb50c8d6e4d4951e5dfc91be67"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\bodyLower-colorAtlasMap.png",
+          "target": "my-character3/Textures/bodyLower-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\bodyLower-emissiveAtlasMap.png",
+          "target": "my-character3/Textures/bodyLower-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\bodyLower-metallic.png",
+          "target": "my-character3/Textures/bodyLower-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\textures\\bodyLower-roughness.png",
+          "target": "my-character3/Textures/bodyLower-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\compatibility.json",
+          "target": "my-character3/Source/compatibility.json",
+          "sha256": "2630298becd4fbaf6678b1e125bd35a3d5ecf5004304ad5c5e7e9459253cb652"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character3\\blender-validation.json",
+          "target": "my-character3/Source/blender-validation.json",
+          "sha256": "b193f8cb19060bc367e5791d47320f04e6d43b3516bc8374ae8d9794a812b984"
+        }
+      ]
+    },
+    {
+      "name": "my-character4",
+      "parts": [
+        {
+          "name": "chest",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/chest-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/chest-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/chest-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/chest-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/chest-metallic-smoothness.png"
+          },
+          "file": "chest.fbx",
+          "socket": null,
+          "vertices": 3531
+        },
+        {
+          "name": "itemR",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/itemR-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/itemR-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/itemR-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/itemR-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/itemR-metallic-smoothness.png"
+          },
+          "file": "itemR-character-space.fbx",
+          "socket": "hand.R",
+          "vertices": 2066
+        },
+        {
+          "name": "itemL",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/itemL-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/itemL-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/itemL-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/itemL-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/itemL-metallic-smoothness.png"
+          },
+          "file": "itemL-character-space.fbx",
+          "socket": "hand.L",
+          "vertices": 2820
+        },
+        {
+          "name": "bodyUpper",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/bodyUpper-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/bodyUpper-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/bodyUpper-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/bodyUpper-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/bodyUpper-metallic-smoothness.png"
+          },
+          "file": "bodyUpper.fbx",
+          "socket": null,
+          "vertices": 7029
+        },
+        {
+          "name": "bodyLower",
+          "textures": {
+            "colorAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/bodyLower-colorAtlasMap.png",
+            "emissiveAtlasMap": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/bodyLower-emissiveAtlasMap.png",
+            "metallic": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/bodyLower-metallic.png",
+            "roughness": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/bodyLower-roughness.png",
+            "packed": "Assets/ImportTests/HeroSaver/Exports/my-character4/Textures/bodyLower-metallic-smoothness.png"
+          },
+          "file": "bodyLower.fbx",
+          "socket": null,
+          "vertices": 4015
+        }
+      ],
+      "files": [
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\chest.fbx",
+          "target": "my-character4/Source/chest.fbx",
+          "sha256": "5e8c7e248321a782b7c6302c4a2c4101da57ec924e121596c3dc90399fc2d6f5"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\chest-colorAtlasMap.png",
+          "target": "my-character4/Textures/chest-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\chest-emissiveAtlasMap.png",
+          "target": "my-character4/Textures/chest-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\chest-metallic.png",
+          "target": "my-character4/Textures/chest-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\chest-roughness.png",
+          "target": "my-character4/Textures/chest-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\itemR-character-space.fbx",
+          "target": "my-character4/Source/itemR-character-space.fbx",
+          "sha256": "def693cfbf92ae29df31850ecc688a7003942613d9054687fefc3aad359f737f"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\itemR-colorAtlasMap.png",
+          "target": "my-character4/Textures/itemR-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\itemR-emissiveAtlasMap.png",
+          "target": "my-character4/Textures/itemR-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\itemR-metallic.png",
+          "target": "my-character4/Textures/itemR-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\itemR-roughness.png",
+          "target": "my-character4/Textures/itemR-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\itemL-character-space.fbx",
+          "target": "my-character4/Source/itemL-character-space.fbx",
+          "sha256": "5086ed82c40c53ef2052c1a4088841da43962989d8d31c413e0f3093bcaeb5fb"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\itemL-colorAtlasMap.png",
+          "target": "my-character4/Textures/itemL-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\itemL-emissiveAtlasMap.png",
+          "target": "my-character4/Textures/itemL-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\itemL-metallic.png",
+          "target": "my-character4/Textures/itemL-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\itemL-roughness.png",
+          "target": "my-character4/Textures/itemL-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\bodyUpper.fbx",
+          "target": "my-character4/Source/bodyUpper.fbx",
+          "sha256": "8db4dd59ba2993b412a1cd8e87d4160259def285f00fa01c8111653b0a31cb05"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\bodyUpper-colorAtlasMap.png",
+          "target": "my-character4/Textures/bodyUpper-colorAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\bodyUpper-emissiveAtlasMap.png",
+          "target": "my-character4/Textures/bodyUpper-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\bodyUpper-metallic.png",
+          "target": "my-character4/Textures/bodyUpper-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\bodyUpper-roughness.png",
+          "target": "my-character4/Textures/bodyUpper-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\bodyLower.fbx",
+          "target": "my-character4/Source/bodyLower.fbx",
+          "sha256": "d4776c325578eefcee57f1acb5c72b0f27ad876cb3e307965c4d9ca601d8ff86"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\bodyLower-colorAtlasMap.png",
+          "target": "my-character4/Textures/bodyLower-colorAtlasMap.png",
+          "sha256": "5b6e20681e4b7290504e74ebfbf3d6f6b1879938273b04789c06292e9a3b6cf1"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\bodyLower-emissiveAtlasMap.png",
+          "target": "my-character4/Textures/bodyLower-emissiveAtlasMap.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\bodyLower-metallic.png",
+          "target": "my-character4/Textures/bodyLower-metallic.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\textures\\bodyLower-roughness.png",
+          "target": "my-character4/Textures/bodyLower-roughness.png",
+          "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\compatibility.json",
+          "target": "my-character4/Source/compatibility.json",
+          "sha256": "f5e617a12ddcd95ca29b0b4b179283c5289e00ea9d05c0e93eb92f5f67b3b1b9"
+        },
+        {
+          "source": "C:\\Users\\Powel\\Documents\\projects\\git\\herosaver_v2\\exports\\my-character4\\blender-validation.json",
+          "target": "my-character4/Source/blender-validation.json",
+          "sha256": "d3bdecc9b5405bdc4c2289c8e49122e3c78075831f5d122a8ca4de36c77576f8"
+        }
+      ]
+    }
+  ]
+}

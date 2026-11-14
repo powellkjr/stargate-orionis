@@ -1,5 +1,10 @@
 # Game chat handoff: current walls, split doors and CT lights
 
+October28 follow-up: [Meshy asset handoff](meshy-assets-game-handoff.md) adds
+the prepared gates/furniture to the game-chat scope. The structure-only scope
+below records the earlier request; retain its wall/door/CT scheme while applying
+that newer asset integration request.
+
 Prepared October 27, 2026. User request: bring **only the existing wall and
 door scheme with its construction-tier lights** from the independent Room Art
 Lab into the game. This handoff is ready for implementation by the game chat;

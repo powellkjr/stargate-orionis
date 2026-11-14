@@ -13,11 +13,15 @@ namespace Orionis.Presentation
         {
             session = value;
             categories = new[] { "supplies", "materials", "rations" };
+            var viewport=PrototypeUi.Rect("Resource stock viewport",transform,Vector2.zero,Vector2.one);viewport.gameObject.AddComponent<Image>().color=Color.clear;viewport.gameObject.AddComponent<RectMask2D>();
+            var content=PrototypeUi.Rect("Compact resource stocks",viewport,Vector2.zero,Vector2.one);
+            float[] edges={0,.48f,.87f,1};
             labels = categories.Select((category, i) => {
-                var rect = PrototypeUi.Rect("Resource " + category, transform, new Vector2(i / 3f + .005f, .04f), new Vector2((i + 1) / 3f - .005f, .96f));
+                var rect = PrototypeUi.Rect("Resource " + category, content, new Vector2(edges[i]+.003f, .04f), new Vector2(edges[i+1]-.003f, .96f));
                 rect.gameObject.AddComponent<Image>().color = new Color(.09f, .14f, .18f);
-                var text = PrototypeUi.Label(rect, "", 13); text.alignment = TextAnchor.MiddleLeft;
-                text.rectTransform.offsetMin = new Vector2(9, 0); text.rectTransform.offsetMax = new Vector2(-4, 0); return text;
+                var text = PrototypeUi.Label(rect, "", 12); text.alignment = TextAnchor.MiddleLeft;
+                text.resizeTextForBestFit=true;text.resizeTextMinSize=8;text.resizeTextMaxSize=12;text.horizontalOverflow=HorizontalWrapMode.Wrap;text.verticalOverflow=VerticalWrapMode.Truncate;
+                text.rectTransform.offsetMin = new Vector2(4, 0); text.rectTransform.offsetMax = new Vector2(-3, 0); return text;
             }).ToArray();
             session.TickCommitted += Tick; session.ConstructionChanged += Refresh;
             Refresh();
@@ -30,7 +34,7 @@ namespace Orionis.Presentation
                 var category = categories[i];
                 var classes = session.State.Base.Planning?.ResourceClasses.TryGetValue(category, out var names) == true ? names : new string[0];
                 string title = category == "supplies" ? "SUPPLY" : category.ToUpperInvariant();
-                labels[i].text = title + "  " + classes.Sum(Stock).ToString("0.##") + (classes.Length > 1 ? "    " + string.Join("  /  ", classes.Select(c => c + " " + Stock(c).ToString("0.##"))) : "");
+                labels[i].text = title + " " + classes.Sum(Stock).ToString("0.##") + (classes.Length > 1 ? "   " + string.Join(" / ", classes.Select(c => c + " " + Stock(c).ToString("0.##"))) : "");
                 labels[i].color = category == "supplies" ? new Color(.95f, .8f, .48f) : category == "materials" ? new Color(.65f, .8f, .95f) : new Color(.65f, .9f, .7f);
             }
         }

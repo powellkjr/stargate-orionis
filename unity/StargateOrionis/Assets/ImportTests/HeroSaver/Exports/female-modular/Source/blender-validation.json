@@ -1,0 +1,92 @@
+{
+  "assets": [
+    {
+      "asset": "chest",
+      "vertices": 3137,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "itemR",
+      "vertices": 1796,
+      "uv_layers": 1,
+      "bones": 0,
+      "socket": "hand.R"
+    },
+    {
+      "asset": "itemL",
+      "vertices": 363,
+      "uv_layers": 1,
+      "bones": 0,
+      "socket": "hand.L"
+    },
+    {
+      "asset": "bodyUpper",
+      "vertices": 7021,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "bodyLower",
+      "vertices": 4015,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    }
+  ],
+  "chest_joint_tests": [
+    {
+      "bone": "spine",
+      "degrees": 20,
+      "moved_vertices": 3137,
+      "edge_ratio_p99": 1.1982448015758953,
+      "edge_ratio_max": 1.4491986724128771
+    },
+    {
+      "bone": "chest",
+      "degrees": 20,
+      "moved_vertices": 2436,
+      "edge_ratio_p99": 1.2070719803545589,
+      "edge_ratio_max": 1.567760995025031
+    },
+    {
+      "bone": "upper_arm.L",
+      "degrees": 20,
+      "moved_vertices": 1031,
+      "edge_ratio_p99": 1.0670176283072144,
+      "edge_ratio_max": 1.30381748614485
+    },
+    {
+      "bone": "upper_arm.R",
+      "degrees": 20,
+      "moved_vertices": 1026,
+      "edge_ratio_p99": 1.0671230905901112,
+      "edge_ratio_max": 1.3234235557019227
+    }
+  ],
+  "fbx_roundtrip": [
+    {
+      "asset": "chest",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "texture_nodes": 5
+    },
+    {
+      "asset": "itemR",
+      "meshes": 1,
+      "bones": 0,
+      "uv_meshes": 1,
+      "texture_nodes": 5
+    },
+    {
+      "asset": "itemL",
+      "meshes": 1,
+      "bones": 0,
+      "uv_meshes": 1,
+      "texture_nodes": 5
+    }
+  ]
+}

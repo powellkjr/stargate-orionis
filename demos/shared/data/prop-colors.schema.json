@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Prop appearance colors",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["version","revision","assets"],
+  "properties":{
+    "version":{"const":1},
+    "revision":{"type":"integer","minimum":0},
+    "assets":{"type":"object","additionalProperties":{"type":"object","additionalProperties":false,"required":["paint","accent"],"properties":{"paint":{"type":"string","pattern":"^(#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?)?$"},"accent":{"type":"string","pattern":"^(#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?)?$"}}}}
+  }
+}

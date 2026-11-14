@@ -1,6 +1,21 @@
 import {createTool,validateEquipment,toolOptions} from './equipment.mjs?v=dialogue-doors-1';
+import accessoryCatalog from '../data/accessories.json' with {type:'json'};
 export function configuredTools(unit){return unit.availableTools??[...new Map((unit.toolSlots??[]).filter(t=>t.kitId).map(t=>[t.kitId,{type:t.kitId,charges:t.charges}])).values()];}
-export function migrateLoadout(value){if(!value?.toolSlots)return value;return {...value,toolSlots:value.toolSlots.map(t=>({...t,kitId:typeof t.kitId==='string'?t.kitId.replace(/^STT([123])_SIGNAL$/,'STT$1'):t.kitId}))};}
+export function migrateUnitValue(unitId,value){
+  // Handle undefined value
+  if(value===undefined)value={};
+  // Ensure portrait object exists
+  if(value?.portrait===undefined)value.portrait={};
+  // Ensure appearance object exists
+  if(value?.portrait?.appearance===undefined)value.portrait.appearance={};
+  // Ensure accessories array exists and is valid
+  if(!Array.isArray(value.portrait?.appearance?.accessories))value.portrait.appearance.accessories=[];
+  // Filter to only known accessory IDs from the catalog
+  const knownIds=new Set(Object.keys(accessoryCatalog.accessories||{}));
+  value.portrait.appearance.accessories=value.portrait.appearance.accessories.filter(id=>knownIds.has(id));
+  return value;
+}
+export function migrateLoadout(value){if(!value?.toolSlots)return value;value=migrateUnitValue(undefined,value);if(!value.toolSlots)return value;return {...value,toolSlots:value.toolSlots.map(t=>({...t,kitId:typeof t.kitId==='string'?t.kitId.replace(/^STT([123])_SIGNAL$/,'STT$1'):t.kitId}))};}
 export const LOADOUT_KEY='sgc-personnel-loadouts-v1';
 export function validateLoadout(id,profession,value,catalog){
   value=migrateLoadout(value);

@@ -1,0 +1,22 @@
+string root=System.IO.Path.GetFullPath("../..");
+string project=new System.IO.DirectoryInfo(UnityEngine.Application.dataPath).Parent.Name;
+if(project!="OrionisArtLab"&&project!="OrionisRoomArtLab")throw new System.Exception("Use an art lab");
+var targets=Newtonsoft.Json.Linq.JArray.FromObject(Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"artwork/meshy-concept-2026-10-28/manifest.json")))["assets"].Select(e=>new{id=(string)e["id"],source="unity/OrionisRoomArtLab/"+(string)e["unity_prefab"]}));
+var result=new Newtonsoft.Json.Linq.JArray();
+foreach(var target in targets){
+ string source=(string)target["source"];string prefix="unity/"+project+"/";if(!source.StartsWith(prefix))continue;
+ string path=source.Substring(prefix.Length);var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(path);if(!prefab)throw new System.Exception(path);
+ var lod=prefab.GetComponent<UnityEngine.LODGroup>();var selected=lod?lod.GetLODs()[0].renderers:null;
+ System.Func<UnityEngine.Renderer,UnityEngine.Mesh> readMesh=r=>{var f=r.GetComponent<UnityEngine.MeshFilter>();return f?f.sharedMesh:r is UnityEngine.SkinnedMeshRenderer skin?skin.sharedMesh:null;};
+ var filters=prefab.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>readMesh(r)&&(!lod||selected.Contains(r))).ToArray();
+ var meshes=new Newtonsoft.Json.Linq.JArray();
+ foreach(var filter in filters){
+  var mesh=readMesh(filter);var matrix=prefab.transform.worldToLocalMatrix*filter.transform.localToWorldMatrix;
+  meshes.Add(new Newtonsoft.Json.Linq.JObject{["name"]=mesh.name,["vertices"]=Newtonsoft.Json.Linq.JArray.FromObject(mesh.vertices.Select(v=>{var q=matrix.MultiplyPoint3x4(v);return new[]{q.x,q.y,q.z};})),["uv"]=Newtonsoft.Json.Linq.JArray.FromObject(mesh.uv.Select(v=>new[]{v.x,v.y})),["triangles"]=Newtonsoft.Json.Linq.JArray.FromObject(mesh.triangles)});
+ }
+ var material=filters[0].sharedMaterial;
+ var texture=material.HasProperty("_BaseMap")?material.GetTexture("_BaseMap"):material.GetTexture("_MainTex");
+ result.Add(new Newtonsoft.Json.Linq.JObject{["id"]=target["id"],["source"]=path,["project"]=project,["texture"]=UnityEditor.AssetDatabase.GetAssetPath(texture),["meshes"]=meshes});
+}
+System.IO.File.WriteAllText(System.IO.Path.Combine(root,"artwork/prop-colors-wave1/gate-geometry-unity.json"),result.ToString(Newtonsoft.Json.Formatting.None));
+return new{passed=true,count=result.Count};

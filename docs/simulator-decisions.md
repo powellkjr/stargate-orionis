@@ -363,3 +363,21 @@ path for this campaign. No automatic grant or substitute Service was added.
 The reusable construction visual is passive: fills interpolate only up to
 committed work, active segments pulse in profession color, and active jobs sort
 above completed history. It does not rebuild the bar hierarchy every tick.
+
+
+## October 27 — explicit Hallways and half-cell base placement
+
+User decision: author hallways explicitly; neighboring rooms do not produce an
+alley automatically. Placement steps are half a full room cell, and corridor
+width must allow two people to pass comfortably. Existing rooms retain their
+physical size and saved coordinates. Hallway is an authored 0.5x0.5 circulation
+section, with no storage, work or Core capability. Contiguous sections share a
+visual floor network while keeping physical identities separate. Whole-square
+excavation and its work/yield remain unchanged. The existing empty-shell formula
+quotes 24h / 24 S1 per section; no special Hallway construction price was authored.
+User explicitly chose 1 base power per section. Cardinal doorway rotation is a
+saved per-room planning choice; it never creates implicit alleys.
+
+Two-person clearance is a presentation target, not a new Unit pathfinding, crowd
+collision or movement-speed rule. Base navigation remains a planning prototype.
+Existing mission Stage navigation is unchanged.

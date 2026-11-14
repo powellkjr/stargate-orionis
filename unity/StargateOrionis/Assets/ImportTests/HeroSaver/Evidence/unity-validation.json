@@ -1,0 +1,790 @@
+{
+  "pipeline": "Assets/Settings/UniversalRP.asset",
+  "genericAvatarValid": true,
+  "humanoid": "Not required for the supplied Generic diagnostic. Existing game clips use a different skeleton and cannot be assigned directly.",
+  "clip": "Scene",
+  "clipSeconds": 9.166667,
+  "clipFps": 24.0,
+  "bones": [
+    "root",
+    "hips",
+    "spine",
+    "spine.002",
+    "chest",
+    "neck",
+    "neck.002",
+    "head",
+    "shoulder.L",
+    "upper_arm.L",
+    "forearm.L",
+    "hand.L",
+    "shoulder.R",
+    "upper_arm.R",
+    "forearm.R",
+    "hand.R",
+    "thigh.L",
+    "shin.L",
+    "foot.L",
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+  ],
+  "parts": [
+    {
+      "part": "00_teethHumanUpperMiddle",
+      "vertices": 409,
+      "triangles": 718,
+      "material": "Assets/ImportTests/HeroSaver/Materials/00_teethHumanUpperMiddle.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "head",
+      "rigidAttachmentMaxError": 9.143029E-09,
+      "sampledBounds": {
+        "center": [
+          0.00155682222,
+          0.010259633,
+          0.000745499157
+        ],
+        "size": [
+          0.00510869129,
+          0.00175995042,
+          0.00333681144
+        ]
+      },
+      "boundInfluences": [
+        "head"
+      ]
+    },
+    {
+      "part": "01_teethHumanLowerMiddle",
+      "vertices": 467,
+      "triangles": 816,
+      "material": "Assets/ImportTests/HeroSaver/Materials/01_teethHumanLowerMiddle.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "head",
+      "rigidAttachmentMaxError": 1.1730144E-08,
+      "sampledBounds": {
+        "center": [
+          0.00138595258,
+          0.009744038,
+          0.0006861989
+        ],
+        "size": [
+          0.00503357965,
+          0.001824004,
+          0.00334048225
+        ]
+      },
+      "boundInfluences": [
+        "head"
+      ]
+    },
+    {
+      "part": "02_bodyLower",
+      "vertices": 4028,
+      "triangles": 7276,
+      "material": "Assets/ImportTests/HeroSaver/Materials/02_bodyLower.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": null,
+      "rigidAttachmentMaxError": 0.0,
+      "sampledBounds": {
+        "center": [
+          -0.00224758312,
+          -0.00955984648,
+          0.000854957849
+        ],
+        "size": [
+          0.0143974228,
+          0.0223867521,
+          0.012112326
+        ]
+      },
+      "boundInfluences": [
+        "hips",
+        "spine",
+        "spine.002",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ]
+    },
+    {
+      "part": "03_unnamed_3",
+      "vertices": 2585,
+      "triangles": 1384,
+      "material": "Assets/ImportTests/HeroSaver/Materials/03_unnamed_3.mat",
+      "alphaMode": "cutout",
+      "rigidAttachmentBone": null,
+      "rigidAttachmentMaxError": 0.0,
+      "sampledBounds": {
+        "center": [
+          -0.00224745,
+          -0.0105077485,
+          0.00087455567
+        ],
+        "size": [
+          0.0144005818,
+          0.0205244366,
+          0.0121538742
+        ]
+      },
+      "boundInfluences": [
+        "hips",
+        "spine",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ]
+    },
+    {
+      "part": "07_bodyUpper",
+      "vertices": 7020,
+      "triangles": 12782,
+      "material": "Assets/ImportTests/HeroSaver/Materials/07_bodyUpper.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": null,
+      "rigidAttachmentMaxError": 0.0,
+      "sampledBounds": {
+        "center": [
+          -0.000817235559,
+          0.00275904313,
+          0.00188809074
+        ],
+        "size": [
+          0.034094654,
+          0.0179600716,
+          0.01126935
+        ]
+      },
+      "boundInfluences": [
+        "hips",
+        "spine",
+        "spine.002",
+        "chest",
+        "neck",
+        "neck.002",
+        "head",
+        "shoulder.L",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "shoulder.R",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.L",
+        "thigh.R"
+      ]
+    },
+    {
+      "part": "14_eyeL",
+      "vertices": 309,
+      "triangles": 560,
+      "material": "Assets/ImportTests/HeroSaver/Materials/14_eyeL.mat",
+      "alphaMode": "cutout",
+      "rigidAttachmentBone": "head",
+      "rigidAttachmentMaxError": 1.48524233E-08,
+      "sampledBounds": {
+        "center": [
+          0.0009628044,
+          0.0119836675,
+          0.00062338484
+        ],
+        "size": [
+          0.00505273137,
+          0.00189446658,
+          0.00317681115
+        ]
+      },
+      "boundInfluences": [
+        "head"
+      ]
+    },
+    {
+      "part": "15_eyeR",
+      "vertices": 309,
+      "triangles": 560,
+      "material": "Assets/ImportTests/HeroSaver/Materials/15_eyeR.mat",
+      "alphaMode": "cutout",
+      "rigidAttachmentBone": "head",
+      "rigidAttachmentMaxError": 1.1111414E-08,
+      "sampledBounds": {
+        "center": [
+          0.00267307064,
+          0.0114705041,
+          0.000646272849
+        ],
+        "size": [
+          0.004964206,
+          0.00193569809,
+          0.00313063664
+        ]
+      },
+      "boundInfluences": [
+        "head"
+      ]
+    },
+    {
+      "part": "16_face",
+      "vertices": 8691,
+      "triangles": 16832,
+      "material": "Assets/ImportTests/HeroSaver/Materials/16_face.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "head",
+      "rigidAttachmentMaxError": 1.39892276E-08,
+      "sampledBounds": {
+        "center": [
+          0.00192005443,
+          0.0115930187,
+          -0.0006267112
+        ],
+        "size": [
+          0.008364471,
+          0.00666391943,
+          0.0075722686
+        ]
+      },
+      "boundInfluences": [
+        "head"
+      ]
+    },
+    {
+      "part": "21_legs",
+      "vertices": 1415,
+      "triangles": 2442,
+      "material": "Assets/ImportTests/HeroSaver/Materials/21_legs.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": null,
+      "rigidAttachmentMaxError": 0.0,
+      "sampledBounds": {
+        "center": [
+          -0.00210459065,
+          -0.008452684,
+          0.000226312084
+        ],
+        "size": [
+          0.0139028616,
+          0.0187187232,
+          0.007606134
+        ]
+      },
+      "boundInfluences": [
+        "hips",
+        "spine",
+        "spine.002",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ]
+    },
+    {
+      "part": "22_eyebrowR",
+      "vertices": 408,
+      "triangles": 704,
+      "material": "Assets/ImportTests/HeroSaver/Materials/22_eyebrowR.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "head",
+      "rigidAttachmentMaxError": 1.06199876E-08,
+      "sampledBounds": {
+        "center": [
+          0.0027608152,
+          0.0119031928,
+          0.00113936665
+        ],
+        "size": [
+          0.00532139931,
+          0.00143134058,
+          0.00316338777
+        ]
+      },
+      "boundInfluences": [
+        "head"
+      ]
+    },
+    {
+      "part": "23_eyebrowL",
+      "vertices": 408,
+      "triangles": 704,
+      "material": "Assets/ImportTests/HeroSaver/Materials/23_eyebrowL.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "head",
+      "rigidAttachmentMaxError": 1.58974061E-08,
+      "sampledBounds": {
+        "center": [
+          0.0009593904,
+          0.0125022493,
+          0.00110205228
+        ],
+        "size": [
+          0.00542882225,
+          0.00154678,
+          0.00324290479
+        ]
+      },
+      "boundInfluences": [
+        "head"
+      ]
+    },
+    {
+      "part": "24_feetR",
+      "vertices": 725,
+      "triangles": 914,
+      "material": "Assets/ImportTests/HeroSaver/Materials/24_feetR.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": null,
+      "rigidAttachmentMaxError": 0.0,
+      "sampledBounds": {
+        "center": [
+          0.000322352629,
+          -0.01572856,
+          0.0007151556
+        ],
+        "size": [
+          0.010843304,
+          0.0116386535,
+          0.015462148
+        ]
+      },
+      "boundInfluences": [
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ]
+    },
+    {
+      "part": "25_feetL",
+      "vertices": 725,
+      "triangles": 914,
+      "material": "Assets/ImportTests/HeroSaver/Materials/25_feetL.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": null,
+      "rigidAttachmentMaxError": 0.0,
+      "sampledBounds": {
+        "center": [
+          -0.00513849547,
+          -0.0152307944,
+          0.0006520287
+        ],
+        "size": [
+          0.0102588087,
+          0.012447888,
+          0.0153281977
+        ]
+      },
+      "boundInfluences": [
+        "thigh.L",
+        "shin.L",
+        "foot.L"
+      ]
+    },
+    {
+      "part": "26_glovesR",
+      "vertices": 1362,
+      "triangles": 2082,
+      "material": "Assets/ImportTests/HeroSaver/Materials/26_glovesR.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": null,
+      "rigidAttachmentMaxError": 0.0,
+      "sampledBounds": {
+        "center": [
+          0.0109001072,
+          0.0007022186,
+          0.00137673039
+        ],
+        "size": [
+          0.008188586,
+          0.010882929,
+          0.009657179
+        ]
+      },
+      "boundInfluences": [
+        "forearm.R",
+        "hand.R"
+      ]
+    },
+    {
+      "part": "27_glovesL",
+      "vertices": 1362,
+      "triangles": 2082,
+      "material": "Assets/ImportTests/HeroSaver/Materials/27_glovesL.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": null,
+      "rigidAttachmentMaxError": 0.0,
+      "sampledBounds": {
+        "center": [
+          -0.01129528,
+          0.00393884024,
+          0.00114589557
+        ],
+        "size": [
+          0.00988563,
+          0.009203261,
+          0.0101886131
+        ]
+      },
+      "boundInfluences": [
+        "forearm.L",
+        "hand.L"
+      ]
+    },
+    {
+      "part": "28_helm",
+      "vertices": 667,
+      "triangles": 1056,
+      "material": "Assets/ImportTests/HeroSaver/Materials/28_helm.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "head",
+      "rigidAttachmentMaxError": 1.08278764E-08,
+      "sampledBounds": {
+        "center": [
+          0.00186998141,
+          0.0114754289,
+          -0.0009285095
+        ],
+        "size": [
+          0.009529512,
+          0.007824504,
+          0.008318567
+        ]
+      },
+      "boundInfluences": [
+        "head"
+      ]
+    },
+    {
+      "part": "29_chest",
+      "vertices": 2066,
+      "triangles": 3130,
+      "material": "Assets/ImportTests/HeroSaver/Materials/29_chest.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": null,
+      "rigidAttachmentMaxError": 0.0,
+      "sampledBounds": {
+        "center": [
+          -0.000314909965,
+          0.00390965352,
+          -0.0009781774
+        ],
+        "size": [
+          0.02744384,
+          0.0138826743,
+          0.008444922
+        ]
+      },
+      "boundInfluences": [
+        "hips",
+        "spine",
+        "spine.002",
+        "chest",
+        "neck",
+        "neck.002",
+        "head",
+        "shoulder.L",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "shoulder.R",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.L",
+        "thigh.R"
+      ]
+    },
+    {
+      "part": "30_itemR",
+      "vertices": 5821,
+      "triangles": 8958,
+      "material": "Assets/ImportTests/HeroSaver/Materials/30_itemR.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "hand.R",
+      "rigidAttachmentMaxError": 1.32447688E-08,
+      "sampledBounds": {
+        "center": [
+          0.011289224,
+          0.00297349971,
+          0.005061027
+        ],
+        "size": [
+          0.017966168,
+          0.027683951,
+          0.0127071058
+        ]
+      },
+      "boundInfluences": [
+        "hand.R"
+      ]
+    },
+    {
+      "part": "31_itemL",
+      "vertices": 2962,
+      "triangles": 4770,
+      "material": "Assets/ImportTests/HeroSaver/Materials/31_itemL.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "hand.L",
+      "rigidAttachmentMaxError": 1.24998838E-08,
+      "sampledBounds": {
+        "center": [
+          -0.0115440264,
+          0.00608003139,
+          0.00389925437
+        ],
+        "size": [
+          0.01325137,
+          0.0209879614,
+          0.0103371488
+        ]
+      },
+      "boundInfluences": [
+        "hand.L"
+      ]
+    },
+    {
+      "part": "32_back",
+      "vertices": 3302,
+      "triangles": 4624,
+      "material": "Assets/ImportTests/HeroSaver/Materials/32_back.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "chest",
+      "rigidAttachmentMaxError": 1.0455528E-08,
+      "sampledBounds": {
+        "center": [
+          0.000945549,
+          0.004132205,
+          -0.004984694
+        ],
+        "size": [
+          0.01378347,
+          0.0122441864,
+          0.00873942953
+        ]
+      },
+      "boundInfluences": [
+        "chest"
+      ]
+    },
+    {
+      "part": "33_sideItemR",
+      "vertices": 6433,
+      "triangles": 6314,
+      "material": "Assets/ImportTests/HeroSaver/Materials/33_sideItemR.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "hips",
+      "rigidAttachmentMaxError": 5.85313131E-09,
+      "sampledBounds": {
+        "center": [
+          0.004388535,
+          -0.002406938,
+          0.000385584077
+        ],
+        "size": [
+          0.0038707708,
+          0.008081317,
+          0.006375388
+        ]
+      },
+      "boundInfluences": [
+        "hips"
+      ]
+    },
+    {
+      "part": "34_sideItemL",
+      "vertices": 2103,
+      "triangles": 2982,
+      "material": "Assets/ImportTests/HeroSaver/Materials/34_sideItemL.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "hips",
+      "rigidAttachmentMaxError": 6.29746655E-09,
+      "sampledBounds": {
+        "center": [
+          -0.003757202,
+          -0.00157328323,
+          0.0005579635
+        ],
+        "size": [
+          0.006008437,
+          0.005549629,
+          0.0060593877
+        ]
+      },
+      "boundInfluences": [
+        "hips"
+      ]
+    },
+    {
+      "part": "35_sideItemBindR",
+      "vertices": 330,
+      "triangles": 504,
+      "material": "Assets/ImportTests/HeroSaver/Materials/35_sideItemBindR.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "hips",
+      "rigidAttachmentMaxError": 7.04384862E-09,
+      "sampledBounds": {
+        "center": [
+          0.002561405,
+          -0.00245061866,
+          0.000179485418
+        ],
+        "size": [
+          0.00445907842,
+          0.00320362323,
+          0.00243162853
+        ]
+      },
+      "boundInfluences": [
+        "hips"
+      ]
+    },
+    {
+      "part": "36_sideItemBindL",
+      "vertices": 330,
+      "triangles": 504,
+      "material": "Assets/ImportTests/HeroSaver/Materials/36_sideItemBindL.mat",
+      "alphaMode": "opaque",
+      "rigidAttachmentBone": "hips",
+      "rigidAttachmentMaxError": 4.433059E-09,
+      "sampledBounds": {
+        "center": [
+          -0.00323008257,
+          -0.00126131624,
+          0.000111599336
+        ],
+        "size": [
+          0.004188383,
+          0.003575935,
+          0.00228796317
+        ]
+      },
+      "boundInfluences": [
+        "hips"
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "bone": "root",
+      "maxLocalRotationDegrees": 0.0
+    },
+    {
+      "bone": "hips",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "spine",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "spine.002",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "chest",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "neck",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "neck.002",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "head",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "shoulder.L",
+      "maxLocalRotationDegrees": 19.9305916
+    },
+    {
+      "bone": "upper_arm.L",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "forearm.L",
+      "maxLocalRotationDegrees": 44.999992399999996
+    },
+    {
+      "bone": "hand.L",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "shoulder.R",
+      "maxLocalRotationDegrees": 20.0207348
+    },
+    {
+      "bone": "upper_arm.R",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "forearm.R",
+      "maxLocalRotationDegrees": 44.999992399999996
+    },
+    {
+      "bone": "hand.R",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "thigh.L",
+      "maxLocalRotationDegrees": 20.0000153
+    },
+    {
+      "bone": "shin.L",
+      "maxLocalRotationDegrees": 44.999992399999996
+    },
+    {
+      "bone": "foot.L",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "thigh.R",
+      "maxLocalRotationDegrees": 19.9999752
+    },
+    {
+      "bone": "shin.R",
+      "maxLocalRotationDegrees": 44.999992399999996
+    },
+    {
+      "bone": "foot.R",
+      "maxLocalRotationDegrees": 19.9999752
+    }
+  ],
+  "emission": "All 24 supplied emission maps contain black RGB. Connected with sRGB import and unit emission.",
+  "alpha": "UV-covered alpha selects cutout for eyes and 03_unnamed_3. Other parts are opaque. Custom HeroForge alpha and sheen remain approximate.",
+  "sourceRestWorldBounds": {
+    "center": [
+      -0.50008297,
+      1.664862,
+      -0.09143138
+    ],
+    "size": [
+      3.39443779,
+      3.54657626,
+      4.53036642
+    ]
+  },
+  "previewScale": 0.520167947,
+  "previewScaleReason": "Review instance body height normalized to 1.8m. Reusable prefab preserves source units.",
+  "sourceForwardInUnity": [
+    -0.886891961,
+    0.0,
+    -0.4619769
+  ],
+  "lighting": "Existing URP forward renderer, Bootstrap flat ambient RGB .212/.227/.259, map directional intensity 1.15 at Euler 55/-35/0.",
+  "livePlayback": {
+    "parts": 24,
+    "genericAvatarValid": true,
+    "rightElbowDegrees": 44.9999924,
+    "controllerConflictRemoved": true,
+    "verticesOutsideLiveBounds": 0
+  }
+}

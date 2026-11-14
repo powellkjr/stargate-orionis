@@ -2,7 +2,7 @@ import {condition} from './field.mjs?v=dialogue-doors-1';
 import {npcHostile,npcConfronting} from './npc.mjs?v=dialogue-doors-1';
 import {refreshDialogue} from './dialogue.mjs';
 import {initializePartyTools,movePartyTools,extractPartyTools} from './party-tools.mjs?v=dialogue-doors-1';
-import {initializeCampaign,refreshCampaign,nextCampaignBoundary,combatTick,localCombat} from './campaign.mjs?v=dialogue-doors-1';
+import {initializeCampaign,refreshCampaign,nextCampaignBoundary,combatTick,localCombat,campaignCondition,startHostileIncident} from './campaign.mjs?v=dialogue-doors-1';
 import {clone} from './mission.mjs?v=dialogue-doors-1';
 
 import {validateEquipment} from './equipment.mjs?v=dialogue-doors-1';
@@ -170,6 +170,9 @@ export function move(m,s,id) {
 
   if(edge.state!=='OPEN' && !(edge.routine&&edge.state==='CLOSED')) throw new Error('Requires an interaction. Select the doorway action.');
 
+  const attempted={...s,stageStates:{...s.stageStates,[edge.toStageId]:{...s.stageStates[edge.toStageId],visitCount:(s.stageStates[edge.toStageId].visitCount??0)+1}}};
+  const intrusion=m.incidents.find(i=>i.kind==='COMBAT'&&i.stageId===s.currentStageId&&i.activationCondition&&!campaignCondition(s,i.activationCondition)&&campaignCondition(attempted,i.activationCondition)&&i.participantIds.some(id=>!['DOWN','SURRENDERED','CAPTURED','FLED'].includes(s.instanceStates[id]?.combatState)));
+  if(intrusion){startHostileIncident(m,s,intrusion.incidentId);return;}
   advanceTime(m,s,m.simulatorArtifact?.movementSeconds??60);
   if(s.dialogue)return;
 

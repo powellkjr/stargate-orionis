@@ -24,10 +24,13 @@ namespace Orionis.Infrastructure
                 var item = entry["item"]; var payload = entry["physicalPayload"];
                 var evidence = payload["reality"]?["authoredTags"]?.Values<string>().Distinct().ToArray() ?? Array.Empty<string>();
                 var inherent = item["possibleReality"]?["inherentTags"]?.Values<string>() ?? Enumerable.Empty<string>();
-                var implementation = payload["reality"]?["theoryBindings"]?.SelectMany(binding => binding["implementationTags"]?.Values<string>() ?? Enumerable.Empty<string>()) ?? Enumerable.Empty<string>();
                 // Identity is the authored item name, never an intermediate process label.
                 // Required properties are separate from what this examination can reveal.
-                return new ExaminationSubject(Text(payload, "instanceId"), (string)item["name"], evidence, evidence.Concat(inherent).Concat(implementation));
+                // Technology bindings are not additional identity requirements.
+                // A coil rifle need not expose every fabrication Pattern before
+                // its authored inherent identity can be recognized. Missing
+                // instance evidence still cannot be filled from the catalog.
+                return new ExaminationSubject(Text(payload, "instanceId"), (string)item["name"], evidence, evidence.Concat(inherent));
             }).ToList();
             var intake = findings.Select(f =>
             {
@@ -37,7 +40,7 @@ namespace Orionis.Infrastructure
                 return new HandlingFinding(id, condition, (bool)f["ordinaryStorageSafe"], Text(f, "observation"));
             }).ToList();
             if (intake.Select(f => f.InstanceId).Distinct().Count() != intake.Count) throw new FormatException("Duplicate Receiving finding.");
-            return new CargoProcessingCatalog(Text(a, "roomDefinitionId"), Int(a, "concurrentProjects"), step, subjects, intake, j["equipmentTabTags"]?.ToObject<System.Collections.Generic.Dictionary<string, string>>() ?? throw new FormatException("Equipment tab routing is missing."), Int(a, "itemCapacity"));
+            return new CargoProcessingCatalog(Text(a, "roomDefinitionId"), Int(a, "concurrentProjects"), step, subjects, intake, j["equipmentTabTags"]?.ToObject<System.Collections.Generic.Dictionary<string, string>>() ?? throw new FormatException("Equipment tab routing is missing."), Int(a, "itemCapacity")){UnpackingFamily=(string)j["unpacking"]?["outputFamily"]??"SUPPLY",UnpackingItemIds=j["unpacking"]?["itemIds"]?.Values<string>().ToArray()??Array.Empty<string>()};
         }
     }
 }

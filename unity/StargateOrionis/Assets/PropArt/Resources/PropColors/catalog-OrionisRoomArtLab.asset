@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d447f58bc209e2a458f586a54a8a2efa, type: 3}
+  m_Name: catalog-OrionisRoomArtLab
+  m_EditorClassIdentifier: Orionis.PropArt:Orionis.PropArt:PropPaintCatalog
+  entries:
+  - id: cargo-container__military
+    prefab: {fileID: 1177181473646433029, guid: 1bb4eef1987ba40419a00da9c150f06d, type: 3}
+    material: {fileID: 2100000, guid: 2ff2c7ba80f1d3d48ab4eb8774731c50, type: 2}
+    meshNames:
+    - cargo-container__military
+    meshes:
+    - {fileID: -8565347714615645963, guid: d206899bee49cca41850ea707c84430b, type: 3}
+    - {fileID: -1428856341362855536, guid: 800feffcff5c58d4ea46c56ccd449f7d, type: 3}
+    accent: 0
+  - id: cargo-container__sleek
+    prefab: {fileID: 7425894813600461807, guid: 05227b55d5525534b8feb8871d952015, type: 3}
+    material: {fileID: 2100000, guid: 92abad89bb0a8ff4d979c575b262aeab, type: 2}
+    meshNames:
+    - cargo-container__sleek
+    meshes:
+    - {fileID: 6395273138097543614, guid: aeb5a7a17372cc941bd5044b708169c2, type: 3}
+    - {fileID: 4015679411195738095, guid: 408f6659d1bec704b8dd8572de656c65, type: 3}
+    accent: 1
+  - id: cargo-container__utilitarian
+    prefab: {fileID: 399437377932782660, guid: 927042e7ad55fdb4a90f750d94dbec93, type: 3}
+    material: {fileID: 2100000, guid: d03f8e5d9e5debe4299f58041b1a320f, type: 2}
+    meshNames:
+    - cargo-container__utilitarian
+    meshes:
+    - {fileID: 1469543900203378203, guid: 9cbb09e4e04825e4491cbf480803e335, type: 3}
+    - {fileID: -3092960364122601848, guid: 3c8db5cd3a225284cb46386d42986ae0, type: 3}
+    accent: 0
+  - id: analysis-table__science
+    prefab: {fileID: 4220856220337162762, guid: b29ef64c83cb5e24da58693dcd21f404, type: 3}
+    material: {fileID: 2100000, guid: 4f78591a5792bee4fb435dfe65ab09a8, type: 2}
+    meshNames:
+    - analysis-table__science
+    meshes:
+    - {fileID: 8484319417175691282, guid: 4f459eeda217b2c47ac4d49582a7aed3, type: 3}
+    - {fileID: 968512323702713734, guid: 81ece91d1a822044cb143e9462eea542, type: 3}
+    accent: 1
+  - id: scanning-chamber__science
+    prefab: {fileID: 8255058989024687898, guid: 2b18b09532a57d74b91ce09e0b295b7d, type: 3}
+    material: {fileID: 2100000, guid: 65113e7c6b7653a4ba4efd2448a44e83, type: 2}
+    meshNames:
+    - scanning-chamber__science
+    meshes:
+    - {fileID: -26296979640391649, guid: 17944e7ebdbc76148a23e7d1df7fd11c, type: 3}
+    - {fileID: 2369815025392915432, guid: 38d989b94f021e649962cfce1cc70f38, type: 3}
+    accent: 1
+  - id: portable-sensor__science
+    prefab: {fileID: 539753315531814144, guid: eebea7fa601b9ab4399b161e3972564a, type: 3}
+    material: {fileID: 2100000, guid: 0de3fd030d4a00d43b17bcdd40134d94, type: 2}
+    meshNames:
+    - portable-sensor__science
+    meshes:
+    - {fileID: 7002302313695828556, guid: 81127d17cdae16440b09479cb803ef74, type: 3}
+    - {fileID: 6601682881044906012, guid: 845bb9deb53bfb842baec1f02f1d5e35, type: 3}
+    accent: 1

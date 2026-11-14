@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Personnel and mission NPC character appearance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "revision", "units", "npcs"],
+  "properties": {
+    "version": {"const": 1},
+    "revision": {"type": "integer", "minimum": 0},
+    "units": {"type": "object", "additionalProperties": {"$ref": "#/$defs/appearance"}},
+    "npcs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/appearance"}}
+  },
+  "$defs": {
+    "appearance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["head", "body", "headPalette", "bodyPalette", "headTint", "bodyTint"],
+      "properties": {
+        "head": {"type": "string", "minLength": 1},
+        "bareHead": {"type": "string"},
+        "helmetState": {"enum": ["on", "off"]},
+        "body": {"type": "string", "minLength": 1},
+        "headPalette": {"enum": ["", "black", "blue", "brown", "green", "grey", "olive", "red", "white", "yellow"]},
+        "bodyPalette": {"enum": ["", "black", "blue", "brown", "green", "grey", "olive", "red", "white", "yellow"]},
+        "headTint": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"},
+        "bodyTint": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"},
+        "bodyPrimaryColor": {"type": "string", "pattern": "^(#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?)?$"},
+        "bodySecondaryColor": {"type": "string", "pattern": "^(#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?)?$"},
+        "skinColor": {"type": "string", "pattern": "^(#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?)?$"},
+        "hairColor": {"type": "string", "pattern": "^(#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?)?$"},
+        "hair": {"type": "string"},
+        "eyewear": {"type": "string"},
+        "facialHair": {"type": "string"},
+        "headgear": {"type": "string"},
+        "comms": {"type": "string"},
+        "faceGear": {"type": "string"},
+        "headband": {"type": "string"},
+        "portraitId": {"type": "string"},
+        "portraitImage": {"type": "string", "pattern": "^([a-zA-Z0-9_-]+)?$"}
+      }
+    }
+  }
+}

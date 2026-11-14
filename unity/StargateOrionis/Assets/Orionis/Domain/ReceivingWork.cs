@@ -101,7 +101,7 @@ namespace Orionis.Domain
         {
             if (!state.Receiving.Any(o => o.InstanceId == instanceId)) throw new ArgumentException("Unknown Receiving order.");
             return new CampaignState(state.Base, state.Random, state.Clock, state.Assignments, state.Receiving.Select(o =>
-                o.InstanceId == instanceId ? new ReceivingOrder(o.InstanceId, o.RoomId, paused, o.Progress,o.StartedTick,o.CompletedTick) : o), state.Transfers, state.Expedition, teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork);
+                o.InstanceId == instanceId ? new ReceivingOrder(o.InstanceId, o.RoomId, paused, o.Progress,o.StartedTick,o.CompletedTick) : o), state.Transfers, state.Expedition, teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork,captives: state.Captives);
         }
         public static string BlockedReason(CampaignState state, ReceivingOrder order) => Readiness(state, order, null) ?? "Ready to work on the next campaign tick.";
         private static string Readiness(CampaignState state, ReceivingOrder order, ISet<string> busy)
@@ -109,6 +109,7 @@ namespace Orionis.Domain
             var catalog = RecoveredCargo.Catalog(state);
             if (RecoveredCargo.IsStored(state, order.InstanceId)) return "Receiving work is complete; assigned storage remains reserved.";
             if (IsComplete(catalog, order)) return "Receiving complete. Ready for routing review.";
+            if(QueueDoctrine.Waiting(state,"receiving",order.InstanceId,order.StartedTick?.ToString()??"legacy",order.Progress.Any(p=>p.Ticks>0)))return QueueDoctrine.WaitingMessage;
             if (RoomCores.HoldsNewWork(state,order.RoomId)&&!order.Progress.Any(p=>p.Ticks>0))return "Waiting for Core reconfiguration.";
             if (order.Paused) return "Inspection paused. Progress and assigned Actors are retained.";
             var index = order.Progress.ToList().FindIndex(p => p.Ticks < catalog.Steps.Single(s => s.Id == p.StepId).DurationTicks);
@@ -145,7 +146,8 @@ namespace Orionis.Domain
             var cargo = CargoHandling.Advance(state, clock, busy);
             cargo = CargoExamination.Advance(state, clock, busy, cargo);
             cargo = ResourceCargo.Advance(state,clock,busy,cargo,out var construction);
-            return PersonnelRecovery.Tick(RoomConstruction.Advance(RoomCores.Advance(StaffTransfers.CommitTick(state, clock, orders, expedition, cargo,construction),busy), busy, state));
+            cargo=WorkshopSalvage.Advance(state,clock,busy,cargo,ref construction);
+            return CargoRouting.Apply(ResourceCargo.QueueUnpacking(PersonnelRecovery.Tick(RoomConstruction.Advance(RoomCores.Advance(StaffTransfers.CommitTick(state, clock, orders, expedition, cargo,construction),busy), busy, state))));
         }
     }
 }

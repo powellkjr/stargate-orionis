@@ -1,0 +1,14 @@
+var windows=UnityEngine.Resources.FindObjectsOfTypeAll<Orionis.Editor.PersonnelAppearanceWindow>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var rows=new Newtonsoft.Json.Linq.JArray();
+foreach(var window in windows){
+ var type=window.GetType();var row=new Newtonsoft.Json.Linq.JObject();
+ foreach(string field in new[]{"selected","look","dirty","yaw","pitch","zoom","category","portraitMode","search","expected","pendingPortrait"}){
+  var value=type.GetField(field,flags).GetValue(window);
+  row[field]=value==null?Newtonsoft.Json.Linq.JValue.CreateNull():Newtonsoft.Json.Linq.JToken.FromObject(value);
+ }
+ rows.Add(row);
+}
+string folder=System.IO.Path.GetFullPath("../../artwork/head-accessory-art-lab/personnel-fit-2026-11-09");System.IO.Directory.CreateDirectory(folder);
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"pending-window.json"),rows.ToString());
+return new{windows=rows.Count,dirty=rows.Select(row=>(bool)row["dirty"]).ToArray(),playing=UnityEditor.EditorApplication.isPlaying};

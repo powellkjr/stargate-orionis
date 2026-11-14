@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const folder=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(folder,'../..'),project=path.join(root,'unity/OrionisArtLab');
+const descriptor=JSON.parse(fs.readFileSync(path.join(project,'Library/Pipeline/.unity-pipeline-port'),'utf8'));
+const normalize=p=>path.resolve(p).replaceAll('\\','/').toLowerCase();
+if(normalize(project)!==normalize(descriptor.projectPath))throw Error('Wrong character lab');
+const code=fs.readFileSync(path.join(folder,'capture-accessories.cs.txt'),'utf8');
+const response=await fetch(`http://127.0.0.1:${descriptor.port}/api/exec`,{method:'POST',headers:{Authorization:`Bearer ${descriptor.evalToken}`,'Content-Type':'application/json'},body:JSON.stringify({command:'eval',parameters:{code,timeout:60000}}),signal:AbortSignal.timeout(65000)});
+const result=await response.json();console.log(JSON.stringify(result));
+if(!response.ok||result.success===false||result.result?.success===false)process.exitCode=1;

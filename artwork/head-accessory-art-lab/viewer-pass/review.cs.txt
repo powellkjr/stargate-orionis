@@ -1,0 +1,10 @@
+string folder=System.IO.Path.GetFullPath("../../artwork/head-accessory-art-lab/viewer-pass");
+System.IO.Directory.CreateDirectory(folder);
+var parts=new[]{("eyewear","accessory-11-sunglasses"),("hair","accessory-03-bob-hair"),("hair","accessory-06-bun-hair"),("comms","headgear-05-single-ear-headset")};
+foreach(string head in new[]{"TS_Head_00_unequipped","Generated_Head_19_Variant"})
+foreach(var pair in parts){
+ var look=new Orionis.CharacterArt.CharacterLook{head=head,body="TS_Body_01_infantry"};
+ Orionis.CharacterArt.CharacterAccessoryLibrary.Set(look,pair.Item1,pair.Item2);
+ Orionis.Editor.PersonnelAppearanceWindow.CaptureFitAngles(look,System.IO.Path.Combine(folder,head+"-"+pair.Item2));
+}
+return "Four accessory designs captured on native and generated heads";

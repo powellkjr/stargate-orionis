@@ -54,6 +54,7 @@ namespace Orionis.Domain
         private static bool Ready(CampaignState s, RecoveredItem item)
         {
             var o = item.Handling; if (o == null || Completed(item) || o.Paused) return false;
+            if(QueueDoctrine.Waiting(s,"handling",item.Id,o.StartedTick.ToString(),o.Ticks>0))return false;
             var room = s.Base.Rooms.Single(r => r.Id == o.RoomId); var step = s.Base.Handling.Step;
             return (step.RoomService == null || RoomGroups.HasService(s, o.RoomId, step.RoomService)) && Candidates(s, o).Any();
         }
@@ -61,6 +62,7 @@ namespace Orionis.Domain
         {
             if (item.Handling == null) return "No handling review started. Unknown condition requires Containment.";
             if (Completed(item)) return Finding(s, item).Observation;
+            if(QueueDoctrine.Waiting(s,"handling",item.Id,item.Handling.StartedTick.ToString(),item.Handling.Ticks>0))return QueueDoctrine.WaitingMessage;
             if (item.Handling.Paused) return "Handling review paused; work and Containment reservation retained.";
             var room = s.Base.Rooms.Single(r => r.Id == item.Handling.RoomId);
             var step = s.Base.Handling.Step; var profile = s.Base.Receiving.Rooms.Single(p => p.DefinitionId == room.Definition.Id);

@@ -30,7 +30,7 @@ const rooms=Object.fromEntries(snapshot.roomDefinitions.map(r=>{
 const professions=Object.fromEntries(Object.entries(spriteManifest.professions).map(([profession,key])=>[profession,project(key,profession)]));
 const units=Object.fromEntries(snapshot.units.map(u=>[u.id,project(spriteManifest.professions[u.profession],u.id)]));
 const mission=JSON.parse(readFileSync(resolve(root,'demos/shared/data/offworld/missing-operative-001.finalized.json')));
-const stages=Object.fromEntries(mission.stages.filter(s=>snapshot.missionMap.stages.some(p=>p.id===s.stageId)).map(s=>[s.stageId,{floor:project(spriteManifest.stageOverrides[s.stageId]??spriteManifest.stageArchetypes[s.archetypeId],s.stageId)}]));
+const stages=Object.fromEntries(mission.stages.filter(s=>snapshot.missionMap.stages.some(p=>p.id===s.stageId)).map(s=>{const floorKey=spriteManifest.stageOverrides[s.stageId]??spriteManifest.stageArchetypes[s.archetypeId];return [s.stageId,{floorKey,floor:project(floorKey,s.stageId)}];}));
 const manifest={format:'orionis-presentation-art-1',variantSeed:'unity-presentation-1',rooms,professions,units,stages,files};
 const text=JSON.stringify(manifest,null,2)+'\n',path=resolve(destination,'catalog.json');
 if(check){if(readFileSync(path,'utf8').replaceAll('\r\n','\n')!==text)throw Error('Presentation catalog is stale.');}

@@ -2,7 +2,14 @@
   "format": "orionis-cargo-processing-prototype-1",
   "contentStatus": "PROVISIONAL_PLAYTEST",
   "notes": "Containment is storage only. Analysis reveals authored instance properties using a local Scientist I with SCT1, two ticks, no additional technical Room Service or charges. Work custody preserves reserved fallback storage. Provisional playtest tuning; no institutional Theory or Pattern grants.",
-  "receivingFindings": [],
+  "receivingFindings": [
+    {
+      "instanceId": "missing-operative-rifle-02",
+      "condition": "INTACT",
+      "ordinaryStorageSafe": true,
+      "observation": "Receiving inspection confirms the Human coil rifle is intact and safe for ordinary equipment handling. User-authorized provisional finding."
+    }
+  ],
   "examination": {
     "roomDefinitionId": "analysis",
     "requiredCapability": "CAN_ACCEPT_ANALYSIS",
@@ -22,5 +29,14 @@
     "weapons": "WEAPON",
     "armor": "ARMOR"
   },
-  "previousProcessingFingerprint": "1eb5c6d85525fcd34944078ac9a14703eda94fcdc17cce04c1ae331382f6ec7c"
+  "previousProcessingFingerprint": "1eb5c6d85525fcd34944078ac9a14703eda94fcdc17cce04c1ae331382f6ec7c",
+  "unpacking": {
+    "contentStatus": "PROVISIONAL_USER_AUTHORIZED",
+    "templateRecipeId": "SUPPLY_CACHE_RECOVERY",
+    "itemIds": [
+      "SIM_SUPPLY_CRATE"
+    ],
+    "notes": "Use the existing Supply-cache work, allocation and conversion parameters with authored MATERIAL-family outputs for material caches; retain physical identity until consumed. Previously calculated Supply outcomes remain unchanged.",
+    "outputFamily": "MATERIAL"
+  }
 }

@@ -1,6 +1,7 @@
 // Standalone portrait-simulator state and fixture loading. No game catalogs or runtime state
 // are modified, and nothing here encodes competency: appearance is presentation only.
 import {normalizeAppearance,styles} from '../shared/portraits/portrait-bust.mjs';
+import profilePolicy from '../shared/data/personnel-profile-policy.json' with {type:'json'};
 export const editorFields=Object.freeze([
   {key:'faceStyle',label:'Face',options:styles.face},
   {key:'hairStyle',label:'Hair',options:styles.hair},
@@ -33,9 +34,14 @@ const PALETTE=Object.freeze({
 });
 // Randomization changes the person only. Uniform style, collar style, colours and backdrop stay.
 export const personFields=Object.freeze(['faceStyle','hairStyle','browStyle','eyeStyle','mouthStyle','facialHairStyle']);
-export function randomAppearance(seed='orionis-1',base={}){
+export function randomAppearance(seed='orionis-1',base={},presentation=null){
   const rng=random(seed),pick=list=>list[Math.floor(rng()*list.length)],next={...base};
+  const sex=presentation??(rng()<.5?'FEMALE':'MALE');
+  if(!['FEMALE','MALE'].includes(sex))throw new Error('Unknown presentation profile.');
   for(const {key,options} of editorFields)if(personFields.includes(key))next[key]=pick(options);
+  next.faceStyle=pick(sex==='FEMALE'?profilePolicy.femaleFaceStyles:styles.face.filter(s=>!profilePolicy.femaleFaceStyles.includes(s)));
+  next.hairStyle=pick(sex==='FEMALE'?profilePolicy.femaleHairStyles:styles.hair.filter(s=>!profilePolicy.femaleHairStyles.includes(s)));
+  if(sex==='FEMALE')next.facialHairStyle=profilePolicy.femaleFacialHairStyle;
   next.skinColor=pick(PALETTE.skin);next.hairColor=pick(PALETTE.hair);next.eyeColor=pick(PALETTE.eye);
   next.facialHairColor=next.hairColor;
   return normalizeAppearance(next);
@@ -79,7 +85,7 @@ export function sharedRosterEntries(roster,classCatalog){
   const colors=Object.fromEntries(classCatalog.map(c=>[c.id,c.color]));
   return Object.freeze(roster.map(unit=>Object.freeze({
     id:unit.id,name:unit.name,profession:String(unit.classId??'').toUpperCase(),
-    color:colors[unit.classId]??'#8ad1ba',favorite:!!unit.favorite,
+    color:colors[unit.classId]??'#8ad1ba',favorite:!!unit.favorite,presentation:unit.presentation??null,
     appearance:normalizeAppearance(unit.portrait?.appearance??{})
   })));
 }

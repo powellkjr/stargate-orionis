@@ -1,0 +1,6128 @@
+{
+  "id": "missing-operative-001",
+  "title": "Missing Operative",
+  "briefing": "An undercover operative working for an allied Haven has stopped communicating from a remote Supply-mining operation. The operative's transmitter code has been provided. Travel to the mining operation, determine what happened to the operative, and recover them if possible.",
+  "gateStageId": "stage-gate-yard",
+  "maxPartySize": 4,
+  "redialTicks": 1,
+  "personnel": [
+    {
+      "id": "unit-1",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": null,
+      "tools": [
+        {
+          "instanceId": "unit-1-tool-1",
+          "kitId": "SOT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Marksman",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-2-tool-1",
+          "kitId": "SOT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-2-tool-2",
+          "kitId": "MKT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Marksman Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Guardian",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-3-tool-1",
+          "kitId": "SOT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-3-tool-2",
+          "kitId": "GUT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Guardian Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Tactician",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-4-tool-1",
+          "kitId": "SOT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-4-tool-2",
+          "kitId": "TAT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Tactician Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SCOUT",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-5-tool-1",
+          "kitId": "SOT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-5-tool-2",
+          "kitId": "STT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "TECHNICIAN",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-6-tool-1",
+          "kitId": "SOT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-6-tool-2",
+          "kitId": "TET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-7",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SCIENTIST",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-7-tool-1",
+          "kitId": "SOT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-7-tool-2",
+          "kitId": "SCT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-8",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "MEDIC",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-8-tool-1",
+          "kitId": "SOT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-8-tool-2",
+          "kitId": "MET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-9",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "DIPLOMAT",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-9-tool-1",
+          "kitId": "SOT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-9-tool-2",
+          "kitId": "SOT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-10",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": null,
+      "tools": [
+        {
+          "instanceId": "unit-10-tool-1",
+          "kitId": "STT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-11",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Pathfinder",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-11-tool-1",
+          "kitId": "STT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-11-tool-2",
+          "kitId": "PAT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Pathfinder Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-12",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Tracker",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-12-tool-1",
+          "kitId": "STT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-12-tool-2",
+          "kitId": "TRT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Tracker Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-13",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Observer",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-13-tool-1",
+          "kitId": "STT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-13-tool-2",
+          "kitId": "OBT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Observer Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-14",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SOLDIER",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-14-tool-1",
+          "kitId": "STT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-14-tool-2",
+          "kitId": "SOT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-15",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "TECHNICIAN",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-15-tool-1",
+          "kitId": "STT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-15-tool-2",
+          "kitId": "TET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-16",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SCIENTIST",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-16-tool-1",
+          "kitId": "STT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-16-tool-2",
+          "kitId": "SCT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-17",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "MEDIC",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-17-tool-1",
+          "kitId": "STT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-17-tool-2",
+          "kitId": "MET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-18",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "DIPLOMAT",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-18-tool-1",
+          "kitId": "STT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-18-tool-2",
+          "kitId": "DIT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-19",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": null,
+      "tools": [
+        {
+          "instanceId": "unit-19-tool-1",
+          "kitId": "TET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-20",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Demolitions",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-20-tool-1",
+          "kitId": "TET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-20-tool-2",
+          "kitId": "DET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Demolitions Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-21",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Integrations",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-21-tool-1",
+          "kitId": "TET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-21-tool-2",
+          "kitId": "IGT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Integrations Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-22",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Overdrive",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-22-tool-1",
+          "kitId": "TET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-22-tool-2",
+          "kitId": "OVT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Overdrive Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-23",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SOLDIER",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-23-tool-1",
+          "kitId": "TET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-23-tool-2",
+          "kitId": "SOT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-24",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SCOUT",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-24-tool-1",
+          "kitId": "TET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-24-tool-2",
+          "kitId": "STT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-25",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SCIENTIST",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-25-tool-1",
+          "kitId": "TET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-25-tool-2",
+          "kitId": "SCT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-26",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "MEDIC",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-26-tool-1",
+          "kitId": "TET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-26-tool-2",
+          "kitId": "MET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-27",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "DIPLOMAT",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-27-tool-1",
+          "kitId": "TET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-27-tool-2",
+          "kitId": "DIT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-28",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": null,
+      "tools": [
+        {
+          "instanceId": "unit-28-tool-1",
+          "kitId": "SCT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-29",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Applied",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-29-tool-1",
+          "kitId": "SCT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-29-tool-2",
+          "kitId": "APT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Applied Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-30",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Operational",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-30-tool-1",
+          "kitId": "SCT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-30-tool-2",
+          "kitId": "OPT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Operational Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-31",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Strategic",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-31-tool-1",
+          "kitId": "SCT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-31-tool-2",
+          "kitId": "SGT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Strategic Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-32",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SOLDIER",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-32-tool-1",
+          "kitId": "SCT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-32-tool-2",
+          "kitId": "SOT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-33",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SCOUT",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-33-tool-1",
+          "kitId": "SCT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-33-tool-2",
+          "kitId": "STT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-34",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "TECHNICIAN",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-34-tool-1",
+          "kitId": "SCT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-34-tool-2",
+          "kitId": "TET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-35",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "MEDIC",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-35-tool-1",
+          "kitId": "SCT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-35-tool-2",
+          "kitId": "MET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-36",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "DIPLOMAT",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-36-tool-1",
+          "kitId": "SCT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-36-tool-2",
+          "kitId": "DIT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-37",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": null,
+      "tools": [
+        {
+          "instanceId": "unit-37-tool-1",
+          "kitId": "MET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-38",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Trauma",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-38-tool-1",
+          "kitId": "MET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-38-tool-2",
+          "kitId": "TUT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Trauma Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-39",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Field Medicine",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-39-tool-1",
+          "kitId": "MET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-39-tool-2",
+          "kitId": "FMT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Field Medicine Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-40",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Epidemiology",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-40-tool-1",
+          "kitId": "MET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-40-tool-2",
+          "kitId": "EPT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Epidemiology Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-41",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SOLDIER",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-41-tool-1",
+          "kitId": "MET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-41-tool-2",
+          "kitId": "SOT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-42",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SCOUT",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-42-tool-1",
+          "kitId": "MET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-42-tool-2",
+          "kitId": "STT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-43",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "TECHNICIAN",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-43-tool-1",
+          "kitId": "MET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-43-tool-2",
+          "kitId": "TET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-44",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SCIENTIST",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-44-tool-1",
+          "kitId": "MET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-44-tool-2",
+          "kitId": "SCT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-45",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "DIPLOMAT",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-45-tool-1",
+          "kitId": "MET3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-45-tool-2",
+          "kitId": "DIT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-46",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": null,
+      "tools": [
+        {
+          "instanceId": "unit-46-tool-1",
+          "kitId": "DIT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-47",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Negotiator",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-47-tool-1",
+          "kitId": "DIT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-47-tool-2",
+          "kitId": "NET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Negotiator Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-48",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Ambassador",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-48-tool-1",
+          "kitId": "DIT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-48-tool-2",
+          "kitId": "AMT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Ambassador Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-49",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": {
+        "kind": "specialization",
+        "id": "Arbiter",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-49-tool-1",
+          "kitId": "DIT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-49-tool-2",
+          "kitId": "ART3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Arbiter Tools 3",
+          "services": [],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-50",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SOLDIER",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-50-tool-1",
+          "kitId": "DIT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-50-tool-2",
+          "kitId": "SOT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Soldier Tools 3",
+          "services": [
+            "SOT1",
+            "SOT2",
+            "SOT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-51",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SCOUT",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-51-tool-1",
+          "kitId": "DIT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-51-tool-2",
+          "kitId": "STT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Scout Tools 3",
+          "services": [
+            "STT1",
+            "STT2",
+            "STT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-52",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "TECHNICIAN",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-52-tool-1",
+          "kitId": "DIT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-52-tool-2",
+          "kitId": "TET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Technician Tools 3",
+          "services": [
+            "TET1",
+            "TET2",
+            "TET3",
+            "TECH_SERVICE_I",
+            "TECH_SERVICE_II",
+            "TECH_SERVICE_III"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-53",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "SCIENTIST",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-53-tool-1",
+          "kitId": "DIT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-53-tool-2",
+          "kitId": "SCT3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Scientist Tools 3",
+          "services": [
+            "SCT1",
+            "SCT2",
+            "SCT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    },
+    {
+      "id": "unit-54",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": {
+        "kind": "cross",
+        "id": "MEDIC",
+        "tier": 3
+      },
+      "tools": [
+        {
+          "instanceId": "unit-54-tool-1",
+          "kitId": "DIT3",
+          "slot": 0,
+          "tier": 3,
+          "label": "Diplomat Tools 3",
+          "services": [
+            "DIT1",
+            "DIT2",
+            "DIT3"
+          ],
+          "charges": 9,
+          "damaged": false
+        },
+        {
+          "instanceId": "unit-54-tool-2",
+          "kitId": "MET3",
+          "slot": 1,
+          "tier": 3,
+          "label": "Medic Tools 3",
+          "services": [
+            "MET1",
+            "MET2",
+            "MET3"
+          ],
+          "charges": 9,
+          "damaged": false
+        }
+      ]
+    }
+  ],
+  "travel": {
+    "stages": [
+      {
+        "id": "stage-gate-yard",
+        "name": "Gate Yard",
+        "known": true
+      },
+      {
+        "id": "stage-outer-yard",
+        "name": "Outer Yard",
+        "known": true
+      },
+      {
+        "id": "stage-main-hall",
+        "name": "Main Hall",
+        "known": false
+      },
+      {
+        "id": "stage-holding-area",
+        "name": "Holding Area",
+        "known": false
+      },
+      {
+        "id": "stage-processing",
+        "name": "Processing Room",
+        "known": false
+      },
+      {
+        "id": "stage-security-hall",
+        "name": "Security Hall",
+        "known": false
+      },
+      {
+        "id": "stage-overseer-office",
+        "name": "Overseer Office",
+        "known": false
+      },
+      {
+        "id": "stage-hidden-store",
+        "name": "Hidden Store",
+        "known": false
+      },
+      {
+        "id": "stage-hidden-safe",
+        "name": "Hidden Safe",
+        "known": false
+      },
+      {
+        "id": "stage-analysis-lab",
+        "name": "Analysis Lab",
+        "known": false
+      }
+    ],
+    "transitions": [
+      {
+        "id": "door-gate-to-yard",
+        "from": "stage-gate-yard",
+        "to": "stage-outer-yard",
+        "initialState": "OPEN"
+      },
+      {
+        "id": "door-yard-to-mainhall",
+        "from": "stage-outer-yard",
+        "to": "stage-main-hall",
+        "initialState": "OPEN"
+      },
+      {
+        "id": "door-mainhall-to-holding",
+        "from": "stage-main-hall",
+        "to": "stage-holding-area",
+        "initialState": "LOCKED"
+      },
+      {
+        "id": "door-mainhall-to-processing",
+        "from": "stage-main-hall",
+        "to": "stage-processing",
+        "initialState": "LOCKED"
+      },
+      {
+        "id": "door-mainhall-to-security",
+        "from": "stage-main-hall",
+        "to": "stage-security-hall",
+        "initialState": "CLOSED"
+      },
+      {
+        "id": "door-security-to-office",
+        "from": "stage-security-hall",
+        "to": "stage-overseer-office",
+        "initialState": "CLOSED"
+      },
+      {
+        "id": "door-processing-to-office",
+        "from": "stage-processing",
+        "to": "stage-overseer-office",
+        "initialState": "CLOSED"
+      },
+      {
+        "id": "door-stage-hidden-store",
+        "from": "stage-holding-area",
+        "to": "stage-hidden-store",
+        "initialState": "OPEN",
+        "requiredKnowledge": "holding-hidden-entrance-known"
+      },
+      {
+        "id": "door-stage-hidden-safe",
+        "from": "stage-overseer-office",
+        "to": "stage-hidden-safe",
+        "initialState": "OPEN",
+        "requiredKnowledge": "office-hidden-safe-known"
+      },
+      {
+        "id": "door-processing-to-lab",
+        "from": "stage-processing",
+        "to": "stage-analysis-lab",
+        "initialState": "LOCKED"
+      }
+    ],
+    "npcs": [
+      {
+        "id": "guard-yard-01",
+        "stageId": "stage-outer-yard",
+        "label": "npc guard poorly trained",
+        "disposition": "ROUTINE",
+        "suspicion": 0,
+        "hostility": 0
+      },
+      {
+        "id": "guard-holding-01",
+        "stageId": "stage-holding-area",
+        "label": "npc guard poorly trained",
+        "disposition": "WATCHING",
+        "suspicion": 20,
+        "hostility": 0
+      },
+      {
+        "id": "guard-security-01",
+        "stageId": "stage-security-hall",
+        "label": "npc guard poorly trained",
+        "disposition": "ROUTINE",
+        "suspicion": 10,
+        "hostility": 0
+      },
+      {
+        "id": "guard-security-02",
+        "stageId": "stage-security-hall",
+        "label": "npc guard poorly trained",
+        "disposition": "ROUTINE",
+        "suspicion": 10,
+        "hostility": 0
+      },
+      {
+        "id": "reynolds-01",
+        "stageId": "stage-security-hall",
+        "label": "Security supervisor",
+        "disposition": "ROUTINE",
+        "suspicion": 10,
+        "hostility": 0
+      },
+      {
+        "id": "mcguffin-01",
+        "stageId": "stage-overseer-office",
+        "label": "Overseer",
+        "disposition": "ROUTINE",
+        "suspicion": 0,
+        "hostility": 0
+      },
+      {
+        "id": "guard-yard-02",
+        "stageId": "stage-outer-yard",
+        "label": "npc guard poorly trained",
+        "disposition": "ROUTINE",
+        "suspicion": 0,
+        "hostility": 0
+      },
+      {
+        "id": "worker-holding-01",
+        "stageId": "stage-holding-area",
+        "label": "Worker",
+        "disposition": null,
+        "suspicion": 0,
+        "hostility": 0
+      },
+      {
+        "id": "worker-processing-01",
+        "stageId": "stage-processing",
+        "label": "Worker",
+        "disposition": null,
+        "suspicion": 0,
+        "hostility": 0
+      }
+    ],
+    "startingKnowledge": [
+      "destination-is-small-supply-mining-operation",
+      "allied-operative-embedded-here",
+      "operative-communications-stopped",
+      "operative-transmitter-code-known",
+      "PULSED_POWER_I",
+      "ELECTROMAGNETIC_ACCELERATION_I"
+    ],
+    "conversations": [
+      {
+        "id": "dialogue-yard-entry",
+        "stageId": "stage-outer-yard",
+        "npcId": "guard-yard-01",
+        "startNodeId": "yard-entry-guard-line",
+        "firstVisit": 1,
+        "dispositions": [
+          "ROUTINE",
+          "WATCHING"
+        ],
+        "nodes": [
+          {
+            "id": "yard-entry-guard-line",
+            "text": "Visitors check in with Reynolds inside.",
+            "end": false,
+            "effects": [],
+            "responses": [
+              {
+                "id": "yard-ignore",
+                "text": "Continue on.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": []
+              },
+              {
+                "id": "yard-diplomat-smalltalk",
+                "text": "Busy shift?",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": "yard-smalltalk-answer",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "ADD_KNOWLEDGE",
+                    "knowledgeId": "reynolds-is-security-supervisor"
+                  },
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": 0
+                  }
+                ]
+              },
+              {
+                "id": "yard-diplomat-personal",
+                "text": "Anything unusual happen here lately?",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": "yard-personal-answer",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": 20
+                  }
+                ]
+              },
+              {
+                "id": "yard-soldier-security",
+                "text": "Who is responsible for Gate security?",
+                "source": "SOLDIER",
+                "profession": "SOLDIER",
+                "minimumTier": 1,
+                "nextNodeId": "yard-security-answer",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": 25
+                  }
+                ]
+              },
+              {
+                "id": "yard-soldier-press-policy",
+                "text": "Your checkpoint procedure is sloppy. Who authorized this?",
+                "source": "SOLDIER",
+                "profession": "SOLDIER",
+                "minimumTier": 2,
+                "nextNodeId": "yard-policy-answer",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": 45
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "yard-smalltalk-answer",
+            "text": "Same as usual. Reynolds handles anyone who needs more than directions.",
+            "end": true,
+            "effects": [],
+            "responses": []
+          },
+          {
+            "id": "yard-personal-answer",
+            "text": "Nothing you need to worry about. Reynolds can answer questions.",
+            "end": true,
+            "effects": [],
+            "responses": []
+          },
+          {
+            "id": "yard-security-answer",
+            "text": "Reynolds. Why?",
+            "end": true,
+            "effects": [],
+            "responses": []
+          },
+          {
+            "id": "yard-policy-answer",
+            "text": "You can take that up with Reynolds.",
+            "end": true,
+            "effects": [
+              {
+                "type": "SET_NPC_DISPOSITION",
+                "instanceId": "guard-yard-01",
+                "value": "SUSPICIOUS"
+              }
+            ],
+            "responses": []
+          }
+        ]
+      },
+      {
+        "id": "dialogue-operative",
+        "stageId": "stage-holding-area",
+        "npcId": "operative-01",
+        "startNodeId": "operative-contact",
+        "firstVisit": 0,
+        "dispositions": [],
+        "onStartEffects": [
+          {
+            "type": "CHANGE_NPC_SUSPICION",
+            "instanceId": "guard-holding-01",
+            "delta": 45,
+            "when": {
+              "instanceId": "guard-holding-01",
+              "field": "combatState",
+              "equals": "NEUTRAL"
+            }
+          },
+          {
+            "type": "ADD_KNOWLEDGE",
+            "knowledgeId": "operative-located"
+          },
+          {
+            "type": "SET_DETECTION_STATE",
+            "instanceId": "operative-01",
+            "value": "LOCATED"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "operative-contact",
+            "text": "Keep your voice down. I can move once the patients are safe or the source is contained. If you clear the yard checkpoint first, I can slip out early.",
+            "end": false,
+            "effects": [],
+            "responses": [
+              {
+                "id": "operative-ready",
+                "text": "Stay put while we make a route to the Gate.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "SET_EVAC_STATE",
+                    "instanceId": "operative-01",
+                    "value": "READY_TO_EVACUATE"
+                  },
+                  {
+                    "type": "ACTIVATE_OBJECTIVE",
+                    "value": "extract-operative"
+                  },
+                  {
+                    "type": "ADD_KNOWLEDGE",
+                    "knowledgeId": "operative-contacted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dialogue-holding-worker",
+        "stageId": "stage-holding-area",
+        "npcId": "worker-holding-01",
+        "startNodeId": "holding-worker-start",
+        "firstVisit": 0,
+        "dispositions": [],
+        "onStartEffects": [
+          {
+            "type": "CHANGE_NPC_SUSPICION",
+            "instanceId": "guard-holding-01",
+            "delta": 45,
+            "when": {
+              "instanceId": "guard-holding-01",
+              "field": "combatState",
+              "equals": "NEUTRAL"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "id": "holding-worker-start",
+            "text": "I don't know what they're doing with the sick people. They keep telling us to stay out of the way.",
+            "end": false,
+            "effects": [],
+            "responses": [
+              {
+                "id": "holding-worker-doctor",
+                "text": "Where is the doctor? What happened to the patients?",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 1,
+                "nextNodeId": "holding-worker-doctor-missing",
+                "end": false,
+                "effects": []
+              },
+              {
+                "id": "holding-worker-smalltalk",
+                "text": "Where do they keep spare supplies?",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "ADD_KNOWLEDGE",
+                    "knowledgeId": "holding-hidden-entrance-known"
+                  }
+                ]
+              },
+              {
+                "id": "holding-worker-leave",
+                "text": "That's all.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": []
+              }
+            ]
+          },
+          {
+            "id": "holding-worker-doctor-missing",
+            "text": "The doctor left after the first cases and hasn't returned. We kept the sick workers here, but nobody checked the isolation or secured the samples. Please stabilize them, collect a sample, and have your medic verify containment before you tell the Overseer it is safe.",
+            "end": true,
+            "effects": [
+              {
+                "type": "ADD_KNOWLEDGE",
+                "knowledgeId": "doctor-missing"
+              }
+            ],
+            "responses": []
+          }
+        ]
+      },
+      {
+        "id": "dialogue-holding-guard",
+        "stageId": "stage-holding-area",
+        "npcId": "guard-holding-01",
+        "startNodeId": "holding-guard-watch",
+        "firstVisit": 0,
+        "dispositions": [],
+        "onStartEffects": [],
+        "nodes": [
+          {
+            "id": "holding-guard-watch",
+            "text": "Help if you're here to help. Don't start opening things you weren't asked to open.",
+            "end": false,
+            "effects": [],
+            "responses": [
+              {
+                "id": "holding-guard-acknowledge",
+                "text": "Understood.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-holding-01",
+                    "delta": -5
+                  }
+                ]
+              },
+              {
+                "id": "holding-guard-ask-why-held",
+                "text": "Why are these people being kept here?",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-holding-01",
+                    "delta": 15
+                  }
+                ]
+              },
+              {
+                "id": "holding-guard-security-question",
+                "text": "Who authorized the restrictions?",
+                "source": "SOLDIER",
+                "profession": "SOLDIER",
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-holding-01",
+                    "delta": 25
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dialogue-processing-worker",
+        "stageId": "stage-processing",
+        "npcId": "worker-processing-01",
+        "startNodeId": "processing-worker-start",
+        "firstVisit": 0,
+        "dispositions": [],
+        "onStartEffects": [],
+        "nodes": [
+          {
+            "id": "processing-worker-start",
+            "text": "They've been pushing this equipment harder every week.",
+            "end": false,
+            "effects": [],
+            "responses": [
+              {
+                "id": "processing-worker-diplomat",
+                "text": "Who told them to keep running it?",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": "processing-worker-finish",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "ADD_KNOWLEDGE",
+                    "knowledgeId": "mcguffin-pushed-processing"
+                  }
+                ]
+              },
+              {
+                "id": "processing-worker-leave",
+                "text": "We will take a look. Stay clear of the unstable equipment.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 1,
+                "nextNodeId": "processing-worker-finish",
+                "end": false,
+                "effects": []
+              }
+            ]
+          },
+          {
+            "id": "processing-worker-finish",
+            "text": "The overseer. He wants more output, whatever the cost. If you are checking the equipment, look at the lab readings too. Just do not tell him I sent you.",
+            "end": true,
+            "effects": [],
+            "responses": []
+          }
+        ]
+      },
+      {
+        "id": "dialogue-reynolds",
+        "stageId": "stage-security-hall",
+        "npcId": "reynolds-01",
+        "startNodeId": "reynolds-start",
+        "firstVisit": 0,
+        "dispositions": [],
+        "onStartEffects": [],
+        "rules": {
+          "MinimumVisit": 1,
+          "Variants": [
+            {
+              "FromStage": "stage-overseer-office",
+              "StartNode": "reynolds-return"
+            }
+          ]
+        },
+        "nodes": [
+          {
+            "id": "reynolds-start",
+            "text": "Don't wander. Head straight to the overseer's office, and keep the visit brief.",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [],
+            "responses": [
+              {
+                "id": "reynolds-routine",
+                "text": "Understood.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "ADD_KNOWLEDGE",
+                    "knowledgeId": "office-access-routine-known"
+                  },
+                  {
+                    "type": "ADD_KNOWLEDGE",
+                    "knowledgeId": "security-office-door-code-known"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "reynolds-diplomat",
+                "text": "Anything we should know before we go in?",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "reynolds-01",
+                    "delta": 10
+                  },
+                  {
+                    "type": "ADD_KNOWLEDGE",
+                    "knowledgeId": "mcguffin-expects-operational-update"
+                  },
+                  {
+                    "type": "ADD_KNOWLEDGE",
+                    "knowledgeId": "security-office-door-code-known"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "reynolds-return",
+            "text": "Finished with the overseer? Where are you heading now?",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [],
+            "responses": [
+              {
+                "id": "reynolds-return-diplomat",
+                "text": "We are following up on the medical situation. Please keep the hall clear.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "reynolds-01",
+                    "delta": -10
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "reynolds-return-soldier",
+                "text": "We are checking the route back to the Gate. Keep your patrol out of our way.",
+                "source": "SOLDIER",
+                "profession": "SOLDIER",
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "reynolds-01",
+                    "delta": 15
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "reynolds-return-leave",
+                "text": "Back the way we came.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "reynolds-return-engage",
+                "text": "Stand down, or we will force our way through.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "START_HOSTILE_INCIDENT",
+                    "value": "incident-security-guards"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dialogue-mcguffin-cover",
+        "stageId": "stage-overseer-office",
+        "npcId": "mcguffin-01",
+        "startNodeId": "mcguffin-opening",
+        "firstVisit": 0,
+        "dispositions": [],
+        "onStartEffects": [],
+        "rules": {
+          "MinimumVisit": 1,
+          "Variants": [
+            {
+              "FromStage": "stage-processing",
+              "StartNode": "mcguffin-processing-entry"
+            },
+            {
+              "FromStage": "stage-security-hall",
+              "StartNode": "mcguffin-security-entry"
+            }
+          ]
+        },
+        "nodes": [
+          {
+            "id": "mcguffin-opening",
+            "text": "Good. You're finally here. Did they get the contamination under control?",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [],
+            "responses": [
+              {
+                "id": "mcguffin-containment-routine",
+                "text": "Yes. It appears contained.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-processing-question",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": -10
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [
+                    "contamination-contained"
+                  ],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-doctor-missing",
+                "text": "Contained, but the doctor isn't there anymore.",
+                "source": "MEDIC",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-processing-question",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": 25
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [
+                    "contamination-contained",
+                    "doctor-missing"
+                  ],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-containment-deflect",
+                "text": "That's what I was told.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": "mcguffin-processing-question",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": -5
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-containment-play-dumb",
+                "text": "Medical wasn't part of my briefing.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": "mcguffin-processing-question",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": 0
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-containment-unbriefed",
+                "text": "We have not assessed the medical situation yet.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-processing-question",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": 40
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "mcguffin-processing-question",
+            "text": "And Processing? Reynolds said the line was still unstable.",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [],
+            "responses": [
+              {
+                "id": "mcguffin-processing-correct",
+                "text": "The secondary fault is isolated. The line is stable for now.",
+                "source": "TECHNICIAN",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-lab-question",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": -10
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [
+                    "processing-fault-known"
+                  ],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-processing-vague",
+                "text": "They're still working it.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": "mcguffin-lab-question",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": 0
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-processing-unbriefed",
+                "text": "We still need to inspect Processing.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-room-codes",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "ADD_KNOWLEDGE",
+                    "knowledgeId": "facility-room-codes-known"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "mcguffin-lab-question",
+            "text": "What did the lab make of the last test?",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [],
+            "responses": [
+              {
+                "id": "mcguffin-hand-report",
+                "text": "Here is the report from the analysis lab.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-report-suspicious",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "HAND_OVER_PARTY_ITEM",
+                    "instanceId": "lab-report-01",
+                    "value": "mcguffin-01"
+                  },
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": 45
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": "lab-report-01"
+                }
+              },
+              {
+                "id": "mcguffin-lab-correct",
+                "text": "The readings diverged during the extraction cycle.",
+                "source": "SCIENTIST",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-hidden-equipment-test",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": -10
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [
+                    "mcguffin-answer-lab-status"
+                  ],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-lab-deflect",
+                "text": "I didn't get the full report.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": "mcguffin-hidden-equipment-test",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": 5
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-lab-unbriefed",
+                "text": "We have not reviewed the lab evidence yet.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-room-codes",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "ADD_KNOWLEDGE",
+                    "knowledgeId": "facility-room-codes-known"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "mcguffin-hidden-equipment-test",
+            "text": "Anything else I need to know?",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [],
+            "responses": [
+              {
+                "id": "mcguffin-sensitive-hidden-weapon",
+                "text": "The hidden weapon in storage is still secure.",
+                "source": "KNOWLEDGE",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-suspicion-check",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": 60
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [
+                    "hidden-store-item-identified"
+                  ],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-play-dumb-hidden",
+                "text": "Nothing outside my assignment.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": "mcguffin-suspicion-check",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": -10
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-neutral-no",
+                "text": "No.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-suspicion-check",
+                "end": false,
+                "effects": [],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "mcguffin-suspicion-check",
+            "text": "",
+            "end": false,
+            "nextNodeId": null,
+            "branch": {
+              "InstanceId": "mcguffin-01",
+              "Cases": [
+                {
+                  "NextNode": "mcguffin-cover-maintained",
+                  "SuspicionBelow": 100,
+                  "SuspicionAtLeast": null,
+                  "HostilityBelow": null,
+                  "HostilityAtLeast": null
+                },
+                {
+                  "NextNode": "mcguffin-confrontation",
+                  "SuspicionBelow": null,
+                  "SuspicionAtLeast": 100,
+                  "HostilityBelow": 100,
+                  "HostilityAtLeast": null
+                },
+                {
+                  "NextNode": "mcguffin-hostile",
+                  "SuspicionBelow": null,
+                  "SuspicionAtLeast": null,
+                  "HostilityBelow": null,
+                  "HostilityAtLeast": 100
+                }
+              ]
+            },
+            "effects": [],
+            "responses": []
+          },
+          {
+            "id": "mcguffin-cover-maintained",
+            "text": "Fine. Continue the checks I assigned you. Keep me informed.",
+            "end": true,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [
+              {
+                "type": "EMIT_EVENT",
+                "value": "event_mcguffin_cover_maintained"
+              }
+            ],
+            "responses": []
+          },
+          {
+            "id": "mcguffin-confrontation",
+            "text": "Who exactly sent you?",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [],
+            "responses": [
+              {
+                "id": "mcguffin-confront-diplomat",
+                "text": "The same people who are going to be very unhappy if this operation stops producing.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 2,
+                "nextNodeId": "mcguffin-suspicion-check",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": -30
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-confront-soldier",
+                "text": "You don't need to know.",
+                "source": "SOLDIER",
+                "profession": "SOLDIER",
+                "minimumTier": 2,
+                "nextNodeId": "mcguffin-suspicion-check",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_HOSTILITY",
+                    "instanceId": "mcguffin-01",
+                    "delta": 45
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-confront-engage",
+                "text": "Enough.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "START_HOSTILE_INCIDENT",
+                    "value": "incident-office-guards"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "mcguffin-hostile",
+            "text": "You're not supposed to be here.",
+            "end": true,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [
+              {
+                "type": "SET_NPC_DISPOSITION",
+                "instanceId": "mcguffin-01",
+                "value": "HOSTILE"
+              },
+              {
+                "type": "EMIT_EVENT",
+                "value": "event_mcguffin_cover_blown"
+              },
+              {
+                "type": "EMIT_EVENT",
+                "value": "event_evidence_purge_started"
+              },
+              {
+                "type": "START_HOSTILE_INCIDENT",
+                "value": "incident-office-guards"
+              }
+            ],
+            "responses": []
+          },
+          {
+            "id": "mcguffin-security-entry",
+            "text": "Are you the mercenary crew I sent for? I need you to check Holding, Processing, and the analysis lab.",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [],
+            "responses": [
+              {
+                "id": "mcguffin-mercenary-yes",
+                "text": "That is us. We have not reached those rooms yet.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-room-codes",
+                "end": false,
+                "effects": [],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-mercenary-report",
+                "text": "We have started checking. What do you need reported?",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-opening",
+                "end": false,
+                "effects": [],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "mcguffin-room-codes",
+            "text": "Use these access codes for Holding, Processing, and the lab. Check the equipment and bring me the lab report. Do not waste my time.",
+            "end": true,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [
+              {
+                "type": "ADD_KNOWLEDGE",
+                "knowledgeId": "facility-room-codes-known"
+              }
+            ],
+            "responses": []
+          },
+          {
+            "id": "mcguffin-processing-entry",
+            "text": "Who are you, and how did you get access to Processing? I did not authorize visitors through that door.",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [
+              {
+                "type": "CHANGE_NPC_SUSPICION",
+                "instanceId": "mcguffin-01",
+                "delta": 30
+              }
+            ],
+            "responses": [
+              {
+                "id": "mcguffin-entry-diplomat",
+                "text": "Your staff directed us through Processing to check the equipment. We are the contractors you requested.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": "mcguffin-opening",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": -10
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-entry-soldier",
+                "text": "We secured the approach and checked the machinery on the way. We are your mercenary crew.",
+                "source": "SOLDIER",
+                "profession": "SOLDIER",
+                "minimumTier": 1,
+                "nextNodeId": "mcguffin-opening",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": -5
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "mcguffin-entry-neutral",
+                "text": "The door was accessible. We came to report.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": "mcguffin-opening",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "mcguffin-01",
+                    "delta": 15
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "mcguffin-report-suspicious",
+            "text": "This is far too detailed for a mercenary squad. These pulse-cycle conclusions would require specialist testing—or taking the device apart. I'll keep this report. Your cover story is wearing thin.",
+            "end": false,
+            "nextNodeId": "mcguffin-suspicion-check",
+            "branch": null,
+            "effects": [],
+            "responses": []
+          }
+        ]
+      },
+      {
+        "id": "dialogue-yard-return",
+        "stageId": "stage-outer-yard",
+        "npcId": "guard-yard-01",
+        "startNodeId": "yard-return-routine",
+        "firstVisit": 0,
+        "dispositions": [],
+        "onStartEffects": [],
+        "rules": {
+          "MinimumVisit": 2,
+          "EvacInstance": "operative-01",
+          "EvacValues": [
+            "READY_TO_EVACUATE",
+            "EVACUATION_ROUTE_CHECK"
+          ],
+          "Variants": [
+            {
+              "NpcId": "mcguffin-01",
+              "Dispositions": [
+                "ROUTINE",
+                "WATCHING"
+              ],
+              "StartNode": "yard-return-routine"
+            },
+            {
+              "NpcId": "mcguffin-01",
+              "Dispositions": [
+                "SUSPICIOUS",
+                "CONFRONTING",
+                "HOSTILE"
+              ],
+              "StartNode": "yard-return-challenge"
+            }
+          ]
+        },
+        "nodes": [
+          {
+            "id": "yard-return-routine",
+            "text": "Heading out already?",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [],
+            "responses": [
+              {
+                "id": "yard-return-routine-continue",
+                "text": "We're done here.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "MARK_ROUTE_SOCIAL_PASSAGE",
+                    "instanceId": "stage-outer-yard",
+                    "value": "true"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "yard-clear-diplomat-0",
+                "text": "We need a quiet medical transfer. Keep this checkpoint clear.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": -20
+                  },
+                  {
+                    "type": "MARK_ROUTE_SOCIAL_PASSAGE",
+                    "instanceId": "stage-outer-yard",
+                    "value": "true"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "yard-clear-soldier-0",
+                "text": "Stand clear. We are taking responsibility for this transfer.",
+                "source": "SOLDIER",
+                "profession": "SOLDIER",
+                "minimumTier": 2,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "MARK_ROUTE_SOCIAL_PASSAGE",
+                    "instanceId": "stage-outer-yard",
+                    "value": "true"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "yard-clear-combat-0",
+                "text": "We will clear the checkpoint by force.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "START_HOSTILE_INCIDENT",
+                    "value": "incident-yard-guards"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "yard-return-challenge",
+            "text": "Hold on. Why is that worker leaving with you?",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [],
+            "responses": [
+              {
+                "id": "yard-return-diplomat-cover",
+                "text": "Medical transfer. Reynolds can confirm it.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": -20
+                  },
+                  {
+                    "type": "MARK_ROUTE_SOCIAL_PASSAGE",
+                    "instanceId": "stage-outer-yard",
+                    "value": "true"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "KnowledgeAny": [
+                    "reynolds-is-security-supervisor",
+                    "contamination-contained"
+                  ],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "yard-return-backoff",
+                "text": "We'll wait.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "yard-clear-diplomat-1",
+                "text": "We need a quiet medical transfer. Keep this checkpoint clear.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": -20
+                  },
+                  {
+                    "type": "MARK_ROUTE_SOCIAL_PASSAGE",
+                    "instanceId": "stage-outer-yard",
+                    "value": "true"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "yard-clear-soldier-1",
+                "text": "Stand clear. We are taking responsibility for this transfer.",
+                "source": "SOLDIER",
+                "profession": "SOLDIER",
+                "minimumTier": 2,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "MARK_ROUTE_SOCIAL_PASSAGE",
+                    "instanceId": "stage-outer-yard",
+                    "value": "true"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "yard-clear-combat-1",
+                "text": "We will clear the checkpoint by force.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "START_HOSTILE_INCIDENT",
+                    "value": "incident-yard-guards"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dialogue-yard-checkpoint",
+        "stageId": "stage-outer-yard",
+        "npcId": "guard-yard-01",
+        "startNodeId": "yard-checkpoint",
+        "firstVisit": 0,
+        "dispositions": [],
+        "onStartEffects": [],
+        "rules": {
+          "MinimumVisit": 0,
+          "Knowledge": [
+            "operative-located"
+          ],
+          "Repeat": true,
+          "Variants": []
+        },
+        "nodes": [
+          {
+            "id": "yard-checkpoint",
+            "text": "What do you need from this checkpoint?",
+            "end": false,
+            "nextNodeId": null,
+            "branch": null,
+            "effects": [],
+            "responses": [
+              {
+                "id": "yard-clear-diplomat",
+                "text": "We need a quiet medical transfer. Keep this checkpoint clear.",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": -20
+                  },
+                  {
+                    "type": "MARK_ROUTE_SOCIAL_PASSAGE",
+                    "instanceId": "stage-outer-yard",
+                    "value": "true"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "yard-clear-soldier",
+                "text": "Stand clear. We are taking responsibility for this transfer.",
+                "source": "SOLDIER",
+                "profession": "SOLDIER",
+                "minimumTier": 2,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "MARK_ROUTE_SOCIAL_PASSAGE",
+                    "instanceId": "stage-outer-yard",
+                    "value": "true"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "yard-clear-combat",
+                "text": "We will clear the checkpoint by force.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [
+                  {
+                    "type": "START_HOSTILE_INCIDENT",
+                    "value": "incident-yard-guards"
+                  }
+                ],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              },
+              {
+                "id": "yard-clear-leave",
+                "text": "Nothing yet.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 0,
+                "nextNodeId": null,
+                "end": true,
+                "effects": [],
+                "requirements": {
+                  "Knowledge": [],
+                  "AssetId": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "field": {
+      "subjects": [
+        {
+          "id": "operative-01",
+          "stageId": "stage-holding-area",
+          "label": "Injured person",
+          "detection": "HIDDEN",
+          "evacuation": null,
+          "combat": null
+        },
+        {
+          "id": "guard-holding-01",
+          "stageId": "stage-holding-area",
+          "label": "npc guard poorly trained",
+          "detection": "HIDDEN",
+          "evacuation": null,
+          "combat": "NEUTRAL"
+        },
+        {
+          "id": "lab-mounted-rifle-01",
+          "stageId": "stage-analysis-lab",
+          "label": "Mounted device",
+          "detection": "HIDDEN",
+          "evacuation": null,
+          "combat": null
+        }
+      ],
+      "doorRecipes": [
+        {
+          "id": "hack-door-mainhall-to-holding",
+          "doorId": "door-mainhall-to-holding",
+          "profession": "TECHNICIAN",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "TECH_SERVICE_I",
+          "chargeCost": 1,
+          "ticks": 1
+        },
+        {
+          "id": "hack-door-mainhall-to-processing",
+          "doorId": "door-mainhall-to-processing",
+          "profession": "TECHNICIAN",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "TECH_SERVICE_I",
+          "chargeCost": 1,
+          "ticks": 1
+        },
+        {
+          "id": "hack-door-processing-to-lab",
+          "doorId": "door-processing-to-lab",
+          "profession": "TECHNICIAN",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "TECH_SERVICE_I",
+          "chargeCost": 1,
+          "ticks": 1
+        }
+      ],
+      "observations": [
+        {
+          "id": "obs-operative-identity",
+          "stageId": "stage-holding-area",
+          "subjectId": "operative-01",
+          "text": "The transmitter code confirms this is the missing operative.",
+          "profession": "UNTRAINED",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "requiresKnowledge": [
+            "operative-transmitter-code-known"
+          ],
+          "revealsFacts": [
+            "operative-located"
+          ],
+          "detection": "LOCATED"
+        },
+        {
+          "id": "obs-lab-test-logs",
+          "stageId": "stage-analysis-lab",
+          "subjectId": "lab-mounted-rifle-01",
+          "text": "The local test logs contain repeated field pulses and output anomalies. They have useful measurements, but no consistent explanation.",
+          "profession": "SCIENTIST",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "requiresKnowledge": [
+            "lab-search-completed"
+          ],
+          "revealsFacts": [
+            "lab-test-observations-known"
+          ],
+          "detection": "LOCATED"
+        },
+        {
+          "id": "obs-lab-rig-interface",
+          "stageId": "stage-analysis-lab",
+          "subjectId": "lab-mounted-rifle-01",
+          "text": "The device has separable rig connections. Safe isolation needs a verified account of the pulse cycle.",
+          "profession": "TECHNICIAN",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "requiresKnowledge": [
+            "lab-search-completed"
+          ],
+          "revealsFacts": [
+            "lab-rig-interface-known"
+          ],
+          "detection": "LOCATED"
+        },
+        {
+          "id": "obs-lab-tactical-role",
+          "stageId": "stage-analysis-lab",
+          "subjectId": "lab-mounted-rifle-01",
+          "text": "The characterized pulse and aligned output suggest a directed weapon role. Its operating limits still need controlled testing.",
+          "profession": "SOLDIER",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "requiresKnowledge": [
+            "lab-device-characterized",
+            "lab-search-completed"
+          ],
+          "revealsFacts": [
+            "lab-device-tactical-role-known"
+          ],
+          "detection": "LOCATED"
+        },
+        {
+          "id": "obs-holding-patient-symptoms",
+          "stageId": "stage-holding-area",
+          "subjectId": null,
+          "text": "Several patients show a similar symptom pattern.",
+          "profession": "MEDIC",
+          "minimumTier": 1,
+          "minimumPerception": 6,
+          "requiresKnowledge": [],
+          "revealsFacts": [
+            "shared-symptom-pattern"
+          ],
+          "detection": "LOCATED"
+        },
+        {
+          "id": "obs-holding-outbreak-pattern",
+          "stageId": "stage-holding-area",
+          "subjectId": null,
+          "text": "The cases are consistent enough to warrant outbreak-style containment and investigation.",
+          "profession": "MEDIC",
+          "minimumTier": 2,
+          "minimumPerception": 8,
+          "requiresKnowledge": [],
+          "revealsFacts": [
+            "possible-outbreak-requires-containment"
+          ],
+          "detection": "LOCATED"
+        },
+        {
+          "id": "obs-processing-machine-damage",
+          "stageId": "stage-processing",
+          "subjectId": null,
+          "text": "The processing system is operating with an unstable damaged power feed.",
+          "profession": "TECHNICIAN",
+          "minimumTier": 1,
+          "minimumPerception": 6,
+          "requiresKnowledge": [],
+          "revealsFacts": [
+            "mining-system-power-feed-unstable",
+            "processing-fault-known"
+          ],
+          "detection": "LOCATED"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "locate-operative",
+          "initialState": "ACTIVE",
+          "text": "Locate the missing operative.",
+          "detectionSubjectId": "operative-01",
+          "activateOnComplete": "extract-operative"
+        },
+        {
+          "id": "extract-operative",
+          "initialState": "HIDDEN",
+          "text": "Extract the operative.",
+          "detectionSubjectId": null,
+          "activateOnComplete": null
+        }
+      ],
+      "actions": [
+        {
+          "id": "inspect-mining-system",
+          "stageId": "stage-processing",
+          "label": "Inspect mining system",
+          "profession": "TECHNICIAN",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "TECH_SERVICE_I",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_INSTANCE_STATE",
+              "field": "inspected",
+              "value": true,
+              "instanceId": "mining-system-01"
+            }
+          ]
+        },
+        {
+          "id": "isolate-mining-power",
+          "stageId": "stage-processing",
+          "label": "Isolate mining power",
+          "profession": "TECHNICIAN",
+          "minimumTier": 2,
+          "minimumPerception": 0,
+          "service": "TECH_SERVICE_II",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_INSTANCE_STATE",
+              "instanceId": "mining-system-01",
+              "field": "operational",
+              "value": false
+            },
+            {
+              "type": "SET_INSTANCE_STATE",
+              "instanceId": "mining-system-01",
+              "field": "powerFeedIsolated",
+              "value": true
+            },
+            {
+              "type": "SET_INSTANCE_STATE",
+              "instanceId": "radiation-source-01",
+              "field": "active",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "collect-supply-cache",
+          "stageId": "stage-processing",
+          "label": "Collect Supply cache",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "CARRY_TARGET",
+              "instanceId": "supply-cache-01"
+            }
+          ]
+        },
+        {
+          "id": "small-talk-worker-holding",
+          "stageId": "stage-holding-area",
+          "label": "small talk",
+          "outcomeText": "The worker reveals a concealed entrance beside Holding. The hidden store is now accessible.",
+          "profession": "DIPLOMAT",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [],
+          "socialEffects": [
+            {
+              "type": "ADD_KNOWLEDGE",
+              "instanceId": null,
+              "knowledgeId": "holding-hidden-entrance-known",
+              "value": null,
+              "delta": 0
+            },
+            {
+              "type": "CHANGE_NPC_SUSPICION",
+              "instanceId": "guard-holding-01",
+              "knowledgeId": null,
+              "value": null,
+              "delta": 30,
+              "conditionInstanceId": "guard-holding-01",
+              "conditionField": "combatState",
+              "conditionEquals": "NEUTRAL"
+            }
+          ]
+        },
+        {
+          "id": "inquire-worker-processing",
+          "stageId": "stage-processing",
+          "label": "inquire",
+          "outcomeText": "The worker reveals a hidden safe room behind the Overseer office. Its concealed door is now visible.",
+          "profession": "DIPLOMAT",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [],
+          "socialEffects": [
+            {
+              "type": "ADD_KNOWLEDGE",
+              "instanceId": null,
+              "knowledgeId": "office-hidden-safe-known",
+              "value": null,
+              "delta": 0
+            }
+          ],
+          "gate": {
+            "instanceId": "radiation-source-01",
+            "field": "active",
+            "value": false,
+            "initialValue": true
+          }
+        },
+        {
+          "id": "characterize-lab-device",
+          "stageId": "stage-analysis-lab",
+          "label": "inspect: Mounted device",
+          "profession": "SCIENTIST",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "SCT1",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "ADD_INSTANCE_FINDING",
+              "instanceId": "lab-mounted-rifle-01",
+              "stateValue": "LAB_DEVICE_PULSE_CHARACTERIZED"
+            },
+            {
+              "type": "CREATE_DISCOVERY",
+              "instanceId": "discovery-lab-device-behavior"
+            }
+          ],
+          "socialEffects": [
+            {
+              "type": "ADD_KNOWLEDGE",
+              "instanceId": null,
+              "knowledgeId": "lab-device-characterized",
+              "value": null,
+              "delta": 0
+            },
+            {
+              "type": "ADD_KNOWLEDGE",
+              "instanceId": null,
+              "knowledgeId": "mcguffin-answer-lab-status",
+              "value": null,
+              "delta": 0
+            }
+          ],
+          "outcomeText": "Compared the local logs with repeatable measurements: output diverges during the rig extraction cycle. The pulse behavior is characterized and a Research question is recorded. The device remains unidentified; its maker and full capabilities are unknown.",
+          "requiresKnowledge": [
+            "lab-test-observations-known",
+            "PULSED_POWER_I",
+            "ELECTROMAGNETIC_ACCELERATION_I"
+          ],
+          "hiddenUntilKnowledge": [
+            "lab-search-completed"
+          ],
+          "workGroupId": null,
+          "condition": {
+            "instanceId": "lab-mounted-rifle-01",
+            "field": "mountState",
+            "value": "MOUNTED"
+          }
+        },
+        {
+          "id": "detach-lab-device",
+          "stageId": "stage-analysis-lab",
+          "label": "collect: Mounted device",
+          "profession": "TECHNICIAN",
+          "minimumTier": 2,
+          "minimumPerception": 0,
+          "service": "TECH_SERVICE_II",
+          "chargeCost": 1,
+          "ticks": 20,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "lab-mounted-rifle-01",
+              "field": "mountState",
+              "stateValue": "DETACHED"
+            },
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "lab-mounted-rifle-01",
+              "field": "recoveryState",
+              "stateValue": "ELIGIBLE_FOR_EVAC"
+            }
+          ],
+          "socialEffects": [],
+          "outcomeText": "Isolated the rig connections and detached the same complete device safely. It is eligible for Receiving recovery, with its field findings preserved.",
+          "requiresKnowledge": [
+            "lab-device-characterized",
+            "lab-rig-interface-known"
+          ],
+          "hiddenUntilKnowledge": [
+            "lab-search-completed"
+          ],
+          "workGroupId": null,
+          "condition": {
+            "instanceId": "lab-mounted-rifle-01",
+            "field": "mountState",
+            "value": "MOUNTED"
+          }
+        },
+        {
+          "id": "search-lab-station-1",
+          "stageId": "stage-analysis-lab",
+          "label": "search: Instrument benches",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 20,
+          "effects": [],
+          "socialEffects": [],
+          "outcomeText": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "workGroupId": "search-analysis-lab"
+        },
+        {
+          "id": "search-lab-station-2",
+          "stageId": "stage-analysis-lab",
+          "label": "search: Test log cabinets",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 20,
+          "effects": [],
+          "socialEffects": [],
+          "outcomeText": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "workGroupId": "search-analysis-lab"
+        },
+        {
+          "id": "search-lab-station-3",
+          "stageId": "stage-analysis-lab",
+          "label": "search: Rig parts shelves",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 20,
+          "effects": [],
+          "socialEffects": [],
+          "outcomeText": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "workGroupId": "search-analysis-lab"
+        },
+        {
+          "id": "search-lab-station-4",
+          "stageId": "stage-analysis-lab",
+          "label": "search: Sample racks",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 20,
+          "effects": [],
+          "socialEffects": [],
+          "outcomeText": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "workGroupId": "search-analysis-lab"
+        },
+        {
+          "id": "create-lab-report",
+          "stageId": "stage-analysis-lab",
+          "label": "inspect: Report terminal",
+          "profession": "SCIENTIST",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "lab-report-terminal-01",
+              "field": "reportCreated",
+              "stateValue": "true"
+            },
+            {
+              "type": "ADD_TO_PARTY_STORAGE",
+              "instanceId": "lab-report-01"
+            }
+          ],
+          "socialEffects": [],
+          "outcomeText": "Compiled a detailed report from the characterized device findings. The report is now in shared party inventory.",
+          "requiresKnowledge": [
+            "lab-device-characterized"
+          ],
+          "hiddenUntilKnowledge": [],
+          "workGroupId": null
+        },
+        {
+          "id": "collect-medical-sample",
+          "stageId": "stage-holding-area",
+          "label": "sample: medical sample source",
+          "profession": "MEDIC",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "MET1",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "medical-sample-source-01",
+              "field": "sampleCollected",
+              "stateValue": "true"
+            }
+          ],
+          "socialEffects": [
+            {
+              "type": "CHANGE_NPC_SUSPICION",
+              "instanceId": "guard-holding-01",
+              "knowledgeId": null,
+              "value": null,
+              "delta": 30,
+              "conditionInstanceId": "guard-holding-01",
+              "conditionField": "combatState",
+              "conditionEquals": "NEUTRAL"
+            }
+          ],
+          "condition": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "medical-sample-source-01",
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "verify-holding-containment",
+          "stageId": "stage-holding-area",
+          "label": "Verify patient isolation and sample containment",
+          "profession": "MEDIC",
+          "minimumTier": 2,
+          "minimumPerception": 0,
+          "service": "MET1",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "medical-sample-source-01",
+              "field": "containmentEstablished",
+              "stateValue": "true"
+            }
+          ],
+          "socialEffects": [
+            {
+              "type": "ADD_KNOWLEDGE",
+              "instanceId": null,
+              "knowledgeId": "contamination-contained",
+              "value": null,
+              "delta": 0
+            }
+          ],
+          "condition": {
+            "Kind": "ALL",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "patient-01",
+                "Field": "condition",
+                "Value": "STABILIZED",
+                "Conditions": []
+              },
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "patient-02",
+                "Field": "condition",
+                "Value": "STABILIZED",
+                "Conditions": []
+              },
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "patient-03",
+                "Field": "condition",
+                "Value": "STABILIZED",
+                "Conditions": []
+              },
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "medical-sample-source-01",
+                "Field": "sampleCollected",
+                "Value": "true",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [
+            "shared-symptom-pattern"
+          ],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "medical-sample-source-01",
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "inspect-hidden-store-weapon",
+          "stageId": "stage-hidden-store",
+          "label": "Inspect concealed weapon and storage location",
+          "profession": "TECHNICIAN",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "TECH_SERVICE_I",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "equipment-crate-02",
+              "field": "inspected",
+              "stateValue": "true"
+            }
+          ],
+          "socialEffects": [
+            {
+              "type": "ADD_KNOWLEDGE",
+              "instanceId": null,
+              "knowledgeId": "hidden-store-item-identified",
+              "value": null,
+              "delta": 0
+            }
+          ],
+          "condition": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "equipment-crate-02",
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "inquire-holding-doctor",
+          "stageId": "stage-holding-area",
+          "label": "Ask about the missing doctor",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [],
+          "socialEffects": [
+            {
+              "type": "ADD_KNOWLEDGE",
+              "instanceId": null,
+              "knowledgeId": "doctor-missing",
+              "value": null,
+              "delta": 0
+            }
+          ],
+          "condition": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "worker-holding-01",
+          "outcomeText": "The doctor left after the first cases and hasn't returned. We kept the sick workers here, but nobody checked the isolation or secured the samples. Please stabilize them, collect a sample, and have your medic verify containment before you tell the Overseer it is safe.",
+          "combatAction": false
+        },
+        {
+          "id": "assess-patient-01",
+          "stageId": "stage-holding-area",
+          "label": "inspect: patient outbreak",
+          "profession": "MEDIC",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "MET1",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "patient-01",
+              "field": "assessed",
+              "stateValue": "true"
+            }
+          ],
+          "socialEffects": [
+            {
+              "type": "CHANGE_NPC_SUSPICION",
+              "instanceId": "guard-holding-01",
+              "knowledgeId": null,
+              "value": null,
+              "delta": 20,
+              "conditionInstanceId": "guard-holding-01",
+              "conditionField": "combatState",
+              "conditionEquals": "NEUTRAL"
+            }
+          ],
+          "condition": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "patient-01",
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "assess-patient-02",
+          "stageId": "stage-holding-area",
+          "label": "inspect: patient outbreak",
+          "profession": "MEDIC",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "MET1",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "patient-02",
+              "field": "assessed",
+              "stateValue": "true"
+            }
+          ],
+          "socialEffects": [
+            {
+              "type": "CHANGE_NPC_SUSPICION",
+              "instanceId": "guard-holding-01",
+              "knowledgeId": null,
+              "value": null,
+              "delta": 20,
+              "conditionInstanceId": "guard-holding-01",
+              "conditionField": "combatState",
+              "conditionEquals": "NEUTRAL"
+            }
+          ],
+          "condition": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "patient-02",
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "record-mining-readings",
+          "stageId": "stage-processing",
+          "label": "inspect: Processing equipment",
+          "profession": "SCIENTIST",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "SCT1",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [],
+          "socialEffects": [],
+          "condition": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "mining-system-01",
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "recover-advanced-component",
+          "stageId": "stage-processing",
+          "label": "collect: Component",
+          "profession": "TECHNICIAN",
+          "minimumTier": 2,
+          "minimumPerception": 0,
+          "service": "TECH_SERVICE_II",
+          "chargeCost": 1,
+          "ticks": 20,
+          "effects": [
+            {
+              "type": "CARRY_TARGET",
+              "instanceId": "advanced-component-01"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "INSTANCE_STATE",
+            "InstanceId": "mining-system-01",
+            "Field": "powerFeedIsolated",
+            "Value": "true",
+            "Conditions": []
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "advanced-component-01",
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "question-reynolds",
+          "stageId": "stage-security-hall",
+          "label": "question: Security supervisor",
+          "profession": "DIPLOMAT",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [],
+          "socialEffects": [
+            {
+              "type": "ADD_KNOWLEDGE",
+              "instanceId": null,
+              "knowledgeId": "security-office-door-code-known",
+              "value": null,
+              "delta": 0
+            }
+          ],
+          "condition": {
+            "Kind": "INSTANCE_STATE",
+            "InstanceId": "reynolds-01",
+            "Field": "combatState",
+            "Value": "DOWN",
+            "Conditions": []
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "reynolds-01",
+          "outcomeText": "The supervisor gives you the code for the Security-to-Office door. Enter it without spending a Tool charge.",
+          "combatAction": true
+        },
+        {
+          "id": "negotiate-reynolds",
+          "stageId": "stage-security-hall",
+          "label": "negotiate: Security supervisor",
+          "profession": "DIPLOMAT",
+          "minimumTier": 2,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "reynolds-01",
+              "field": "combatState",
+              "stateValue": "SURRENDERED",
+              "when": {
+                "Kind": "ANY",
+                "InstanceId": null,
+                "Field": null,
+                "Value": null,
+                "Conditions": [
+                  {
+                    "Kind": "INSTANCE_STATE",
+                    "InstanceId": "reynolds-01",
+                    "Field": "combatState",
+                    "Value": "ACTIVE",
+                    "Conditions": []
+                  }
+                ]
+              }
+            },
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "guard-security-01",
+              "field": "combatState",
+              "stateValue": "SURRENDERED",
+              "when": {
+                "Kind": "ANY",
+                "InstanceId": null,
+                "Field": null,
+                "Value": null,
+                "Conditions": [
+                  {
+                    "Kind": "INSTANCE_STATE",
+                    "InstanceId": "guard-security-01",
+                    "Field": "combatState",
+                    "Value": "ACTIVE",
+                    "Conditions": []
+                  }
+                ]
+              }
+            },
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "guard-security-02",
+              "field": "combatState",
+              "stateValue": "SURRENDERED",
+              "when": {
+                "Kind": "ANY",
+                "InstanceId": null,
+                "Field": null,
+                "Value": null,
+                "Conditions": [
+                  {
+                    "Kind": "INSTANCE_STATE",
+                    "InstanceId": "guard-security-02",
+                    "Field": "combatState",
+                    "Value": "ACTIVE",
+                    "Conditions": []
+                  }
+                ]
+              }
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ANY",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "reynolds-01",
+                "Field": "combatState",
+                "Value": "ACTIVE",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "reynolds-01",
+          "outcomeText": "Negotiated surrender. Surrendered people are no longer active threats; restraint is a separate action.",
+          "combatAction": true
+        },
+        {
+          "id": "question-mcguffin",
+          "stageId": "stage-overseer-office",
+          "label": "question: Overseer",
+          "profession": "DIPLOMAT",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "mcguffin-01",
+              "field": "interviewed",
+              "stateValue": "true"
+            }
+          ],
+          "socialEffects": [
+            {
+              "type": "ADD_KNOWLEDGE",
+              "instanceId": null,
+              "knowledgeId": "security-terminal-code-known",
+              "value": null,
+              "delta": 0
+            }
+          ],
+          "condition": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "mcguffin-01",
+          "outcomeText": "McGuffin gives you the terminal access code. Enter code unlocks the intact terminal without a Tool charge.",
+          "combatAction": true
+        },
+        {
+          "id": "negotiate-mcguffin",
+          "stageId": "stage-overseer-office",
+          "label": "negotiate: Overseer",
+          "profession": "DIPLOMAT",
+          "minimumTier": 2,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "mcguffin-01",
+              "field": "combatState",
+              "stateValue": "SURRENDERED"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ANY",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "mcguffin-01",
+                "Field": "combatState",
+                "Value": "ACTIVE",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "mcguffin-01",
+          "outcomeText": "Negotiated surrender. Surrendered people are no longer active threats; restraint is a separate action.",
+          "combatAction": true
+        },
+        {
+          "id": "restrain-mcguffin",
+          "stageId": "stage-overseer-office",
+          "label": "secure: Overseer",
+          "profession": "SOLDIER",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "SOT1",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "mcguffin-01",
+              "field": "combatState",
+              "stateValue": "CAPTURED"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ANY",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "mcguffin-01",
+                "Field": "combatState",
+                "Value": "DOWN",
+                "Conditions": []
+              },
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "mcguffin-01",
+                "Field": "combatState",
+                "Value": "SURRENDERED",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "mcguffin-01",
+          "outcomeText": null,
+          "combatAction": true
+        },
+        {
+          "id": "hack-security-terminal",
+          "stageId": "stage-overseer-office",
+          "label": "hack: security terminal",
+          "profession": "TECHNICIAN",
+          "minimumTier": 2,
+          "minimumPerception": 0,
+          "service": "TECH_SERVICE_II",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "security-terminal-01",
+              "field": "locked",
+              "stateValue": "false"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ALL",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "security-terminal-01",
+                "Field": "powered",
+                "Value": "true",
+                "Conditions": []
+              },
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "security-terminal-01",
+                "Field": "locked",
+                "Value": "true",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "security-terminal-01",
+          "outcomeText": "Unlock the terminal intact. Destruction is an alternative, not a follow-up step.",
+          "combatAction": false
+        },
+        {
+          "id": "destroy-security-terminal-tech",
+          "stageId": "stage-overseer-office",
+          "label": "destroy: security terminal",
+          "profession": "TECHNICIAN",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "TECH_SERVICE_I",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "security-terminal-01",
+              "field": "powered",
+              "stateValue": "false"
+            },
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "security-terminal-01",
+              "field": "condition",
+              "stateValue": "WRECKAGE"
+            },
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "security-terminal-01",
+              "field": "condition",
+              "stateValue": "WRECKAGE"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ALL",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "security-terminal-01",
+                "Field": "powered",
+                "Value": "true",
+                "Conditions": []
+              },
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "security-terminal-01",
+                "Field": "locked",
+                "Value": "true",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "security-terminal-01",
+          "outcomeText": "Destroy the locked terminal instead of hacking it. Leaves recoverable wreckage; does not erase the separate archive.",
+          "combatAction": false
+        },
+        {
+          "id": "destroy-security-terminal-soldier",
+          "stageId": "stage-overseer-office",
+          "label": "destroy: security terminal",
+          "profession": "SOLDIER",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "SOT1",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "security-terminal-01",
+              "field": "powered",
+              "stateValue": "false"
+            },
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "security-terminal-01",
+              "field": "condition",
+              "stateValue": "WRECKAGE"
+            },
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "security-terminal-01",
+              "field": "condition",
+              "stateValue": "WRECKAGE"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ALL",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "security-terminal-01",
+                "Field": "powered",
+                "Value": "true",
+                "Conditions": []
+              },
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "security-terminal-01",
+                "Field": "locked",
+                "Value": "true",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "security-terminal-01",
+          "outcomeText": "Destroy the locked terminal instead of hacking it. Leaves recoverable wreckage; does not erase the separate archive.",
+          "combatAction": false
+        },
+        {
+          "id": "enter-security-code",
+          "stageId": "stage-overseer-office",
+          "label": "enter code: security terminal",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "security-terminal-01",
+              "field": "locked",
+              "stateValue": "false"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ALL",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "security-terminal-01",
+                "Field": "powered",
+                "Value": "true",
+                "Conditions": []
+              },
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "security-terminal-01",
+                "Field": "locked",
+                "Value": "true",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [
+            "security-terminal-code-known"
+          ],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "security-terminal-01",
+          "outcomeText": "The code is accepted. The security terminal is unlocked and intact. No Tool charge spent.",
+          "combatAction": false
+        },
+        {
+          "id": "collect-evidence-archive",
+          "stageId": "stage-overseer-office",
+          "label": "collect: Archive",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "CARRY_TARGET",
+              "instanceId": "evidence-archive-01"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "INSTANCE_STATE",
+            "InstanceId": "evidence-archive-01",
+            "Field": "evidenceState",
+            "Value": "INTACT",
+            "Conditions": []
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "evidence-archive-01",
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "hack-door-mainhall-to-security",
+          "stageId": "stage-main-hall",
+          "label": "hack: doorway",
+          "profession": "TECHNICIAN",
+          "minimumTier": 2,
+          "minimumPerception": 6,
+          "service": "TECH_SERVICE_II",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "OPEN_TRANSITION",
+              "instanceId": "door-mainhall-to-security"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "TRANSITION_STATE",
+            "InstanceId": "door-mainhall-to-security",
+            "Field": null,
+            "Value": "LOCKED",
+            "Conditions": []
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": null,
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "hack-door-security-to-office",
+          "stageId": "stage-security-hall",
+          "label": "hack: doorway",
+          "profession": "TECHNICIAN",
+          "minimumTier": 2,
+          "minimumPerception": 7,
+          "service": "TECH_SERVICE_II",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "OPEN_TRANSITION",
+              "instanceId": "door-security-to-office"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "TRANSITION_STATE",
+            "InstanceId": "door-security-to-office",
+            "Field": null,
+            "Value": "LOCKED",
+            "Conditions": []
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": null,
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "assess-patient-03",
+          "stageId": "stage-holding-area",
+          "label": "inspect: patient outbreak",
+          "profession": "MEDIC",
+          "minimumTier": 1,
+          "minimumPerception": 0,
+          "service": "MET1",
+          "chargeCost": 1,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "patient-03",
+              "field": "assessed",
+              "stateValue": "true"
+            }
+          ],
+          "socialEffects": [
+            {
+              "type": "CHANGE_NPC_SUSPICION",
+              "instanceId": "guard-holding-01",
+              "knowledgeId": null,
+              "value": null,
+              "delta": 20,
+              "conditionInstanceId": "guard-holding-01",
+              "conditionField": "combatState",
+              "conditionEquals": "NEUTRAL"
+            }
+          ],
+          "condition": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "patient-03",
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "recover-terminal-wreckage",
+          "stageId": "stage-overseer-office",
+          "label": "recover wreckage: security terminal",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "CARRY_TARGET",
+              "instanceId": "security-terminal-01"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "INSTANCE_STATE",
+            "InstanceId": "security-terminal-01",
+            "Field": "condition",
+            "Value": "WRECKAGE",
+            "Conditions": []
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "security-terminal-01",
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "intimidate-reynolds",
+          "stageId": "stage-security-hall",
+          "label": "intimidate: Security supervisor",
+          "profession": "SOLDIER",
+          "minimumTier": 2,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "reynolds-01",
+              "field": "combatState",
+              "stateValue": "SURRENDERED",
+              "when": {
+                "Kind": "ANY",
+                "InstanceId": null,
+                "Field": null,
+                "Value": null,
+                "Conditions": [
+                  {
+                    "Kind": "INSTANCE_STATE",
+                    "InstanceId": "reynolds-01",
+                    "Field": "combatState",
+                    "Value": "ACTIVE",
+                    "Conditions": []
+                  }
+                ]
+              }
+            },
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "guard-security-01",
+              "field": "combatState",
+              "stateValue": "SURRENDERED",
+              "when": {
+                "Kind": "ANY",
+                "InstanceId": null,
+                "Field": null,
+                "Value": null,
+                "Conditions": [
+                  {
+                    "Kind": "INSTANCE_STATE",
+                    "InstanceId": "guard-security-01",
+                    "Field": "combatState",
+                    "Value": "ACTIVE",
+                    "Conditions": []
+                  }
+                ]
+              }
+            },
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "guard-security-02",
+              "field": "combatState",
+              "stateValue": "SURRENDERED",
+              "when": {
+                "Kind": "ANY",
+                "InstanceId": null,
+                "Field": null,
+                "Value": null,
+                "Conditions": [
+                  {
+                    "Kind": "INSTANCE_STATE",
+                    "InstanceId": "guard-security-02",
+                    "Field": "combatState",
+                    "Value": "ACTIVE",
+                    "Conditions": []
+                  }
+                ]
+              }
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ANY",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "reynolds-01",
+                "Field": "combatState",
+                "Value": "ACTIVE",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "reynolds-01",
+          "outcomeText": "The demand for surrender was accepted. No negotiated terms or faction agreement were created.",
+          "combatAction": true
+        },
+        {
+          "id": "intimidate-mcguffin",
+          "stageId": "stage-overseer-office",
+          "label": "intimidate: Overseer",
+          "profession": "SOLDIER",
+          "minimumTier": 2,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "SET_ITEM_STATE",
+              "instanceId": "mcguffin-01",
+              "field": "combatState",
+              "stateValue": "SURRENDERED"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ANY",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "INSTANCE_STATE",
+                "InstanceId": "mcguffin-01",
+                "Field": "combatState",
+                "Value": "ACTIVE",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "mcguffin-01",
+          "outcomeText": "The demand for surrender was accepted. No negotiated terms or faction agreement were created.",
+          "combatAction": true
+        },
+        {
+          "id": "collect-equipment-crate-01",
+          "stageId": "stage-holding-area",
+          "label": "collect: Sealed equipment crate 01",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "CARRY_TARGET",
+              "instanceId": "equipment-crate-01"
+            }
+          ],
+          "socialEffects": [
+            {
+              "type": "CHANGE_NPC_SUSPICION",
+              "instanceId": "guard-holding-01",
+              "knowledgeId": null,
+              "value": null,
+              "delta": 30,
+              "conditionInstanceId": "guard-holding-01",
+              "conditionField": "combatState",
+              "conditionEquals": "NEUTRAL"
+            }
+          ],
+          "condition": null,
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": "equipment-crate-01",
+          "outcomeText": null,
+          "combatAction": false
+        },
+        {
+          "id": "enter-security-office-door-code",
+          "stageId": "stage-security-hall",
+          "label": "enter door code: doorway",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "OPEN_TRANSITION",
+              "instanceId": "door-security-to-office"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ALL",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "KNOWLEDGE_PRESENT",
+                "InstanceId": "security-office-door-code-known",
+                "Field": null,
+                "Value": null,
+                "Conditions": []
+              },
+              {
+                "Kind": "TRANSITION_STATE",
+                "InstanceId": "door-security-to-office",
+                "Field": null,
+                "Value": "LOCKED",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": null,
+          "outcomeText": "The code unlocks the office door. No Tool charge spent.",
+          "combatAction": false
+        },
+        {
+          "id": "enter-code-door-mainhall-to-processing",
+          "stageId": "stage-main-hall",
+          "label": "enter door code: doorway",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "OPEN_TRANSITION",
+              "instanceId": "door-mainhall-to-processing"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ALL",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "KNOWLEDGE_PRESENT",
+                "InstanceId": "facility-room-codes-known",
+                "Field": null,
+                "Value": null,
+                "Conditions": []
+              },
+              {
+                "Kind": "TRANSITION_STATE",
+                "InstanceId": "door-mainhall-to-processing",
+                "Field": null,
+                "Value": "LOCKED",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": null,
+          "outcomeText": "The room code is accepted. No Tool charge spent.",
+          "combatAction": false
+        },
+        {
+          "id": "enter-code-door-processing-to-lab",
+          "stageId": "stage-processing",
+          "label": "enter door code: doorway",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "OPEN_TRANSITION",
+              "instanceId": "door-processing-to-lab"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ALL",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "KNOWLEDGE_PRESENT",
+                "InstanceId": "facility-room-codes-known",
+                "Field": null,
+                "Value": null,
+                "Conditions": []
+              },
+              {
+                "Kind": "TRANSITION_STATE",
+                "InstanceId": "door-processing-to-lab",
+                "Field": null,
+                "Value": "LOCKED",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": null,
+          "outcomeText": "The room code is accepted. No Tool charge spent.",
+          "combatAction": false
+        },
+        {
+          "id": "enter-code-door-mainhall-to-holding",
+          "stageId": "stage-main-hall",
+          "label": "enter door code: doorway",
+          "profession": "UNTRAINED",
+          "minimumTier": 0,
+          "minimumPerception": 0,
+          "service": null,
+          "chargeCost": 0,
+          "ticks": 1,
+          "effects": [
+            {
+              "type": "OPEN_TRANSITION",
+              "instanceId": "door-mainhall-to-holding"
+            }
+          ],
+          "socialEffects": [],
+          "condition": {
+            "Kind": "ALL",
+            "InstanceId": null,
+            "Field": null,
+            "Value": null,
+            "Conditions": [
+              {
+                "Kind": "KNOWLEDGE_PRESENT",
+                "InstanceId": "facility-room-codes-known",
+                "Field": null,
+                "Value": null,
+                "Conditions": []
+              },
+              {
+                "Kind": "TRANSITION_STATE",
+                "InstanceId": "door-mainhall-to-holding",
+                "Field": null,
+                "Value": "LOCKED",
+                "Conditions": []
+              }
+            ]
+          },
+          "requiresKnowledge": [],
+          "hiddenUntilKnowledge": [],
+          "requiresGateRoute": false,
+          "requiresLocated": false,
+          "subjectId": null,
+          "outcomeText": "The room code is accepted. No Tool charge spent.",
+          "combatAction": false
+        }
+      ],
+      "workflows": {
+        "groups": [
+          {
+            "id": "search-analysis-lab",
+            "stageId": "stage-analysis-lab",
+            "label": "Group search · 1 hour",
+            "recipeIds": [
+              "search-lab-station-1",
+              "search-lab-station-2",
+              "search-lab-station-3",
+              "search-lab-station-4"
+            ],
+            "effects": [
+              {
+                "type": "ADD_KNOWLEDGE",
+                "instanceId": null,
+                "knowledgeId": "lab-search-completed",
+                "value": null,
+                "delta": 0
+              },
+              {
+                "type": "SET_DETECTION_STATE",
+                "instanceId": "lab-mounted-rifle-01",
+                "knowledgeId": null,
+                "value": "LOCATED",
+                "delta": 0
+              }
+            ]
+          }
+        ],
+        "initialStates": {
+          "gate-01": {},
+          "worker-yard-01": {},
+          "worker-yard-02": {},
+          "operative-01": {
+            "condition": "INJURED"
+          },
+          "operative-transmitter-01": {},
+          "patient-01": {
+            "condition": "DOWN"
+          },
+          "patient-02": {
+            "condition": "DOWN"
+          },
+          "patient-03": {
+            "condition": "DOWN"
+          },
+          "epidemiologist-01": {},
+          "guard-holding-01": {
+            "combatState": "ACTIVE"
+          },
+          "medical-sample-source-01": {
+            "containmentEstablished": "false",
+            "sampleCollected": "false"
+          },
+          "mining-system-01": {
+            "operational": "true",
+            "unstable": "true",
+            "powerFeedIsolated": "false",
+            "repairIncomplete": "true"
+          },
+          "radiation-source-01": {
+            "active": "true"
+          },
+          "advanced-component-01": {
+            "quantity": "1",
+            "condition": "UNKNOWN",
+            "constructionState": "COMPLETE",
+            "percentOfWhole": "1000"
+          },
+          "supply-cache-01": {
+            "quantity": "1",
+            "condition": "INTACT",
+            "constructionState": "COMPLETE",
+            "percentOfWhole": "1000"
+          },
+          "guard-security-01": {
+            "combatState": "ACTIVE"
+          },
+          "guard-security-02": {
+            "combatState": "ACTIVE"
+          },
+          "reynolds-01": {
+            "combatState": "ACTIVE"
+          },
+          "mcguffin-01": {
+            "awareness": "UNAWARE",
+            "combatState": "ACTIVE"
+          },
+          "security-terminal-01": {
+            "quantity": "1",
+            "condition": "UNKNOWN",
+            "constructionState": "COMPLETE",
+            "percentOfWhole": "1000",
+            "powered": "true",
+            "locked": "true"
+          },
+          "evidence-archive-01": {
+            "quantity": "1",
+            "condition": "UNKNOWN",
+            "constructionState": "COMPLETE",
+            "percentOfWhole": "1000",
+            "evidenceState": "INTACT"
+          },
+          "equipment-crate-01": {
+            "quantity": "1",
+            "condition": "UNKNOWN",
+            "constructionState": "COMPLETE",
+            "percentOfWhole": "1000"
+          },
+          "equipment-crate-02": {
+            "quantity": "1",
+            "condition": "UNKNOWN",
+            "constructionState": "COMPLETE",
+            "percentOfWhole": "1000"
+          },
+          "worker-holding-01": {},
+          "worker-processing-01": {},
+          "safe-intel-01": {
+            "quantity": "1",
+            "condition": "UNKNOWN",
+            "constructionState": "COMPLETE",
+            "percentOfWhole": "1000"
+          },
+          "safe-loot-01": {
+            "quantity": "1",
+            "condition": "UNKNOWN",
+            "constructionState": "COMPLETE",
+            "percentOfWhole": "1000"
+          },
+          "guard-yard-01": {
+            "combatState": "NEUTRAL"
+          },
+          "guard-yard-02": {
+            "combatState": "NEUTRAL"
+          },
+          "lab-mounted-rifle-01": {
+            "condition": "UNKNOWN",
+            "functionalState": "FUNCTIONAL",
+            "quantity": "1",
+            "percentOfWhole": "1000",
+            "powerState": "CHARGED",
+            "constructionState": "COMPLETE",
+            "mountState": "MOUNTED",
+            "recoveryState": "UNKNOWN"
+          },
+          "lab-search-station-1": {},
+          "lab-search-station-2": {},
+          "lab-search-station-3": {},
+          "lab-search-station-4": {},
+          "lab-report-terminal-01": {},
+          "lab-report-01": {}
+        },
+        "records": [
+          {
+            "id": "lab-report-01",
+            "label": "Scientific analysis report"
+          }
+        ],
+        "discoveries": [
+          {
+            "id": "discovery-advanced-mining-tech",
+            "label": "How does the advanced mining technology alter or increase Supply extraction?"
+          },
+          {
+            "id": "discovery-lab-device-behavior",
+            "label": "What produces the repeatable electromagnetic pulse, and why does output diverge during the rig extraction cycle?"
+          }
+        ],
+        "DialogueEvents": [
+          {
+            "Id": "guard-escape-alerts-mcguffin",
+            "Event": "event_guard_escaped",
+            "Once": true,
+            "Conditions": [],
+            "Effects": [
+              {
+                "Type": "SET_INSTANCE_STATE",
+                "InstanceId": "mcguffin-01",
+                "Field": "awareness",
+                "Value": "ALERTED",
+                "Event": null,
+                "DelayTicks": 0
+              },
+              {
+                "Type": "EMIT_EVENT",
+                "InstanceId": null,
+                "Field": null,
+                "Value": null,
+                "Event": "event_mcguffin_alerted",
+                "DelayTicks": 0
+              }
+            ]
+          },
+          {
+            "Id": "gunfire-can-alert-mcguffin",
+            "Event": "event_gunfire_occurred",
+            "Once": true,
+            "Conditions": [
+              {
+                "Type": "EVENT_STAGE_IN",
+                "InstanceId": null,
+                "Field": null,
+                "Value": null,
+                "StageIds": [
+                  "stage-security-hall",
+                  "stage-overseer-office"
+                ]
+              }
+            ],
+            "Effects": [
+              {
+                "Type": "SET_INSTANCE_STATE",
+                "InstanceId": "mcguffin-01",
+                "Field": "awareness",
+                "Value": "ALERTED",
+                "Event": null,
+                "DelayTicks": 0
+              },
+              {
+                "Type": "EMIT_EVENT",
+                "InstanceId": null,
+                "Field": null,
+                "Value": null,
+                "Event": "event_mcguffin_alerted",
+                "DelayTicks": 0
+              }
+            ]
+          },
+          {
+            "Id": "mcguffin-starts-evidence-destruction",
+            "Event": "event_mcguffin_alerted",
+            "Once": true,
+            "Conditions": [],
+            "Effects": [
+              {
+                "Type": "SCHEDULE_EVENT",
+                "InstanceId": null,
+                "Field": null,
+                "Value": null,
+                "Event": "event_evidence_purge_started",
+                "DelayTicks": 1
+              }
+            ]
+          },
+          {
+            "Id": "begin-evidence-purge",
+            "Event": "event_evidence_purge_started",
+            "Once": true,
+            "Conditions": [
+              {
+                "Type": "ASSET_CUSTODY",
+                "InstanceId": "evidence-archive-01",
+                "Field": null,
+                "Value": "LOCAL",
+                "StageIds": []
+              }
+            ],
+            "Effects": [
+              {
+                "Type": "SET_INSTANCE_STATE",
+                "InstanceId": "evidence-archive-01",
+                "Field": "evidenceState",
+                "Value": "PURGING",
+                "Event": null,
+                "DelayTicks": 0
+              },
+              {
+                "Type": "SCHEDULE_EVENT",
+                "InstanceId": null,
+                "Field": null,
+                "Value": null,
+                "Event": "event_evidence_purge_completed",
+                "DelayTicks": 1
+              }
+            ]
+          },
+          {
+            "Id": "complete-evidence-purge",
+            "Event": "event_evidence_purge_completed",
+            "Once": true,
+            "Conditions": [
+              {
+                "Type": "INSTANCE_STATE",
+                "InstanceId": "evidence-archive-01",
+                "Field": "evidenceState",
+                "Value": "PURGING",
+                "StageIds": []
+              },
+              {
+                "Type": "ASSET_CUSTODY",
+                "InstanceId": "evidence-archive-01",
+                "Field": null,
+                "Value": "LOCAL",
+                "StageIds": []
+              }
+            ],
+            "Effects": [
+              {
+                "Type": "SET_INSTANCE_STATE",
+                "InstanceId": "evidence-archive-01",
+                "Field": "evidenceState",
+                "Value": "DESTROYED",
+                "Event": null,
+                "DelayTicks": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "previousTravelFingerprint": "45dfd4a1d4c5c2ec9581d8ecc782d06a7d402e3436074d868b90be81c1637c53",
+  "previousTravelNpcIds": [
+    "guard-yard-01"
+  ],
+  "previousTravelDefinition": {
+    "stages": [
+      {
+        "id": "stage-gate-yard",
+        "name": "Gate Yard",
+        "known": true
+      },
+      {
+        "id": "stage-outer-yard",
+        "name": "Outer Yard",
+        "known": true
+      },
+      {
+        "id": "stage-main-hall",
+        "name": "Main Hall",
+        "known": false
+      }
+    ],
+    "transitions": [
+      {
+        "id": "door-gate-to-yard",
+        "from": "stage-gate-yard",
+        "to": "stage-outer-yard",
+        "initialState": "OPEN"
+      },
+      {
+        "id": "door-yard-to-mainhall",
+        "from": "stage-outer-yard",
+        "to": "stage-main-hall",
+        "initialState": "OPEN"
+      }
+    ],
+    "npcs": [
+      {
+        "id": "guard-yard-01",
+        "stageId": "stage-outer-yard",
+        "label": "npc guard poorly trained",
+        "disposition": "ROUTINE",
+        "suspicion": 0,
+        "hostility": 0
+      }
+    ],
+    "startingKnowledge": [
+      "destination-is-small-supply-mining-operation",
+      "allied-operative-embedded-here",
+      "operative-communications-stopped",
+      "operative-transmitter-code-known",
+      "PULSED_POWER_I",
+      "ELECTROMAGNETIC_ACCELERATION_I"
+    ],
+    "conversations": [
+      {
+        "id": "dialogue-yard-entry",
+        "stageId": "stage-outer-yard",
+        "npcId": "guard-yard-01",
+        "startNodeId": "yard-entry-guard-line",
+        "firstVisit": 1,
+        "dispositions": [
+          "ROUTINE",
+          "WATCHING"
+        ],
+        "nodes": [
+          {
+            "id": "yard-entry-guard-line",
+            "text": "Visitors check in with Reynolds inside.",
+            "end": false,
+            "effects": [],
+            "responses": [
+              {
+                "id": "yard-ignore",
+                "text": "Continue on.",
+                "source": "NEUTRAL",
+                "profession": null,
+                "minimumTier": 1,
+                "nextNodeId": null,
+                "end": true,
+                "effects": []
+              },
+              {
+                "id": "yard-diplomat-smalltalk",
+                "text": "Busy shift?",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": "yard-smalltalk-answer",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "ADD_KNOWLEDGE",
+                    "knowledgeId": "reynolds-is-security-supervisor"
+                  },
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": 0
+                  }
+                ]
+              },
+              {
+                "id": "yard-diplomat-personal",
+                "text": "Anything unusual happen here lately?",
+                "source": "DIPLOMAT",
+                "profession": "DIPLOMAT",
+                "minimumTier": 1,
+                "nextNodeId": "yard-personal-answer",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": 20
+                  }
+                ]
+              },
+              {
+                "id": "yard-soldier-security",
+                "text": "Who is responsible for Gate security?",
+                "source": "SOLDIER",
+                "profession": "SOLDIER",
+                "minimumTier": 1,
+                "nextNodeId": "yard-security-answer",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": 25
+                  }
+                ]
+              },
+              {
+                "id": "yard-soldier-press-policy",
+                "text": "Your checkpoint procedure is sloppy. Who authorized this?",
+                "source": "SOLDIER",
+                "profession": "SOLDIER",
+                "minimumTier": 2,
+                "nextNodeId": "yard-policy-answer",
+                "end": false,
+                "effects": [
+                  {
+                    "type": "CHANGE_NPC_SUSPICION",
+                    "instanceId": "guard-yard-01",
+                    "delta": 45
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "yard-smalltalk-answer",
+            "text": "Same as usual. Reynolds handles anyone who needs more than directions.",
+            "end": true,
+            "effects": [],
+            "responses": []
+          },
+          {
+            "id": "yard-personal-answer",
+            "text": "Nothing you need to worry about. Reynolds can answer questions.",
+            "end": true,
+            "effects": [],
+            "responses": []
+          },
+          {
+            "id": "yard-security-answer",
+            "text": "Reynolds. Why?",
+            "end": true,
+            "effects": [],
+            "responses": []
+          },
+          {
+            "id": "yard-policy-answer",
+            "text": "You can take that up with Reynolds.",
+            "end": true,
+            "effects": [
+              {
+                "type": "SET_NPC_DISPOSITION",
+                "instanceId": "guard-yard-01",
+                "value": "SUSPICIOUS"
+              }
+            ],
+            "responses": []
+          }
+        ]
+      }
+    ]
+  }
+}

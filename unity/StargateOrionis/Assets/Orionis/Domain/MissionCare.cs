@@ -47,8 +47,8 @@ namespace Orionis.Domain
         // Bounded projection of runtime.mjs evacuationStageClear/returnRoute.
         // Ordinary travel can pass neutral guards; secure evacuation cannot.
         public static bool StageClear(CampaignState s, string stageId) =>
-            s.Base.Care != null && s.Base.Combat != null && MissionCombat.GuardsClear(s, stageId) && ResourceCargo.StageSafe(s,stageId) &&
-            (s.Base.Care.StageId != stageId || MissionCare.Resolved(s));
+            s.Base.Combat != null && (MissionCombat.GuardsClear(s, stageId)||DialogueRules.SocialPassage(s,stageId)&&!s.Base.Combat.Encounters.Where(i=>i.StageId==stageId).Any(i=>i.Participants.Any(p=>MissionCombat.GuardState(s,p.Id,"NEUTRAL")=="ACTIVE"))) && ResourceCargo.StageSafe(s,stageId) &&
+            (s.Base.Care==null||s.Base.Care.StageId != stageId || MissionCare.Resolved(s));
         public static IReadOnlyList<string> SecureRoute(CampaignState s, string fromStageId = null)
         {
             if (s.Expedition == null) return null;

@@ -15,7 +15,7 @@ namespace Orionis.Presentation
         private RectTransform board;
         private GameObject preview;
         private Text details, status, tierLabel;
-        private int tier, col, row;
+        private int tier;private float col,row;private int plannedDoor;private Button rotateDoor;private GameObject doorPreview;
         private Button buildButton;
         private Text staffingStatus;
         private Text supplyLabel;
@@ -36,16 +36,17 @@ namespace Orionis.Presentation
             PrototypeUi.Label(PrototypeUi.Rect("Planning heading",transform,new Vector2(.01f,.95f),new Vector2(.65f,1)),"Base planning / select a room or cell",22);
             PrototypeUi.Button("Close base planning",transform,new Vector2(.84f,.95f),new Vector2(.99f,.995f),"Back to base",new Color(.12f,.3f,.36f),()=>back());
             var frame=PrototypeUi.Rect("Expansion grid frame",transform,new Vector2(.02f,.41f),new Vector2(.65f,.9f));board=PrototypeUi.Rect("Expansion grid",frame,Vector2.zero,Vector2.one);var aspect=board.gameObject.AddComponent<AspectRatioFitter>();aspect.aspectMode=AspectRatioFitter.AspectMode.FitInParent;aspect.aspectRatio=(float)catalog.Columns/catalog.Rows;
-            for(int y=0;y<catalog.Rows;y++)for(int x=0;x<catalog.Columns;x++)
+            for(float y=0;y<catalog.Rows;y+=BaseGrid.Step)for(float x=0;x<catalog.Columns;x+=BaseGrid.Step)
             {
-                int cx=x,cy=y;var room=session.State.Base.Rooms.FirstOrDefault(r=>x>=r.Col&&x<r.Col+r.Definition.Width&&y>=r.Row&&y<r.Row+r.Definition.Height);bool clear=RoomConstruction.IsClear(session.State,x,y);
-                var button=PrototypeUi.Button("Plan cell "+x+" "+y,board,new Vector2((float)x/catalog.Columns,1f-(float)(y+1)/catalog.Rows),new Vector2((float)(x+1)/catalog.Columns,1f-(float)y/catalog.Rows),room?.Id??(clear?"":"Rock"),room==null?(clear?new Color(.12f,.16f,.2f):new Color(.29f,.26f,.23f)):Color.Lerp(PrototypeUi.ParseColor(room.Definition.Color),Color.black,.5f),()=>SelectCell(cx,cy));button.GetComponentInChildren<Text>().fontSize=12;
+                float cx=x,cy=y;var room=session.State.Base.Rooms.FirstOrDefault(r=>x>=r.Col&&x<r.Col+r.Definition.Width&&y>=r.Row&&y<r.Row+r.Definition.Height);bool clear=RoomConstruction.IsClear(session.State,(int)x,(int)y);
+                var button=PrototypeUi.Button("Plan cell "+x+" "+y,board,new Vector2((float)x/catalog.Columns,1f-(y+BaseGrid.Step)/catalog.Rows),new Vector2((x+BaseGrid.Step)/catalog.Columns,1f-(float)y/catalog.Rows),room?.Id??(clear?"":"Rock"),room==null?(clear?new Color(.12f,.16f,.2f):new Color(.29f,.26f,.23f)):Color.Lerp(PrototypeUi.ParseColor(room.Definition.Color),Color.black,.5f),()=>SelectCell(cx,cy));button.GetComponentInChildren<Text>().fontSize=12;
             }
             details=PrototypeUi.ScrollLabel("Planned room details",transform,new Vector2(.68f,.40f),new Vector2(.99f,.89f),"Select a cell to inspect it.",16);
             tierLabel=PrototypeUi.Button("Plan construction tier",transform,new Vector2(.68f,.90f),new Vector2(.99f,.945f),"",new Color(.12f,.3f,.36f),()=>{if(managing||selected==null)return;var tiers=selected.CoresByTier.Keys.OrderBy(t=>t).ToArray();tier=tiers[(Array.IndexOf(tiers,tier)+1)%tiers.Length];placed=false;placing=true;Refresh();}).GetComponentInChildren<Text>();
-            staffingStatus=PrototypeUi.Label(PrototypeUi.Rect("Construction readiness",transform,new Vector2(.68f,.28f),new Vector2(.99f,.39f)),"",13);staffingStatus.rectTransform.offsetMin=new Vector2(4,0);staffingStatus.rectTransform.offsetMax=new Vector2(-4,0);
-            buildButton=PrototypeUi.Button("Build room",transform,new Vector2(.68f,.025f),new Vector2(.99f,.105f),"Build",new Color(.12f,.35f,.3f),()=>{try{if(managing)session.UpgradeRoom(managedRoom);else if(placed){session.BuildRoom(selected.Room.Id,tier,col,row);placing=placed=false;context=CellContext.Site;Refresh();}}catch(Exception e){status.text=e.Message;}});
-            clearButton=PrototypeUi.Button("Clear selected rock",transform,new Vector2(.68f,.025f),new Vector2(.99f,.105f),"Clear / 8 bubbles",new Color(.35f,.28f,.13f),()=>{try{session.ExcavateCell(col,row);Refresh();}catch(Exception e){status.text=e.Message;}});
+            rotateDoor=PrototypeUi.Button("Rotate planned door",transform,new Vector2(.68f,.345f),new Vector2(.99f,.395f),"Rotate door",new Color(.12f,.3f,.36f),()=>{do{plannedDoor=(plannedDoor+1)%4;}while(managing&&!Structure.RoomStructureAdapter.CanDoorSide(session.State,managedRoom,plannedDoor));if(managing)session.SetBaseDoor(managedRoom,plannedDoor);Refresh();});
+            staffingStatus=PrototypeUi.Label(PrototypeUi.Rect("Construction readiness",transform,new Vector2(.68f,.28f),new Vector2(.99f,.34f)),"",12);staffingStatus.rectTransform.offsetMin=new Vector2(4,0);staffingStatus.rectTransform.offsetMax=new Vector2(-4,0);
+            buildButton=PrototypeUi.Button("Build room",transform,new Vector2(.68f,.025f),new Vector2(.99f,.105f),"Build",new Color(.12f,.35f,.3f),()=>{try{if(managing)session.UpgradeRoom(managedRoom);else if(placed){session.BuildRoom(selected.Room.Id,tier,col,row);var site=session.State.Construction.Sites.Last(s=>s.Col==col&&s.Row==row&&!s.Completed);session.SetBaseDoor(site.RoomId,plannedDoor);placing=placed=false;context=CellContext.Site;Refresh();}}catch(Exception e){status.text=e.Message;}});
+            clearButton=PrototypeUi.Button("Clear selected rock",transform,new Vector2(.68f,.025f),new Vector2(.99f,.105f),"Clear / 8 bubbles",new Color(.35f,.28f,.13f),()=>{try{session.ExcavateCell((int)col,(int)row);Refresh();}catch(Exception e){status.text=e.Message;}});
             cancelPlacement=PrototypeUi.Button("Cancel placement",transform,new Vector2(.68f,.115f),new Vector2(.99f,.19f),"Cancel placement",new Color(.18f,.25f,.29f),()=>{placing=placed=false;selected=null;context=CellContext.Empty;Refresh();});
             groupActions=PrototypeUi.Rect("Manage target actions",transform,new Vector2(.68f,.115f),new Vector2(.99f,.27f));groupActions.gameObject.AddComponent<RectMask2D>();
             carousel=PrototypeUi.Rect("Construction carousel",transform,new Vector2(.02f,.05f),new Vector2(.65f,.205f));carousel.gameObject.AddComponent<Image>().color=new Color(.07f,.1f,.14f);carousel.gameObject.AddComponent<RectMask2D>();
@@ -58,13 +59,13 @@ namespace Orionis.Presentation
             var progressViewport=PrototypeUi.Rect("Construction progress viewport",transform,new Vector2(.02f,.27f),new Vector2(.65f,.39f));progressViewport.gameObject.AddComponent<Image>().color=new Color(.07f,.1f,.13f);progressViewport.gameObject.AddComponent<RectMask2D>();progressContent=PrototypeUi.Rect("Construction progress",progressViewport,new Vector2(0,1),Vector2.one);progressContent.pivot=new Vector2(.5f,1);var progressScroll=progressViewport.gameObject.AddComponent<ScrollRect>();progressScroll.viewport=progressViewport;progressScroll.content=progressContent;progressScroll.horizontal=false;progressScroll.scrollSensitivity=35;
             session.TickCommitted+=Tick;session.ConstructionChanged+=ConstructionChanged;session.StaffingChanged+=StaffingChanged;RenderSites();RenderProgress();Refresh();
         }
-        private void SelectCell(int x,int y)
+        private void SelectCell(float x,float y)
         {
             var room=session.State.Base.Rooms.FirstOrDefault(r=>x>=r.Col&&x<r.Col+r.Definition.Width&&y>=r.Row&&y<r.Row+r.Definition.Height);
             if(room!=null){placing=placed=false;context=CellContext.Room;managing=true;ManageCell(x,y);return;}
             col=x;row=y;managing=false;managedRoom=joinTarget=null;
             if(session.State.Construction.Sites.Any(s=>!s.Completed&&x>=s.Col&&x<s.Col+catalog.Rooms.Single(p=>p.Room.Id==s.DefinitionId).Room.Width&&y>=s.Row&&y<s.Row+catalog.Rooms.Single(p=>p.Room.Id==s.DefinitionId).Room.Height)){context=CellContext.Site;placing=placed=false;Refresh();return;}
-            if(!RoomConstruction.IsClear(session.State,x,y)){context=CellContext.Rock;placing=placed=false;Refresh();return;}
+            if(!RoomConstruction.IsClear(session.State,(int)x,(int)y)){col=Mathf.Floor(x);row=Mathf.Floor(y);context=CellContext.Rock;placing=placed=false;Refresh();return;}
             context=CellContext.Empty;
             if(placing&&selected!=null){var blocker=RoomConstruction.PlacementBlocker(session.State,selected.Room.Id,tier,col,row);if(blocker==null){placed=true;placing=false;}else status.text=blocker;}
             else{selected=null;placed=false;}
@@ -78,7 +79,7 @@ namespace Orionis.Presentation
             if(roomOrPlan)return true;
             groupActions.gameObject.SetActive(false);groupActionKey=null;if(preview!=null){preview.SetActive(false);Destroy(preview);preview=null;}
             supplyLabel.text="Select a cell for its available actions";
-            if(context==CellContext.Rock){var order=session.State.Construction.Clearings.SingleOrDefault(o=>o.Col==col&&o.Row==row);var nodes=order==null?TerrainClearing.Plan(session.State,col,row):TerrainClearing.WorkBubbles(session.State,order);double minutes=nodes.Sum(n=>n.DurationTicks)*CampaignTiming.MinutesPerTick;clearButton.GetComponentInChildren<Text>().text="Clear / "+nodes.Count+" bubbles";details.text="Rock / column "+col+", row "+row+"\n\n"+nodes.Count+" bubbles / 3 and 60 minute work\nExpected work: "+(minutes/60).ToString("0.##")+" hours\nYield: "+session.State.Base.Construction.RockSupply+" "+session.State.Base.Construction.RockSupplyClass+" Supply\n\nAvailable Maintenance staff work in parallel.\nSpecialist: "+string.Join(", ",nodes.Where(n=>n.Profession!="UNTRAINED").Select(n=>n.Profession+n.MinimumTier).Distinct())+(order==null?"":"\n\nQueued / "+order.Bubbles.Count(b=>b.CompletedTick.HasValue)+"/"+order.Bubbles.Count+" complete");clearButton.interactable=order==null;}
+            if(context==CellContext.Rock){var order=session.State.Construction.Clearings.SingleOrDefault(o=>o.Col==col&&o.Row==row);var nodes=order==null?TerrainClearing.Plan(session.State,(int)col,(int)row):TerrainClearing.WorkBubbles(session.State,order);double minutes=nodes.Sum(n=>n.DurationTicks)*CampaignTiming.MinutesPerTick;clearButton.GetComponentInChildren<Text>().text="Clear / "+nodes.Count+" bubbles";details.text="Rock / column "+col+", row "+row+"\n\n"+nodes.Count+" bubbles / 3 and 60 minute work\nExpected work: "+(minutes/60).ToString("0.##")+" hours\nYield: "+session.State.Base.Construction.RockSupply+" "+session.State.Base.Construction.RockSupplyClass+" Supply\n\nAvailable Maintenance staff work in parallel.\nSpecialist: "+string.Join(", ",nodes.Where(n=>n.Profession!="UNTRAINED").Select(n=>n.Profession+n.MinimumTier).Distinct())+(order==null?"":"\n\nQueued / "+order.Bubbles.Count(b=>b.CompletedTick.HasValue)+"/"+order.Bubbles.Count+" complete");clearButton.interactable=order==null;}
             else if(context==CellContext.Empty)details.text="Empty cell / column "+col+", row "+row+"\n\nChoose a room in the construction carousel below the map. Then click a clear footprint to place it. Build confirms the placed plan.";
             else if(context==CellContext.Site)details.text="Construction site / column "+col+", row "+row+"\n\nThe footprint is reserved. Its active Recipe is shown in the progress list.";
             else details.text="Select an existing room, a rock cell or a free cell.";
@@ -86,16 +87,16 @@ namespace Orionis.Presentation
         }
         private void Select(RoomPlanDefinition entry)
         {selected=entry;tier=entry.CoresByTier.Keys.Min();managedRoom=joinTarget=null;managing=false;context=CellContext.Empty;placing=true;placed=false;Refresh();}
-        private void ManageCell(int x,int y)
+        private void ManageCell(float x,float y)
         {
             var room=session.State.Base.Rooms.FirstOrDefault(r=>x>=r.Col&&x<r.Col+r.Definition.Width&&y>=r.Row&&y<r.Row+r.Definition.Height);
             if(room==null){status.text="Click an existing room to upgrade or join it.";return;}
-            managedRoom=room.Id;joinTarget=null;selected=catalog.Rooms.Single(p=>p.Room.Id==room.Definition.Id);tier=room.ConstructionTier;col=room.Col;row=room.Row;
+            managedRoom=room.Id;plannedDoor=session.BaseDoors.TryGetValue(room.Id,out var side)?side:0;joinTarget=null;selected=catalog.Rooms.Single(p=>p.Room.Id==room.Definition.Id);tier=room.ConstructionTier;col=room.Col;row=room.Row;
             Refresh();
         }
         private void Refresh()
         {
-            RenderJoinOutlines();if(!RefreshCellContext())return;
+            RenderJoinOutlines();rotateDoor.gameObject.SetActive(selected!=null&&(managing||placing||placed));if(!RefreshCellContext())return;rotateDoor.GetComponentInChildren<Text>().text="Rotate door / "+new[]{"North","East","South","West"}[plannedDoor];
             var d = selected.Room;
             string blocker = managing ? (managedRoom == null ? "Select a physical room." : null) : RoomConstruction.PlacementBlocker(session.State, d.Id, tier, col, row);
             tierLabel.text = managing ? (managedRoom ?? "Select room") + " / current CT " + tier : "Construction tier " + tier + " / change";
@@ -132,6 +133,9 @@ namespace Orionis.Presentation
             status.color = blocker == null ? new Color(.65f, 1, .75f) : new Color(1, .65f, .55f);
             status.text+="\nDashed: supports joining. Green: valid join target.";
             if (preview != null) { preview.SetActive(false); Destroy(preview); }
+            if(doorPreview!=null){doorPreview.SetActive(false);Destroy(doorPreview);}
+            var point=plannedDoor==0?new Vector2(col+d.Width*.5f,row):plannedDoor==1?new Vector2(col+d.Width,row+d.Height*.5f):plannedDoor==2?new Vector2(col+d.Width*.5f,row+d.Height):new Vector2(col,row+d.Height*.5f);
+            var doorMark=PrototypeUi.Rect("Planned door direction",board,new Vector2(point.x/catalog.Columns,1-point.y/catalog.Rows),new Vector2(point.x/catalog.Columns,1-point.y/catalog.Rows));doorPreview=doorMark.gameObject;doorMark.sizeDelta=plannedDoor%2==0?new Vector2(16,5):new Vector2(5,16);var doorImage=doorPreview.AddComponent<Image>();doorImage.color=new Color(.2f,1,1);doorImage.raycastTarget=false;
             if(managing)return;
             // Clip the visible ghost at the board edge; validation still checks the whole footprint.
             var ghost = PrototypeUi.Rect("Planned footprint", board,
@@ -185,7 +189,7 @@ namespace Orionis.Presentation
         private void ConstructionChanged()
         {
             RenderSites();
-            for (int y = 0; y < catalog.Rows; y++) for (int x = 0; x < catalog.Columns; x++)
+            for (float y = 0; y < catalog.Rows; y+=BaseGrid.Step) for (float x = 0; x < catalog.Columns; x+=BaseGrid.Step)
             {
                 var tile = board.Find("Plan cell " + x + " " + y);
                 if(tile==null)continue;

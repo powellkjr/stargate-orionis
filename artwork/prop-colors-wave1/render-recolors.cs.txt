@@ -1,0 +1,24 @@
+string root=System.IO.Path.GetFullPath("../..");string project=new System.IO.DirectoryInfo(UnityEngine.Application.dataPath).Parent.Name;
+var entries=Orionis.PropArt.PropPaint.Entries;string folder=System.IO.Path.Combine(root,"artwork/prop-colors-wave1/review");System.IO.Directory.CreateDirectory(folder);
+var report=new Newtonsoft.Json.Linq.JArray();
+foreach(var entry in entries){
+ var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();UnityEngine.RenderTexture target=null;UnityEngine.Texture2D image=null;var previous=UnityEngine.RenderTexture.active;
+ try{
+  var model=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(entry.prefab,scene);foreach(var behaviour in model.GetComponentsInChildren<UnityEngine.Behaviour>(true))behaviour.enabled=false;
+  foreach(var node in model.GetComponentsInChildren<UnityEngine.Transform>(true))node.gameObject.layer=29;
+  var renderers=model.GetComponentsInChildren<UnityEngine.Renderer>(true);var bounds=renderers[0].bounds;foreach(var r in renderers.Skip(1))bounds.Encapsulate(r.bounds);model.transform.position-=bounds.center;
+  var cameraObject=new UnityEngine.GameObject("Recolor review camera");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cameraObject,scene);var camera=cameraObject.AddComponent<UnityEngine.Camera>();camera.enabled=false;camera.orthographic=true;camera.orthographicSize=UnityEngine.Mathf.Max(bounds.size.x,bounds.size.y,bounds.size.z)*.72f;camera.clearFlags=UnityEngine.CameraClearFlags.SolidColor;camera.backgroundColor=new UnityEngine.Color(.075f,.09f,.115f);camera.nearClipPlane=.01f;camera.farClipPlane=100;camera.cullingMask=1<<29;camera.overrideSceneCullingMask=UnityEditor.SceneManagement.EditorSceneManager.GetSceneCullingMask(scene);camera.transform.position=new UnityEngine.Vector3(1,.6f,1).normalized*(camera.orthographicSize*5+1);camera.transform.LookAt(UnityEngine.Vector3.zero);
+  foreach(var angle in new[]{new UnityEngine.Vector3(35,-30,0),new UnityEngine.Vector3(20,145,0)}){var go=new UnityEngine.GameObject("Light");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,scene);var light=go.AddComponent<UnityEngine.Light>();light.type=UnityEngine.LightType.Directional;light.intensity=.8f;light.cullingMask=1<<29;go.transform.rotation=UnityEngine.Quaternion.Euler(angle);}
+  target=new UnityEngine.RenderTexture(384,384,24);target.Create();image=new UnityEngine.Texture2D(384,384,UnityEngine.TextureFormat.RGB24,false);camera.targetTexture=target;
+  var colors=new[]{"","#F25C14","#287BDA"};var labels=new[]{"original","orange","blue"};int changed=0;
+  UnityEngine.Color32[] baseline=null;
+  for(int i=0;i<colors.Length;i++){
+   Orionis.PropArt.PropPaint.Apply(model,entry.id,colors[i],"");camera.Render();UnityEngine.RenderTexture.active=target;image.ReadPixels(new UnityEngine.Rect(0,0,384,384),0,0);image.Apply();var pixels=image.GetPixels32();if(i==0)baseline=pixels;else changed=pixels.Where((p,n)=>UnityEngine.Mathf.Max(UnityEngine.Mathf.Abs(p.r-baseline[n].r),UnityEngine.Mathf.Abs(p.g-baseline[n].g),UnityEngine.Mathf.Abs(p.b-baseline[n].b))>12).Count();
+   if(pixels.Count(p=>p.r>220&&p.b>220&&p.g<30)>20)throw new System.Exception("Magenta shader error: "+entry.id);
+   System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder,entry.id+"-"+labels[i]+".png"),image.EncodeToPNG());
+  }
+  if(changed<20)throw new System.Exception("No visible recolor: "+entry.id);
+  report.Add(new Newtonsoft.Json.Linq.JObject{["id"]=entry.id,["passed"]=true,["changedPixels"]=changed});
+ }finally{UnityEngine.RenderTexture.active=previous;if(image)UnityEngine.Object.DestroyImmediate(image);if(target){target.Release();UnityEngine.Object.DestroyImmediate(target);}UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}
+}
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"render-validation-"+project+".json"),report.ToString());return new{passed=true,count=report.Count};

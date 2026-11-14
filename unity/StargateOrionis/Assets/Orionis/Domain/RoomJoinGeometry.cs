@@ -8,7 +8,7 @@ namespace Orionis.Domain
     public sealed class RoomJoinFootprint
     {
         public string Id, JoinGroup;
-        public int X, Y, Width, Height, Tier;
+        public float X, Y, Width, Height;public int Tier;
         public IEnumerable<string> Layouts;
     }
 
@@ -23,8 +23,8 @@ namespace Orionis.Domain
             if (rooms.Any(r => r.Width != 1 || r.Height != 1 || r.JoinGroup == null || r.JoinGroup != rooms[0].JoinGroup ||
                 r.Layouts == null || !r.Layouts.Contains(layout) || r.Tier != rooms[0].Tier))
                 return "Room types, joining rules and construction tiers must match.";
-            int width = rooms.Max(r => r.X + r.Width) - rooms.Min(r => r.X);
-            int height = rooms.Max(r => r.Y + r.Height) - rooms.Min(r => r.Y);
+            float width = rooms.Max(r => r.X + r.Width) - rooms.Min(r => r.X);
+            float height = rooms.Max(r => r.Y + r.Height) - rooms.Min(r => r.Y);
             if (rooms.Count == 2 ? width * height != 2 : width != 2 || height != 2)
                 return "Join adjacent rooms into 1x2 or two pairs into 2x2.";
             return null;

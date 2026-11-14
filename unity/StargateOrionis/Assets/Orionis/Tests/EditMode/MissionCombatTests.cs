@@ -12,7 +12,8 @@ namespace Orionis.Tests
     public sealed class MissionCombatTests
     {
         private const string Yard = "incident-yard-guards", Holding = "incident-holding-guards";
-        private string Json => File.ReadAllText("Assets/Orionis/Data/Generated/bootstrap.json");
+        // These replay contracts pin the original combat rules; new rules have CharacterCombatTests.
+        private string Json {get {var j=JObject.Parse(File.ReadAllText("Assets/Orionis/Data/Generated/bootstrap.json"));j.Property("characterLoadouts")?.Remove();return j.ToString();}}
         private CampaignSession Create(bool solo = false)
         {
             var s = new CampaignSession(new CampaignState(BootstrapReader.Read(Json), new RandomState(1, 1)), null);
@@ -22,6 +23,13 @@ namespace Orionis.Tests
         private CampaignSession Reload(CampaignSession s)
         { var c = new CampaignSaveCodec(Json); return new CampaignSession(c.Deserialize(c.Serialize(new SavedSession(s.State, null))).Campaign, null); }
         private void Finish(CampaignSession s) { for (int n = 0; n < 100 && MissionCombat.Active(s.State) != null; n++) s.AdvanceCombatRound(); }
+        [Test] public void RepeatedInspectionReusesOnlyTheSameImmutableCampaignState()
+        {
+            var s=Create();var before=MissionCombat.Inspect(s.State);Assert.That(MissionCombat.Inspect(s.State),Is.SameAs(before));
+            s.Engage(Yard);var engaged=MissionCombat.Inspect(s.State);Assert.That(engaged,Is.Not.SameAs(before));Assert.That(engaged.Active,Is.Not.Null);
+            s.AdvanceCombatRound();var advanced=MissionCombat.Inspect(s.State);Assert.That(advanced,Is.Not.SameAs(engaged));Assert.That(advanced.GuardHealth.Values.Sum(),Is.LessThan(engaged.GuardHealth.Values.Sum()));
+            Assert.That(MissionCombat.Inspect(s.State),Is.SameAs(advanced));Assert.That(MissionCombat.Inspect(Reload(s).State).GuardHealth,Is.EquivalentTo(advanced.GuardHealth));
+        }
         [Test] public void RandomTargetsCommitOneTickAndNeverSpendProfessionToolChargesOrRerollOnLoad()
         {
             var s = Create();var charges=s.State.Expedition.Party.SelectMany(u=>u.Tools).Select(t=>t.Charges).ToArray();s.Engage(Yard); var tick = s.State.Clock.ElapsedTicks;var seed=s.State.Random.Value;

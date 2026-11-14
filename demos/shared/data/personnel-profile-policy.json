@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "status": "FIRST_PASS_PRESENTATION",
+  "notes": "User-authored visual conventions for fictional personnel, not identity or competency. Existing reserved female face OR hair traits determine this first pass; other profiles are assigned male presentation. Unisex given names may be retained for either profile. Existing explicit 3D overrides win.",
+  "femaleFaceStyles": ["soft", "oval"],
+  "femaleHairStyles": ["bun", "braid", "tied"],
+  "femaleFacialHairStyle": "none",
+  "maleHeadChoices": ["TS_Head_00_unequipped", "TS_Head_02_Scout", "TS_Head_08_beret", "TS_Head_09_general", "TS_Head_10_glasses"],
+  "additionalGivenNames": {"scientist": ["Adelaide"]},
+  "givenNames": {
+    "soldier": {
+      "MALE": ["Brett", "Connor", "Shane", "Trent", "Wade", "Gavin"],
+      "FEMALE": ["Paige", "Brooke", "Kendra", "Jillian"],
+      "UNISEX": ["Logan", "Blake", "Ashley", "Erin", "Morgan", "Sydney"]
+    },
+    "scout": {
+      "MALE": ["Cedar", "Jasper", "Heath", "Forrest", "Clay", "Glenn"],
+      "FEMALE": ["Laurel", "Meadow", "Willow", "Hazel", "Heather"],
+      "UNISEX": ["Aspen", "Briar", "River", "Robin", "Sage"]
+    },
+    "technician": {
+      "MALE": ["Alfred", "Chester", "Ernest", "Gilbert", "Herbert", "Norman", "Stanley", "Walter"],
+      "FEMALE": ["Beatrice", "Dorothy", "Florence", "Harriet", "Imogen", "Winifred", "Edith", "Agnes"],
+      "UNISEX": []
+    },
+    "scientist": {
+      "MALE": ["Ambrose", "Edgar", "Frederick", "Harold", "Lionel", "Percival", "Rupert", "Victor"],
+      "FEMALE": ["Cecily", "Eleanor", "Frances", "Henrietta", "Millicent", "Rosalind", "Tabitha", "Wilhelmina", "Adelaide"],
+      "UNISEX": []
+    },
+    "medic": {
+      "MALE": ["Benjamin", "Daniel", "Gabriel", "Jacob", "Matthew", "Nathan", "Samuel"],
+      "FEMALE": ["Abigail", "Chloe", "Emma", "Hannah", "Leah", "Natalie", "Olivia", "Stella", "Zoe"],
+      "UNISEX": []
+    },
+    "diplomat": {
+      "MALE": ["Benedict", "Desmond", "Fabian", "Maximilian", "Montgomery", "Octavian", "Reginald", "Sebastian"],
+      "FEMALE": ["Anastasia", "Cordelia", "Evangeline", "Genevieve", "Isadora", "Josephine", "Lavinia", "Valentina"],
+      "UNISEX": []
+    }
+  }
+}

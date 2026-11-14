@@ -15,4 +15,7 @@ Solid arrows: authored flow/effects. Dotted arrows: prerequisites or references.
 All listed requirements apply together; a dotted edge is not an automatic route.
 endlegend
 rectangle "collect-equipment-crate-02\nTarget: Sealed equipment crate 02 / equipment-crate-02\nanchor:\n  x: 0.5\n  y: 0.5\nimplemented: true\narchetypeId: target_recovery_standard\nimplemented: true\ndurationMinutes: 3\nminimumTier: 0\nprofession: UNTRAINED\nactionType: COLLECT\nrequiredToolService: \nchargeCost: 0\neffects:\n  - \n    type: CARRY_TARGET\nrequiresKnowledge:\n  []\nhiddenUntilKnowledge:\n  []" as nc59a38af2501967bdc2a #EAF1F8
+rectangle "inspect-hidden-store-weapon\nTarget: Sealed equipment crate 02 / equipment-crate-02\nanchor:\n  x: 0.5\n  y: 0.5\nimplemented: true\narchetypeId: target_recovery_standard\nimplemented: true\ndurationMinutes: 3\nminimumTier: 1\nprofession: TECHNICIAN\nactionType: INSPECT\nrequiredToolService: TECH_SERVICE_I\nchargeCost: 1\neffects:\n  - \n    type: SET_TARGET_STATE\n    field: inspected\n    value: true\n  - \n    type: ADD_KNOWLEDGE\n    factId: hidden-store-item-identified\nrequiresKnowledge:\n  []\nhiddenUntilKnowledge:\n  []\noutcomeText: Inspection recorded: a concealed weapon is stored here.\nThe finding can now be raised with the Overseer; mentioning his\nhidden stock may arouse suspicion." as n215b485fb0a95748cc59 #EAF1F8
+rectangle "Knowledge / hidden-store-item-identified" as ndb0642631b0b0df304fa #FFF1CC
+n215b485fb0a95748cc59 --> ndb0642631b0b0df304fa : "produces"
 @enduml

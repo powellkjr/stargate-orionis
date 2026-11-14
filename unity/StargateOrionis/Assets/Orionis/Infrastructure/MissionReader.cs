@@ -36,7 +36,7 @@ namespace Orionis.Infrastructure
         }
         private static void Require(bool condition, string message)
         { if (!condition) throw new FormatException("Mission data: " + message); }
-        public static MissionDefinition Read(JObject source, BootstrapData data)
+        public static MissionDefinition Read(JObject source, BootstrapData data,JObject historicalMission=null)
         {
             if (source == null) return null;
             foreach (var p in source.Descendants().OfType<JProperty>())
@@ -68,7 +68,7 @@ namespace Orionis.Infrastructure
                 }
                 loadouts.Add(new DeploymentLoadout(person.id, person.profession, person.tier, person.branch?.kind, person.branch?.id, person.branch?.tier ?? 0, tools));
             }
-            return new MissionDefinition(value.id, value.title, value.briefing, value.gateStageId, value.maxPartySize, value.redialTicks, loadouts, TravelReader.Read(value.travel, value.gateStageId));
+            return new MissionDefinition(value.id, value.title, value.briefing, value.gateStageId, value.maxPartySize, value.redialTicks, loadouts, TravelReader.Read(value.travel, value.gateStageId,(string)historicalMission?["id"]==value.id?historicalMission?["travel"] as JObject:null));
         }
     }
 }

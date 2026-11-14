@@ -1,0 +1,6 @@
+string folder=System.IO.Path.GetFullPath("../../artwork/head-accessory-art-lab/viewer-pass");
+foreach(string head in new[]{"TS_Head_00_unequipped","Generated_Head_19_Variant"}){
+ var look=new Orionis.CharacterArt.CharacterLook{head=head,body="TS_Body_01_infantry",headgear="headgear-01-combat-helmet"};
+ Orionis.Editor.PersonnelAppearanceWindow.CaptureFitAngles(look,System.IO.Path.Combine(folder,head+"-headgear-01-combat-helmet"));
+}
+return "One representative helmet captured on two heads";

@@ -11,22 +11,34 @@ import {createTool,validateEquipment} from '../../demos/shared/offworld/equipmen
 import {compileMission} from '../../demos/shared/offworld/mission.mjs';
 import {MAX_PARTY_SIZE} from '../../demos/shared/offworld/runtime.mjs';
 import {exportFlows} from '../../tools/export-flows.mjs';
+import {validateWorkshopSalvage} from '../../demos/shared/js/workshop-salvage.mjs';
+import {projectCharacterCombat} from './character-combat-projection.mjs';
+import {projectPackage,action as projectAction,cache as projectCache,condition as projectCondition} from './offworld-package.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const inputs=['base-execution.schema.json','base-execution.json','receiving-core-prototype.json','receiving-core-prototype.schema.json','theory/stargate_theory_simulator_import.json','rooms_schema.json','room-construction-prototype.json','room-construction.schema.json','resource-cargo-economy.json','resource-cargo-economy.schema.json','resource-cargo-playtest.json','instance.schema.json','item.schema.json','base-configuration.json','base-classes.json',
+const inputs=['character-loadout-balance.proposal.json','character-loadout-balance.proposal.schema.json','character-combat-policy.json','character-combat-policy.schema.json','workshop-salvage-prototype.json','workshop-salvage-prototype.schema.json','base-execution.schema.json','base-execution.json','receiving-core-prototype.json','receiving-core-prototype.schema.json','theory/stargate_theory_simulator_import.json','rooms_schema.json','room-construction-prototype.json','room-construction.schema.json','resource-cargo-economy.json','resource-cargo-economy.schema.json','resource-cargo-playtest.json','instance.schema.json','item.schema.json','base-configuration.json','base-classes.json',
  'personnel-recovery.json','personnel-recovery.schema.json','personnel-names.json','personnel-loadouts.json','personnel-presentation.json','offworld/party-presets.json',
  'item.json','instance.json','cargo-handling-prototype.json','cargo-processing-prototype.json','unit-equipment-prototype.json','receiving-prototype.json','process-matrix.json','processing-contracts.json','offworld/archetypes.json',
- 'offworld/missing-operative-001.finalized.json'];
+ 'offworld/missing-operative-001.finalized.json','offworld/last-transmission-001.finalized.json'];
 // Projection behavior is part of the snapshot provenance too.
-const code=['unity/tools/fixtures/receiving-before-communications.json','unity/tools/fixtures/core-setup-before-communications.json','unity/tools/fixtures/room-definitions-before-communications.json','unity/tools/fixtures/mission-before-offworld-interactions.json','unity/tools/fixtures/mission-before-offworld-expansion.json','unity/tools/fixtures/resource-processing-before-medium-cache.json','unity/tools/bootstrap-snapshot.mjs','demos/shared/js/rooms.js','demos/shared/js/resource-cargo.mjs',
+const code=['unity/tools/character-combat-projection.mjs','demos/shared/js/character-loadout-balance.mjs','unity/tools/fixtures/receiving-before-communications.json','unity/tools/fixtures/core-setup-before-communications.json','unity/tools/fixtures/room-definitions-before-communications.json','unity/tools/fixtures/mission-before-offworld-interactions.json','unity/tools/fixtures/mission-before-offworld-expansion.json','unity/tools/fixtures/resource-processing-before-medium-cache.json','unity/tools/bootstrap-snapshot.mjs','demos/shared/js/rooms.js','demos/shared/js/resource-cargo.mjs',
  'demos/shared/js/base-configuration.mjs','demos/shared/js/room-construction.mjs','demos/shared/js/personnel-roster.mjs',
  'demos/shared/offworld/roster.mjs','demos/shared/offworld/personnel-save.mjs',
  'demos/shared/offworld/equipment.mjs','demos/shared/portraits/portrait-bust.mjs',
  'demos/shared/offworld/mission.mjs','demos/shared/offworld/runtime.mjs','demos/shared/offworld/dialogue.mjs',
  'demos/shared/offworld/npc.mjs','demos/shared/offworld/field.mjs','demos/shared/offworld/campaign.mjs','demos/shared/offworld/party-tools.mjs',
  'unity/tools/fixtures/base-before-construction-start.json','unity/tools/fixtures/rooms-before-ct1-balance.json','unity/tools/fixtures/bootstrap-before-staffing.json','unity/tools/fixtures/bootstrap-before-suffix-cleanup.json','unity/tools/fixtures/bootstrap-before-holding-route.json','unity/tools/fixtures/bootstrap-before-ready-room.json','unity/tools/fixtures/bootstrap-before-storage-rooms.json','unity/tools/fixtures/bootstrap-before-warehouse.json'];
-code.push('unity/tools/fixtures/cargo-before-safe.json');
+code.push('unity/tools/fixtures/mission-before-general-restraint.json');
+code.push('unity/tools/fixtures/cargo-before-safe.json','unity/tools/fixtures/cargo-before-workshop-salvage.json');
 code.push('unity/tools/fixtures/mission-before-lab.json','unity/tools/fixtures/cargo-before-lab.json');
+code.push('unity/tools/fixtures/mission-before-office.json','unity/tools/fixtures/cargo-before-material-label.json');
+code.push('unity/tools/fixtures/cargo-before-material-label-legacy.json');
+code.push('unity/tools/fixtures/processing-before-unpacking.json');
+code.push('unity/tools/fixtures/mission-before-checkpoint.json');
+code.push('unity/tools/offworld-package.mjs','demos/shared/js/workshop-salvage.mjs','unity/tools/fixtures/mission-before-medical-investigation.json','unity/tools/fixtures/processing-before-material-output.json');
+code.push('unity/tools/fixtures/personnel-before-profile-preload.json');
+code.push('unity/tools/fixtures/cargo-before-followthrough.json','unity/tools/fixtures/mission-before-ui-polish.json','unity/tools/fixtures/mission-before-hud-contacts.json');
+code.push('unity/tools/fixtures/mission-before-status-tasks.json','unity/tools/fixtures/combat-before-status-tasks.json','unity/tools/fixtures/mission-before-overseer-clearance.json');
 function staffingByTier(room){
  const schema=room.schema,staff=schema.rules.staffing,config=schema.function?.slotConfig?.staff;
  return Object.fromEntries(schema.rules.construction.progression.map(tier=>{
@@ -45,14 +57,14 @@ function staffingByTier(room){
 }
 // Explicit field order matches the save codec's normalized fixture fingerprint.
 function saveContent(data,staffing){
- return {baseName:data.baseName,roomDefinitions:data.roomDefinitions.map(d=>({id:d.id,name:d.name,color:d.color,width:d.width,height:d.height,...(staffing?{staffingByTier:d.staffingByTier}:{}),...(d.teamSlots?{teamSlots:d.teamSlots}:{})})),rooms:data.rooms,
+ return {baseName:data.baseName,roomDefinitions:data.roomDefinitions.map(d=>({id:d.id,name:d.name,color:d.color,...(d.circulation?{circulation:true}:{}),width:d.width,height:d.height,...(staffing?{staffingByTier:d.staffingByTier}:{}),...(d.teamSlots?{teamSlots:d.teamSlots}:{}),...(d.teamExperienceSharing?{teamExperienceSharing:d.teamExperienceSharing}:{})})),rooms:data.rooms,
   units:data.units.map(u=>({id:u.id,name:u.name,profession:u.profession,branch:u.branch,color:u.color,tier:u.tier,perception:u.perception,stamina:u.stamina,endurance:u.endurance}))};
 }
 const fingerprint=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
 export function buildSnapshot(){
  const read=p=>JSON.parse(readFileSync(resolve(root,'demos/shared/data',p),'utf8'));
  const constructionPolicy=read('room-construction-prototype.json');
- const currentCatalog=read('rooms_schema.json'), currentRooms=validateRooms(currentCatalog);
+ const currentCatalog=read('rooms_schema.json'), currentRooms=validateRooms(currentCatalog).filter(r=>r.id!=='hallway');
  // Pinned historical catalog validates exact old snapshots; current data is applied below.
  const catalog=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/rooms-before-ct1-balance.json'),'utf8')), rooms=validateRooms(catalog);
  const base=validateBase(JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/base-before-construction-start.json'),'utf8')),catalog);
@@ -66,6 +78,10 @@ export function buildSnapshot(){
   for(const [slot,tool] of unit.toolSlots.entries())tool.charges=historicalPersonnel.find(u=>u.id===id)?.tools.find(t=>t.slot===slot)?.charges??3;
  const roster=deploymentRoster(read('base-classes.json'),read('personnel-names.json'),
   read('offworld/party-presets.json'),historicalLoadouts).units;
+ const currentNames=Object.fromEntries(roster.map(u=>[u.unitId,u.name]));
+ const profileBaseline=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/personnel-before-profile-preload.json'),'utf8'));
+ // Historical migration guards must continue comparing their original names.
+ for(const unit of roster)unit.name=profileBaseline.units.find(u=>u.id===unit.unitId)?.name??unit.name;
  const equipment=read('offworld/archetypes.json'), items=read('item.json'), instances=read('instance.json');
  const receiving=read('receiving-prototype.json');
  const receivingData={recipe:receiving.recipe,
@@ -181,22 +197,24 @@ export function buildSnapshot(){
  const observation=mission.indexes.observations['obs-operative-identity'];
  if(observation.requiredToolService||observation.requiresState||observation.createsDiscoveryId||observation.fromStageIds||
   observation.visibleIn.join()!=='VISIBLE'||observation.setsDetectionState?.value!=='LOCATED')throw Error('Identity observation needs a wider adapter.');
- const contact=mission.dialogueScenes.find(s=>s.dialogueSceneId==='dialogue-operative');
+ const contact=structuredClone(mission.dialogueScenes.find(s=>s.dialogueSceneId==='dialogue-operative'));
+ delete contact.onStartEffectsUnlessKnowledge;
+ contact.nodes=contact.nodes.filter(n=>n.nodeId!=='operative-pass-accepted');contact.nodes[0].responses=contact.nodes[0].responses.filter(r=>r.responseId!=='operative-give-gate-pass');
  only(contact,['dialogueSceneId','participants','startNodeId','onStartEffects','nodes']);
  if(contact.participants.left!=='ACTIVE_SGC_SPEAKER'||Object.keys(contact.participants).length!==2)throw Error('Unsupported contact participants.');
  for(const node of contact.nodes){
   only(node,['nodeId','speaker','side','text','responses','effects','endConversation']);
   if(node.speaker!==contact.participants.right||node.side!=='RIGHT')throw Error('Unsupported contact speaker.');
-  for(const response of node.responses??[]){only(response,['responseId','text','source','effects','nextNodeId','endConversation']);if(response.source!=='NEUTRAL')throw Error('Contact requirements need an adapter.');}
+  for(const response of node.responses??[]){only(response,['responseId','text','source','effects','nextNodeId','endConversation','conditions']);if(response.source!=='NEUTRAL')throw Error('Contact requirements need an adapter.');}
  }
  const subjectIds=[...new Set([contact.participants.right,...contact.onStartEffects.filter(e=>e.when).map(e=>e.when.instanceId)])];
  const normalizeEffect=e=>{
   const keys={ADD_KNOWLEDGE:['type','knowledgeId'],CHANGE_NPC_SUSPICION:['type','instanceId','delta','when'],SET_DETECTION_STATE:['type','instanceId','value'],
-   SET_EVAC_STATE:['type','instanceId','value'],ACTIVATE_OBJECTIVE:['type','objectiveId']}[e.type];
+   SET_EVAC_STATE:['type','instanceId','value'],ACTIVATE_OBJECTIVE:['type','objectiveId'],HAND_OVER_PARTY_ITEM:['type','instanceId','recipientId'],MARK_ROUTE_SOCIAL_PASSAGE:['type','stageId','value']}[e.type];
   if(!keys)throw Error('Contact effect needs an adapter.');only(e,keys);
   if(e.when){only(e.when,['instanceId','field','equals']);if(e.when.field!=='combatState'||e.when.equals!=='NEUTRAL')throw Error('Effect condition needs an adapter.');}
-  return {type:e.type,...(e.instanceId?{instanceId:e.instanceId}:{}),...(e.knowledgeId?{knowledgeId:e.knowledgeId}:{}),
-   ...(e.value?{value:e.value}:{}),...(e.objectiveId?{value:e.objectiveId}:{}),...(e.delta!==undefined?{delta:e.delta}:{}),...(e.when?{when:e.when}:{})};
+  return {type:e.type,...(e.instanceId||e.stageId?{instanceId:e.instanceId??e.stageId}:{}),...(e.recipientId?{value:e.recipientId}:{}),...(e.knowledgeId?{knowledgeId:e.knowledgeId}:{}),
+   ...(e.value!==undefined?{value:typeof e.value==='boolean'?String(e.value):e.value}:{}),...(e.objectiveId?{value:e.objectiveId}:{}),...(e.delta!==undefined?{delta:e.delta}:{}),...(e.when?{when:e.when}:{})};
  };
  const entry={id:contact.dialogueSceneId,stageId:mission.indexes.instances[contact.participants.right].stageId,npcId:contact.participants.right,
   startNodeId:contact.startNodeId,firstVisit:0,dispositions:[],onStartEffects:contact.onStartEffects.map(normalizeEffect),
@@ -314,7 +332,7 @@ export function buildSnapshot(){
    if(p.instanceId===crate.instanceId)instance.displayName=crate.playerLabel;
    return {instance,item:items[p.itemId],physicalPayload:p};})};
  snapshot.cargoHandling=read('cargo-handling-prototype.json');
- snapshot.cargoProcessing=read('cargo-processing-prototype.json');
+ snapshot.cargoProcessing=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/processing-before-unpacking.json'),'utf8'));
  const examinationRoom=rooms.find(r=>r.id===snapshot.cargoProcessing.examination.roomDefinitionId);
  if(!examinationRoom?.schema.function.processingCapabilities.includes(snapshot.cargoProcessing.examination.requiredCapability))throw Error('Analysis capability missing');
  snapshot.cargoProcessing.examination.itemCapacity=examinationRoom.schema.function.subordinateTabs.find(t=>t.id==="process").slotConfig.item.fixed;
@@ -514,6 +532,22 @@ export function buildSnapshot(){
   if(!snapshot.mission.travel.field.subjects.some(s=>s.id===o.subjectInstanceId)){const i=mission.indexes.instances[o.subjectInstanceId];snapshot.mission.travel.field.subjects.push({id:i.instanceId,stageId:i.stageId,label:i.playerLabel,detection:'HIDDEN',evacuation:null,combat:null});}
   snapshot.mission.travel.field.observations.push({id:o.observationId,stageId:o.stageId,subjectId:o.subjectInstanceId,text:o.text,profession:o.profession,minimumTier:o.minimumTier,minimumPerception:o.minimumPerception,requiresKnowledge:[...o.requiresKnowledge,o.requiresState.factId],revealsFacts:o.revealsFacts,detection:o.setsDetectionState?.value??'LOCATED'});
  }
+ for(const id of ['collect-medical-sample','verify-holding-containment','inspect-hidden-store-weapon','inquire-holding-doctor']){
+  const projection=projectAction(mission,mission.indexes.recipes[id]);
+  if(id==='inquire-holding-doctor')projection.label='Ask about the missing doctor';
+  if(id==='inspect-hidden-store-weapon')projection.label='Inspect concealed weapon and storage location';
+  if(id==='verify-holding-containment')projection.label='Verify patient isolation and sample containment';
+  snapshot.mission.travel.field.actions.push(projection);
+ }
+ for(const id of ['obs-holding-patient-symptoms','obs-holding-outbreak-pattern','obs-processing-machine-damage']){
+  const o=mission.indexes.observations[id];
+  if(o.requiresState||o.setsDetectionState||o.fromStageIds?.length||o.requiredToolService)throw Error('Medical observation requires an additional adapter.');
+  snapshot.mission.travel.field.observations.push({id:o.observationId,stageId:o.stageId,subjectId:null,text:o.text,profession:o.profession,minimumTier:o.minimumTier,minimumPerception:o.minimumPerception,requiresKnowledge:o.requiresKnowledge,revealsFacts:o.revealsFacts,detection:'LOCATED'});
+ }
+ snapshot.previousUiPolishMission=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/mission-before-ui-polish.json'),'utf8'));
+ snapshot.previousMedicalMission=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/mission-before-medical-investigation.json'),'utf8'));
+ snapshot.previousMaterialOutputProcessing=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/processing-before-material-output.json'),'utf8'));
+ for(const i of mission.instances.filter(i=>mission.dialogueScenes.some(s=>s.nodes.some(n=>(n.effects??[]).some(e=>e.type==='ADD_TO_PARTY_STORAGE'&&e.instanceId===i.instanceId)))))if(!travel.field.subjects.some(s=>s.id===i.instanceId))travel.field.subjects.push({id:i.instanceId,stageId:i.stageId,label:i.playerLabel,detection:'HIDDEN',evacuation:null,combat:null});
  workflow.records=mission.instances.filter(i=>i.recovery?.category==='PARTY_STORAGE_WHEN_COLLECTED').map(i=>({id:i.instanceId,label:i.playerLabel}));
  workflow.discoveries=(mission.discoveries??[]).map(d=>({id:d.discoveryId,label:d.question}));
  // Door orientation/anchors are presentation only, outside mission save truth.
@@ -524,8 +558,91 @@ export function buildSnapshot(){
   const matches=a.cells.flatMap(fromCell=>b.cells.filter(c=>c.x-fromCell.x===step[0]&&c.y-fromCell.y===step[1]).map(toCell=>({fromCell,toCell})));
   if(!matches.length)throw Error('No matching exterior cell edge for '+t.transitionId);
   // Match the existing action-hex first-shared-edge anchor; mark ambiguity.
+  const cx=a.cells.reduce((n,c)=>n+c.x,0)/a.cells.length,cy=a.cells.reduce((n,c)=>n+c.y,0)/a.cells.length;
+  const distance=c=>(c.fromCell.x-cx)**2+(c.fromCell.y-cy)**2;
+  matches.sort((u,v)=>distance(u)-distance(v));
   return {id:t.transitionId,from:t.fromStageId,to:t.toStageId,fromDirection:t.directionFrom,toDirection:t.directionTo,...matches[0],provisional:matches.length>1};
  });
+ // Explicit circulation is appended after historical projections, preserving old scopes.
+ const hallway=validateRooms(currentCatalog).find(r=>r.schema.function?.circulation);
+ if(hallway){
+  snapshot.previousHallwayCoreSetup=structuredClone(snapshot.roomCoreSetup);delete snapshot.previousHallwayCoreSetup.power.roomBaseByDefinition.hallway;delete snapshot.previousHallwayCoreSetup.roomTagsByDefinition.hallway;
+  snapshot.previousHallwayDefinitions=structuredClone(snapshot.roomDefinitions);
+  snapshot.previousHallwayReceiving=structuredClone(snapshot.receiving);
+  snapshot.roomDefinitions.push({id:hallway.id,name:hallway.name,color:hallway.color,width:hallway.width,height:hallway.height,staffingByTier:staffingByTier(hallway),circulation:true});
+  snapshot.roomPlanning.rooms.push({id:hallway.id,category:hallway.category,constructible:true,unique:false,purpose:hallway.schema.function.base,joinGroup:null,joinLayouts:[],tiers:hallway.schema.rules.construction.progression.map(tier=>({tier,cores:'None',construction:roomConstructionQuote(hallway.schema,tier,constructionPolicy),upgrade:null})),services:[],capabilities:[]});
+  snapshot.receiving.rooms.push({definitionId:hallway.id,capacityByTier:{1:0},storageClasses:[],capabilities:[],services:[]});
+ }
+ // Add the two authored office/security graphs without rewriting their content.
+ snapshot.previousOfficeMission=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/mission-before-office.json'),'utf8'));
+ snapshot.previousMaterialCargo=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/cargo-before-material-label.json'),'utf8'));
+ snapshot.previousMaterialLegacyCargo=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/cargo-before-material-label-legacy.json'),'utf8'));
+ snapshot.previousUnpackingProcessing=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/processing-before-unpacking.json'),'utf8'));
+ snapshot.cargoProcessing={...read('cargo-processing-prototype.json'),examination:{...read('cargo-processing-prototype.json').examination,itemCapacity:snapshot.cargoProcessing.examination.itemCapacity}};
+ snapshot.previousCheckpointMission=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/mission-before-checkpoint.json'),'utf8'));
+ snapshot.previousFollowthroughCargo=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/cargo-before-followthrough.json'),'utf8'));
+ snapshot.previousHudContactsMission=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/mission-before-hud-contacts.json'),'utf8'));
+ const variantProjection=v=>{
+  const result={StartNode:v.startNodeId};
+  function condition(c){if(c.all){c.all.forEach(condition);return;}if(c.knowledge){(result.Knowledge??=[]).push(c.knowledge);return;}if(c.enteredFromStage){result.FromStage=c.enteredFromStage;return;}if(c.npcDispositionIn){result.NpcId=c.npcDispositionIn.instanceId;result.Dispositions=c.npcDispositionIn.values;return;}throw Error('Unsupported dialogue variant predicate');}
+  condition(v.when);return result;
+ };
+ const officeEffect=e=>{
+  if(!['ADD_KNOWLEDGE','CHANGE_NPC_SUSPICION','CHANGE_NPC_HOSTILITY','SET_NPC_DISPOSITION','ADD_TO_PARTY_STORAGE','HAND_OVER_PARTY_ITEM','EMIT_EVENT','START_HOSTILE_INCIDENT','MARK_ROUTE_SOCIAL_PASSAGE','ACTIVATE_OBJECTIVE','SET_EVAC_STATE','SET_DETECTION_STATE'].includes(e.type))throw Error('Unsupported office dialogue effect: '+e.type);
+  if(e.type==='START_HOSTILE_INCIDENT'&&!snapshot.missionCombat.encounters.some(i=>i.id===e.incidentId))throw Error('Dialogue incident has no authored combat graph');
+  return {type:e.type,...(e.when?{when:e.when}:{}),...(e.instanceId||e.stageId?{instanceId:e.instanceId??e.stageId}:{}),...(e.knowledgeId?{knowledgeId:e.knowledgeId}:{}),...(e.delta!==undefined?{delta:e.delta}:{}),...(e.value!==undefined||e.objectiveId||e.incidentId||e.event||e.recipientId?{value:typeof e.value==='boolean'?String(e.value):e.value??e.objectiveId??e.incidentId??e.event??e.recipientId}:{})};
+ };
+ for(const id of ['dialogue-reynolds','dialogue-mcguffin-cover','dialogue-yard-return','dialogue-yard-checkpoint','dialogue-operative']){
+  const scene=mission.dialogueScenes.find(s=>s.dialogueSceneId===id),npc=mission.indexes.instances[scene.participants.right];
+  const nodes=scene.nodes.map(n=>({id:n.nodeId,text:n.text??'',end:n.endConversation??false,nextNodeId:n.nextNodeId??null,branch:n.branchByNpcState?{InstanceId:n.branchByNpcState.instanceId,Cases:n.branchByNpcState.cases.map(c=>({NextNode:c.nextNodeId,Knowledge:c.when.knowledgeAll??[],SuspicionBelow:c.when.suspicionBelow??null,SuspicionAtLeast:c.when.suspicionAtLeast??null,HostilityBelow:c.when.hostilityBelow??null,HostilityAtLeast:c.when.hostilityAtLeast??null}))}:null,effects:(n.effects??[]).map(officeEffect),responses:(n.responses??[]).map(r=>{
+   if((r.conditions??[]).some(c=>c.type!=='ASSET_CUSTODY'||c.equals!=='PARTY_STORAGE'))throw Error('Unsupported dialogue custody predicate');
+   return {id:r.responseId,text:r.text,source:r.source,profession:r.requirements?.profession??null,minimumTier:r.requirements?.minimumTier??0,nextNodeId:r.nextNodeId??null,end:r.endConversation??false,effects:(r.effects??[]).map(officeEffect),requirements:{Knowledge:[...r.requirements?.knowledgeAll??[],...r.requirements?.knowledge?[r.requirements.knowledge]:[]],...(r.requirements?.knowledgeAny?{KnowledgeAny:r.requirements.knowledgeAny}:{}),AssetId:r.conditions?.[0]?.assetInstanceId??null}};
+  })}));
+  const start=scene.startWhen?.all??[scene.startWhen??{}],evac=start.find(c=>c.instanceEvacStateIn)?.instanceEvacStateIn;
+  const projected={id,stageId:npc.stageId,npcId:npc.instanceId,startNodeId:scene.startNodeId??scene.nodes[0].nodeId,firstVisit:0,dispositions:[],onStartEffects:(scene.onStartEffects??[]).map(officeEffect),rules:{...(id==='dialogue-operative'?{Repeat:true,StartEffectsUnlessKnowledge:scene.onStartEffectsUnlessKnowledge??null}:{}),MinimumVisit:start.find(c=>c.stageVisitCount)?.stageVisitCount.minimum??0,...(evac?{EvacInstance:evac.instanceId,EvacValues:evac.values}:{}),...(scene.conditions?{Knowledge:scene.conditions.map(c=>{if(c.type!=='KNOWLEDGE_PRESENT')throw Error('Unsupported checkpoint condition');return c.factId;}),Repeat:true}:{}),Variants:(scene.variants??[]).map(variantProjection)},nodes};
+  const priorIndex=travel.conversations.findIndex(c=>c.id===id);if(priorIndex<0)travel.conversations.push(projected);else travel.conversations[priorIndex]=projected;
+ }
+ workflow.DialogueEvents=mission.eventBindings.map(b=>({Id:b.bindingId,Event:b.eventArchetypeId,Once:b.once??false,Conditions:(b.conditions??[]).map(c=>{
+  if(!['ASSET_CUSTODY','INSTANCE_STATE','EVENT_STAGE_IN'].includes(c.type))throw Error('Unsupported dialogue event condition');
+  return {Type:c.type,InstanceId:c.instanceId??c.assetInstanceId??null,Field:c.field??null,Value:c.equals??null,StageIds:c.stageIds??[]};
+ }),Effects:b.effects.map(e=>{
+  if(!['SET_INSTANCE_STATE','EMIT_EVENT','SCHEDULE_EVENT'].includes(e.type)||e.delayMinutes%3)throw Error('Unsupported dialogue event/tick conversion');
+  return {Type:e.type,InstanceId:e.instanceId??null,Field:e.field??null,Value:e.value??null,Event:e.eventArchetypeId??null,DelayTicks:(e.delayMinutes??0)/3};
+ })}));
+ for(const cache of snapshot.missionCargo.additionalCaches){const instance=mission.indexes.instances[cache.containerId];if(instance?.revealedWhen)cache.visibility=projectCondition(instance.revealedWhen);}
+ snapshot.workshopSalvage=validateWorkshopSalvage(read('workshop-salvage-prototype.json'),{items,rooms:currentRooms,resources:Object.values(read('resource-cargo-economy.json').families).flat()});
+ snapshot.workshopSalvage={...snapshot.workshopSalvage,recipes:snapshot.workshopSalvage.recipes.map(r=>{const room=currentRooms.find(room=>room.id===r.roomDefinitionId);return {...r,itemCapacity:room.schema.function.slotConfig.item.perPhysicalRoom,concurrentProjects:room.schema.function.activeProjectsPerGroup};})};
+ snapshot.previousSalvageCargo=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/cargo-before-workshop-salvage.json'),'utf8'));
+ snapshot.previousRestraintMission=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/mission-before-general-restraint.json'),'utf8'));
+ snapshot.previousClearanceMission=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/mission-before-overseer-clearance.json'),'utf8'));
+ snapshot.previousStatusMission=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/mission-before-status-tasks.json'),'utf8'));
+ snapshot.previousStatusCombat=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/combat-before-status-tasks.json'),'utf8'));
+ const completionCondition=c=>c.type==='INSTANCE_STATUS'?{...c,type:'INSTANCE_STATE'}:c.type==='ALL'||c.type==='ANY'?{...c,conditions:c.conditions.map(completionCondition)}:c;
+ travel.field.objectives.find(o=>o.id===extract.objectiveId).condition=projectCondition(completionCondition(extract.completionCondition));
+ for(const objective of mission.objectives.filter(o=>(o.completionCondition.type==='KNOWLEDGE_PRESENT'||o.objectiveId==='stabilize-medical-crisis')&&!travel.field.objectives.some(p=>p.id===o.objectiveId)))travel.field.objectives.push({id:objective.objectiveId,initialState:objective.initialState,text:objective.playerText,detectionSubjectId:null,activateOnComplete:null,condition:projectCondition(objective.completionCondition),revealCondition:projectCondition(objective.revealCondition)});
+ for(const encounter of snapshot.missionCombat.encounters){const incident=mission.indexes.incidents[encounter.id];if(incident.activationCondition&&incident.activationCondition.type!=='NPC_STATE')encounter.activationCondition=projectCondition(incident.activationCondition);}
+ const implemented=new Set([...snapshot.mission.travel.field.actions,...snapshot.mission.travel.field.doorRecipes,...snapshot.missionCare.recipes,...snapshot.missionCargo.additionalCaches.map(c=>c.collection),snapshot.missionCargo.reveal,snapshot.missionRescue.requirements].map(r=>r.id));
+ for(const recipe of mission.recipes.filter(r=>!implemented.has(r.recipeInstanceId))){
+  const projection=projectAction(mission,recipe);snapshot.mission.travel.field.actions.push(projection);
+  if(recipe.effects.some(e=>e.type==='CARRY_TARGET')){const id=mission.indexes.interactionTargets[recipe.targetId].instanceId;if(![snapshot.missionCargo.containerId,...snapshot.missionCargo.additionalCaches.map(c=>c.containerId)].includes(id))snapshot.missionCargo.additionalCaches.push(projectCache(mission,recipe,items));}
+ }
+ for(const recipe of mission.recipes){const action=travel.field.actions.find(a=>a.id===recipe.recipeInstanceId);if(!action)continue;for(const e of recipe.onCompleteEffects??[])if(e.type==='SET_INSTANCE_STATE')action.effects.push({type:'SET_ITEM_STATE',instanceId:e.instanceId,field:e.field,stateValue:scalar(e.value)});}
+ snapshot.missionPackages=[projectPackage(compileMission(read('offworld/last-transmission-001.finalized.json'),{...equipment,itemDefinitions:items}),snapshot.mission.personnel,items)];
+ // Admit this exact name-only authoring pass without changing persistent IDs.
+ for(const unit of snapshot.units)unit.name=currentNames[unit.id]??unit.name;
+ const beforeProfiles=JSON.parse(readFileSync(resolve(root,'unity/tools/fixtures/personnel-before-profile-preload.json'),'utf8'));
+ if(JSON.stringify(withoutNames(beforeProfiles))===JSON.stringify(withoutNames(snapshot))){
+  snapshot.saveCompatibility.push({fromFingerprint:fingerprint(saveContent(beforeProfiles,true)),toFingerprint:fingerprint(saveContent(snapshot,true)),maxSaveVersion:36});
+  // The same exact roster also existed before the room-catalog and Hallway
+  // extensions. Retain those scopes instead of sending a modern save through
+  // snapshots that predate base execution. No arbitrary roster/hash is admitted.
+  for(const [roomDefinitions,maxSaveVersion,definitionScope] of [[snapshot.previousRoomDefinitions,31,'ROOM_CATALOG'],[snapshot.previousHallwayDefinitions,35,'HALLWAY']]){
+   if(roomDefinitions)snapshot.saveCompatibility.push({fromFingerprint:fingerprint(saveContent({...beforeProfiles,roomDefinitions},true)),toFingerprint:fingerprint(saveContent(snapshot,true)),maxSaveVersion,definitionScope});
+  }
+  snapshot.nameMigrations.push(...beforeProfiles.units.filter(old=>snapshot.units.some(u=>u.id===old.id&&u.name!==old.name)).map(old=>({unitId:old.id,fromName:old.name,toName:snapshot.units.find(u=>u.id===old.id).name})));
+  snapshot.nameMigrations=snapshot.nameMigrations.map(m=>({...m,toName:snapshot.units.find(u=>u.id===m.unitId)?.name??m.toName}));
+ }
+ snapshot.characterLoadouts=projectCharacterCombat(read('character-loadout-balance.proposal.json'),read('character-combat-policy.json'));
  return snapshot;
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){

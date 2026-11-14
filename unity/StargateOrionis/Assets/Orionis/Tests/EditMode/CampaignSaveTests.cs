@@ -43,6 +43,48 @@ namespace Orionis.Tests
             Assert.That(fresh.State.Random.Value, Is.EqualTo(1u));
             Assert.That(File.ReadAllText(path), Does.Not.Contain("roomDefinitions").And.Not.Contain("sources"));
         }
+        private JObject NamedLegacyRecord(string scope,int version)
+        {
+            var source=JObject.Parse(fixture);var old=JObject.Parse(File.ReadAllText("../tools/fixtures/personnel-before-profile-preload.json"));
+            var record=JObject.Parse(codec.Serialize(new SavedSession(session.State,null)));record["schemaVersion"]=version;
+            record["fixtureFingerprint"]=source["saveCompatibility"].Single(c=>(string)c["definitionScope"]==scope)["fromFingerprint"].DeepClone();
+            foreach(var unit in record["units"])unit["name"]=old["units"].Single(u=>(string)u["id"]==(string)unit["id"])["name"].DeepClone();
+            if(version<32)record.Property("archivedCargoSupply")?.Remove();if(version<31)record.Property("completedWork")?.Remove();
+            record["workforce"]=new JObject{["BaseResponseRooms"]=new JArray()};
+            if(scope=="HALLWAY"){
+                string Hash(JToken token){using var hash=System.Security.Cryptography.SHA256.Create();return BitConverter.ToString(hash.ComputeHash(System.Text.Encoding.UTF8.GetBytes(token.ToString(Newtonsoft.Json.Formatting.None)))).Replace("-","").ToLowerInvariant();}
+                record["receivingFingerprint"]=Hash(source["previousHallwayReceiving"]);record["roomCoreFingerprint"]=Hash(source["previousHallwayCoreSetup"]);
+            }
+            return record;
+        }
+        [TestCase("ROOM_CATALOG",30)][TestCase("ROOM_CATALOG",31)][TestCase("HALLWAY",34)][TestCase("HALLWAY",35)]
+        public void ProfileNamesPreserveExactOlderCatalogScopesWithoutBypassingResponseValidation(string scope,int version)
+        {
+            var record=NamedLegacyRecord(scope,version);var loaded=codec.Deserialize(record.ToString());var reloaded=codec.Deserialize(codec.Serialize(loaded));
+            Assert.That(reloaded.Campaign.Clock.ElapsedTicks,Is.EqualTo(session.State.Clock.ElapsedTicks));Assert.That(reloaded.Campaign.Base.Units.Select(u=>u.Id),Is.EqualTo(session.State.Base.Units.Select(u=>u.Id)));Assert.That(reloaded.Campaign.Base.Units.Select(u=>u.Name),Is.EqualTo(session.State.Base.Units.Select(u=>u.Name)));Assert.That(reloaded.Campaign.Workforce.BaseResponseRooms,Is.Empty);
+            var bad=(JObject)record.DeepClone();bad["baseExecutionFingerprint"]=new string('0',64);Assert.Throws<FormatException>(()=>codec.Deserialize(bad.ToString()));
+            bad=(JObject)record.DeepClone();bad["workforce"]=null;Assert.Throws<FormatException>(()=>codec.Deserialize(bad.ToString()));
+            bad=(JObject)record.DeepClone();bad["workforce"]["BaseResponseRooms"]=new JArray("unknown-room");Assert.Throws<InvalidOperationException>(()=>codec.Deserialize(bad.ToString()));
+        }
+        [TestCase("ROOM_CATALOG",32)][TestCase("HALLWAY",36)]
+        public void ProfileNameCatalogBridgesDoNotAdmitNewerSaveVersions(string scope,int version)
+        {Assert.Throws<FormatException>(()=>codec.Deserialize(NamedLegacyRecord(scope,version).ToString()));}
+        [Test] public void ProfileNamePreloadMigratesExactNamesAndPreservesAllOtherSavedState()
+        {
+            string previous=File.ReadAllText("../../artwork/personnel-configuration/first-pass/before-bootstrap.json");
+            var oldCodec=new CampaignSaveCodec(previous);
+            string json=oldCodec.Serialize(new SavedSession(new CampaignState(BootstrapReader.Read(previous),new RandomState(7,11)),null));
+            var restored=codec.Deserialize(json);var expected=BootstrapReader.Read(fixture);
+            Assert.That(restored.Campaign.Base.Units.All(u=>expected.Units.Single(e=>e.Id==u.Id).Name==u.Name),Is.True);
+            var before=JObject.Parse(json);var after=JObject.Parse(codec.Serialize(restored));
+            // Compare campaign state independently of the authored definition metadata.
+            // This historical fixture also predates later mission and cargo projections.
+            foreach(var key in new[]{"fixtureFingerprint","missionFingerprint","combatFingerprint","cargoFingerprint","workshopFingerprint","characterLoadoutFingerprint","schemaVersion"})
+            {before.Remove(key);after.Remove(key);}
+            foreach(var unit in before["units"])((JObject)unit).Remove("name");
+            foreach(var unit in after["units"])((JObject)unit).Remove("name");
+            Assert.That(JToken.DeepEquals(before,after),Is.True,"Unexpected changed save fields: "+string.Join(", ",before.Properties().Where(p=>!JToken.DeepEquals(p.Value,after[p.Name])).Select(p=>p.Name)));
+        }
         [Test] public void SavePreservesCurrentStateRatherThanReimportingDefaults()
         {
             var data = session.State.Base;
@@ -184,6 +226,7 @@ namespace Orionis.Tests
             value.Property("receiving").Remove(); value.Property("receivingFingerprint").Remove();
             value.Property("transfers").Remove();
             value.Property("expedition").Remove(); value.Property("missionFingerprint").Remove(); value.Property("combatFingerprint").Remove(); value.Property("careFingerprint").Remove(); value.Property("rescueFingerprint").Remove();
+            foreach(var key in new[]{"completedWork","workforce","baseExecutionFingerprint","roomCores","roomCoreFingerprint","resourceProcessingFingerprint","personnelRecoveryFingerprint","clearings","roomGroups","constructionFingerprint","excavatedCells","supplyStock","constructionSites","personnel","equipmentFingerprint","processingFingerprint","handlingFingerprint","cargoFingerprint","cargo","missionReferences","baseDoors"})value.Property(key)?.Remove();
             var legacy = value.ToString(); File.WriteAllText(path, legacy);
             session.AdvanceOneTick(); session.Load();
             Assert.That(session.State.Clock.ElapsedTicks, Is.Zero);
@@ -191,7 +234,7 @@ namespace Orionis.Tests
             Assert.That(session.State.Random.Value, Is.EqualTo(1u));
             Assert.That(File.ReadAllText(path), Is.EqualTo(legacy));
             session.Save();
-            Assert.That(JObject.Parse(File.ReadAllText(path))["schemaVersion"].Value<int>(), Is.EqualTo(22));
+            Assert.That(JObject.Parse(File.ReadAllText(path))["schemaVersion"].Value<int>(), Is.EqualTo(37));
         }
         [Test] public void LoadingEarlierSaveClearsSelectionOfRoomThatHasNotBeenBuiltYet()
         {

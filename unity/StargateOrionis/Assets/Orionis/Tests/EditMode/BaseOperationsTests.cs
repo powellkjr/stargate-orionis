@@ -11,6 +11,12 @@ namespace Orionis.Tests
     public sealed class BaseOperationsTests
     {
         private static JObject Source()=>JObject.Parse(File.ReadAllText("Assets/Orionis/Data/Generated/bootstrap.json"));
+        [Test] public void ManualDoctrineWaitsForStartPersistsAndRetainsActiveWork()
+        {
+            var json=Source().ToString();var s=new CampaignSession(new CampaignState(BootstrapReader.Read(json),new RandomState(1,1)),null);s.AssignUnit("unit-27","r2");var id=s.State.Base.Receiving.Incoming.First().Id;s.SetAutomaticQueues(false);s.AdmitIncoming(id,"r2");s.AdvanceOneTick();Assert.That(s.State.Receiving.Single().Progress.All(p=>p.Ticks==0),Is.True);Assert.That(BaseOperations.Jobs(s.State).Single(j=>j.Kind=="receiving").Status,Is.EqualTo(QueueDoctrine.WaitingMessage));
+            s.StartQueuedWork("receiving",id);s.AdvanceOneTick();Assert.That(s.State.Receiving.Single().Progress[0].Ticks,Is.EqualTo(1));var codec=new CampaignSaveCodec(json);s=new CampaignSession(codec.Deserialize(codec.Serialize(new SavedSession(s.State,null))).Campaign,null);Assert.That(s.State.Workforce.AutoProcessQueues,Is.False);s.AdvanceOneTick();Assert.That(s.State.Receiving.Single().Progress[0].Ticks,Is.EqualTo(2));
+            var old=JObject.Parse(codec.Serialize(new SavedSession(s.State,null)));((JObject)old["workforce"]).Property("AutoProcessQueues").Remove();((JObject)old["workforce"]).Property("ManualQueueStarts").Remove();Assert.That(codec.Deserialize(old.ToString()).Campaign.Workforce.AutoProcessQueues,Is.True,"Historical saves default to automatic processing.");
+        }
         private static void Add(JObject source,string id,string definition,int col,int row)=>((JArray)source["rooms"]).Add(new JObject{["id"]=id,["definitionId"]=definition,["col"]=col,["row"]=row,["width"]=1,["height"]=1,["constructionTier"]=1});
         [Test] public void LocalStaffPrecedeResponseAndStickyWorkSurvivesBaseResponseSaveLoad()
         {

@@ -55,5 +55,65 @@ export function starterAssignments(catalog) {
       assignments.push({ roomId: target.id, assetId });
     }
   }
+  const furnitureTargets = {
+    'medical-bed': ['base:infirmary', 'mission:missing-operative-001:stage-holding-area', 'mission:last-transmission-001:relay-maintenance-shelter'],
+    'inspection-table': ['base:receiving', 'base:analysis', 'mission:missing-operative-001:stage-analysis-lab'],
+    'fabrication-workbench': ['base:workshop', 'base:maintenance', 'base:tech_platform', 'mission:missing-operative-001:stage-processing', 'mission:last-transmission-001:relay-maintenance-shelter'],
+  };
+  for (const asset of catalog.assets.filter(a => a.pack === 'Meshy Furniture')) {
+    const category = Object.keys(furnitureTargets).find(category => asset.path.includes('/' + category + '__'));
+    if (!category) throw Error('Unmapped Meshy furniture: ' + asset.id);
+    for (const roomId of furnitureTargets[category]) {
+      if (!catalog.targets.some(t => t.id === roomId)) throw Error('Unknown furniture target: ' + roomId);
+      assignments.push({ roomId, assetId: asset.id });
+    }
+  }
+  for (const asset of catalog.assets.filter(a => a.pack === 'Meshy Gates'))
+    for (const roomId of ['base:gate_room', 'mission:missing-operative-001:stage-gate-yard', 'mission:last-transmission-001:relay-gate-clearing']) {
+      if (!catalog.targets.some(t => t.id === roomId)) throw Error('Unknown gate target: ' + roomId);
+      assignments.push({ roomId, assetId: asset.id });
+    }
+  const warehouseTargets = {
+    'cargo-container': ['base:warehouse', 'base:material_storage', 'base:supply_storage', 'base:equipment_storage', 'base:ration_storage', 'base:receiving', 'mission:missing-operative-001:stage-hidden-store', 'mission:missing-operative-001:stage-outer-yard', 'mission:last-transmission-001:relay-courtyard', 'mission:last-transmission-001:relay-maintenance-shelter'],
+    'storage-rack': ['base:warehouse', 'base:material_storage', 'base:supply_storage', 'base:equipment_storage', 'base:ration_storage', 'base:workshop', 'base:maintenance', 'mission:missing-operative-001:stage-hidden-store', 'mission:missing-operative-001:stage-processing', 'mission:last-transmission-001:relay-maintenance-shelter'],
+    'cargo-scanner': ['base:receiving', 'base:analysis', 'base:warehouse', 'mission:missing-operative-001:stage-processing', 'mission:missing-operative-001:stage-analysis-lab'],
+  };
+  for (const asset of catalog.assets.filter(a => a.pack === 'Meshy Warehouse')) {
+    const category = Object.keys(warehouseTargets).find(key => asset.path.includes('/' + key + '__'));
+    if (!category) throw Error('Unmapped warehouse item: ' + asset.id);
+    for (const roomId of warehouseTargets[category]) {
+      if (!catalog.targets.some(t => t.id === roomId)) throw Error('Unknown warehouse target: ' + roomId);
+      assignments.push({ roomId, assetId: asset.id });
+    }
+  }
+  // Art candidates only: these assignments do not grant gameplay services.
+  const lab = 'mission:missing-operative-001:stage-analysis-lab';
+  const control = 'mission:last-transmission-001:relay-control-room';
+  const scienceTargets = {
+    'research-console': ['base:research', 'base:analysis', 'base:data_storage', lab, control],
+    'analysis-table': ['base:research', 'base:analysis', 'base:tech_platform', lab],
+    'scientific-workstation': ['base:research', 'base:analysis', 'base:infirmary', lab],
+    'experimental-apparatus': ['base:analysis', 'base:tech_platform', lab],
+    'specimen-analyzer': ['base:analysis', 'base:infirmary', 'base:receiving', lab],
+    'scanning-chamber': ['base:analysis', 'base:infirmary', 'base:receiving', lab],
+    'materials-tester': ['base:analysis', 'base:workshop', 'base:tech_platform', 'mission:missing-operative-001:stage-processing'],
+    'portable-sensor': ['base:analysis', 'base:research', 'base:tech_platform', 'mission:last-transmission-001:relay-courtyard'],
+    'sample-preparation-bench': ['base:analysis', 'base:infirmary', lab],
+    'chemical-analysis-station': ['base:analysis', lab],
+    'specimen-storage-cabinet': ['base:analysis', 'base:containment', lab],
+    'instrument-rack': ['base:analysis', 'base:research', 'base:maintenance', 'base:tech_platform', lab, control],
+    'artifact-examination-pedestal': ['base:analysis', 'base:tech_platform', lab],
+    'data-processing-terminal': ['base:research', 'base:analysis', 'base:data_storage', 'base:communications', lab, control],
+    'energy-research-apparatus': ['base:tech_platform', 'base:generator', 'mission:last-transmission-001:relay-generator-room'],
+    'scientific-equipment-cabinet': ['base:analysis', 'base:research', 'base:maintenance', 'base:tech_platform', lab, 'mission:last-transmission-001:relay-maintenance-shelter'],
+  };
+  for (const asset of catalog.assets.filter(a => a.pack === 'Meshy Science')) {
+    const category = Object.keys(scienceTargets).find(key => asset.path.includes('/' + key + '__'));
+    if (!category) throw Error('Unmapped science item: ' + asset.id);
+    for (const roomId of scienceTargets[category]) {
+      if (!catalog.targets.some(t => t.id === roomId)) throw Error('Unknown science target: ' + roomId);
+      assignments.push({ roomId, assetId: asset.id });
+    }
+  }
   return { assignments };
 }

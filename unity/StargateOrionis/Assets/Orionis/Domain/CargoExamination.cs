@@ -15,6 +15,8 @@ namespace Orionis.Domain
     }
     public sealed class CargoProcessingCatalog
     {
+        public string UnpackingFamily {get;set;}="SUPPLY";
+        public string[] UnpackingItemIds {get;set;}=Array.Empty<string>();
         public string RoomDefinitionId { get; }
         public int ConcurrentProjects { get; }
         public int ItemCapacity { get; }
@@ -64,6 +66,7 @@ namespace Orionis.Domain
             if (Completed(item)) return Identified(s, item) ? "All properties revealed. Identity established: " + Finding(s, item).Name + ". No institutional Theory or manufacturing Pattern granted." :
                 "Examination finished, but properties or identity remain unresolved. Warehouse or Containment only.";
             if (item.Examination == null) return "Send custody to a staffed Analysis lab to examine unknown properties.";
+            if(QueueDoctrine.Waiting(s,"analysis",item.Id,item.Examination.StartedTick.ToString(),item.Examination.Ticks>0))return QueueDoctrine.WaitingMessage;
             if (item.Examination.Paused) return "Analysis paused; progress, original Scientist and fallback storage retained.";
             return Candidates(s, item.Examination).Any() ? "Ready for the next tick in Analysis." :
                 "Assign the original/qualifying Scientist with equipped " + s.Base.Processing.Step.ToolService + " to Analysis " + item.Examination.RoomId + ".";
@@ -71,6 +74,7 @@ namespace Orionis.Domain
         public static CampaignState Start(CampaignState s, string id, string roomId)
         {
             var item = s.Cargo.Single(i => i.Id == id);
+            if(ResourceCargo.Unpackable(s,item))throw new InvalidOperationException("Material caches unpack in Receiving; Analysis is not required.");
             if (item.Examination != null || item.RoomId == null || item.CustodyRoomId != item.RoomId || item.EquippedUnitId != null ||
                 s.Base.Rooms.Single(r => r.Id == roomId).Definition.Id != s.Base.Processing?.RoomDefinitionId)
                 throw new InvalidOperationException("Choose an object in validated storage and an Analysis lab. Containment is storage only.");
@@ -90,6 +94,7 @@ namespace Orionis.Domain
             {
                 if (!Active(item) || item.Examination.Paused) return item;
                 var o = item.Examination;
+                if(QueueDoctrine.Waiting(s,"analysis",item.Id,o.StartedTick.ToString(),o.Ticks>0))return item;
                 rooms.TryGetValue(o.RoomId, out var projects);
                 if (projects >= s.Base.Processing.ConcurrentProjects) return item;
                 var actor = Candidates(s, o).FirstOrDefault(w => !busy.Contains(w.UnitId)); if (actor == null) return item;

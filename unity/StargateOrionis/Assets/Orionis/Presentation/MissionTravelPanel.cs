@@ -11,10 +11,11 @@ namespace Orionis.Presentation
     {
         private Text status;
         public string PendingCombatId {get;private set;}
+        private static bool NeedsWreckage(FieldValueCondition c)=>c!=null&&(c.Value=="WRECKAGE"||c.Conditions.Any(NeedsWreckage));
         public static string ActionLabel(CampaignState state,FieldActionRecipe action)
         {
             var cache=state.Base.Cargo?.Caches.FirstOrDefault(c=>c.Recipe.Id==action.Id);
-            if(cache!=null)return "Mark for extraction: "+cache.Label;
+            if(cache!=null)return "Mark for extraction: "+cache.Label+(NeedsWreckage(action.Condition)?" / wreckage only":"");
             if(state.Base.ResourceProcessing!=null&&action.Effects.Any(e=>e.Type=="CARRY_TARGET"&&e.InstanceId==state.Base.ResourceProcessing.InstanceId))return "Mark for extraction: Supply cache";
             return action.Label;
         }
@@ -63,6 +64,9 @@ namespace Orionis.Presentation
             }
             if (travel.SceneId != null)
             {
+                var active=definition.Conversations.Single(c=>c.Id==travel.SceneId);
+                if(!DialogueRules.SpeakerPresent(session.State,active)){PrototypeUi.Button("Close unavailable conversation",transform,new Vector2(0,.25f),new Vector2(1,.65f),"The speaker has left / Close conversation",new Color(.12f,.35f,.4f),()=>Run(session.ContinueConversation));return;}
+
                 var scene = definition.Conversations.Single(c => c.Id == travel.SceneId);
                 var node = scene.Nodes.Single(n => n.Id == travel.NodeId);
                 if (node.Responses.Count > 2) status.text = "Scroll for more responses.";
@@ -114,7 +118,7 @@ namespace Orionis.Presentation
         private void ShowStageActions(CampaignSession session)
         {
             var s=session.State;var travel=s.Expedition.Travel;var stage=s.Expedition.StageId;var definition=s.Base.Mission.Travel;
-            var actions=definition.Field.Actions.Concat(s.Base.Cargo?.Caches.Select(c=>c.Recipe).OfType<FieldActionRecipe>()??Enumerable.Empty<FieldActionRecipe>()).Where(a=>a.StageId==stage&&!travel.Field.Completed.Any(w=>w.RecipeId==a.Id)).ToList();
+            var actions=definition.Field.Actions.Concat(s.Base.Cargo?.Caches.Select(c=>c.Recipe).OfType<FieldActionRecipe>()??Enumerable.Empty<FieldActionRecipe>()).Where(a=>MissionField.ActionLocal(s,a,stage)&&!travel.Field.Completed.Any(w=>w.RecipeId==a.Id)).ToList();
             var viewport=PrototypeUi.Rect("Stage action viewport",transform,new Vector2(0,.12f),new Vector2(1,.72f));viewport.gameObject.AddComponent<RectMask2D>();var content=PrototypeUi.Rect("Stage action choices",viewport,new Vector2(0,1),Vector2.one);content.pivot=new Vector2(.5f,1);var scroll=viewport.gameObject.AddComponent<ScrollRect>();scroll.viewport=viewport;scroll.content=content;scroll.horizontal=false;scroll.scrollSensitivity=35;int index=0;
             Button Row(string name,string text,UnityEngine.Events.UnityAction click)
             {var button=PrototypeUi.Button(name,content,new Vector2(0,1),Vector2.one,text,new Color(.12f,.3f,.36f),click);var rect=button.GetComponent<RectTransform>();rect.offsetMin=new Vector2(2,-(++index)*76+2);rect.offsetMax=new Vector2(-2,-(index-1)*76-2);button.GetComponentInChildren<Text>().fontSize=14;return button;}
@@ -124,7 +128,7 @@ namespace Orionis.Presentation
                 if(locked){var recipe=definition.Field.DoorRecipes.SingleOrDefault(r=>r.DoorId==door.Id);if(recipe==null){Row("blocked-"+door.Id,"Locked route / no supported interaction",()=>{}).interactable=false;continue;}var candidates=MissionField.Candidates(s,recipe).ToList();var button=Row("hack-"+recipe.Id,"Locked door: Hack / "+recipe.Profession+recipe.MinimumTier+" / "+recipe.Service+" / "+recipe.ChargeCost+" charge",()=>ChooseActor(session,candidates.Select(c=>c.ActorId).Distinct().ToList(),id=>session.StartFieldWork(recipe.Id,id,candidates.First(c=>c.ActorId==id).ToolId)));ShowReadiness(button,MissionField.CapabilityBlocker(s,recipe));}
                 else Row("move-"+door.Id,"Move: "+(destination.Known||travel.Visits.ContainsKey(destination.Id)?destination.Name:"Unexplored area")+" / 1 tick",()=>Run(()=>session.MoveParty(door.Id)));
             }
-            foreach(var scene in definition.Conversations.Where(c=>c.StageId==stage&&c.FirstVisit==0&&!travel.StartedConversations.Contains(c.Id)&&(definition.Npcs.Any(n=>n.Id==c.NpcId)||travel.Field.Subjects.Any(x=>x.Id==c.NpcId&&x.Detection=="LOCATED"))))Row("talk-"+scene.Id,"Talk: "+(definition.Npcs.FirstOrDefault(n=>n.Id==scene.NpcId)?.Label??definition.Field.Subjects.Single(x=>x.Id==scene.NpcId).Label),()=>Run(()=>session.Talk(scene.Id))).interactable=!MissionCombat.HostilesPresent(s);
+            foreach(var scene in definition.Conversations.Where(c=>c.StageId==stage&&c.FirstVisit==0&&DialogueRules.SpeakerPresent(s,c)&&(c.Rules.Repeat||!travel.StartedConversations.Contains(c.Id))&&DialogueRules.SceneAllows(travel,c)&&(definition.Npcs.Any(n=>n.Id==c.NpcId)||travel.Field.Subjects.Any(x=>x.Id==c.NpcId&&x.Detection=="LOCATED"))))Row("talk-"+scene.Id,"Talk: "+(definition.Npcs.FirstOrDefault(n=>n.Id==scene.NpcId)?.Label??definition.Field.Subjects.Single(x=>x.Id==scene.NpcId).Label),()=>Run(()=>session.Talk(scene.Id))).interactable=!MissionCombat.HostilesPresent(s);
             foreach(var encounter in s.Base.Combat?.Encounters.Where(i=>i.StageId==stage)??Enumerable.Empty<GuardEncounter>())if(!MissionCombat.GuardsClear(s,stage))Row("engage-"+encounter.Id,"Engage guards / encounter: 1 tick",()=>ConfirmCombat(session,encounter.Id));
             if(s.Base.Care?.StageId==stage)
             {
@@ -143,7 +147,7 @@ namespace Orionis.Presentation
                 if(action.WorkGroupId!=null||!MissionField.ActionVisible(s,action))continue;
                 var candidates=MissionField.Candidates(s,action).ToList();var button=Row("action-"+action.Id,ActionLabel(s,action)+"\n"+action.Profession+action.MinimumTier+" / "+(action.Service??"no Tool")+" / "+action.ChargeCost+" charge / "+action.Ticks+" tick",()=>{var actors=candidates.Select(c=>c.ActorId).Distinct().ToList();Action<string> start=id=>session.StartFieldWork(action.Id,id,candidates.First(c=>c.ActorId==id).ToolId);if(actors.Count==1)Run(()=>start(actors[0]));else ChooseActor(session,actors,start);});ShowReadiness(button,MissionField.ActionBlocker(s,action)??MissionField.CapabilityBlocker(s,action));
             }
-            if(s.Base.ResourceProcessing?.StageId==stage){var item=s.Cargo.SingleOrDefault(i=>ResourceCargo.IsResource(s,i));var inspect=Row("inspect-resource-cache",item==null?"Inspect cache / first assessment / 1 tick":ResourceCargo.Name(s,item)+"\nInspect next property / 1 tick",()=>Run(session.InspectResourceCache));if(item!=null&&ResourceCargo.Known(s,item,"CONVERSION")){inspect.interactable=false;inspect.GetComponentInChildren<Text>().text=ResourceCargo.Name(s,item)+"\nField inspection complete; mark the cache for extraction.";}status.text=ResourceCargo.StageSafe(s,stage)?"Processing incident resolved. Mark the cache for extraction.":"Isolate the mining power before ordinary field work.";}
+            if(s.Base.ResourceProcessing?.StageId==stage){var item=s.Cargo.SingleOrDefault(i=>ResourceCargo.IsPrimary(s,i));var inspect=Row("inspect-resource-cache",item==null?"Inspect cache / first assessment / 1 tick":ResourceCargo.Name(s,item)+"\nInspect next property / 1 tick",()=>Run(session.InspectResourceCache));if(item!=null&&ResourceCargo.Known(s,item,"CONVERSION")){inspect.interactable=false;inspect.GetComponentInChildren<Text>().text=ResourceCargo.Name(s,item)+"\nField inspection complete; mark the cache for extraction.";}status.text=ResourceCargo.StageSafe(s,stage)?"Processing incident resolved. Mark the cache for extraction.":"Isolate the mining power before ordinary field work.";}
             var finding=travel.Field.Completed.Select(w=>definition.Field.Actions.SingleOrDefault(a=>a.Id==w.RecipeId&&a.StageId==stage)).LastOrDefault(a=>!string.IsNullOrEmpty(a?.OutcomeText));if(finding!=null)status.text=finding.OutcomeText;
             var observations=definition.Field.Observations.Where(o=>o.StageId==stage&&travel.Field.Observed.Contains(o.Id)).Select(o=>o.Text);var records=MissionField.Records(s).Select(r=>"Party inventory: "+r).Concat(MissionField.Records(s,true).Select(r=>"Research question: "+r));status.text=string.Join("\n\n",new[]{status.text}.Concat(observations).Concat(records).Where(t=>!string.IsNullOrEmpty(t)));
             content.sizeDelta=new Vector2(0,Mathf.Max(76,index*76));Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=1;

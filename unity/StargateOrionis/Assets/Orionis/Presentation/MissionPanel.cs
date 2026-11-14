@@ -21,6 +21,9 @@ namespace Orionis.Presentation
 		private Text party;
 
 		private Text status;
+        private GameObject teamRoster,mapPresentation;
+        public bool TeamDetailsVisible=>teamRoster!=null&&teamRoster.activeSelf;
+        public void ToggleTeamDetails(){if(teamRoster==null||mapPresentation==null)return;bool show=!teamRoster.activeSelf;teamRoster.SetActive(show);mapPresentation.SetActive(!show);}
 
 		private Button deploy;
 
@@ -28,7 +31,8 @@ namespace Orionis.Presentation
 		{
 			session = value;
 			MissionDefinition mission = session.State.Base.Mission;
-			PrototypeUi.Label(PrototypeUi.Rect("Mission title", base.transform, new Vector2(0.01f, 0.87f), new Vector2(0.46f, 1f)), mission.Title, 30);
+			MissionPartyDock.Label(PrototypeUi.Rect("Mission title", base.transform, new Vector2(0.01f, 0.95f), new Vector2(0.46f, 1f)), mission.Title, 22);
+            if(session.State.Expedition==null){int count=session.State.Base.Missions.Count;for(int i=0;i<count;i++){var package=session.State.Base.Missions[i];var button=PrototypeUi.Button("Select mission "+package.Mission.Id,transform,new Vector2(.01f+i*.45f/count,.875f),new Vector2(.01f+(i+1)*.45f/count,.945f),package.Mission.Title,new Color(.12f,.28f,.34f),()=>Run(()=>session.SelectMission(package.Mission.Id)));button.interactable=package.Mission.Id!=mission.Id;}}
 			ExpeditionState expedition = session.State.Expedition;
 			if (expedition != null && expedition.Returned)
 			{
@@ -180,33 +184,11 @@ namespace Orionis.Presentation
 		{
 			ExpeditionState expedition = session.State.Expedition;
 			MissionDefinition mission = session.State.Base.Mission;
-			RectTransform rectTransform = PrototypeUi.Rect("Gate arrival", base.transform, new Vector2(0.02f, 0.65f), new Vector2(0.45f, 0.85f));
-			rectTransform.gameObject.AddComponent<Image>().color = new Color(0.09f, 0.19f, 0.25f);
-			string text = ((expedition.StageId == mission.GateStageId) ? "GATE ARRIVAL" : "GATE CONNECTION") + "\n" + (expedition.GateOpen ? "Connection open to SGC" : "Connection closed") + "\n";
-			if (expedition.GateOpen)
-			{
-				text = text + "Connection time remaining: " + (12 - (session.State.Clock.ElapsedTicks - expedition.ConnectionOpenedTick)) + " ticks\n";
-			}
-			if (expedition.GateChoicePending)
-			{
-				text += "Maintain the connection or release the SGC Gate.";
-			}
-			PrototypeUi.Label(rectTransform, text);
-			PrototypeUi.Rect("Mission objective tracker", base.transform, new Vector2(0.48f, 0.65f), new Vector2(0.98f, 0.84f)).gameObject.AddComponent<MissionObjectivePanel>().Bind(session.State);
-			RectTransform missionMap = PrototypeUi.Rect("Mission map", base.transform, new Vector2(0.02f, 0.02f), new Vector2(0.98f, 0.64f));
+            RectTransform missionMap = PrototypeUi.Rect("Mission map", base.transform, new Vector2(0.02f, 0.005f), new Vector2(0.98f, 0.94f));
 			missionMap.gameObject.AddComponent<MissionMapView>().Bind(session);
             var roster=PersonnelCards("Offworld roster viewport",new Vector2(.02f,.02f),new Vector2(.98f,.64f),expedition.Party.Select(m=>m.UnitId));
 			roster.gameObject.SetActive(value: false);
-			Button toggle = PrototypeUi.Button("Toggle team details", base.transform, new Vector2(0.76f, 0.85f), new Vector2(0.98f, 0.94f), "Team & equipment", new Color(0.13f, 0.25f, 0.31f), delegate
-			{
-				bool flag = !roster.gameObject.activeSelf;
-				roster.gameObject.SetActive(flag);
-				missionMap.gameObject.SetActive(!flag);
-			});
-			toggle.onClick.AddListener(delegate
-			{
-				toggle.GetComponentInChildren<Text>().text = (roster.gameObject.activeSelf ? "Show map" : "Team & equipment");
-			});
+            teamRoster=roster.gameObject;mapPresentation=missionMap.gameObject;
 			status = PrototypeUi.Label(PrototypeUi.Rect("Deployment status", base.transform, new Vector2(0.02f, 0f), new Vector2(0.45f, 0.045f)), "", 13);
 			if (expedition.StageId == mission.GateStageId && !expedition.GateChoicePending)
 			{
@@ -286,11 +268,11 @@ namespace Orionis.Presentation
 			CampaignState s = session.State;
 			ExpeditionState expedition = s.Expedition;
 			bool flag = expedition.Travel.Field.Subjects.Any((FieldSubject x) => x.Id == s.Base.Rescue?.SubjectId && x.Evacuation == "EXTRACTED");
-			PrototypeUi.Label(PrototypeUi.Rect("Mission debrief", base.transform, new Vector2(0.53f, 0.66f), new Vector2(0.97f, 0.86f)), "RETURNED TO SGC\n" + (flag ? "Operative recovered to SGC. Extract objective completed." : "Team returned without the operative.") + "\nReturned at tick " + expedition.ExtractedTick + ". The Gate is closed. Save/Load retains this result.", 22);
+			PrototypeUi.Label(PrototypeUi.Rect("Mission debrief", base.transform, new Vector2(0.53f, 0.66f), new Vector2(0.97f, 0.86f)), "RETURNED TO SGC\n" + (s.Base.Rescue!=null?(flag ? "Operative recovered to SGC. Extract objective completed." : "Team returned without the operative."):string.Join("\n",expedition.Travel.Field.Subjects.Where(x=>x.Evacuation!=null).Select(x=>x.Label+": "+x.Evacuation))) + "\nReturned at tick " + expedition.ExtractedTick + ". The Gate is closed. Save/Load retains this result.", 22);
             PersonnelCards("Returned personnel",new Vector2(.02f,.12f),new Vector2(.51f,.86f),expedition.Party.Select(m=>m.UnitId),true);
 			if(s.Base.ResourceProcessing!=null&&ResourceCargo.Collected(s))
 			{
-				var cache=s.Cargo.Single(i=>ResourceCargo.IsResource(s,i));
+				var cache=s.Cargo.Single(i=>ResourceCargo.IsPrimary(s,i));
 				PrototypeUi.Button("Recover Supply cache",transform,new Vector2(.53f,.51f),new Vector2(.97f,.63f),cache.FieldStageId==null?"Supply cache recovered / Receiving queue":"Extract marked Supply cache to incoming inventory",new Color(.12f,.35f,.4f),()=>Run(session.RecoverResourceCache)).interactable=cache.FieldStageId!=null&&ResourceCargo.Collected(s);
 			}
 			if (s.Base.Cargo?.Caches.Any(c=>RecoveredCargo.CacheRevealed(s,c))==true)

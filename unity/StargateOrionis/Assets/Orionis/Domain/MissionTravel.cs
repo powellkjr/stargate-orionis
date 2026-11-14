@@ -50,6 +50,7 @@ namespace Orionis.Domain
     }
     public sealed class ConversationResponse
     {
+        public DialogueRequirements Requirements {get;}
         public string Id { get; }
         public string Text { get; }
         public string Profession { get; }
@@ -57,21 +58,23 @@ namespace Orionis.Domain
         public string NextNodeId { get; }
         public bool End { get; }
         public IReadOnlyList<ConversationEffect> Effects { get; }
-        public ConversationResponse(string id, string text, string profession, int minimumTier, string nextNodeId, bool end, IEnumerable<ConversationEffect> effects)
-        { Id = id; Text = text; Profession = profession; MinimumTier = minimumTier; NextNodeId = nextNodeId; End = end; Effects = effects.ToList().AsReadOnly(); }
+        public ConversationResponse(string id, string text, string profession, int minimumTier, string nextNodeId, bool end, IEnumerable<ConversationEffect> effects,DialogueRequirements requirements=null)
+        { Requirements=requirements??new DialogueRequirements();Id = id; Text = text; Profession = profession; MinimumTier = minimumTier; NextNodeId = nextNodeId; End = end; Effects = effects.ToList().AsReadOnly(); }
     }
     public sealed class ConversationNode
     {
+        public string NextNodeId {get;}public DialogueBranch Branch {get;}
         public string Id { get; }
         public string Text { get; }
         public bool End { get; }
         public IReadOnlyList<ConversationResponse> Responses { get; }
         public IReadOnlyList<ConversationEffect> Effects { get; }
-        public ConversationNode(string id, string text, bool end, IEnumerable<ConversationResponse> responses, IEnumerable<ConversationEffect> effects)
-        { Id = id; Text = text; End = end; Responses = responses.ToList().AsReadOnly(); Effects = effects.ToList().AsReadOnly(); }
+        public ConversationNode(string id, string text, bool end, IEnumerable<ConversationResponse> responses, IEnumerable<ConversationEffect> effects,string nextNodeId=null,DialogueBranch branch=null)
+        { NextNodeId=nextNodeId;Branch=branch;Id = id; Text = text; End = end; Responses = responses.ToList().AsReadOnly(); Effects = effects.ToList().AsReadOnly(); }
     }
     public sealed class ConversationDefinition
     {
+        public DialogueSceneRules Rules {get;}
         public string Id { get; }
         public string StageId { get; }
         public string NpcId { get; }
@@ -80,8 +83,8 @@ namespace Orionis.Domain
         public IReadOnlyList<string> Dispositions { get; }
         public IReadOnlyList<ConversationNode> Nodes { get; }
         public IReadOnlyList<ConversationEffect> OnStartEffects { get; }
-        public ConversationDefinition(string id, string stageId, string npcId, string startNodeId, int firstVisit, IEnumerable<string> dispositions, IEnumerable<ConversationNode> nodes, IEnumerable<ConversationEffect> onStartEffects = null)
-        { Id = id; StageId = stageId; NpcId = npcId; StartNodeId = startNodeId; FirstVisit = firstVisit;
+        public ConversationDefinition(string id, string stageId, string npcId, string startNodeId, int firstVisit, IEnumerable<string> dispositions, IEnumerable<ConversationNode> nodes, IEnumerable<ConversationEffect> onStartEffects = null,DialogueSceneRules rules=null)
+        { Rules=rules??new DialogueSceneRules();Id = id; StageId = stageId; NpcId = npcId; StartNodeId = startNodeId; FirstVisit = firstVisit;
           Dispositions = dispositions.ToList().AsReadOnly(); Nodes = nodes.ToList().AsReadOnly(); OnStartEffects = (onStartEffects ?? Array.Empty<ConversationEffect>()).ToList().AsReadOnly(); }
     }
     public sealed class TravelDefinition
@@ -92,17 +95,22 @@ namespace Orionis.Domain
         public IReadOnlyList<string> StartingKnowledge { get; }
         public IReadOnlyList<ConversationDefinition> Conversations { get; }
         public MissionFieldDefinition Field { get; }
+        // Previous authored speaker admission is for immutable transcript
+        // validation only. Respond always uses the current conversation.
+        public IReadOnlyDictionary<string,ConversationResponse> HistoricalResponses {get;}
         public TravelDefinition(IEnumerable<TravelStage> stages, IEnumerable<TravelDoor> transitions, IEnumerable<MissionNpc> npcs,
-            IEnumerable<string> startingKnowledge, IEnumerable<ConversationDefinition> conversations, MissionFieldDefinition field = null)
+            IEnumerable<string> startingKnowledge, IEnumerable<ConversationDefinition> conversations, MissionFieldDefinition field = null,IDictionary<string,ConversationResponse> historicalResponses=null)
         { Stages = stages.ToList().AsReadOnly(); Transitions = transitions.ToList().AsReadOnly(); Npcs = npcs.ToList().AsReadOnly();
-          StartingKnowledge = startingKnowledge.ToList().AsReadOnly(); Conversations = conversations.ToList().AsReadOnly(); Field = field; }
+          StartingKnowledge = startingKnowledge.ToList().AsReadOnly(); Conversations = conversations.ToList().AsReadOnly(); Field = field;
+          HistoricalResponses=new ReadOnlyDictionary<string,ConversationResponse>(new Dictionary<string,ConversationResponse>(historicalResponses??new Dictionary<string,ConversationResponse>())); }
     }
     public sealed class ConversationLine
     {
         public string SceneId { get; }
         public string EntryId { get; }
+        public long? Tick {get;}
         public string ActorId { get; }
-        public ConversationLine(string sceneId, string entryId, string actorId) { SceneId = sceneId; EntryId = entryId; ActorId = actorId; }
+        public ConversationLine(string sceneId, string entryId, string actorId,long? tick=null) { Tick=tick;SceneId = sceneId; EntryId = entryId; ActorId = actorId; }
     }
     public sealed class TravelState
     {
@@ -123,16 +131,16 @@ namespace Orionis.Domain
     }
     public static class MissionTravel
     {
-        public static TravelState Initial(MissionDefinition mission) => mission.Travel == null ? null : new TravelState(
+        public static TravelState Initial(MissionDefinition mission,IEnumerable<CaptiveRecord> captives=null) => mission.Travel == null ? null : new TravelState(
             new Dictionary<string, int> { [mission.GateStageId] = 1 }, mission.Travel.Transitions.Where(t => t.InitialState == "OPEN").Select(t => t.Id),
-            mission.Travel.StartingKnowledge, mission.Travel.Npcs, Array.Empty<string>(), null, null, Array.Empty<ConversationLine>(), MissionField.Initial(mission.Travel.Field));
+            mission.Travel.StartingKnowledge, mission.Travel.Npcs, Array.Empty<string>(), null, null, Array.Empty<ConversationLine>(), MissionField.Initial(mission.Travel.Field,captives?.Where(c=>c.MissionId==mission.Id).Select(c=>c.SubjectId)));
         public static TravelState Current(CampaignState state) => state.Expedition?.Travel ?? Initial(state.Base.Mission);
         public static IEnumerable<string> EligibleActors(CampaignState state, ConversationResponse response, bool requireAvailable = true) =>
             state.Expedition.Party.Where(member =>
             {
                 var u = state.Base.Mission.Personnel.Single(p => p.UnitId == member.UnitId);
                 var tier = u.Profession == response.Profession ? u.Tier : u.BranchKind == "cross" && u.BranchId == response.Profession ? u.BranchTier : 0;
-                return (!requireAvailable || MissionCombat.CanAct(state, member.UnitId)) && (response.Profession == null || tier >= Math.Max(1, response.MinimumTier));
+                return (!requireAvailable || MissionCombat.CanAct(state, member.UnitId)&&DialogueRules.Allows(state,response)) && (response.Profession == null || tier >= Math.Max(1, response.MinimumTier));
             }).Select(member => member.UnitId);
         public static bool DoorVisible(CampaignState state,TravelDoor door)=>door.RequiredKnowledge==null||Current(state).Knowledge.Contains(door.RequiredKnowledge);
         public static CampaignState Move(CampaignState state, string doorId)
@@ -148,16 +156,19 @@ namespace Orionis.Domain
             if (door.InitialState == "LOCKED" && !travel.OpenDoors.Contains(door.Id)) throw new InvalidOperationException("Locked doorway requires its authored interaction.");
             var visits = travel.Visits.ToDictionary(p => p.Key, p => p.Value);
             visits[destination] = checked((visits.TryGetValue(destination, out var count) ? count : 0) + 1);
+            var attempt=new TravelState(visits,travel.OpenDoors,travel.Knowledge,travel.Npcs,travel.StartedConversations,travel.SceneId,travel.NodeId,travel.History,travel.Field);
+            var escalation=MissionCombat.Escalate(state,attempt);if(!ReferenceEquals(escalation,state))return escalation;
             var opened = travel.OpenDoors.Concat(new[] { doorId }).Distinct();
             var updated = new TravelState(visits, opened, travel.Knowledge, travel.Npcs, travel.StartedConversations, null, null, travel.History, travel.Field);
-            var scene = state.Base.Mission.Travel.Conversations.FirstOrDefault(c => c.StageId == destination &&
-                visits[destination] == c.FirstVisit && !travel.StartedConversations.Contains(c.Id) &&
-                c.Dispositions.Contains(travel.Npcs.Single(n => n.Id == c.NpcId).Disposition));
+            var scene = state.Base.Mission.Travel.Conversations.FirstOrDefault(c => c.StageId == destination && DialogueRules.SceneAllows(updated,c) &&
+                (c.Rules.MinimumVisit>0?visits[destination]>=c.Rules.MinimumVisit:visits[destination]==c.FirstVisit&&!travel.StartedConversations.Contains(c.Id)) &&
+                (c.Dispositions.Count==0||c.Dispositions.Contains(travel.Npcs.Single(n=>n.Id==c.NpcId).Disposition)) && !MissionCombat.Inspect(state).GuardHealth.Where(p=>p.Key==c.NpcId).Any(p=>p.Value==0));
             if (scene != null)
             {
+                var start=DialogueRules.Start(updated,scene,e.StageId);
                 updated = new TravelState(visits, updated.OpenDoors, updated.Knowledge, updated.Npcs,
-                    updated.StartedConversations.Concat(new[] { scene.Id }), scene.Id, scene.StartNodeId, updated.History, updated.Field);
-                updated = Enter(state.Base.Mission, updated, scene, scene.StartNodeId);
+                    updated.StartedConversations.Concat(new[] { scene.Id }).Distinct(), scene.Id, start, updated.History, updated.Field);
+                updated = Apply(updated,scene.OnStartEffects);updated = Enter(state.Base.Mission, updated, scene, start,state.Clock.ElapsedTicks+1);
             }
             // The existing campaign transaction advances base work and Gate expiry once.
             var candidate = ReceivingWork.AdvanceTick(state);
@@ -167,14 +178,14 @@ namespace Orionis.Domain
         {
             MissionCombat.RequireFree(state, true);
             var t = Current(state); var scene = state.Base.Mission.Travel.Conversations.SingleOrDefault(c => c.Id == sceneId && c.FirstVisit == 0);
-            if (scene == null || state.Expedition.GateChoicePending || t.SceneId != null || t.Field?.Work != null || scene.StageId != state.Expedition.StageId)
+            if (scene == null || !DialogueRules.SceneAllows(t,scene) || !DialogueRules.SpeakerPresent(state,scene) || state.Expedition.GateChoicePending || t.SceneId != null || t.Field?.Work != null || scene.StageId != state.Expedition.StageId)
                 throw new InvalidOperationException("Conversation is not available here.");
             // First contact is ported. Repeating it can activate hostile incidents,
             // which must be implemented before that continuation is offered.
-            if (t.StartedConversations.Contains(scene.Id)) throw new InvalidOperationException("Repeat contact and its possible escalation are not implemented yet.");
+            if (!scene.Rules.Repeat && t.StartedConversations.Contains(scene.Id)) throw new InvalidOperationException("Repeat contact and its possible escalation are not implemented yet.");
             var next = new TravelState(t.Visits.ToDictionary(p => p.Key, p => p.Value), t.OpenDoors, t.Knowledge, t.Npcs,
                 t.StartedConversations.Concat(new[] { scene.Id }).Distinct(), scene.Id, scene.StartNodeId, t.History, t.Field);
-            next = Apply(next, scene.OnStartEffects); next = Enter(state.Base.Mission, next, scene, scene.StartNodeId);
+            if(scene.Rules.StartEffectsUnlessKnowledge==null||!t.Knowledge.Contains(scene.Rules.StartEffectsUnlessKnowledge))next = Apply(next, scene.OnStartEffects); next = Enter(state.Base.Mission, next, scene, DialogueRules.Start(next,scene,null),state.Clock.ElapsedTicks);
             return Replace(state, state.Expedition.StageId, MissionField.Refresh(state, state.Expedition.StageId, next));
         }
         public static CampaignState Respond(CampaignState state, string responseId, string actorId)
@@ -182,31 +193,36 @@ namespace Orionis.Domain
             var travel = Current(state);
             var scene = state.Base.Mission.Travel.Conversations.SingleOrDefault(c => c.Id == travel?.SceneId)
                 ?? throw new InvalidOperationException("No active conversation.");
+            if(!DialogueRules.SpeakerPresent(state,scene))throw new InvalidOperationException("The speaker has left. Close the conversation.");
             var node = scene.Nodes.Single(n => n.Id == travel.NodeId);
             var response = node.Responses.SingleOrDefault(r => r.Id == responseId);
             if (response == null || !EligibleActors(state, response).Contains(actorId)) throw new InvalidOperationException("Choose a qualified responder.");
             var next = new TravelState(travel.Visits.ToDictionary(p => p.Key, p => p.Value), travel.OpenDoors, travel.Knowledge, travel.Npcs,
                 travel.StartedConversations, response.End ? null : scene.Id, response.End ? null : response.NextNodeId,
-                travel.History.Concat(new[] { new ConversationLine(scene.Id, response.Id, actorId) }), travel.Field);
+                travel.History.Concat(new[] { new ConversationLine(scene.Id, response.Id, actorId,state.Clock.ElapsedTicks) }), travel.Field);
             next = Apply(next, response.Effects);
-            if (!response.End) next = Enter(state.Base.Mission, next, scene, response.NextNodeId);
-            return Replace(state, state.Expedition.StageId, next);
+            if (!response.End) next = Enter(state.Base.Mission, next, scene, response.NextNodeId,state.Clock.ElapsedTicks);
+            return DialogueRules.Finish(Replace(state, state.Expedition.StageId, next));
         }
         public static CampaignState Continue(CampaignState state)
         {
             var travel = Current(state);
             var scene = state.Base.Mission.Travel.Conversations.SingleOrDefault(c => c.Id == travel?.SceneId)
                 ?? throw new InvalidOperationException("No active conversation.");
-            if (!scene.Nodes.Single(n => n.Id == travel.NodeId).End) throw new InvalidOperationException("Choose a response first.");
-            return Replace(state, state.Expedition.StageId, new TravelState(travel.Visits.ToDictionary(p => p.Key, p => p.Value),
-                travel.OpenDoors, travel.Knowledge, travel.Npcs, travel.StartedConversations, null, null, travel.History, travel.Field));
+            if(!DialogueRules.SpeakerPresent(state,scene))return Replace(state,state.Expedition.StageId,new TravelState(travel.Visits.ToDictionary(p=>p.Key,p=>p.Value),travel.OpenDoors,travel.Knowledge,travel.Npcs,travel.StartedConversations,null,null,travel.History,travel.Field));
+            var current=scene.Nodes.Single(n=>n.Id==travel.NodeId);
+            if(current.NextNodeId!=null)return Replace(state,state.Expedition.StageId,Enter(state.Base.Mission,travel,scene,current.NextNodeId,state.Clock.ElapsedTicks));
+            if (!current.End) throw new InvalidOperationException("Choose a response first.");
+            return DialogueRules.Finish(Replace(state, state.Expedition.StageId, new TravelState(travel.Visits.ToDictionary(p => p.Key, p => p.Value),
+                travel.OpenDoors, travel.Knowledge, travel.Npcs, travel.StartedConversations, null, null, travel.History, travel.Field)));
         }
-        private static TravelState Enter(MissionDefinition mission, TravelState travel, ConversationDefinition scene, string nodeId)
+        private static TravelState Enter(MissionDefinition mission, TravelState travel, ConversationDefinition scene, string nodeId,long? tick=null)
         {
             var node = scene.Nodes.Single(n => n.Id == nodeId);
+            var seen=new HashSet<string>();while(node.Branch!=null){if(!seen.Add(node.Id))throw new InvalidOperationException("Dialogue branch cycle");nodeId=DialogueRules.Branch(travel,node.Branch);node=scene.Nodes.Single(n=>n.Id==nodeId);}
             return Apply(new TravelState(travel.Visits.ToDictionary(p => p.Key, p => p.Value), travel.OpenDoors, travel.Knowledge,
                 travel.Npcs, travel.StartedConversations, scene.Id, nodeId,
-                travel.History.Concat(new[] { new ConversationLine(scene.Id, nodeId, null) }), travel.Field), node.Effects);
+                travel.History.Concat(new[] { new ConversationLine(scene.Id, nodeId, null,tick) }), travel.Field), node.Effects);
         }
         internal static TravelState Apply(TravelState travel, IEnumerable<ConversationEffect> effects)
         {
@@ -214,13 +230,14 @@ namespace Orionis.Domain
             foreach (var effect in effects)
             {
                 if (!MissionField.EffectAllowed(travel, effect)) continue;
+                if(new[]{"EMIT_EVENT","START_HOSTILE_INCIDENT","HAND_OVER_PARTY_ITEM","ADD_TO_PARTY_STORAGE","MARK_ROUTE_SOCIAL_PASSAGE"}.Contains(effect.Type))continue;
                 if (effect.Type == "ADD_KNOWLEDGE") { if (!knowledge.Contains(effect.KnowledgeId)) knowledge.Add(effect.KnowledgeId); continue; }
                 if (new[] { "SET_DETECTION_STATE", "SET_EVAC_STATE", "ACTIVATE_OBJECTIVE" }.Contains(effect.Type)) { field = MissionField.Apply(field, effect); continue; }
                 var npc = npcs.Single(n => n.Id == effect.InstanceId);
-                if (effect.Type != "CHANGE_NPC_SUSPICION" && effect.Type != "SET_NPC_DISPOSITION") throw new InvalidOperationException("Unsupported conversation effect.");
+                if (effect.Type != "CHANGE_NPC_SUSPICION" && effect.Type != "CHANGE_NPC_HOSTILITY" && effect.Type != "SET_NPC_DISPOSITION") throw new InvalidOperationException("Unsupported conversation effect.");
                 npcs[npcs.IndexOf(npc)] = new MissionNpc(npc.Id, npc.StageId, npc.Label,
                     effect.Type == "SET_NPC_DISPOSITION" ? effect.Value : npc.Disposition,
-                    effect.Type == "CHANGE_NPC_SUSPICION" ? Math.Max(0, Math.Min(100, npc.Suspicion + effect.Delta)) : npc.Suspicion, npc.Hostility);
+                    effect.Type == "CHANGE_NPC_SUSPICION" ? Math.Max(0, Math.Min(100, npc.Suspicion + effect.Delta)) : npc.Suspicion, effect.Type=="CHANGE_NPC_HOSTILITY"?Math.Max(0,Math.Min(100,npc.Hostility+effect.Delta)):npc.Hostility);
             }
             return new TravelState(travel.Visits.ToDictionary(p => p.Key, p => p.Value), travel.OpenDoors, knowledge, npcs,
                 travel.StartedConversations, travel.SceneId, travel.NodeId, travel.History, field);
@@ -229,7 +246,7 @@ namespace Orionis.Domain
         {
             var e = state.Expedition;
             return new CampaignState(state.Base, state.Random, state.Clock, state.Assignments, state.Receiving, state.Transfers,
-                new ExpeditionState(e.MissionId, stageId, e.StartedTick, e.GateChoicePending, e.GateOpen, e.ConnectionOpenedTick, e.Party, travel, e.Combat, e.ExtractedTick, teamId: e.TeamId), teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork);
+                new ExpeditionState(e.MissionId, stageId, e.StartedTick, e.GateChoicePending, e.GateOpen, e.ConnectionOpenedTick, e.Party, travel, e.Combat, e.ExtractedTick, teamId: e.TeamId), teams: state.Teams, cargo: state.Cargo, personnel: state.Personnel, construction: state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork,captives: state.Captives);
         }
         public static void Validate(CampaignState state)
         {
@@ -250,7 +267,7 @@ namespace Orionis.Domain
             foreach (var npc in travel.Npcs)
             {
                 var original = definition.Npcs.Single(n => n.Id == npc.Id);
-                if (npc.StageId != original.StageId || npc.Suspicion < 0 || npc.Suspicion > 100 || npc.Hostility != original.Hostility ||
+                if (npc.StageId != original.StageId || npc.Suspicion < 0 || npc.Suspicion > 100 || npc.Hostility<0||npc.Hostility>100||npc.Hostility != original.Hostility&&!effects.Any(x=>x.InstanceId==npc.Id&&x.Type=="CHANGE_NPC_HOSTILITY") ||
                     npc.Disposition != original.Disposition && !effects.Any(x => x.InstanceId == npc.Id && x.Type == "SET_NPC_DISPOSITION" && x.Value == npc.Disposition) &&
                     !(npc.Disposition == "HOSTILE" && MissionCombat.GuardState(state, npc.Id, "NEUTRAL") != "NEUTRAL"))
                     throw new InvalidOperationException("Invalid NPC state.");
@@ -266,8 +283,9 @@ namespace Orionis.Domain
             {
                 var scene = definition.Conversations.SingleOrDefault(c => c.Id == line.SceneId);
                 var response = scene?.Nodes.SelectMany(n => n.Responses).SingleOrDefault(r => r.Id == line.EntryId);
-                if (scene == null || !travel.StartedConversations.Contains(scene.Id) ||
-                    (line.ActorId == null ? !scene.Nodes.Any(n => n.Id == line.EntryId) : response == null || !EligibleActors(state, response, false).Contains(line.ActorId)))
+                bool historicalSpeaker=response!=null&&definition.HistoricalResponses.TryGetValue(line.SceneId+"/"+line.EntryId,out var prior)&&EligibleActors(state,prior,false).Contains(line.ActorId);
+                if (line.Tick.HasValue&&(line.Tick<e.StartedTick||line.Tick>state.Clock.ElapsedTicks)||scene == null || !travel.StartedConversations.Contains(scene.Id) ||
+                    (line.ActorId == null ? !scene.Nodes.Any(n => n.Id == line.EntryId) : response == null || !historicalSpeaker&&!EligibleActors(state, response, false).Contains(line.ActorId)))
                     throw new InvalidOperationException("Invalid conversation history/responder.");
             }
             MissionField.Validate(state);

@@ -1,0 +1,915 @@
+{
+    "passed": true,
+    "sourceFilesUnchanged": true,
+    "sourceMaterialsUnchanged": true,
+    "ordinarySceneUnchanged": true,
+    "unity": "6000.5.2f1",
+    "sourcePrefab": "Assets/Toon_Soldiers/ToonSoldiers_2/prefabs/ToonSoldiers_infantry.prefab",
+    "sourceModel": "Assets/Toon_Soldiers/ToonSoldiers_2/models/ToonSoldiers_customizable.FBX",
+    "pose": "Serialized vendor prefab rest pose; Animator disabled before capture. No Rebind, clip sampling or playback.",
+    "coordinateConvention": "Unity character-space X right/Y up/Z front. Front camera +Z, right-side camera +X, three-quarter camera normalized(+X,+Z). No pitch.",
+    "appearance": "Existing shared source materials/textures, no tint or atlas replacement; neutral white directional key/fill; opaque neutral gray background; no postprocessing.",
+    "cameraPolicy": "2048px square orthographic. All head/clearance views size0.5 with shared head-envelope center; body/assembled size1.65 with shared assembly center; neck size0.26; collar context size0.62. Only camera framing changes.",
+    "colorSpace": "Gamma",
+    "renderPipeline": "Assets/Orionis/Art/ToonSoldiersProof/ArtLabPipeline.asset",
+    "keyEuler": {
+        "x": 35.0,
+        "y": -145.0,
+        "z": 0.0
+    },
+    "fillEuler": {
+        "x": 15.0,
+        "y": 35.0,
+        "z": 0.0
+    },
+    "keyIntensity": 0.800000011920929,
+    "fillIntensity": 0.3499999940395355,
+    "parts": [
+        {
+            "name": "TS_Head_00_unequipped",
+            "sourceModel": "Assets/Toon_Soldiers/ToonSoldiers_2/models/ToonSoldiers_customizable.FBX",
+            "transformPath": "TS_Head_00_unequipped",
+            "rootBone": "Bip001/Bip001 Pelvis/Bip001 Spine",
+            "bones": [
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Neck/Bip001 Head",
+                "Bip001/Bip001 Pelvis/Bip001 Spine"
+            ],
+            "materials": [
+                "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/ToonSoldiers_material.mat"
+            ],
+            "localPosition": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "localRotation": {
+                "x": -0.7071068286895752,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            },
+            "characterBounds": {
+                "m_Center": {
+                    "x": -0.0000012814998626708985,
+                    "y": 2.273965358734131,
+                    "z": 0.0612412691116333
+                },
+                "m_Extent": {
+                    "x": 0.1618495136499405,
+                    "y": 0.27077817916870119,
+                    "z": 0.21258294582366944
+                }
+            },
+            "vertices": 97,
+            "triangles": 114
+        },
+        {
+            "name": "TS_Body_07_unequipped",
+            "sourceModel": "Assets/Toon_Soldiers/ToonSoldiers_2/models/ToonSoldiers_customizable.FBX",
+            "transformPath": "TS_Body_07_unequipped",
+            "rootBone": "Bip001/Bip001 Pelvis",
+            "bones": [
+                "Bip001/Bip001 Pelvis/Bip001 Spine",
+                "Bip001/Bip001 Pelvis",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Clavicle/Bip001 R UpperArm",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand",
+                "Bip001/Bip001 Pelvis/Bip001 R Thigh",
+                "Bip001/Bip001 Pelvis/Bip001 R Thigh/Bip001 R Calf",
+                "Bip001/Bip001 Pelvis/Bip001 L Thigh",
+                "Bip001/Bip001 Pelvis/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Clavicle/Bip001 L UpperArm",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand",
+                "Bip001/Bip001 Pelvis/Bip001 L Thigh/Bip001 L Calf",
+                "Bip001/Bip001 Pelvis/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot"
+            ],
+            "materials": [
+                "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/ToonSoldiers_material.mat"
+            ],
+            "localPosition": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "localRotation": {
+                "x": -0.7071068286895752,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            },
+            "characterBounds": {
+                "m_Center": {
+                    "x": -5.960464477539063e-7,
+                    "y": 1.0706878900527955,
+                    "z": 0.011651098728179932
+                },
+                "m_Extent": {
+                    "x": 1.3767625093460084,
+                    "y": 1.0693141222000123,
+                    "z": 0.3797457814216614
+                }
+            },
+            "vertices": 470,
+            "triangles": 548
+        },
+        {
+            "name": "TS_Head_08_beret",
+            "sourceModel": "Assets/Toon_Soldiers/ToonSoldiers_2/models/ToonSoldiers_customizable.FBX",
+            "transformPath": "TS_Head_08_beret",
+            "rootBone": "Bip001/Bip001 Pelvis/Bip001 Spine",
+            "bones": [
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Neck/Bip001 Head",
+                "Bip001/Bip001 Pelvis/Bip001 Spine"
+            ],
+            "materials": [
+                "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/ToonSoldiers_material.mat"
+            ],
+            "localPosition": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "localRotation": {
+                "x": -0.7071068286895752,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            },
+            "characterBounds": {
+                "m_Center": {
+                    "x": 0.013328716158866883,
+                    "y": 2.290881872177124,
+                    "z": 0.04283630847930908
+                },
+                "m_Extent": {
+                    "x": 0.17517951130867005,
+                    "y": 0.28769421577453616,
+                    "z": 0.23098790645599366
+                }
+            },
+            "vertices": 219,
+            "triangles": 194
+        },
+        {
+            "name": "TS_Head_01_infantry",
+            "sourceModel": "Assets/Toon_Soldiers/ToonSoldiers_2/models/ToonSoldiers_customizable.FBX",
+            "transformPath": "TS_Head_01_infantry",
+            "rootBone": "Bip001/Bip001 Pelvis/Bip001 Spine",
+            "bones": [
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Neck/Bip001 Head",
+                "Bip001/Bip001 Pelvis/Bip001 Spine"
+            ],
+            "materials": [
+                "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/ToonSoldiers_material.mat"
+            ],
+            "localPosition": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "localRotation": {
+                "x": -0.7071068286895752,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            },
+            "characterBounds": {
+                "m_Center": {
+                    "x": -0.000001519918441772461,
+                    "y": 2.3011293411254885,
+                    "z": 0.06958210468292237
+                },
+                "m_Extent": {
+                    "x": 0.21379949152469636,
+                    "y": 0.29168128967285159,
+                    "z": 0.2577716112136841
+                }
+            },
+            "vertices": 180,
+            "triangles": 214
+        }
+    ],
+    "attachmentBones": [
+        {
+            "path": "Bip001/Bip001 Pelvis/Bip001 Spine",
+            "position": {
+                "x": -2.2440556790570555e-7,
+                "y": 1.3846840858459473,
+                "z": -0.03610389307141304
+            },
+            "rotation": {
+                "x": -0.506872296333313,
+                "y": 0.49303126335144045,
+                "z": 0.506872296333313,
+                "w": -0.49303263425827029
+            }
+        },
+        {
+            "path": "Bip001/Bip001 Pelvis/Bip001 Spine/Backpack_container",
+            "position": {
+                "x": -8.658248020765313e-7,
+                "y": 1.850921630859375,
+                "z": -0.29441702365875246
+            },
+            "rotation": {
+                "x": -1.0,
+                "y": 1.6391277313232423e-7,
+                "z": 0.0000016093254089355469,
+                "w": -0.000351637601852417
+            }
+        },
+        {
+            "path": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/WeaponContainer_L",
+            "position": {
+                "x": -1.270000696182251,
+                "y": 1.769390344619751,
+                "z": 0.1352560818195343
+            },
+            "rotation": {
+                "x": 0.7071062326431274,
+                "y": 4.172325134277344e-7,
+                "z": -4.3190186715946768e-7,
+                "w": -0.707107663154602
+            }
+        },
+        {
+            "path": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Neck",
+            "position": {
+                "x": -0.0000011247324209762156,
+                "y": 2.0173935890197756,
+                "z": -0.013355765491724015
+            },
+            "rotation": {
+                "x": -0.5635083913803101,
+                "y": 0.427150696516037,
+                "z": 0.5635082125663757,
+                "w": -0.4271524250507355
+            }
+        },
+        {
+            "path": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Neck/Bip001 Head",
+            "position": {
+                "x": -0.0000013426619034362375,
+                "y": 2.1378307342529299,
+                "z": 0.02043905481696129
+            },
+            "rotation": {
+                "x": -0.5000001192092896,
+                "y": 0.49999937415122988,
+                "z": 0.5000001192092896,
+                "w": -0.5000007152557373
+            }
+        },
+        {
+            "path": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/WeaponContainer",
+            "position": {
+                "x": 1.2703701257705689,
+                "y": 1.7693943977355958,
+                "z": 0.1352560818195343
+            },
+            "rotation": {
+                "x": -4.457282045677857e-7,
+                "y": 0.707107424736023,
+                "z": -0.707106351852417,
+                "w": 3.8743019104003908e-7
+            }
+        }
+    ],
+    "sourceFiles": [
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/textures/ToonSoldiers_texture_blue.tga",
+            "sha256": "48ca8ab29d53e7350fa9f006677443c251f3510f1c26a927208130729d2b9d6d"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/textures/ToonSoldiers_texture_blue.tga.meta",
+            "sha256": "a288a3898dc8598d2c38c2e78c5c7e32423e8130b27bc4b1bdad9733567b46cf"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/textures/TS_weapons_texture.tga",
+            "sha256": "221d23e596e000fc2d26edd957bed1d2bc67508a16aa34000f05b15f2d72b5b6"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/textures/TS_weapons_texture.tga.meta",
+            "sha256": "2ab120eebcc198e584a5b0d6efdd5edb2f5a5de60d89c95b46d9f7900cb44985"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/ToonSoldiers_material.mat",
+            "sha256": "d9fdb86810cf31cf23f3ac9486a30d4930e3084997a293097da50adc57b4b528"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/ToonSoldiers_material.mat.meta",
+            "sha256": "e29b3b8a07f84296c4bec67c83fa5bb96cd3dd29f7fe9a7d5a038fdb007c0e42"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/ToonSoldiers_weapons.mat",
+            "sha256": "fc382b2cdbb92a5e93324aae0f84072d8381590bb57a2043448fccc2cbda321a"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/ToonSoldiers_weapons.mat.meta",
+            "sha256": "5baac11f74398744120cc5af3a930fa2b181741aefb1a314d65fee768db0f95f"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/ToonSoldiers_customizable.FBX",
+            "sha256": "2e9f4785f2988f1a3abc6640767e393057f5d91eb4df4b126cbe23273ab0cef1"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/ToonSoldiers_customizable.FBX.meta",
+            "sha256": "694a7f088c38fb5320fe2839d7702f1ded32e2f0a6ac5daabcc58be924082270"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/weapons/weapon_assault_rifle_A.FBX",
+            "sha256": "8d3fe094a15a88cd8c2ee5e1cf86704d16ccd3926dbdec5a81c7ee55345bfe54"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/models/weapons/weapon_assault_rifle_A.FBX.meta",
+            "sha256": "77b95418190c86fba06b45d09c1f3b204bcae442678474d344b1d82551996411"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/prefabs/ToonSoldiers_infantry.prefab",
+            "sha256": "c19a125e572b84bc84cf5dea2c947812cf3db8f94ac1f46847a92d0792e4e9e9"
+        },
+        {
+            "path": "Assets/Toon_Soldiers/ToonSoldiers_2/prefabs/ToonSoldiers_infantry.prefab.meta",
+            "sha256": "6f8e26d0b9d4fc039b84b2724f30a06d71313ccbc5647aef5a008ff707b63888"
+        },
+        {
+            "path": "Packages/com.unity.render-pipelines.universal/Editor/AssetVersion.cs",
+            "sha256": "96ed27e15286cda1fdada6923e804887b6447a905b38360e0f5561f79cd0344c"
+        },
+        {
+            "path": "Packages/com.unity.render-pipelines.universal/Editor/AssetVersion.cs.meta",
+            "sha256": "e7ec88783b56ae3a5adbe60d3ab71fd3b6fe269932af20218d4cc00eb3879868"
+        },
+        {
+            "path": "Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader",
+            "sha256": "d012fadd60a3e5c19a57d501a3e010ad0ee6067465fee135a421afea08b4da45"
+        },
+        {
+            "path": "Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader.meta",
+            "sha256": "f0db005307ffe5480c40a402ca5bfb0b3726259031a86e255e49626228ceb008"
+        }
+    ],
+    "captures": [
+        {
+            "file": "heads/TS_Head_00_unequipped_front.png",
+            "category": "head",
+            "angle": "front",
+            "visibleParts": [
+                "TS_Head_00_unequipped"
+            ],
+            "cameraPosition": {
+                "x": -0.000001519918441772461,
+                "y": 2.2979989051818849,
+                "z": 8.069581985473633
+            },
+            "target": {
+                "x": -0.000001519918441772461,
+                "y": 2.2979989051818849,
+                "z": 0.06958210468292237
+            },
+            "directionFromTarget": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "orthographicSize": 0.5,
+            "foregroundFraction": 0.12467122077941895,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "bodies/TS_Body_07_unequipped_front.png",
+            "category": "body",
+            "angle": "front",
+            "visibleParts": [
+                "TS_Body_07_unequipped"
+            ],
+            "cameraPosition": {
+                "x": -5.960464477539063e-7,
+                "y": 1.2730586528778077,
+                "z": 8.011651039123536
+            },
+            "target": {
+                "x": -5.960464477539063e-7,
+                "y": 1.2730586528778077,
+                "z": 0.011651098728179932
+            },
+            "directionFromTarget": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "orthographicSize": 1.649999976158142,
+            "foregroundFraction": 0.13376975059509278,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "assembled/plain-body_plain-head_front.png",
+            "category": "assembled",
+            "angle": "front",
+            "visibleParts": [
+                "TS_Body_07_unequipped",
+                "TS_Head_00_unequipped"
+            ],
+            "cameraPosition": {
+                "x": -5.960464477539063e-7,
+                "y": 1.2730586528778077,
+                "z": 8.011651039123536
+            },
+            "target": {
+                "x": -5.960464477539063e-7,
+                "y": 1.2730586528778077,
+                "z": 0.011651098728179932
+            },
+            "directionFromTarget": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "orthographicSize": 1.649999976158142,
+            "foregroundFraction": 0.1430051326751709,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "heads/TS_Head_00_unequipped_side.png",
+            "category": "head",
+            "angle": "side",
+            "visibleParts": [
+                "TS_Head_00_unequipped"
+            ],
+            "cameraPosition": {
+                "x": 7.999998569488525,
+                "y": 2.2979989051818849,
+                "z": 0.06958210468292237
+            },
+            "target": {
+                "x": -0.000001519918441772461,
+                "y": 2.2979989051818849,
+                "z": 0.06958210468292237
+            },
+            "directionFromTarget": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": -0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            },
+            "orthographicSize": 0.5,
+            "foregroundFraction": 0.16951274871826173,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "bodies/TS_Body_07_unequipped_side.png",
+            "category": "body",
+            "angle": "side",
+            "visibleParts": [
+                "TS_Body_07_unequipped"
+            ],
+            "cameraPosition": {
+                "x": 7.999999523162842,
+                "y": 1.2730586528778077,
+                "z": 0.011651098728179932
+            },
+            "target": {
+                "x": -5.960464477539063e-7,
+                "y": 1.2730586528778077,
+                "z": 0.011651098728179932
+            },
+            "directionFromTarget": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": -0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            },
+            "orthographicSize": 1.649999976158142,
+            "foregroundFraction": 0.0682213306427002,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "assembled/plain-body_plain-head_side.png",
+            "category": "assembled",
+            "angle": "side",
+            "visibleParts": [
+                "TS_Body_07_unequipped",
+                "TS_Head_00_unequipped"
+            ],
+            "cameraPosition": {
+                "x": 7.999999523162842,
+                "y": 1.2730586528778077,
+                "z": 0.011651098728179932
+            },
+            "target": {
+                "x": -5.960464477539063e-7,
+                "y": 1.2730586528778077,
+                "z": 0.011651098728179932
+            },
+            "directionFromTarget": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": -0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            },
+            "orthographicSize": 1.649999976158142,
+            "foregroundFraction": 0.08278369903564453,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "heads/TS_Head_00_unequipped_three-quarter.png",
+            "category": "head",
+            "angle": "three-quarter",
+            "visibleParts": [
+                "TS_Head_00_unequipped"
+            ],
+            "cameraPosition": {
+                "x": 5.656852722167969,
+                "y": 2.2979989051818849,
+                "z": 5.726436138153076
+            },
+            "target": {
+                "x": -0.000001519918441772461,
+                "y": 2.2979989051818849,
+                "z": 0.06958210468292237
+            },
+            "directionFromTarget": {
+                "x": 0.7071067690849304,
+                "y": 0.0,
+                "z": 0.7071067690849304
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": 0.9238795638084412,
+                "z": 0.0,
+                "w": -0.3826834559440613
+            },
+            "orthographicSize": 0.5,
+            "foregroundFraction": 0.1526172161102295,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "bodies/TS_Body_07_unequipped_three-quarter.png",
+            "category": "body",
+            "angle": "three-quarter",
+            "visibleParts": [
+                "TS_Body_07_unequipped"
+            ],
+            "cameraPosition": {
+                "x": 5.656853675842285,
+                "y": 1.2730586528778077,
+                "z": 5.6685051918029789
+            },
+            "target": {
+                "x": -5.960464477539063e-7,
+                "y": 1.2730586528778077,
+                "z": 0.011651098728179932
+            },
+            "directionFromTarget": {
+                "x": 0.7071067690849304,
+                "y": 0.0,
+                "z": 0.7071067690849304
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": 0.9238795638084412,
+                "z": 0.0,
+                "w": -0.3826834559440613
+            },
+            "orthographicSize": 1.649999976158142,
+            "foregroundFraction": 0.12283539772033692,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "assembled/plain-body_plain-head_three-quarter.png",
+            "category": "assembled",
+            "angle": "three-quarter",
+            "visibleParts": [
+                "TS_Body_07_unequipped",
+                "TS_Head_00_unequipped"
+            ],
+            "cameraPosition": {
+                "x": 5.656853675842285,
+                "y": 1.2730586528778077,
+                "z": 5.6685051918029789
+            },
+            "target": {
+                "x": -5.960464477539063e-7,
+                "y": 1.2730586528778077,
+                "z": 0.011651098728179932
+            },
+            "directionFromTarget": {
+                "x": 0.7071067690849304,
+                "y": 0.0,
+                "z": 0.7071067690849304
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": 0.9238795638084412,
+                "z": 0.0,
+                "w": -0.3826834559440613
+            },
+            "orthographicSize": 1.649999976158142,
+            "foregroundFraction": 0.13460469245910645,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "fit/plain-body_plain-head_neck-interface_front.png",
+            "category": "neck interface",
+            "angle": "front",
+            "visibleParts": [
+                "TS_Body_07_unequipped",
+                "TS_Head_00_unequipped"
+            ],
+            "cameraPosition": {
+                "x": 0.0,
+                "y": 2.042393684387207,
+                "z": 7.986644268035889
+            },
+            "target": {
+                "x": 0.0,
+                "y": 2.042393684387207,
+                "z": -0.013355765491724015
+            },
+            "directionFromTarget": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "orthographicSize": 0.25999999046325686,
+            "foregroundFraction": 0.7073979377746582,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "fit/plain-body_plain-head_neck-interface_side.png",
+            "category": "neck interface",
+            "angle": "side",
+            "visibleParts": [
+                "TS_Body_07_unequipped",
+                "TS_Head_00_unequipped"
+            ],
+            "cameraPosition": {
+                "x": 8.0,
+                "y": 2.042393684387207,
+                "z": -0.013355765491724015
+            },
+            "target": {
+                "x": 0.0,
+                "y": 2.042393684387207,
+                "z": -0.013355765491724015
+            },
+            "directionFromTarget": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": -0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            },
+            "orthographicSize": 0.25999999046325686,
+            "foregroundFraction": 0.6579141616821289,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "fit/plain-body_plain-head_neck-interface_three-quarter.png",
+            "category": "neck interface",
+            "angle": "three-quarter",
+            "visibleParts": [
+                "TS_Body_07_unequipped",
+                "TS_Head_00_unequipped"
+            ],
+            "cameraPosition": {
+                "x": 5.656854152679443,
+                "y": 2.042393684387207,
+                "z": 5.643498420715332
+            },
+            "target": {
+                "x": 0.0,
+                "y": 2.042393684387207,
+                "z": -0.013355765491724015
+            },
+            "directionFromTarget": {
+                "x": 0.7071067690849304,
+                "y": 0.0,
+                "z": 0.7071067690849304
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": 0.9238795638084412,
+                "z": 0.0,
+                "w": -0.3826834559440613
+            },
+            "orthographicSize": 0.25999999046325686,
+            "foregroundFraction": 0.97902512550354,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "fit/plain-body_plain-head_collar.png",
+            "category": "collar context",
+            "angle": "front",
+            "visibleParts": [
+                "TS_Body_07_unequipped",
+                "TS_Head_00_unequipped"
+            ],
+            "cameraPosition": {
+                "x": 0.0,
+                "y": 1.9373935461044312,
+                "z": 7.986644268035889
+            },
+            "target": {
+                "x": 0.0,
+                "y": 1.9373935461044312,
+                "z": -0.013355765491724015
+            },
+            "directionFromTarget": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "orthographicSize": 0.6200000047683716,
+            "foregroundFraction": 0.39598655700683596,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "fit/headwear-clearance_beret.png",
+            "category": "headwear clearance",
+            "angle": "three-quarter",
+            "visibleParts": [
+                "TS_Body_07_unequipped",
+                "TS_Head_08_beret"
+            ],
+            "cameraPosition": {
+                "x": 5.656852722167969,
+                "y": 2.2979989051818849,
+                "z": 5.726436138153076
+            },
+            "target": {
+                "x": -0.000001519918441772461,
+                "y": 2.2979989051818849,
+                "z": 0.06958210468292237
+            },
+            "directionFromTarget": {
+                "x": 0.7071067690849304,
+                "y": 0.0,
+                "z": 0.7071067690849304
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": 0.9238795638084412,
+                "z": 0.0,
+                "w": -0.3826834559440613
+            },
+            "orthographicSize": 0.5,
+            "foregroundFraction": 0.3974452018737793,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        },
+        {
+            "file": "fit/headwear-clearance_infantry.png",
+            "category": "headwear clearance",
+            "angle": "three-quarter",
+            "visibleParts": [
+                "TS_Body_07_unequipped",
+                "TS_Head_01_infantry"
+            ],
+            "cameraPosition": {
+                "x": 5.656852722167969,
+                "y": 2.2979989051818849,
+                "z": 5.726436138153076
+            },
+            "target": {
+                "x": -0.000001519918441772461,
+                "y": 2.2979989051818849,
+                "z": 0.06958210468292237
+            },
+            "directionFromTarget": {
+                "x": 0.7071067690849304,
+                "y": 0.0,
+                "z": 0.7071067690849304
+            },
+            "cameraRotation": {
+                "x": 0.0,
+                "y": 0.9238795638084412,
+                "z": 0.0,
+                "w": -0.3826834559440613
+            },
+            "orthographicSize": 0.5,
+            "foregroundFraction": 0.41936469078063967,
+            "width": 2048,
+            "height": 2048,
+            "orthographic": true,
+            "passed": true
+        }
+    ],
+    "limitations": [
+        "Reference-only package, not generated geometry or a fitted replacement head.",
+        "Skin/neck topology and weights still require Blender fit review before accepting a generated mesh.",
+        "No separate hair/accessory category is added; optional headwear views are clearance context only.",
+        "Materials/scale/proportions preserve imported source; images do not define new physical game dimensions."
+    ]
+}

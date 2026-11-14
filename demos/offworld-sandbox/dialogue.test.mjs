@@ -25,7 +25,11 @@ test('Small talk and Inquire reveal only their authored doors and rooms',()=>{
  assert(s.knowledgeState.gained.includes('holding-hidden-entrance-known'));assert(exits(m,s).some(e=>e.toStageId==='stage-hidden-store'));move(m,s,'door-stage-hidden-store');
  assert.match(renderMap(m,s),/data-loot="equipment-crate-02"/);
  place(s,'stage-processing');assert.equal(recipeEligibility(m,s,m.indexes.recipes['inquire-worker-processing']).blocker,'INVALID_TARGET_STATE');s.instanceStates['radiation-source-01'].active=false;
- startWork(m,s,'inquire-worker-processing');advanceTime(m,s,60);place(s,'stage-overseer-office');assert(exits(m,s).some(e=>e.toStageId==='stage-hidden-safe'));move(m,s,'door-stage-hidden-safe');assert.match(renderMap(m,s),/data-loot="safe-intel-01"/);
+ startWork(m,s,'inquire-worker-processing');advanceTime(m,s,60);place(s,'stage-overseer-office');
+ // This test isolates room discovery from the authored office intrusion combat.
+ for(const incident of m.incidents.filter(i=>i.stageId==='stage-overseer-office'))
+  for(const id of incident.participantIds)s.instanceStates[id].combatState='DOWN';
+ assert(exits(m,s).some(e=>e.toStageId==='stage-hidden-safe'));move(m,s,'door-stage-hidden-safe');assert.match(renderMap(m,s),/data-loot="safe-intel-01"/);
 });
 test('operative departure needs care or source resolution plus a Gate route; Talk explains it',()=>{
  const s=setup();place(s,'stage-holding-area');s.instanceStates['guard-holding-01'].combatState='DOWN';s.knowledgeState.gained.push('operative-located','operative-contacted');s.instanceStates['operative-01'].detectionState='LOCATED';

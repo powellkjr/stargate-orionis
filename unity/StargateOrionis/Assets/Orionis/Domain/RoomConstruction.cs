@@ -41,8 +41,8 @@ namespace Orionis.Domain
         public int Tier { get; }
         public int? FromTier { get; }
         public string WorkId => RoomId + "-ct" + Tier;
-        public int Col { get; }
-        public int Row { get; }
+        public float Col { get; }
+        public float Row { get; }
         public string MaintenanceRoomId { get; }
         public string SecurityActorId { get; }
         public string ActorId { get; }
@@ -54,7 +54,7 @@ namespace Orionis.Domain
         public bool Paused { get; }
         public long? CompletedTick { get; }
         public bool Completed => CompletedTick.HasValue;
-        public RoomConstructionSite(string roomId, string definition, int tier, int col, int row, string actor, long started, long duration, long worked, double supply, string supplyClass, bool paused = false, long? completed = null, string maintenance = null, string securityActor = null, int? fromTier = null)
+        public RoomConstructionSite(string roomId, string definition, int tier, float col, float row, string actor, long started, long duration, long worked, double supply, string supplyClass, bool paused = false, long? completed = null, string maintenance = null, string securityActor = null, int? fromTier = null)
         { FromTier = fromTier; MaintenanceRoomId = maintenance; SecurityActorId = securityActor; RoomId = roomId; DefinitionId = definition; Tier = tier; Col = col; Row = row; ActorId = actor; StartedTick = started; DurationTicks = duration; WorkedTicks = worked; SupplyCost = supply; SupplyClass = supplyClass; Paused = paused; CompletedTick = completed; }
         public RoomConstructionSite With(long worked, bool paused, long? completed) => new RoomConstructionSite(RoomId, DefinitionId, Tier, Col, Row, ActorId, StartedTick, DurationTicks, worked, SupplyCost, SupplyClass, paused, completed, MaintenanceRoomId, SecurityActorId, FromTier).WithBubbles(Bubbles);
     }
@@ -144,7 +144,7 @@ namespace Orionis.Domain
             var setup = state.Base.Construction;
             return setup == null || col >= setup.ClearCol && col < setup.ClearCol + setup.ClearWidth && row >= setup.ClearRow && row < setup.ClearRow + setup.ClearHeight || state.Construction.Excavated.Contains(col + "," + row);
         }
-        private static bool FootprintClear(CampaignState state, RoomDefinition d, int col, int row) => Enumerable.Range(col, d.Width).All(x => Enumerable.Range(row, d.Height).All(y => IsClear(state, x, y)));
+        private static bool FootprintClear(CampaignState state, RoomDefinition d, float col, float row) => BaseGrid.Covered(col, d.Width).All(x => BaseGrid.Covered(row, d.Height).All(y => IsClear(state, x, y)));
         public static CampaignState Excavate(CampaignState state, int col, int row)
         {
             return TerrainClearing.Start(state, col, row);
@@ -156,11 +156,11 @@ namespace Orionis.Domain
             foreach (var seed in state.Base.Construction?.StartupStaff ?? Enumerable.Empty<StaffAssignment>())
                 if (!entries.Any(a => a.UnitId == seed.UnitId) && SGTeams.ForUnit(state, seed.UnitId) == null && !state.Transfers.Any(t => t.UnitId == seed.UnitId) && !Expeditions.IsDeployed(state, seed.UnitId) && entries.Count(a => a.RoomInstanceId == seed.RoomInstanceId) < state.Base.Rooms.Single(r => r.Id == seed.RoomInstanceId).StaffingCapacity)
                     entries.Add(seed);
-            return new CampaignState(state.Base, state.Random, state.Clock, entries, state.Receiving, state.Transfers, state.Expedition, state.Teams, state.Cargo, state.Personnel, state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork);
+            return new CampaignState(state.Base, state.Random, state.Clock, entries, state.Receiving, state.Transfers, state.Expedition, state.Teams, state.Cargo, state.Personnel, state.Construction, cores: state.Cores, workforce: state.Workforce, completedWork: state.CompletedWork,captives: state.Captives);
         }
-        private static bool Overlaps(int x, int y, RoomDefinition d, int otherX, int otherY, RoomDefinition other) =>
+        private static bool Overlaps(float x, float y, RoomDefinition d, float otherX, float otherY, RoomDefinition other) =>
             x < otherX + other.Width && x + d.Width > otherX && y < otherY + other.Height && y + d.Height > otherY;
-        public static string PlacementBlocker(CampaignState state, string definition, int tier, int col, int row)
+        public static string PlacementBlocker(CampaignState state, string definition, int tier, float col, float row)
         {
             var catalog = state.Base.Planning;
             var blocker = catalog.PlacementBlocker(state.Base, definition, tier, col, row);
@@ -174,11 +174,12 @@ namespace Orionis.Domain
             }
             return null;
         }
-        public static string BuildBlocker(CampaignState state, string definition, int tier, int col, int row, string actor = null)
+        public static string BuildBlocker(CampaignState state, string definition, int tier, float col, float row, string actor = null)
         {
             actor = actor ?? ResolveTechnician(state);
             var blocker = PlacementBlocker(state, definition, tier, col, row) ?? (actor == null ? StaffingBlocker(state) : ActorBlocker(state, actor));
             if (blocker != null) return blocker;
+            if(state.Base.Cores!=null&&!state.Base.Cores.RoomPower.ContainsKey(definition))return "Room base power has not been authored for "+definition+".";
             if (!FootprintClear(state, state.Base.Planning.Rooms.Single(r => r.Room.Id == definition).Room, col, row)) return "Clear the rock in this footprint first.";
             if (ResolveSecurityActor(state, actor) == null) return "Staff the same Maintenance room with an available Soldier (SO1).";
             var quote = state.Base.Planning.Rooms.Single(r => r.Room.Id == definition).Construction[tier];
@@ -187,7 +188,7 @@ namespace Orionis.Domain
             return null;
         }
         private static long Duration(RoomConstructionEstimate quote) => checked((long)Math.Ceiling(quote.Hours.Value * 60 / CampaignTiming.MinutesPerTick - .000001));
-        public static CampaignState Start(CampaignState state, string definition, int tier, int col, int row, string actor = null)
+        public static CampaignState Start(CampaignState state, string definition, int tier, float col, float row, string actor = null)
         {
             actor = actor ?? ResolveTechnician(state);
             var blocker = BuildBlocker(state, definition, tier, col, row, actor);
@@ -259,15 +260,16 @@ namespace Orionis.Domain
             }).ToList();
             if (!changed) return state;
             var b = state.Base;
-            var data = roomAdded ? new BootstrapData(b.BaseName, rooms, b.Units, b.Receiving, b.Mission, b.MissionMap, b.Combat, b.Care, b.Rescue, b.Storage, b.Cargo, b.Handling, b.Processing, b.Equipment, b.Planning, b.Construction, b.CargoEconomy, b.ResourceProcessing,b.PersonnelRecovery,b.Cores,b.Execution) : b;
+            var data = roomAdded ? new BootstrapData(b.BaseName, rooms, b.Units, b.Receiving, b.Mission, b.MissionMap, b.Combat, b.Care, b.Rescue, b.Storage, b.Cargo, b.Handling, b.Processing, b.Equipment, b.Planning, b.Construction, b.CargoEconomy, b.ResourceProcessing,b.PersonnelRecovery,b.Cores,b.Execution).WithSalvage(b.Salvage).WithMissions(b.Missions) : b;
             return Replace(state, data, new ConstructionState(state.Construction.Supply.ToDictionary(p => p.Key, p => p.Value), sites, state.Construction.Excavated, state.Construction.Groups, state.Construction.Clearings,state.Construction.ArchivedCargoSupply.ToDictionary(p=>p.Key,p=>p.Value)));
         }
-        internal static CampaignState Replace(CampaignState s, BootstrapData data, ConstructionState construction) => new CampaignState(data, s.Random, s.Clock, s.Assignments, s.Receiving, s.Transfers, s.Expedition, s.Teams, s.Cargo, s.Personnel, construction, cores: s.Cores, workforce: s.Workforce, completedWork: s.CompletedWork);
+        internal static CampaignState Replace(CampaignState s, BootstrapData data, ConstructionState construction) => new CampaignState(data, s.Random, s.Clock, s.Assignments, s.Receiving, s.Transfers, s.Expedition, s.Teams, s.Cargo, s.Personnel, construction, cores: s.Cores, workforce: s.Workforce, completedWork: s.CompletedWork,captives: s.Captives);
         public static void Validate(CampaignState state)
         {
             var setup = state.Base.Construction; var work = state.Construction;
             if (setup == null) { if (work != null) throw new InvalidOperationException("Construction definitions are missing."); return; }
-            if (work == null || !work.Supply.Keys.OrderBy(k => k).SequenceEqual(setup.StartingSupply.Keys.OrderBy(k => k)) || work.Supply.Values.Any(v => !double.IsFinite(v) || v < 0)) throw new InvalidOperationException("Invalid construction Supply stock.");
+            var classes=state.Base.Planning.ResourceClasses.Values.SelectMany(c=>c).Concat(setup.StartingSupply.Keys).Distinct().ToArray();
+            if (work == null || setup.StartingSupply.Keys.Any(k=>!work.Supply.ContainsKey(k)) || work.Supply.Keys.Any(k=>!classes.Contains(k)) || work.Supply.Values.Any(v => !double.IsFinite(v) || v < 0)) throw new InvalidOperationException("Invalid resource stock.");
             TerrainClearing.Validate(state);
             if (work.Excavated.Distinct().Count() != work.Excavated.Count) throw new InvalidOperationException("Duplicate excavated cell.");
             foreach (var cell in work.Excavated)
@@ -275,12 +277,15 @@ namespace Orionis.Domain
                 var parts = cell.Split(',');
                 if (parts.Length != 2 || !int.TryParse(parts[0], out int x) || !int.TryParse(parts[1], out int y) || cell != x + "," + y || x < 0 || x >= state.Base.Planning.Columns || y < 0 || y >= state.Base.Planning.Rows || x >= setup.ClearCol && x < setup.ClearCol + setup.ClearWidth && y >= setup.ClearRow && y < setup.ClearRow + setup.ClearHeight) throw new InvalidOperationException("Invalid excavated rock cell.");
             }
-            if(work.ArchivedCargoSupply.Any(p=>!setup.StartingSupply.ContainsKey(p.Key)||!double.IsFinite(p.Value)||p.Value<0))throw new InvalidOperationException("Invalid archived cargo Supply credits.");
-            foreach (var initial in setup.StartingSupply)
-                if (Math.Abs(work.Supply[initial.Key] + work.Sites.Where(site => site != null && site.SupplyClass == initial.Key).Sum(site => site.SupplyCost) - initial.Value - ResourceCargo.CommittedSupply(state,initial.Key) - (work.ArchivedCargoSupply.TryGetValue(initial.Key,out var archived)?archived:0) - (initial.Key == setup.RockSupplyClass ? work.Excavated.Count * setup.RockSupply + work.Clearings.Where(o=>!o.Completed).Sum(o=>o.CreditedSupply) : 0)) > .000001)
+            if(work.ArchivedCargoSupply.Any(p=>!classes.Contains(p.Key)||!double.IsFinite(p.Value)||p.Value<0))throw new InvalidOperationException("Invalid archived cargo Supply credits.");
+            foreach (var resource in classes)
+                if (Math.Abs((work.Supply.TryGetValue(resource,out var stock)?stock:0) + work.Sites.Where(site => site != null && site.SupplyClass == resource).Sum(site => site.SupplyCost) - (setup.StartingSupply.TryGetValue(resource,out var initial)?initial:0) - ResourceCargo.CommittedSupply(state,resource) - WorkshopSalvage.Committed(state,resource) - (work.ArchivedCargoSupply.TryGetValue(resource,out var archived)?archived:0) - (resource == setup.RockSupplyClass ? work.Excavated.Count * setup.RockSupply + work.Clearings.Where(o=>!o.Completed).Sum(o=>o.CreditedSupply) : 0)) > .000001)
                     throw new InvalidOperationException("Construction Supply does not balance with persistent site inputs.");
-            var storage = state.Base.Rooms.Where(r => r.Definition.Id == setup.SupplyStorageDefinitionId).Sum(r => (long)state.Base.Storage.Find(r.Definition.Id).CapacityByTier[r.ConstructionTier]);
-            if (work.Supply.Values.Sum() > storage + .000001) throw new InvalidOperationException("Supply Storage capacity exceeded.");
+            foreach(var category in state.Base.Planning.ResourceClasses)
+            {
+                var capacity=state.Base.Rooms.Where(r=>state.Base.Storage.Find(r.Definition.Id)?.Categories.Contains(category.Key)==true).Sum(r=>(long)state.Base.Storage.Find(r.Definition.Id).CapacityByTier[r.ConstructionTier]);
+                if(work.Supply.Where(p=>category.Value.Contains(p.Key)).Sum(p=>p.Value)>capacity+.000001)throw new InvalidOperationException(category.Key+" storage capacity exceeded.");
+            }
             var ids = new HashSet<string>(); var actors = new HashSet<string>(); var active = new List<RoomConstructionSite>();
             foreach (var site in work.Sites)
             {

@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: four accessories from each pack roundtrip on personnel and NPCs with slot/color validation
+ok 1 - four accessories from each pack roundtrip on personnel and NPCs with slot/color validation
+  ---
+  duration_ms: 4.7869
+  ...
+# Subtest: shared roster and all finalized mission NPCs have stable, scoped authoring identities
+ok 2 - shared roster and all finalized mission NPCs have stable, scoped authoring identities
+  ---
+  duration_ms: 0.281
+  ...
+# Subtest: Tabitha and all personnel portraits retain exact original JSON without inventing NPC recipes
+ok 3 - Tabitha and all personnel portraits retain exact original JSON without inventing NPC recipes
+  ---
+  duration_ms: 3.6013
+  ...
+# Subtest: appearance validation rejects unrelated gameplay fields, bad parts/colors and unscoped NPC writes
+ok 4 - appearance validation rejects unrelated gameplay fields, bad parts/colors and unscoped NPC writes
+  ---
+  duration_ms: 0.6539
+  ...
+# Subtest: game staging preserves different existing dependencies and detects stale projections
+ok 5 - game staging preserves different existing dependencies and detects stale projections
+  ---
+  duration_ms: 99.8632
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 226.2456

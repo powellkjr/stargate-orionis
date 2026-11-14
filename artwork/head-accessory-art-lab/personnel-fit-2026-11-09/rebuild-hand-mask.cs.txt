@@ -1,0 +1,9 @@
+var type=typeof(Orionis.Editor.CharacterColorRegionBuilder);
+var flags=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
+var source=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>("Assets/Toon_Soldiers/ToonSoldiers_2/models/Materials/textures/ToonSoldiers_texture_blue.tga");
+var region=type.GetMethod("BuildRegion",flags).Invoke(null,new object[]{"native-body",source});
+var reference=(UnityEngine.Color)region.GetType().GetField("reference").GetValue(region);
+var library=Orionis.CharacterArt.CharacterAppearanceLibrary.Load();
+foreach(var part in library.parts.Where(part=>part.id.StartsWith("TS_Body_")))
+ foreach(var material in part.materials){material.SetColor("_SkinReference",reference);UnityEditor.EditorUtility.SetDirty(material);UnityEditor.AssetDatabase.SaveAssetIfDirty(material);}
+return "Shared hand skin mask rebuilt for all nine native bodies";

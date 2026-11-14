@@ -22,7 +22,7 @@ namespace Orionis.Presentation
         public void Bind(CampaignSession value)
         {
             session = value;
-            PrototypeUi.ScrollLabel("Mission briefing", transform, new Vector2(.02f, .23f), new Vector2(.46f, .86f), session.State.Base.Mission.Briefing, 20);
+            PrototypeUi.ScrollLabel("Mission briefing", transform, new Vector2(.02f, .23f), new Vector2(.46f, .86f), session.State.Base.Mission.Briefing+(session.MissionResults.Count==0?"":"\n\nPrevious mission results\n"+string.Join("\n",session.MissionResults.Select(r=>session.State.Base.Missions.Single(p=>p.Mission.Id==r.MissionId).Mission.Title+" / returned tick "+r.ReturnedTick+" / "+r.Objectives.Count(o=>o.Value=="COMPLETED")+"/"+r.Objectives.Count+" objectives / "+r.Evacuees.Count(e=>e.Value=="EXTRACTED")+" evacuated / "+r.RecoveredItems.Length+" recovered items"))), 20);
             party = PrototypeUi.ScrollLabel("Deployment team", transform, new Vector2(.02f, .16f), new Vector2(.46f, .22f), "Choose an SG team, then up to four members to deploy.", 18);
             status = PrototypeUi.Label(PrototypeUi.Rect("Deployment status", transform, new Vector2(.02f, 0), new Vector2(.46f, .08f)), "", 16);
             deploy = PrototypeUi.Button("Deploy SG team", transform, new Vector2(.02f, .08f), new Vector2(.42f, .15f), "Assign SG team to mission", new Color(.12f, .35f, .4f), () =>

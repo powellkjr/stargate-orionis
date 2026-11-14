@@ -1,0 +1,10 @@
+var file=System.IO.Path.GetFullPath("../../artwork/head-accessory-art-lab/fit-adjustments.json");
+var data=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(file));
+var fits=data["fits"].ToObject<Orionis.CharacterArt.CharacterAccessoryFit[]>();
+var catalog=UnityEditor.AssetDatabase.LoadAssetAtPath<Orionis.ArtLab.HeadAccessoryCatalog>(Orionis.Editor.HeadAccessoryArtLabBuilder.CatalogPath);
+catalog.fits=fits;UnityEditor.EditorUtility.SetDirty(catalog);UnityEditor.AssetDatabase.SaveAssetIfDirty(catalog);
+var library=Orionis.CharacterArt.CharacterAppearanceLibrary.Load();
+library.accessories.fits=fits;UnityEditor.EditorUtility.SetDirty(library.accessories);UnityEditor.AssetDatabase.SaveAssetIfDirty(library.accessories);
+var view=UnityEngine.Object.FindFirstObjectByType<Orionis.ArtLab.GameActionPreview>();
+if(view!=null)foreach(string slot in Orionis.ArtLab.HeadAccessoryPreview.Slots){string id=view.parts.headAccessories.Selected(slot);if(!string.IsNullOrEmpty(id))view.parts.headAccessories.Select(slot,id);}
+return new{fits=fits.Length};

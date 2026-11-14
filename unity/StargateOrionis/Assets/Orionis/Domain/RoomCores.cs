@@ -79,7 +79,7 @@ namespace Orionis.Domain
         public static bool Reconfiguring(CampaignState s,string room)=>s.Cores?.Orders.Any(o=>!o.CompletedTick.HasValue&&o.RoomId==room)==true;
         public static bool ActiveItem(CampaignState s,string room)=>s.Cargo.Any(i=>i.CustodyRoomId==room&&ResourceCargo.IsResource(s,i)&&i.ResourceWork?.Opened==true&&!ResourceCargo.Consumed(s,i))||s.Receiving.Any(o=>o.RoomId==room&&o.Progress.Any(p=>p.Ticks>0)&&!ReceivingWork.IsComplete(RecoveredCargo.Catalog(s),o));
         public static bool HoldsNewWork(CampaignState s,string room)=>Reconfiguring(s,room)&&!ActiveItem(s,room);
-        private static CampaignState Replace(CampaignState s,RoomCoreState cores,IEnumerable<PersonnelRecord> people=null)=>new CampaignState(s.Base,s.Random,s.Clock,s.Assignments,s.Receiving,s.Transfers,s.Expedition,s.Teams,s.Cargo,people??s.Personnel,s.Construction,cores, workforce: s.Workforce, completedWork: s.CompletedWork);
+        private static CampaignState Replace(CampaignState s,RoomCoreState cores,IEnumerable<PersonnelRecord> people=null)=>new CampaignState(s.Base,s.Random,s.Clock,s.Assignments,s.Receiving,s.Transfers,s.Expedition,s.Teams,s.Cargo,people??s.Personnel,s.Construction,cores, workforce: s.Workforce, completedWork: s.CompletedWork,captives: s.Captives);
         public static CampaignState Request(CampaignState s,string coreId,string roomId=null)
         {
             var c=s.Cores?.Instances.SingleOrDefault(x=>x.Id==coreId)??throw new InvalidOperationException("Choose owned equipment.");
@@ -117,7 +117,7 @@ namespace Orionis.Domain
                 foreach(int i in work.Committed.Except(o.Work.Committed).Where(i=>s.Base.Cores.Installation[i].ToolService!=null))
                 {
                     string actor=work.Bubbles[i].ActorId,service=s.Base.Cores.Installation[i].ToolService;if(!BaseWork.PersonalTool(s,actor,service,s.Base.Cores.ToolCharges[s.Base.Cores.Installation[i].Id]))continue;var tool=PersonnelCondition.Tools(s,actor).First(t=>!t.Damaged&&t.Services.Contains(service)&&t.Charges>=s.Base.Cores.ToolCharges[s.Base.Cores.Installation[i].Id]);
-                    var record=new PersonnelRecord(actor,PersonnelCondition.Health(s,actor),PersonnelCondition.Stamina(s,actor),PersonnelCondition.Endurance(s,actor),PersonnelCondition.Tools(s,actor).Select(t=>t.InstanceId==tool.InstanceId?new ExpeditionTool(t.InstanceId,t.KitId,t.Slot,t.Charges-s.Base.Cores.ToolCharges[s.Base.Cores.Installation[i].Id],t.Damaged,t.Label,t.Tier,t.Services):t),PersonnelRecovery.Bed(s,actor));
+                    var record=new PersonnelRecord(actor,PersonnelCondition.Health(s,actor),PersonnelCondition.Stamina(s,actor),PersonnelCondition.Endurance(s,actor),PersonnelCondition.Tools(s,actor).Select(t=>t.InstanceId==tool.InstanceId?new ExpeditionTool(t.InstanceId,t.KitId,t.Slot,t.Charges-s.Base.Cores.ToolCharges[s.Base.Cores.Installation[i].Id],t.Damaged,t.Label,t.Tier,t.Services):t),PersonnelRecovery.Bed(s,actor),PersonnelCondition.ArmorWear(s,actor).ToDictionary(p=>p.Key,p=>p.Value));
                     people.RemoveAll(p=>p.UnitId==actor);people.Add(record);
                 }
                 bool complete=work.Committed.Count==s.Base.Cores.Installation.Count;

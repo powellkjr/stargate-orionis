@@ -1,0 +1,554 @@
+{
+  "format": "orionis-character-model-bindings-1",
+  "status": "PROVISIONAL_PRESENTATION",
+  "notes": "Authored visual assignments only. Presentation MALE/FEMALE selects a head, not identity, ability or body anatomy. Initial Unit assignments are a provisional mixed roster, not inferred from names or portraits. Existing shared outfit bodies are retained. NPC weapons are visual encounter props. Unit weapons resolve only from actual deployed physical equipment; no inventory, stats, Tool or custody is granted. Rifle mappings use the existing generic rifle model until distinct weapon art is authored.",
+  "heads": {
+    "Generated_Head_01_Female": {
+      "presentation": "FEMALE",
+      "source": "head-01.fbx"
+    },
+    "Generated_Head_02_Female": {
+      "presentation": "FEMALE",
+      "source": "head-02.fbx"
+    },
+    "Generated_Head_03_Female": {
+      "presentation": "FEMALE",
+      "source": "head-03.fbx"
+    },
+    "Generated_Head_04_Female": {
+      "presentation": "FEMALE",
+      "source": "head-04.fbx"
+    },
+    "Generated_Head_05_Female": {
+      "presentation": "FEMALE",
+      "source": "head-05.fbx"
+    },
+    "Generated_Head_06_Female": {
+      "presentation": "FEMALE",
+      "source": "head-06.fbx"
+    },
+    "Generated_Head_07_Female": {
+      "presentation": "FEMALE",
+      "source": "head-07.fbx"
+    },
+    "Generated_Head_08_Female": {
+      "presentation": "FEMALE",
+      "source": "head-08.fbx"
+    },
+    "Generated_Head_09_Female": {
+      "presentation": "FEMALE",
+      "source": "head-09.fbx"
+    },
+    "TS_Head_00_unequipped": {
+      "presentation": "MALE"
+    },
+    "TS_Head_01_infantry": {
+      "presentation": "MALE"
+    },
+    "TS_Head_02_Scout": {
+      "presentation": "MALE"
+    },
+    "TS_Head_04_sniper": {
+      "presentation": "MALE"
+    },
+    "TS_Head_05_engineer": {
+      "presentation": "MALE"
+    },
+    "TS_Head_06_medic_A": {
+      "presentation": "MALE"
+    },
+    "TS_Head_07_medic_B": {
+      "presentation": "MALE"
+    },
+    "TS_Head_08_beret": {
+      "presentation": "MALE"
+    },
+    "TS_Head_09_general": {
+      "presentation": "MALE"
+    },
+    "TS_Head_10_glasses": {
+      "presentation": "MALE"
+    },
+    "TS_Head_11_gasmask": {
+      "presentation": "MALE"
+    },
+    "TS_Head_12_gasmask_helmet": {
+      "presentation": "MALE"
+    },
+    "TS_Head_13_gasmask_general": {
+      "presentation": "MALE"
+    },
+    "TS_Head_14_gasmask_medic": {
+      "presentation": "MALE"
+    },
+    "TS_Head_15_gunner_only": {
+      "presentation": "MALE"
+    }
+  },
+  "outfits": {
+    "SOLDIER": {
+      "body": "TS_Body_01_infantry",
+      "palette": "red",
+      "backpack": "backpack_ammobox"
+    },
+    "TECHNICIAN": {
+      "body": "TS_Body_05_engineer",
+      "palette": "yellow",
+      "backpack": "backpack_engineer"
+    },
+    "SCIENTIST": {
+      "body": "TS_Body_08_trench",
+      "palette": "blue",
+      "backpack": ""
+    },
+    "MEDIC": {
+      "body": "TS_Body_06_medic",
+      "palette": "blue",
+      "backpack": "backpack_medic"
+    },
+    "SCOUT": {
+      "body": "TS_Body_04_sniper",
+      "palette": "green",
+      "backpack": "backpack_standard"
+    },
+    "DIPLOMAT": {
+      "body": "TS_Body_09_general",
+      "palette": "yellow",
+      "backpack": ""
+    },
+    "WORKER": {
+      "body": "TS_Body_07_unequipped",
+      "palette": "grey",
+      "backpack": ""
+    },
+    "GUARD": {
+      "body": "TS_Body_01_infantry",
+      "palette": "grey",
+      "backpack": ""
+    },
+    "CAPTAIN": {
+      "body": "TS_Body_09_general",
+      "palette": "blue",
+      "backpack": ""
+    }
+  },
+  "units": {
+    "unit-1": {
+      "profile": "SOLDIER",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_01_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-2": {
+      "profile": "SOLDIER",
+      "presentation": "MALE",
+      "head": "TS_Head_00_unequipped",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-3": {
+      "profile": "SOLDIER",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_02_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-4": {
+      "profile": "SOLDIER",
+      "presentation": "MALE",
+      "head": "TS_Head_02_Scout",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-5": {
+      "profile": "SOLDIER",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_03_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-6": {
+      "profile": "SOLDIER",
+      "presentation": "MALE",
+      "head": "TS_Head_08_beret",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-7": {
+      "profile": "SOLDIER",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_04_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-8": {
+      "profile": "SOLDIER",
+      "presentation": "MALE",
+      "head": "TS_Head_09_general",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-9": {
+      "profile": "SOLDIER",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_05_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-10": {
+      "profile": "SCOUT",
+      "presentation": "MALE",
+      "head": "TS_Head_10_glasses",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-11": {
+      "profile": "SCOUT",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_06_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-12": {
+      "profile": "SCOUT",
+      "presentation": "MALE",
+      "head": "TS_Head_06_medic_A",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-13": {
+      "profile": "SCOUT",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_07_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-14": {
+      "profile": "SCOUT",
+      "presentation": "MALE",
+      "head": "TS_Head_00_unequipped",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-15": {
+      "profile": "SCOUT",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_08_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-16": {
+      "profile": "SCOUT",
+      "presentation": "MALE",
+      "head": "TS_Head_02_Scout",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-17": {
+      "profile": "SCOUT",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_09_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-18": {
+      "profile": "SCOUT",
+      "presentation": "MALE",
+      "head": "TS_Head_08_beret",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-19": {
+      "profile": "TECHNICIAN",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_01_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-20": {
+      "profile": "TECHNICIAN",
+      "presentation": "MALE",
+      "head": "TS_Head_09_general",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-21": {
+      "profile": "TECHNICIAN",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_02_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-22": {
+      "profile": "TECHNICIAN",
+      "presentation": "MALE",
+      "head": "TS_Head_10_glasses",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-23": {
+      "profile": "TECHNICIAN",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_03_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-24": {
+      "profile": "TECHNICIAN",
+      "presentation": "MALE",
+      "head": "TS_Head_06_medic_A",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-25": {
+      "profile": "TECHNICIAN",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_04_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-26": {
+      "profile": "TECHNICIAN",
+      "presentation": "MALE",
+      "head": "TS_Head_00_unequipped",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-27": {
+      "profile": "TECHNICIAN",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_05_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-28": {
+      "profile": "SCIENTIST",
+      "presentation": "MALE",
+      "head": "TS_Head_02_Scout",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-29": {
+      "profile": "SCIENTIST",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_06_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-30": {
+      "profile": "SCIENTIST",
+      "presentation": "MALE",
+      "head": "TS_Head_08_beret",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-31": {
+      "profile": "SCIENTIST",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_07_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-32": {
+      "profile": "SCIENTIST",
+      "presentation": "MALE",
+      "head": "TS_Head_09_general",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-33": {
+      "profile": "SCIENTIST",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_08_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-34": {
+      "profile": "SCIENTIST",
+      "presentation": "MALE",
+      "head": "TS_Head_10_glasses",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-35": {
+      "profile": "SCIENTIST",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_09_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-36": {
+      "profile": "SCIENTIST",
+      "presentation": "MALE",
+      "head": "TS_Head_06_medic_A",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-37": {
+      "profile": "MEDIC",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_01_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-38": {
+      "profile": "MEDIC",
+      "presentation": "MALE",
+      "head": "TS_Head_00_unequipped",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-39": {
+      "profile": "MEDIC",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_02_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-40": {
+      "profile": "MEDIC",
+      "presentation": "MALE",
+      "head": "TS_Head_02_Scout",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-41": {
+      "profile": "MEDIC",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_03_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-42": {
+      "profile": "MEDIC",
+      "presentation": "MALE",
+      "head": "TS_Head_08_beret",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-43": {
+      "profile": "MEDIC",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_04_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-44": {
+      "profile": "MEDIC",
+      "presentation": "MALE",
+      "head": "TS_Head_09_general",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-45": {
+      "profile": "MEDIC",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_05_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-46": {
+      "profile": "DIPLOMAT",
+      "presentation": "MALE",
+      "head": "TS_Head_10_glasses",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-47": {
+      "profile": "DIPLOMAT",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_06_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-48": {
+      "profile": "DIPLOMAT",
+      "presentation": "MALE",
+      "head": "TS_Head_06_medic_A",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-49": {
+      "profile": "DIPLOMAT",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_07_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-50": {
+      "profile": "DIPLOMAT",
+      "presentation": "MALE",
+      "head": "TS_Head_00_unequipped",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-51": {
+      "profile": "DIPLOMAT",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_08_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-52": {
+      "profile": "DIPLOMAT",
+      "presentation": "MALE",
+      "head": "TS_Head_02_Scout",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-53": {
+      "profile": "DIPLOMAT",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_09_Female",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    },
+    "unit-54": {
+      "profile": "DIPLOMAT",
+      "presentation": "MALE",
+      "head": "TS_Head_08_beret",
+      "equipmentSource": "DEPLOYED_PHYSICAL_EQUIPMENT"
+    }
+  },
+  "npcs": {
+    "worker-yard-01": {
+      "profile": "WORKER",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_01_Female"
+    },
+    "worker-yard-02": {
+      "profile": "WORKER",
+      "presentation": "MALE",
+      "head": "TS_Head_02_Scout"
+    },
+    "operative-01": {
+      "profile": "WORKER",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_03_Female"
+    },
+    "patient-01": {
+      "profile": "WORKER",
+      "presentation": "MALE",
+      "head": "TS_Head_09_general"
+    },
+    "patient-02": {
+      "profile": "WORKER",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_05_Female"
+    },
+    "patient-03": {
+      "profile": "WORKER",
+      "presentation": "MALE",
+      "head": "TS_Head_06_medic_A"
+    },
+    "epidemiologist-01": {
+      "profile": "WORKER",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_07_Female"
+    },
+    "guard-holding-01": {
+      "profile": "GUARD",
+      "presentation": "MALE",
+      "head": "TS_Head_01_infantry",
+      "weaponModel": "weapon_assault_rifle_A"
+    },
+    "guard-security-01": {
+      "profile": "GUARD",
+      "presentation": "MALE",
+      "head": "TS_Head_01_infantry",
+      "weaponModel": "weapon_assault_rifle_A"
+    },
+    "guard-security-02": {
+      "profile": "GUARD",
+      "presentation": "MALE",
+      "head": "TS_Head_01_infantry",
+      "weaponModel": "weapon_assault_rifle_A"
+    },
+    "reynolds-01": {
+      "profile": "CAPTAIN",
+      "presentation": "MALE",
+      "head": "TS_Head_09_general",
+      "weaponModel": "weapon_assault_rifle_A"
+    },
+    "mcguffin-01": {
+      "profile": "CAPTAIN",
+      "presentation": "MALE",
+      "head": "TS_Head_09_general",
+      "weaponModel": "weapon_assault_rifle_A"
+    },
+    "worker-holding-01": {
+      "profile": "WORKER",
+      "presentation": "FEMALE",
+      "head": "Generated_Head_04_Female"
+    },
+    "worker-processing-01": {
+      "profile": "WORKER",
+      "presentation": "MALE",
+      "head": "TS_Head_02_Scout"
+    },
+    "guard-yard-01": {
+      "profile": "GUARD",
+      "presentation": "MALE",
+      "head": "TS_Head_01_infantry",
+      "weaponModel": "weapon_assault_rifle_A"
+    },
+    "guard-yard-02": {
+      "profile": "GUARD",
+      "presentation": "MALE",
+      "head": "TS_Head_01_infantry",
+      "weaponModel": "weapon_assault_rifle_A"
+    }
+  },
+  "itemModels": {
+    "ASGARD_EM_RIFLE": "weapon_assault_rifle_A",
+    "HUMAN_ADVANCED_COIL_RIFLE": "weapon_assault_rifle_A"
+  }
+}

@@ -2619,5 +2619,59 @@
         }
       }
     }
+  },
+  {
+    "identity": {
+      "id": "hallway",
+      "name": "Hallway",
+      "category": "Other"
+    },
+    "form": {
+      "color": "#768d99",
+      "footprint": {
+        "width": 0.5,
+        "height": 0.5
+      },
+      "renderMode": "continuous"
+    },
+    "rules": {
+      "joining": {
+        "supportsJoining": false
+      },
+      "construction": {
+        "supportsConstruction": true,
+        "constructionLimit": "limited",
+        "supportsProgression": false,
+        "progression": [
+          1
+        ],
+        "notes": "Explicit half-cell circulation section. Adjacent rooms do not create an alley."
+      },
+      "staffing": {
+        "supportsStaffing": false
+      },
+      "queues": {
+        "supportsQueues": false
+      },
+      "storage": {
+        "supportsStorage": false
+      },
+      "specialization": {
+        "supportsSpecialization": false
+      },
+      "inventory": {
+        "supportsInventory": false
+      },
+      "cores": {
+        "supportsCores": false
+      },
+      "capacity": {
+        "supportsCapacity": false
+      }
+    },
+    "function": {
+      "base": "Buildable circulation space on half-cell grid steps, wide enough for two people to pass comfortably. No staffing, storage or processing capability. Construction uses the shared empty-shell minimum.",
+      "circulation": true
+    }
   }
 ]

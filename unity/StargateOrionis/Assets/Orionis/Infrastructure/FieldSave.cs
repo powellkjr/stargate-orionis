@@ -39,7 +39,7 @@ namespace Orionis.Infrastructure
             subjects = f.Subjects.Select(s => new Subject { id = s.Id, detection = s.Detection, evacuation = s.Evacuation, combat = s.Combat, stageId = s.StageId }).ToList(),
             objectives = f.Objectives.ToDictionary(p => p.Key, p => p.Value), observed = f.Observed.ToList(), work = WriteWork(f.Work), completed = f.Completed.Select(WriteWork).ToList()
         });
-        public static MissionFieldState Read(JObject token, MissionFieldDefinition d,string[] priorSubjects=null)
+        public static MissionFieldState Read(JObject token, MissionFieldDefinition d,string[] priorSubjects=null,string[] priorObjectives=null)
         {
             if (d == null && token == null) return null;
             if (d == null || token == null) throw new FormatException("Missing field state or definition.");
@@ -47,6 +47,7 @@ namespace Orionis.Infrastructure
             if (r.subjects == null || r.subjects.Any(s => s == null) || r.objectives == null || r.observed == null || r.completed == null || r.completed.Any(w => w == null))
                 throw new FormatException("Incomplete field state.");
             if(priorSubjects!=null&&!r.subjects.Select(s=>s.id).OrderBy(id=>id).SequenceEqual(priorSubjects.OrderBy(id=>id)))throw new FormatException("Invalid pre-workflow subject records.");
+            if(priorObjectives!=null){if(!r.objectives.Keys.OrderBy(k=>k).SequenceEqual(priorObjectives.OrderBy(k=>k)))throw new FormatException("Historical objective keys do not match their pinned definition.");foreach(var objective in d.Objectives.Where(o=>!r.objectives.ContainsKey(o.Id)))r.objectives[objective.Id]=objective.InitialState;}
             var subjects = r.subjects.Select(s =>
             {
                 var original = d.Subjects.SingleOrDefault(x => x.Id == s.id) ?? throw new FormatException("Unknown subject.");

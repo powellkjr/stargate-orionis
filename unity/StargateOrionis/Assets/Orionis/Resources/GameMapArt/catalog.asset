@@ -1,0 +1,223 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83b31ee9a6491504fb79c2ec467d5067, type: 3}
+  m_Name: catalog
+  m_EditorClassIdentifier: Orionis.Presentation::Orionis.Presentation.GameMapArt
+  alternatives:
+  - id: cargo-container__military
+    prefab: {fileID: 1177181473646433029, guid: 1bb4eef1987ba40419a00da9c150f06d, type: 3}
+  - id: cargo-container__sleek
+    prefab: {fileID: 7425894813600461807, guid: 05227b55d5525534b8feb8871d952015, type: 3}
+  - id: cargo-container__utilitarian
+    prefab: {fileID: 399437377932782660, guid: 927042e7ad55fdb4a90f750d94dbec93, type: 3}
+  - id: cargo-scanner__military
+    prefab: {fileID: 1242041250497447372, guid: 0a42c26980c69054e9bf6242740d05ab, type: 3}
+  - id: cargo-scanner__sleek
+    prefab: {fileID: 3724490948980728129, guid: 69c205d64cbc7614abc3184cca664f42, type: 3}
+  - id: cargo-scanner__utilitarian
+    prefab: {fileID: 307697772726509199, guid: 93c323f61f610c842bb2eced2bf2a939, type: 3}
+  - id: fabrication-workbench__military
+    prefab: {fileID: 772350638983606384, guid: da700a3829f05d64d8cfc86485383911, type: 3}
+  - id: fabrication-workbench__sleek
+    prefab: {fileID: 6676257409254677792, guid: 68ced5732d23ea6429def8502320ce1d, type: 3}
+  - id: fabrication-workbench__utilitarian
+    prefab: {fileID: 899608193904060834, guid: 60757c936ac0e0f4399e53bb90abefca, type: 3}
+  - id: inspection-table__military
+    prefab: {fileID: 4597229631841777696, guid: ce114da629d4f75439130ec89fda7faf, type: 3}
+  - id: inspection-table__sleek
+    prefab: {fileID: 1677012119549449520, guid: 8561e0acb6191de49977867ebd334060, type: 3}
+  - id: inspection-table__utilitarian
+    prefab: {fileID: 4918531859213770988, guid: eb3280263080bf24d9a001bb9a0ba501, type: 3}
+  - id: medical-bed__military
+    prefab: {fileID: 6085356724222930668, guid: e3fcaf5293031114b8cb0e7025a2ff2b, type: 3}
+  - id: medical-bed__sleek
+    prefab: {fileID: 5248814363133739756, guid: 3a19a158e012d8f45bb5de0e4dcfca7f, type: 3}
+  - id: medical-bed__utilitarian
+    prefab: {fileID: 1219498567875871912, guid: d7c50a5805084804d91f63b87b1315b3, type: 3}
+  - id: stargate-platform__concept-01
+    prefab: {fileID: 9195797422499092314, guid: f281cf9e047ae39429ebe3e4607a24b8, type: 3}
+  - id: stargate-platform__concept-02
+    prefab: {fileID: 1084606847261275739, guid: 4fdb0c872d08a594d8130af569214128, type: 3}
+  - id: stargate-platform__concept-03
+    prefab: {fileID: 430778194091401950, guid: a4fc59e503120234694e9f362ec63789, type: 3}
+  - id: stargate-platform__concept-04
+    prefab: {fileID: 489018480258893714, guid: a45bbae072a06fe46a5ca4fc69ca1ced, type: 3}
+  - id: stargate-platform__concept-05
+    prefab: {fileID: 3747426114449186455, guid: 716831b3a2bb71b4f80c3afd89119a58, type: 3}
+  - id: stargate-platform__concept-06
+    prefab: {fileID: 752428928698557044, guid: c1f9cacd89ec42e4c8de8123ea4c701a, type: 3}
+  - id: stargate-platform__concept-07
+    prefab: {fileID: 2560468767352212072, guid: acc7085f857291747a259da0b2c2ce7b, type: 3}
+  - id: stargate-platform__concept-08
+    prefab: {fileID: 5089134166088037662, guid: 65da7840f3f88574a955f989b8352a1c, type: 3}
+  - id: stargate-platform__concept-09
+    prefab: {fileID: 164351937905819370, guid: 47c15017bbeb5a04cba02b149280849e, type: 3}
+  - id: storage-rack__military
+    prefab: {fileID: 2894641060379531387, guid: b205a14fcb0f82f47bb25bdee8e05852, type: 3}
+  - id: storage-rack__sleek
+    prefab: {fileID: 3379917138656712764, guid: 1270c0e19b29a2f4f9f40d4a65405b99, type: 3}
+  - id: storage-rack__utilitarian
+    prefab: {fileID: 6897329051038873517, guid: c8b95e294b4c9074d9b39067382670c4, type: 3}
+  - id: analysis-table__science
+    prefab: {fileID: 4220856220337162762, guid: b29ef64c83cb5e24da58693dcd21f404, type: 3}
+  - id: artifact-examination-pedestal__science
+    prefab: {fileID: 9182501514207503044, guid: fd537fb9c75190640bf06ba280d322a4, type: 3}
+  - id: chemical-analysis-station__science
+    prefab: {fileID: 1843388647570154916, guid: ecd007a78ac33ea478c2c8b461862c96, type: 3}
+  - id: data-processing-terminal__science
+    prefab: {fileID: 3995011527904975465, guid: 9a744a93386ab7a458a5fd410e5de686, type: 3}
+  - id: energy-research-apparatus__science
+    prefab: {fileID: 5371289101707053070, guid: 1bf6cb83cb22b6d47a08cb6fb399a1a7, type: 3}
+  - id: experimental-apparatus__science
+    prefab: {fileID: 4788749973753628023, guid: 4a3a237f8fe1c744195202edff40df7d, type: 3}
+  - id: instrument-rack__science
+    prefab: {fileID: 447110120993695644, guid: 58eda01c8d665db4787c02c71eb1c90e, type: 3}
+  - id: materials-tester__science
+    prefab: {fileID: 2335785893430483153, guid: 8203e6b76fa2f3f46a80ecdcdb11d77a, type: 3}
+  - id: portable-sensor__science
+    prefab: {fileID: 539753315531814144, guid: eebea7fa601b9ab4399b161e3972564a, type: 3}
+  - id: research-console__science
+    prefab: {fileID: 8417947210054649927, guid: 62d0958649e155140b4275187e6780e5, type: 3}
+  - id: sample-preparation-bench__science
+    prefab: {fileID: 15908416840741562, guid: a72aa2b513cb44748bf7e87dbac6e6bb, type: 3}
+  - id: scanning-chamber__science
+    prefab: {fileID: 8255058989024687898, guid: 2b18b09532a57d74b91ce09e0b295b7d, type: 3}
+  - id: scientific-equipment-cabinet__science
+    prefab: {fileID: 308517153496808919, guid: f36f986e88e9add46bc20b5d89620dae, type: 3}
+  - id: scientific-workstation__science
+    prefab: {fileID: 8442419962754267991, guid: 1e803fcdd1238a3488253fea9ee788f7, type: 3}
+  - id: specimen-analyzer__science
+    prefab: {fileID: 4470740321750019197, guid: f69d4898ed2fc9045bb25b265cbeb1d9, type: 3}
+  - id: specimen-storage-cabinet__science
+    prefab: {fileID: 2349882985686865140, guid: e45878763cf86eb4baba4a1d03d6d5bc, type: 3}
+  yardGrass: {fileID: 1648607492136232, guid: aaa9fac6c56c64d4eaceb647b35c69ed, type: 3}
+  yardRocks: {fileID: 1789117675568830, guid: c77201b26fc729742973d2d4e601743f, type: 3}
+  warehouse:
+  - target: warehouse
+    id: storage-rack__military
+    mission: 0
+  - target: material_storage
+    id: storage-rack__military
+    mission: 0
+  - target: supply_storage
+    id: storage-rack__military
+    mission: 0
+  - target: equipment_storage
+    id: storage-rack__military
+    mission: 0
+  - target: ration_storage
+    id: storage-rack__military
+    mission: 0
+  - target: receiving
+    id: cargo-scanner__military
+    mission: 0
+  - target: analysis
+    id: cargo-scanner__military
+    mission: 0
+  - target: workshop
+    id: storage-rack__military
+    mission: 0
+  - target: maintenance
+    id: storage-rack__military
+    mission: 0
+  - target: stage-hidden-store
+    id: storage-rack__military
+    mission: 1
+  - target: stage-outer-yard
+    id: cargo-container__military
+    mission: 1
+  - target: stage-processing
+    id: cargo-scanner__military
+    mission: 1
+  - target: stage-analysis-lab
+    id: cargo-scanner__military
+    mission: 1
+  - target: relay-courtyard
+    id: cargo-container__military
+    mission: 1
+  - target: relay-maintenance-shelter
+    id: cargo-container__military
+    mission: 1
+  gate: stargate-platform__concept-01
+  bed: medical-bed__military
+  table: inspection-table__military
+  workbench: fabrication-workbench__military
+  science:
+  - target: analysis
+    id: chemical-analysis-station__science
+    mission: 0
+  - target: analysis
+    id: artifact-examination-pedestal__science
+    mission: 0
+  - target: research
+    id: research-console__science
+    mission: 0
+  - target: research
+    id: analysis-table__science
+    mission: 0
+  - target: tech_platform
+    id: experimental-apparatus__science
+    mission: 0
+  - target: tech_platform
+    id: portable-sensor__science
+    mission: 0
+  - target: infirmary
+    id: specimen-analyzer__science
+    mission: 0
+  - target: infirmary
+    id: sample-preparation-bench__science
+    mission: 0
+  - target: receiving
+    id: scanning-chamber__science
+    mission: 0
+  - target: workshop
+    id: materials-tester__science
+    mission: 0
+  - target: containment
+    id: specimen-storage-cabinet__science
+    mission: 0
+  - target: maintenance
+    id: scientific-equipment-cabinet__science
+    mission: 0
+  - target: data_storage
+    id: data-processing-terminal__science
+    mission: 0
+  - target: communications
+    id: data-processing-terminal__science
+    mission: 0
+  - target: generator
+    id: energy-research-apparatus__science
+    mission: 0
+  - target: stage-analysis-lab
+    id: scientific-workstation__science
+    mission: 1
+  - target: stage-analysis-lab
+    id: instrument-rack__science
+    mission: 1
+  - target: stage-processing
+    id: materials-tester__science
+    mission: 1
+  objects:
+  - subject: security-terminal-01
+    id: data-processing-terminal__science
+  - subject: medical-sample-source-01
+    id: specimen-analyzer__science
+  - subject: lab-search-station-1
+    id: analysis-table__science
+  - subject: lab-search-station-2
+    id: scientific-equipment-cabinet__science
+  - subject: lab-search-station-3
+    id: instrument-rack__science
+  - subject: lab-search-station-4
+    id: sample-preparation-bench__science
+  - subject: lab-report-terminal-01
+    id: data-processing-terminal__science

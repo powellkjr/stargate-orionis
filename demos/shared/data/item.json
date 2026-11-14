@@ -437,12 +437,12 @@
   },
   "SIM_SUPPLY_CRATE": {
     "id": "SIM_SUPPLY_CRATE",
-    "name": "Weapon crate",
+    "name": "Material cache",
     "nameResolution": {
-      "initialName": "Unknown weapon crate",
+      "initialName": "Unknown material cache",
       "processExitNames": {
-        "receiving": "Unknown weapon crate",
-        "analysis": "Weapon crate"
+        "receiving": "Material cache",
+        "analysis": "Material cache"
       },
       "previousName": "Supply crate"
     },
@@ -563,7 +563,7 @@
       "construction": false,
       "repair": false,
       "reverseEngineering": false,
-      "salvage": false
+      "salvage": true
     },
     "extension": {
       "contentStatus": "PROVISIONAL_SIMULATOR_BENCHMARK",

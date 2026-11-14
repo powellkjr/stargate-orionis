@@ -68,6 +68,7 @@ test('extraction omits blocked office objects while preserving eligible physical
 });
 test('handling costs come from shared definitions for direct objects and crate contents',()=>{
  const c=read('archetypes');c.itemDefinitions.SIM_SUPPLY_CRATE.storage.handlingCost=3;c.itemDefinitions.HUMAN_ADVANCED_COIL_RIFLE.storage.handlingCost=5;
+ c.itemDefinitions[read('missing-operative-001.finalized').instances.find(i=>i.instanceId==='supply-cache-01').itemId].storage.handlingCost=3;
  const mission=compileMission({...read('missing-operative-001.finalized'),dialogueScenes:[]},c),s=createRuntime(mission,read('party-presets').units.slice(0,4),'2026-09-25T12:00Z');chooseGate(mission,s,true);explore(s);
  s.instanceStates['epidemiologist-01'].cacheRevealed=true;const rows=lootEntries(mission,s);assert.equal(rows.find(r=>r.instanceId==='supply-cache-01').cost,3);
  const crate=mission.indexes.instances['equipment-crate-01'];const expected=3+crate.cargo.reduce((sum,i)=>sum+c.itemDefinitions[i.itemId].storage.handlingCost*(i.state?.quantity??1),0);assert.equal(rows.find(r=>r.instanceId===crate.instanceId).cost,expected);

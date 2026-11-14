@@ -1,0 +1,2656 @@
+[
+  {
+    "capture": "HeroSaver-2026-11-14T02-19-40-529Z.zip",
+    "status": "ready",
+    "package": "2026-11-14T02-19-40-529Z\\HeroSaver-Modular.zip",
+    "sha256": "c4998e499df548c382f047bf7961db6e4bf8ad9d1fc9f0141d2aaa818deb96e5",
+    "meshes": 30,
+    "bones": 22,
+    "textured_meshes": 30,
+    "partNames": [
+      "standard",
+      "human",
+      "humanToes",
+      "humanZ",
+      "airshipCaptain",
+      "airshipCaptainOuter",
+      "airshipCaptainAlt",
+      "fcSet4",
+      "dwarvenMaleTextured01",
+      "beard01Open",
+      "pistolModernSemiauto",
+      "pistolMaximus",
+      "pistolModernSemiautoHolster",
+      "connect",
+      "pistolModernSemiautoHolsterOnly"
+    ],
+    "deformationOutlierJoints": [
+      "spine",
+      "chest",
+      "thigh.L",
+      "thigh.R"
+    ],
+    "assets": [
+      {
+        "name": "teethHumanUpperMiddle",
+        "sourceMeshName": "00_teethHumanUpperMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanUpperMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "teethHumanLowerMiddle",
+        "sourceMeshName": "01_teethHumanLowerMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanLowerMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerR",
+        "sourceMeshName": "02_humanEarLowerR",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerL",
+        "sourceMeshName": "03_humanEarLowerL",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "bodyLower",
+        "sourceMeshName": "04_bodyLower",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "bodyLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "05_unnamed_5",
+        "sourceMeshName": "05_unnamed_5",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "05_unnamed_5.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "bodyUpper",
+        "sourceMeshName": "09_bodyUpper",
+        "partName": "human",
+        "partKey": null,
+        "file": "bodyUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyeL",
+        "sourceMeshName": "16_eyeL",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "eyeR",
+        "sourceMeshName": "17_eyeR",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "face",
+        "sourceMeshName": "18_face",
+        "partName": "humanZ",
+        "partKey": null,
+        "file": "face.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "back",
+        "sourceMeshName": "23_back",
+        "partName": "airshipCaptain",
+        "partKey": null,
+        "file": "back.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chest",
+        "sourceMeshName": "24_chest",
+        "partName": "airshipCaptain",
+        "partKey": null,
+        "file": "chest.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chestOuter",
+        "sourceMeshName": "25_chestOuter",
+        "partName": "airshipCaptainOuter",
+        "partKey": null,
+        "file": "chestOuter.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetR",
+        "sourceMeshName": "26_feetR",
+        "partName": "airshipCaptain",
+        "partKey": null,
+        "file": "feetR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetL",
+        "sourceMeshName": "27_feetL",
+        "partName": "airshipCaptain",
+        "partKey": null,
+        "file": "feetL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesR",
+        "sourceMeshName": "28_glovesR",
+        "partName": "airshipCaptainAlt",
+        "partKey": null,
+        "file": "glovesR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesL",
+        "sourceMeshName": "29_glovesL",
+        "partName": "airshipCaptain",
+        "partKey": null,
+        "file": "glovesL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "helm",
+        "sourceMeshName": "30_helm",
+        "partName": "airshipCaptain",
+        "partKey": null,
+        "file": "helm.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "legs",
+        "sourceMeshName": "31_legs",
+        "partName": "airshipCaptain",
+        "partKey": null,
+        "file": "legs.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "shouldersL",
+        "sourceMeshName": "32_shouldersL",
+        "partName": "airshipCaptain",
+        "partKey": null,
+        "file": "shouldersL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowL",
+        "sourceMeshName": "33_eyebrowL",
+        "partName": "fcSet4",
+        "partKey": null,
+        "file": "eyebrowL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowR",
+        "sourceMeshName": "34_eyebrowR",
+        "partName": "fcSet4",
+        "partKey": null,
+        "file": "eyebrowR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "beardUpper",
+        "sourceMeshName": "35_beardUpper",
+        "partName": "dwarvenMaleTextured01",
+        "partKey": null,
+        "file": "beardUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "beardLower",
+        "sourceMeshName": "36_beardLower",
+        "partName": "beard01Open",
+        "partKey": null,
+        "file": "beardLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "itemR",
+        "sourceMeshName": "37_itemR",
+        "partName": "pistolModernSemiauto",
+        "partKey": null,
+        "file": "itemR-character-space.fbx",
+        "socket": "hand.R",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "itemL",
+        "sourceMeshName": "38_itemL",
+        "partName": "pistolMaximus",
+        "partKey": null,
+        "file": "itemL-character-space.fbx",
+        "socket": "hand.L",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "sideItemR",
+        "sourceMeshName": "39_sideItemR",
+        "partName": "pistolModernSemiautoHolster",
+        "partKey": null,
+        "file": "sideItemR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemBindR",
+        "sourceMeshName": "40_sideItemBindR",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemL",
+        "sourceMeshName": "41_sideItemL",
+        "partName": "pistolModernSemiautoHolsterOnly",
+        "partKey": null,
+        "file": "sideItemL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemBindL",
+        "sourceMeshName": "42_sideItemBindL",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      }
+    ]
+  },
+  {
+    "capture": "HeroSaver-2026-11-14T02-24-26-113Z.zip",
+    "status": "ready",
+    "package": "2026-11-14T02-24-26-113Z\\HeroSaver-Modular.zip",
+    "sha256": "3eeee028eab16ebdc5ffc779d26cdbccff7a8174ca7129db68e1a51993d2e1ac",
+    "meshes": 31,
+    "bones": 22,
+    "textured_meshes": 31,
+    "partNames": [
+      "standard",
+      "human",
+      "humanToes",
+      "humanZ",
+      "connect",
+      "caster",
+      "casterPants",
+      "casterSkirt",
+      "sweptBackMedium",
+      "fcSet1",
+      "beard01Mustache",
+      "chinstrap",
+      "heavyExhaustCannon",
+      "rifleCombatPathfinder",
+      "bagColdWeatherSide",
+      "pouchLionguard",
+      "utilityCarryFrameBag"
+    ],
+    "deformationOutlierJoints": [
+      "spine",
+      "chest",
+      "thigh.L",
+      "thigh.R"
+    ],
+    "assets": [
+      {
+        "name": "teethHumanUpperMiddle",
+        "sourceMeshName": "00_teethHumanUpperMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanUpperMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "teethHumanLowerMiddle",
+        "sourceMeshName": "01_teethHumanLowerMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanLowerMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerR",
+        "sourceMeshName": "02_humanEarLowerR",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerL",
+        "sourceMeshName": "03_humanEarLowerL",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "bodyLower",
+        "sourceMeshName": "04_bodyLower",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "bodyLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "05_unnamed_5",
+        "sourceMeshName": "05_unnamed_5",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "05_unnamed_5.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "bodyUpper",
+        "sourceMeshName": "09_bodyUpper",
+        "partName": "human",
+        "partKey": null,
+        "file": "bodyUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyeL",
+        "sourceMeshName": "16_eyeL",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "eyeR",
+        "sourceMeshName": "17_eyeR",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "face",
+        "sourceMeshName": "18_face",
+        "partName": "humanZ",
+        "partKey": null,
+        "file": "face.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "sideItemBindR",
+        "sourceMeshName": "23_sideItemBindR",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemBindL",
+        "sourceMeshName": "24_sideItemBindL",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "chest",
+        "sourceMeshName": "25_chest",
+        "partName": "caster",
+        "partKey": null,
+        "file": "chest.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetR",
+        "sourceMeshName": "26_feetR",
+        "partName": "caster",
+        "partKey": null,
+        "file": "feetR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetL",
+        "sourceMeshName": "27_feetL",
+        "partName": "caster",
+        "partKey": null,
+        "file": "feetL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesR",
+        "sourceMeshName": "28_glovesR",
+        "partName": "caster",
+        "partKey": null,
+        "file": "glovesR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesL",
+        "sourceMeshName": "29_glovesL",
+        "partName": "caster",
+        "partKey": null,
+        "file": "glovesL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "legs",
+        "sourceMeshName": "30_legs",
+        "partName": "casterPants",
+        "partKey": null,
+        "file": "legs.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "shouldersL",
+        "sourceMeshName": "31_shouldersL",
+        "partName": "caster",
+        "partKey": null,
+        "file": "shouldersL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "legsOuter",
+        "sourceMeshName": "32_legsOuter",
+        "partName": "casterSkirt",
+        "partKey": null,
+        "file": "legsOuter.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "shouldersR",
+        "sourceMeshName": "33_shouldersR",
+        "partName": "caster",
+        "partKey": null,
+        "file": "shouldersR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "hairZ",
+        "sourceMeshName": "34_hairZ",
+        "partName": "sweptBackMedium",
+        "partKey": null,
+        "file": "hairZ.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowL",
+        "sourceMeshName": "35_eyebrowL",
+        "partName": "fcSet1",
+        "partKey": null,
+        "file": "eyebrowL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowR",
+        "sourceMeshName": "36_eyebrowR",
+        "partName": "fcSet1",
+        "partKey": null,
+        "file": "eyebrowR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "beardUpper",
+        "sourceMeshName": "37_beardUpper",
+        "partName": "beard01Mustache",
+        "partKey": null,
+        "file": "beardUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "beardLower",
+        "sourceMeshName": "38_beardLower",
+        "partName": "chinstrap",
+        "partKey": null,
+        "file": "beardLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "itemR",
+        "sourceMeshName": "39_itemR",
+        "partName": "heavyExhaustCannon",
+        "partKey": null,
+        "file": "itemR-character-space.fbx",
+        "socket": "hand.R",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "itemL",
+        "sourceMeshName": "40_itemL",
+        "partName": "rifleCombatPathfinder",
+        "partKey": null,
+        "file": "itemL-character-space.fbx",
+        "socket": "hand.L",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "sideItemR",
+        "sourceMeshName": "41_sideItemR",
+        "partName": "bagColdWeatherSide",
+        "partKey": null,
+        "file": "sideItemR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemL",
+        "sourceMeshName": "42_sideItemL",
+        "partName": "pouchLionguard",
+        "partKey": null,
+        "file": "sideItemL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "back",
+        "sourceMeshName": "43_back",
+        "partName": "utilityCarryFrameBag",
+        "partKey": null,
+        "file": "back.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      }
+    ]
+  },
+  {
+    "capture": "HeroSaver-2026-11-14T02-32-55-559Z.zip",
+    "status": "ready",
+    "package": "2026-11-14T02-32-55-559Z\\HeroSaver-Modular.zip",
+    "sha256": "ac5a3a7bd4078c511eb1861afe2c68156d88915bc77e82edd6da5fed1ae6ae36",
+    "meshes": 29,
+    "bones": 22,
+    "textured_meshes": 29,
+    "partNames": [
+      "standard",
+      "humanToes",
+      "human",
+      "humanZ",
+      "triangle",
+      "copStache",
+      "beard01",
+      "halfPonytailShort",
+      "bootsMidAnkleLaced",
+      "pantsOveralls",
+      "jacketBomberTShirt",
+      "mechanicFuture",
+      "overallsOuter",
+      "caneScifi",
+      "bagScifiAntennae",
+      "deck",
+      "cylinderScifi",
+      "cyberdeck",
+      "scanner"
+    ],
+    "deformationOutlierJoints": [
+      "spine",
+      "chest",
+      "thigh.L",
+      "thigh.R"
+    ],
+    "assets": [
+      {
+        "name": "teethHumanUpperMiddle",
+        "sourceMeshName": "00_teethHumanUpperMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanUpperMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "teethHumanLowerMiddle",
+        "sourceMeshName": "01_teethHumanLowerMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanLowerMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "bodyLower",
+        "sourceMeshName": "02_bodyLower",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "bodyLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "03_unnamed_3",
+        "sourceMeshName": "03_unnamed_3",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "03_unnamed_3.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "bodyUpper",
+        "sourceMeshName": "07_bodyUpper",
+        "partName": "human",
+        "partKey": null,
+        "file": "bodyUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyeL",
+        "sourceMeshName": "14_eyeL",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "eyeR",
+        "sourceMeshName": "15_eyeR",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "face",
+        "sourceMeshName": "16_face",
+        "partName": "humanZ",
+        "partKey": null,
+        "file": "face.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "eyebrowL",
+        "sourceMeshName": "21_eyebrowL",
+        "partName": "triangle",
+        "partKey": null,
+        "file": "eyebrowL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowR",
+        "sourceMeshName": "22_eyebrowR",
+        "partName": "triangle",
+        "partKey": null,
+        "file": "eyebrowR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "humanEarLowerR",
+        "sourceMeshName": "23_humanEarLowerR",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerL",
+        "sourceMeshName": "24_humanEarLowerL",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "beardUpper",
+        "sourceMeshName": "25_beardUpper",
+        "partName": "copStache",
+        "partKey": null,
+        "file": "beardUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "beardLower",
+        "sourceMeshName": "26_beardLower",
+        "partName": "beard01",
+        "partKey": null,
+        "file": "beardLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "hairZ",
+        "sourceMeshName": "27_hairZ",
+        "partName": "halfPonytailShort",
+        "partKey": null,
+        "file": "hairZ.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetR",
+        "sourceMeshName": "28_feetR",
+        "partName": "bootsMidAnkleLaced",
+        "partKey": null,
+        "file": "feetR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetL",
+        "sourceMeshName": "29_feetL",
+        "partName": "bootsMidAnkleLaced",
+        "partKey": null,
+        "file": "feetL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "legs",
+        "sourceMeshName": "30_legs",
+        "partName": "pantsOveralls",
+        "partKey": null,
+        "file": "legs.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chest",
+        "sourceMeshName": "31_chest",
+        "partName": "jacketBomberTShirt",
+        "partKey": null,
+        "file": "chest.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesR",
+        "sourceMeshName": "32_glovesR",
+        "partName": "mechanicFuture",
+        "partKey": null,
+        "file": "glovesR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesL",
+        "sourceMeshName": "33_glovesL",
+        "partName": "mechanicFuture",
+        "partKey": null,
+        "file": "glovesL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chestOuter",
+        "sourceMeshName": "34_chestOuter",
+        "partName": "overallsOuter",
+        "partKey": null,
+        "file": "chestOuter.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "itemR",
+        "sourceMeshName": "35_itemR",
+        "partName": "caneScifi",
+        "partKey": null,
+        "file": "itemR-character-space.fbx",
+        "socket": "hand.R",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "back",
+        "sourceMeshName": "36_back",
+        "partName": "bagScifiAntennae",
+        "partKey": null,
+        "file": "back.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "sideItemR",
+        "sourceMeshName": "37_sideItemR",
+        "partName": "deck",
+        "partKey": null,
+        "file": "sideItemR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemBindR",
+        "sourceMeshName": "38_sideItemBindR",
+        "partName": "cylinderScifi",
+        "partKey": null,
+        "file": "sideItemBindR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemL",
+        "sourceMeshName": "39_sideItemL",
+        "partName": "cyberdeck",
+        "partKey": null,
+        "file": "sideItemL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemBindL",
+        "sourceMeshName": "40_sideItemBindL",
+        "partName": "cylinderScifi",
+        "partKey": null,
+        "file": "sideItemBindL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "itemL",
+        "sourceMeshName": "41_itemL",
+        "partName": "scanner",
+        "partKey": null,
+        "file": "itemL-character-space.fbx",
+        "socket": "hand.L",
+        "weightSource": "rigid socket attachment"
+      }
+    ]
+  },
+  {
+    "capture": "HeroSaver-2026-11-14T02-38-00-046Z.zip",
+    "status": "ready",
+    "package": "2026-11-14T02-38-00-046Z\\HeroSaver-Modular.zip",
+    "sha256": "db0663d83ec85fdb468ac3e0658ba42944d04c054554bfb758bd59a89df79aa5",
+    "meshes": 27,
+    "bones": 22,
+    "textured_meshes": 27,
+    "partNames": [
+      "standard",
+      "humanToes",
+      "human",
+      "humanZ",
+      "frenchTwist",
+      "sleuth",
+      "sleuthCoat",
+      "daggerRitual",
+      "daggerAssault",
+      "yakutSheath",
+      "connect",
+      "daggerDeathAssassinSheath"
+    ],
+    "deformationOutlierJoints": [
+      "spine",
+      "chest",
+      "thigh.L",
+      "thigh.R"
+    ],
+    "assets": [
+      {
+        "name": "teethHumanUpperMiddle",
+        "sourceMeshName": "00_teethHumanUpperMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanUpperMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "teethHumanLowerMiddle",
+        "sourceMeshName": "01_teethHumanLowerMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanLowerMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "bodyLower",
+        "sourceMeshName": "02_bodyLower",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "bodyLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "03_unnamed_3",
+        "sourceMeshName": "03_unnamed_3",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "03_unnamed_3.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "bodyUpper",
+        "sourceMeshName": "07_bodyUpper",
+        "partName": "human",
+        "partKey": null,
+        "file": "bodyUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyeL",
+        "sourceMeshName": "14_eyeL",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "eyeR",
+        "sourceMeshName": "15_eyeR",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "face",
+        "sourceMeshName": "16_face",
+        "partName": "humanZ",
+        "partKey": null,
+        "file": "face.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerR",
+        "sourceMeshName": "21_humanEarLowerR",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerL",
+        "sourceMeshName": "22_humanEarLowerL",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "hairZ",
+        "sourceMeshName": "23_hairZ",
+        "partName": "frenchTwist",
+        "partKey": null,
+        "file": "hairZ.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowL",
+        "sourceMeshName": "24_eyebrowL",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyebrowL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowR",
+        "sourceMeshName": "25_eyebrowR",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyebrowR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetR",
+        "sourceMeshName": "26_feetR",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "feetR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetL",
+        "sourceMeshName": "27_feetL",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "feetL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "legs",
+        "sourceMeshName": "28_legs",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "legs.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chest",
+        "sourceMeshName": "29_chest",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "chest.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesR",
+        "sourceMeshName": "30_glovesR",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "glovesR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesL",
+        "sourceMeshName": "31_glovesL",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "glovesL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chestOuter",
+        "sourceMeshName": "32_chestOuter",
+        "partName": "sleuthCoat",
+        "partKey": null,
+        "file": "chestOuter.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "helm",
+        "sourceMeshName": "33_helm",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "helm.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "itemR",
+        "sourceMeshName": "34_itemR",
+        "partName": "daggerRitual",
+        "partKey": null,
+        "file": "itemR-character-space.fbx",
+        "socket": "hand.R",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "itemL",
+        "sourceMeshName": "35_itemL",
+        "partName": "daggerAssault",
+        "partKey": null,
+        "file": "itemL-character-space.fbx",
+        "socket": "hand.L",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "sideItemR",
+        "sourceMeshName": "36_sideItemR",
+        "partName": "yakutSheath",
+        "partKey": null,
+        "file": "sideItemR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemBindR",
+        "sourceMeshName": "37_sideItemBindR",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemL",
+        "sourceMeshName": "38_sideItemL",
+        "partName": "daggerDeathAssassinSheath",
+        "partKey": null,
+        "file": "sideItemL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemBindL",
+        "sourceMeshName": "39_sideItemBindL",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      }
+    ]
+  },
+  {
+    "capture": "HeroSaver-2026-11-14T02-53-54-703Z.zip",
+    "status": "ready",
+    "package": "2026-11-14T02-53-54-703Z\\HeroSaver-Modular.zip",
+    "sha256": "5c3802ee5c585d5cce6e0bb5a20fbe5d7b2b046f28854adeb36e99643ff8e9ef",
+    "meshes": 27,
+    "bones": 22,
+    "textured_meshes": 27,
+    "partNames": [
+      "standard",
+      "humanToes",
+      "human",
+      "humanZ",
+      "frenchTwist",
+      "sleuth",
+      "sleuthCoat",
+      "daggerRitual",
+      "daggerAssault",
+      "yakutSheath",
+      "connect",
+      "daggerDeathAssassinSheath"
+    ],
+    "deformationOutlierJoints": [
+      "spine",
+      "chest",
+      "thigh.L",
+      "thigh.R"
+    ],
+    "assets": [
+      {
+        "name": "teethHumanUpperMiddle",
+        "sourceMeshName": "00_teethHumanUpperMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanUpperMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "teethHumanLowerMiddle",
+        "sourceMeshName": "01_teethHumanLowerMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanLowerMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "bodyLower",
+        "sourceMeshName": "02_bodyLower",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "bodyLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "03_unnamed_3",
+        "sourceMeshName": "03_unnamed_3",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "03_unnamed_3.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "bodyUpper",
+        "sourceMeshName": "07_bodyUpper",
+        "partName": "human",
+        "partKey": null,
+        "file": "bodyUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyeL",
+        "sourceMeshName": "14_eyeL",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "eyeR",
+        "sourceMeshName": "15_eyeR",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "face",
+        "sourceMeshName": "16_face",
+        "partName": "humanZ",
+        "partKey": null,
+        "file": "face.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerR",
+        "sourceMeshName": "21_humanEarLowerR",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerL",
+        "sourceMeshName": "22_humanEarLowerL",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "hairZ",
+        "sourceMeshName": "23_hairZ",
+        "partName": "frenchTwist",
+        "partKey": null,
+        "file": "hairZ.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowL",
+        "sourceMeshName": "24_eyebrowL",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyebrowL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowR",
+        "sourceMeshName": "25_eyebrowR",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyebrowR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetR",
+        "sourceMeshName": "26_feetR",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "feetR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetL",
+        "sourceMeshName": "27_feetL",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "feetL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "legs",
+        "sourceMeshName": "28_legs",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "legs.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chest",
+        "sourceMeshName": "29_chest",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "chest.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesR",
+        "sourceMeshName": "30_glovesR",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "glovesR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesL",
+        "sourceMeshName": "31_glovesL",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "glovesL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chestOuter",
+        "sourceMeshName": "32_chestOuter",
+        "partName": "sleuthCoat",
+        "partKey": null,
+        "file": "chestOuter.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "helm",
+        "sourceMeshName": "33_helm",
+        "partName": "sleuth",
+        "partKey": null,
+        "file": "helm.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "itemR",
+        "sourceMeshName": "34_itemR",
+        "partName": "daggerRitual",
+        "partKey": null,
+        "file": "itemR-character-space.fbx",
+        "socket": "hand.R",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "itemL",
+        "sourceMeshName": "35_itemL",
+        "partName": "daggerAssault",
+        "partKey": null,
+        "file": "itemL-character-space.fbx",
+        "socket": "hand.L",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "sideItemR",
+        "sourceMeshName": "36_sideItemR",
+        "partName": "yakutSheath",
+        "partKey": null,
+        "file": "sideItemR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemBindR",
+        "sourceMeshName": "37_sideItemBindR",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemL",
+        "sourceMeshName": "38_sideItemL",
+        "partName": "daggerDeathAssassinSheath",
+        "partKey": null,
+        "file": "sideItemL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemBindL",
+        "sourceMeshName": "39_sideItemBindL",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      }
+    ]
+  },
+  {
+    "capture": "HeroSaver-2026-11-14T02-56-57-063Z.zip",
+    "status": "ready",
+    "package": "2026-11-14T02-56-57-063Z\\HeroSaver-Modular.zip",
+    "sha256": "743e00b1802bfdb64be7a5cb5bde8a404cddb98d89ff7d7f9ba29a0699810b67",
+    "meshes": 31,
+    "bones": 22,
+    "textured_meshes": 31,
+    "partNames": [
+      "standard",
+      "humanToes",
+      "human",
+      "humanZ",
+      "frenchTwist",
+      "connect",
+      "trenchcoatDetective",
+      "eightiesJacketUndershirt",
+      "coatSteampunkButtons",
+      "hatSteampunkLaces",
+      "gogglesSteampunkBolts",
+      "steampunk",
+      "archedAngularThin",
+      "orderOfEternity",
+      "arcaneMachinist",
+      "heavyPlasmaThrower",
+      "heavyRailgun",
+      "flashlightCyberpunk",
+      "cylinderScifi",
+      "bagWithVials"
+    ],
+    "deformationOutlierJoints": [
+      "spine",
+      "chest",
+      "thigh.L",
+      "thigh.R"
+    ],
+    "assets": [
+      {
+        "name": "teethHumanUpperMiddle",
+        "sourceMeshName": "00_teethHumanUpperMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanUpperMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "teethHumanLowerMiddle",
+        "sourceMeshName": "01_teethHumanLowerMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanLowerMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "bodyLower",
+        "sourceMeshName": "02_bodyLower",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "bodyLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "03_unnamed_3",
+        "sourceMeshName": "03_unnamed_3",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "03_unnamed_3.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "bodyUpper",
+        "sourceMeshName": "07_bodyUpper",
+        "partName": "human",
+        "partKey": null,
+        "file": "bodyUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyeL",
+        "sourceMeshName": "14_eyeL",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "eyeR",
+        "sourceMeshName": "15_eyeR",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "face",
+        "sourceMeshName": "16_face",
+        "partName": "humanZ",
+        "partKey": null,
+        "file": "face.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerR",
+        "sourceMeshName": "21_humanEarLowerR",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerL",
+        "sourceMeshName": "22_humanEarLowerL",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "hairZ",
+        "sourceMeshName": "23_hairZ",
+        "partName": "frenchTwist",
+        "partKey": null,
+        "file": "hairZ.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "sideItemBindR",
+        "sourceMeshName": "24_sideItemBindR",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "feetR",
+        "sourceMeshName": "25_feetR",
+        "partName": "trenchcoatDetective",
+        "partKey": null,
+        "file": "feetR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetL",
+        "sourceMeshName": "26_feetL",
+        "partName": "trenchcoatDetective",
+        "partKey": null,
+        "file": "feetL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "legs",
+        "sourceMeshName": "27_legs",
+        "partName": "trenchcoatDetective",
+        "partKey": null,
+        "file": "legs.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chest",
+        "sourceMeshName": "28_chest",
+        "partName": "eightiesJacketUndershirt",
+        "partKey": null,
+        "file": "chest.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chestOuter",
+        "sourceMeshName": "29_chestOuter",
+        "partName": "coatSteampunkButtons",
+        "partKey": null,
+        "file": "chestOuter.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "helm",
+        "sourceMeshName": "30_helm",
+        "partName": "hatSteampunkLaces",
+        "partKey": null,
+        "file": "helm.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "faceUpper",
+        "sourceMeshName": "31_faceUpper",
+        "partName": "gogglesSteampunkBolts",
+        "partKey": null,
+        "file": "faceUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "shouldersR",
+        "sourceMeshName": "32_shouldersR",
+        "partName": "steampunk",
+        "partKey": null,
+        "file": "shouldersR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "shouldersL",
+        "sourceMeshName": "33_shouldersL",
+        "partName": "steampunk",
+        "partKey": null,
+        "file": "shouldersL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowL",
+        "sourceMeshName": "34_eyebrowL",
+        "partName": "archedAngularThin",
+        "partKey": null,
+        "file": "eyebrowL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowR",
+        "sourceMeshName": "35_eyebrowR",
+        "partName": "archedAngularThin",
+        "partKey": null,
+        "file": "eyebrowR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "faceLower",
+        "sourceMeshName": "36_faceLower",
+        "partName": "orderOfEternity",
+        "partKey": null,
+        "file": "faceLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesR",
+        "sourceMeshName": "37_glovesR",
+        "partName": "arcaneMachinist",
+        "partKey": null,
+        "file": "glovesR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesL",
+        "sourceMeshName": "38_glovesL",
+        "partName": "arcaneMachinist",
+        "partKey": null,
+        "file": "glovesL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "itemR",
+        "sourceMeshName": "39_itemR",
+        "partName": "heavyPlasmaThrower",
+        "partKey": null,
+        "file": "itemR-character-space.fbx",
+        "socket": "hand.R",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "itemL",
+        "sourceMeshName": "40_itemL",
+        "partName": "heavyRailgun",
+        "partKey": null,
+        "file": "itemL-character-space.fbx",
+        "socket": "hand.L",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "sideItemL",
+        "sourceMeshName": "41_sideItemL",
+        "partName": "flashlightCyberpunk",
+        "partKey": null,
+        "file": "sideItemL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemBindL",
+        "sourceMeshName": "42_sideItemBindL",
+        "partName": "cylinderScifi",
+        "partKey": null,
+        "file": "sideItemBindL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemR",
+        "sourceMeshName": "43_sideItemR",
+        "partName": "bagWithVials",
+        "partKey": null,
+        "file": "sideItemR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      }
+    ]
+  },
+  {
+    "capture": "HeroSaver-2026-11-14T03-10-06-900Z.zip",
+    "status": "ready",
+    "package": "2026-11-14T03-10-06-900Z\\HeroSaver-Modular.zip",
+    "sha256": "eb8d963bd4b6d7750dd1a61f538e89d0870680b7dbdce91b2b6bc55a09a90db0",
+    "meshes": 28,
+    "bones": 22,
+    "textured_meshes": 28,
+    "partNames": [
+      "standard",
+      "humanToes",
+      "human",
+      "humanZ",
+      "connect",
+      "archedAngularThin",
+      "outlawWestern",
+      "frenchTwist",
+      "outlawWesternCoat",
+      "outlawWesternShirt",
+      "glassesModernSport",
+      "bagScifiFlameThrower",
+      "bookCompassLocked",
+      "waterskin01",
+      "syringeSurgical",
+      "cargoScifi02"
+    ],
+    "deformationOutlierJoints": [
+      "spine",
+      "chest",
+      "upper_arm.R",
+      "forearm.R",
+      "thigh.L",
+      "thigh.R"
+    ],
+    "assets": [
+      {
+        "name": "teethHumanUpperMiddle",
+        "sourceMeshName": "00_teethHumanUpperMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanUpperMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "teethHumanLowerMiddle",
+        "sourceMeshName": "01_teethHumanLowerMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanLowerMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "bodyLower",
+        "sourceMeshName": "02_bodyLower",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "bodyLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "03_unnamed_3",
+        "sourceMeshName": "03_unnamed_3",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "03_unnamed_3.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "bodyUpper",
+        "sourceMeshName": "07_bodyUpper",
+        "partName": "human",
+        "partKey": null,
+        "file": "bodyUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyeL",
+        "sourceMeshName": "14_eyeL",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "eyeR",
+        "sourceMeshName": "15_eyeR",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "face",
+        "sourceMeshName": "16_face",
+        "partName": "humanZ",
+        "partKey": null,
+        "file": "face.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "sideItemBindR",
+        "sourceMeshName": "21_sideItemBindR",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "eyebrowL",
+        "sourceMeshName": "22_eyebrowL",
+        "partName": "archedAngularThin",
+        "partKey": null,
+        "file": "eyebrowL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowR",
+        "sourceMeshName": "23_eyebrowR",
+        "partName": "archedAngularThin",
+        "partKey": null,
+        "file": "eyebrowR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "humanEarLowerR",
+        "sourceMeshName": "24_humanEarLowerR",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerL",
+        "sourceMeshName": "25_humanEarLowerL",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "feetR",
+        "sourceMeshName": "26_feetR",
+        "partName": "outlawWestern",
+        "partKey": null,
+        "file": "feetR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetL",
+        "sourceMeshName": "27_feetL",
+        "partName": "outlawWestern",
+        "partKey": null,
+        "file": "feetL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "hairZ",
+        "sourceMeshName": "28_hairZ",
+        "partName": "frenchTwist",
+        "partKey": null,
+        "file": "hairZ.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "helm",
+        "sourceMeshName": "29_helm",
+        "partName": "outlawWestern",
+        "partKey": null,
+        "file": "helm.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chestOuter",
+        "sourceMeshName": "30_chestOuter",
+        "partName": "outlawWesternCoat",
+        "partKey": null,
+        "file": "chestOuter.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "legs",
+        "sourceMeshName": "31_legs",
+        "partName": "outlawWestern",
+        "partKey": null,
+        "file": "legs.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chest",
+        "sourceMeshName": "32_chest",
+        "partName": "outlawWesternShirt",
+        "partKey": null,
+        "file": "chest.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "faceLower",
+        "sourceMeshName": "33_faceLower",
+        "partName": "outlawWestern",
+        "partKey": null,
+        "file": "faceLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "faceUpper",
+        "sourceMeshName": "34_faceUpper",
+        "partName": "glassesModernSport",
+        "partKey": null,
+        "file": "faceUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "back",
+        "sourceMeshName": "35_back",
+        "partName": "bagScifiFlameThrower",
+        "partKey": null,
+        "file": "back.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "sideItemR",
+        "sourceMeshName": "36_sideItemR",
+        "partName": "bookCompassLocked",
+        "partKey": null,
+        "file": "sideItemR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemBindL",
+        "sourceMeshName": "37_sideItemBindL",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemL",
+        "sourceMeshName": "38_sideItemL",
+        "partName": "waterskin01",
+        "partKey": null,
+        "file": "sideItemL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "itemL",
+        "sourceMeshName": "39_itemL",
+        "partName": "syringeSurgical",
+        "partKey": null,
+        "file": "itemL-character-space.fbx",
+        "socket": "hand.L",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "itemR",
+        "sourceMeshName": "40_itemR",
+        "partName": "cargoScifi02",
+        "partKey": null,
+        "file": "itemR-character-space.fbx",
+        "socket": "hand.R",
+        "weightSource": "rigid socket attachment"
+      }
+    ]
+  },
+  {
+    "capture": "HeroSaver-2026-11-14T03-14-59-740Z.zip",
+    "status": "ready",
+    "package": "2026-11-14T03-14-59-740Z\\HeroSaver-Modular.zip",
+    "sha256": "de95e0a13220ea2cb86d574779991c06a1903f83da9399bca19249c7b121d194",
+    "meshes": 29,
+    "bones": 22,
+    "textured_meshes": 29,
+    "partNames": [
+      "standard",
+      "humanToes",
+      "human",
+      "humanZ",
+      "connect",
+      "frenchTwist",
+      "army",
+      "archedAngularThin",
+      "glassesAviators",
+      "maskSurgical",
+      "seekerAlt",
+      "spaceSuit",
+      "pouchSetToolsEmpty",
+      "pouchSetTools",
+      "ropeCoil",
+      "hammerClaw"
+    ],
+    "deformationOutlierJoints": [
+      "spine",
+      "chest",
+      "thigh.L",
+      "thigh.R",
+      "shin.L",
+      "shin.R"
+    ],
+    "assets": [
+      {
+        "name": "teethHumanUpperMiddle",
+        "sourceMeshName": "00_teethHumanUpperMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanUpperMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "teethHumanLowerMiddle",
+        "sourceMeshName": "01_teethHumanLowerMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanLowerMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "bodyLower",
+        "sourceMeshName": "02_bodyLower",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "bodyLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "03_unnamed_3",
+        "sourceMeshName": "03_unnamed_3",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "03_unnamed_3.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "bodyUpper",
+        "sourceMeshName": "07_bodyUpper",
+        "partName": "human",
+        "partKey": null,
+        "file": "bodyUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyeL",
+        "sourceMeshName": "14_eyeL",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "eyeR",
+        "sourceMeshName": "15_eyeR",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "face",
+        "sourceMeshName": "16_face",
+        "partName": "humanZ",
+        "partKey": null,
+        "file": "face.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "sideItemBindR",
+        "sourceMeshName": "21_sideItemBindR",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "humanEarLowerR",
+        "sourceMeshName": "22_humanEarLowerR",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerL",
+        "sourceMeshName": "23_humanEarLowerL",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "hairZ",
+        "sourceMeshName": "24_hairZ",
+        "partName": "frenchTwist",
+        "partKey": null,
+        "file": "hairZ.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "sideItemBindL",
+        "sourceMeshName": "25_sideItemBindL",
+        "partName": "connect",
+        "partKey": null,
+        "file": "sideItemBindL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "feetR",
+        "sourceMeshName": "26_feetR",
+        "partName": "army",
+        "partKey": null,
+        "file": "feetR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetL",
+        "sourceMeshName": "27_feetL",
+        "partName": "army",
+        "partKey": null,
+        "file": "feetL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chest",
+        "sourceMeshName": "28_chest",
+        "partName": "army",
+        "partKey": null,
+        "file": "chest.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "legs",
+        "sourceMeshName": "29_legs",
+        "partName": "army",
+        "partKey": null,
+        "file": "legs.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "helm",
+        "sourceMeshName": "30_helm",
+        "partName": "army",
+        "partKey": null,
+        "file": "helm.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowL",
+        "sourceMeshName": "31_eyebrowL",
+        "partName": "archedAngularThin",
+        "partKey": null,
+        "file": "eyebrowL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowR",
+        "sourceMeshName": "32_eyebrowR",
+        "partName": "archedAngularThin",
+        "partKey": null,
+        "file": "eyebrowR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "faceUpper",
+        "sourceMeshName": "33_faceUpper",
+        "partName": "glassesAviators",
+        "partKey": null,
+        "file": "faceUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "faceLower",
+        "sourceMeshName": "34_faceLower",
+        "partName": "maskSurgical",
+        "partKey": null,
+        "file": "faceLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesR",
+        "sourceMeshName": "35_glovesR",
+        "partName": "seekerAlt",
+        "partKey": null,
+        "file": "glovesR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesL",
+        "sourceMeshName": "36_glovesL",
+        "partName": "seekerAlt",
+        "partKey": null,
+        "file": "glovesL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "back",
+        "sourceMeshName": "37_back",
+        "partName": "spaceSuit",
+        "partKey": null,
+        "file": "back.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "sideItemR",
+        "sourceMeshName": "38_sideItemR",
+        "partName": "pouchSetToolsEmpty",
+        "partKey": null,
+        "file": "sideItemR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemL",
+        "sourceMeshName": "39_sideItemL",
+        "partName": "pouchSetTools",
+        "partKey": null,
+        "file": "sideItemL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "itemL",
+        "sourceMeshName": "40_itemL",
+        "partName": "ropeCoil",
+        "partKey": null,
+        "file": "itemL-character-space.fbx",
+        "socket": "hand.L",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "itemR",
+        "sourceMeshName": "41_itemR",
+        "partName": "hammerClaw",
+        "partKey": null,
+        "file": "itemR-character-space.fbx",
+        "socket": "hand.R",
+        "weightSource": "rigid socket attachment"
+      }
+    ]
+  },
+  {
+    "capture": "HeroSaver-2026-11-14T03-22-15-841Z.zip",
+    "status": "ready",
+    "package": "2026-11-14T03-22-15-841Z\\HeroSaver-Modular.zip",
+    "sha256": "07cee1fc3c961abfb2f94cb02d6980d08a2bdd95d71f981f8fac4e484346ef1e",
+    "meshes": 27,
+    "bones": 22,
+    "textured_meshes": 27,
+    "partNames": [
+      "standard",
+      "humanToes",
+      "human",
+      "humanZ",
+      "frenchTwist",
+      "archedAngularThin",
+      "peasant",
+      "trenchcoatDetective",
+      "policeNoirSargent",
+      "weldingMask",
+      "blindfold",
+      "stealthAssassin",
+      "policeNoir",
+      "manacle",
+      "caneScifi",
+      "walkieTalkieScifi",
+      "soccerBall",
+      "scifiOrb"
+    ],
+    "deformationOutlierJoints": [
+      "spine",
+      "chest",
+      "upper_arm.L",
+      "upper_arm.R",
+      "forearm.L",
+      "thigh.L",
+      "thigh.R"
+    ],
+    "assets": [
+      {
+        "name": "teethHumanUpperMiddle",
+        "sourceMeshName": "00_teethHumanUpperMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanUpperMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "teethHumanLowerMiddle",
+        "sourceMeshName": "01_teethHumanLowerMiddle",
+        "partName": "standard",
+        "partKey": null,
+        "file": "teethHumanLowerMiddle.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "bodyLower",
+        "sourceMeshName": "02_bodyLower",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "bodyLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "03_unnamed_3",
+        "sourceMeshName": "03_unnamed_3",
+        "partName": "humanToes",
+        "partKey": null,
+        "file": "03_unnamed_3.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "bodyUpper",
+        "sourceMeshName": "07_bodyUpper",
+        "partName": "human",
+        "partKey": null,
+        "file": "bodyUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyeL",
+        "sourceMeshName": "14_eyeL",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "eyeR",
+        "sourceMeshName": "15_eyeR",
+        "partName": "standard",
+        "partKey": null,
+        "file": "eyeR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "face",
+        "sourceMeshName": "16_face",
+        "partName": "humanZ",
+        "partKey": null,
+        "file": "face.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerR",
+        "sourceMeshName": "21_humanEarLowerR",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerR.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "humanEarLowerL",
+        "sourceMeshName": "22_humanEarLowerL",
+        "partName": "human",
+        "partKey": null,
+        "file": "humanEarLowerL.fbx",
+        "socket": null,
+        "weightSource": "rigid head attachment"
+      },
+      {
+        "name": "hairZ",
+        "sourceMeshName": "23_hairZ",
+        "partName": "frenchTwist",
+        "partKey": null,
+        "file": "hairZ.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowL",
+        "sourceMeshName": "24_eyebrowL",
+        "partName": "archedAngularThin",
+        "partKey": null,
+        "file": "eyebrowL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "eyebrowR",
+        "sourceMeshName": "25_eyebrowR",
+        "partName": "archedAngularThin",
+        "partKey": null,
+        "file": "eyebrowR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetR",
+        "sourceMeshName": "26_feetR",
+        "partName": "peasant",
+        "partKey": null,
+        "file": "feetR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "feetL",
+        "sourceMeshName": "27_feetL",
+        "partName": "peasant",
+        "partKey": null,
+        "file": "feetL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "legs",
+        "sourceMeshName": "28_legs",
+        "partName": "trenchcoatDetective",
+        "partKey": null,
+        "file": "legs.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "helm",
+        "sourceMeshName": "29_helm",
+        "partName": "policeNoirSargent",
+        "partKey": null,
+        "file": "helm.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "mask",
+        "sourceMeshName": "30_mask",
+        "partName": "weldingMask",
+        "partKey": null,
+        "file": "mask.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "faceUpper",
+        "sourceMeshName": "31_faceUpper",
+        "partName": "blindfold",
+        "partKey": null,
+        "file": "faceUpper.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "faceLower",
+        "sourceMeshName": "32_faceLower",
+        "partName": "stealthAssassin",
+        "partKey": null,
+        "file": "faceLower.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "chest",
+        "sourceMeshName": "33_chest",
+        "partName": "policeNoir",
+        "partKey": null,
+        "file": "chest.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesR",
+        "sourceMeshName": "34_glovesR",
+        "partName": "manacle",
+        "partKey": null,
+        "file": "glovesR.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "glovesL",
+        "sourceMeshName": "35_glovesL",
+        "partName": "manacle",
+        "partKey": null,
+        "file": "glovesL.fbx",
+        "socket": null,
+        "weightSource": "original weights collapsed by ancestry"
+      },
+      {
+        "name": "itemR",
+        "sourceMeshName": "36_itemR",
+        "partName": "caneScifi",
+        "partKey": null,
+        "file": "itemR-character-space.fbx",
+        "socket": "hand.R",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "itemL",
+        "sourceMeshName": "37_itemL",
+        "partName": "walkieTalkieScifi",
+        "partKey": null,
+        "file": "itemL-character-space.fbx",
+        "socket": "hand.L",
+        "weightSource": "rigid socket attachment"
+      },
+      {
+        "name": "sideItemL",
+        "sourceMeshName": "38_sideItemL",
+        "partName": "soccerBall",
+        "partKey": null,
+        "file": "sideItemL.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      },
+      {
+        "name": "sideItemR",
+        "sourceMeshName": "39_sideItemR",
+        "partName": "scifiOrb",
+        "partKey": null,
+        "file": "sideItemR.fbx",
+        "socket": null,
+        "weightSource": "four-neighbor body weight transfer"
+      }
+    ]
+  }
+]

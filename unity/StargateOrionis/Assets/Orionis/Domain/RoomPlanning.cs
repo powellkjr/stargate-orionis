@@ -61,8 +61,9 @@ namespace Orionis.Domain
         { ResourceClasses = new System.Collections.ObjectModel.ReadOnlyDictionary<string, string[]>(new Dictionary<string, string[]>(resourceClasses ?? new Dictionary<string, string[]>())); Columns = columns; Rows = rows; Rooms = rooms.ToList().AsReadOnly(); CategoryOrder = (categoryOrder ?? Rooms.Select(r => r.Category).Distinct()).ToList().AsReadOnly(); }
 
         // Geometry only: a legal preview grants no resources, Services or completed construction.
-        public string PlacementBlocker(BootstrapData data, string definitionId, int tier, int col, int row)
+        public string PlacementBlocker(BootstrapData data, string definitionId, int tier, float col, float row)
         {
+            if(!BaseGrid.Aligned(col)||!BaseGrid.Aligned(row))return "Place rooms on half-cell grid steps.";
             var entry = Rooms.SingleOrDefault(r => r.Room.Id == definitionId);
             if (entry == null) return "Unknown room type.";
             if (!entry.Constructible) return "This room does not support construction.";

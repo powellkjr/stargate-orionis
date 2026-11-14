@@ -1,0 +1,18 @@
+var library=Orionis.CharacterArt.CharacterAppearanceLibrary.Load();
+var rows=new Newtonsoft.Json.Linq.JArray();
+foreach(var part in library.parts.Where(part=>part.kind=="body")){
+ var mesh=part.mesh;
+ rows.Add(new Newtonsoft.Json.Linq.JObject{
+  ["id"]=part.id,["mesh"]=UnityEditor.AssetDatabase.GetAssetPath(mesh),
+  ["vertices"]=Newtonsoft.Json.Linq.JArray.FromObject(mesh.vertices.Select(v=>new[]{v.x,v.y,v.z})),
+  ["uv"]=Newtonsoft.Json.Linq.JArray.FromObject(mesh.uv.Select(v=>new[]{v.x,v.y})),
+  ["colors"]=Newtonsoft.Json.Linq.JArray.FromObject(mesh.colors32.Select(v=>new[]{(int)v.r,v.g,v.b,v.a})),
+  ["materials"]=new Newtonsoft.Json.Linq.JArray(part.materials.Select((material,index)=>new Newtonsoft.Json.Linq.JObject{
+   ["path"]=UnityEditor.AssetDatabase.GetAssetPath(material),["texture"]=UnityEditor.AssetDatabase.GetAssetPath(material.GetTexture("_BaseMap")),
+   ["skin"]=UnityEditor.AssetDatabase.GetAssetPath(material.GetTexture("_SkinMask")),["triangles"]=Newtonsoft.Json.Linq.JArray.FromObject(mesh.GetTriangles(index))
+  }))
+ });
+}
+string folder=System.IO.Path.GetFullPath("../../artwork/personnel-configuration/clothing-channels");System.IO.Directory.CreateDirectory(folder);
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"geometry.json"),rows.ToString(Newtonsoft.Json.Formatting.None));
+return new{bodies=rows.Count,materials=rows.Sum(row=>row["materials"].Count())};

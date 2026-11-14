@@ -78,7 +78,7 @@ namespace Orionis.Presentation
             int coreCapacity=state.Base.Planning?.Rooms.SingleOrDefault(r=>r.Room.Id==room.Definition.Id)?.Construction[room.ConstructionTier].Components.Where(c=>c.Kind=="coreSlots").Sum(c=>c.Places)??0;
             bool beds=room.Definition.Id==state.Base.PersonnelRecovery?.InfirmaryRoomId;
             bool captives=room.Definition.Id=="holding";
-            int cellCapacity=captives?state.Base.Planning.Rooms.Single(p=>p.Room.Id==room.Definition.Id).Construction[room.ConstructionTier].Components.Where(c=>c.Kind=="occupantPlaces").Sum(c=>c.Places):0;
+            int cellCapacity=captives?CaptiveRecovery.Capacity(state,room.Id):0;
             if(room.StaffingCapacity==0&&tab=="staff")tab=coreCapacity>0?"cores":"storage";
             string[] tabs=(room.StaffingCapacity>0?new[]{"staff"}:Array.Empty<string>()).Concat(beds?new[]{"beds"}:captives?new[]{"captives"}:Array.Empty<string>()).Concat(coreCapacity>0?new[]{"cores"}:Array.Empty<string>()).ToArray();
             for(int i=0;i<tabs.Length;i++)
@@ -100,8 +100,8 @@ namespace Orionis.Presentation
             {
                 if(tab=="captives")
                 {
-                    var captive=state.Cargo.Where(c=>c.RoomId==room.Id).ElementAtOrDefault(i);
-                    var cell=PrototypeUi.Button("Holding cell "+i,content,new Vector2(i%2*.5f,1),new Vector2((i%2+1)*.5f,1),captive==null?"Empty holding cell "+(i+1):RecoveredCargo.Name(state,captive)+(captive.CustodyRoomId==room.Id?"\nIn cell":"\nReserved / custody elsewhere"),new Color(.10f,.15f,.20f),()=>openInventory(room.Id));
+                    var captive=state.Captives.Where(c=>c.RoomId==room.Id).ElementAtOrDefault(i);
+                    var cell=PrototypeUi.Button("Holding cell "+i,content,new Vector2(i%2*.5f,1),new Vector2((i%2+1)*.5f,1),captive==null?"Empty holding cell "+(i+1):captive.Label+"\nIn Holding / "+captive.SubjectId,new Color(.10f,.15f,.20f),()=>{message=captive==null?"Empty captive slot.":captive.MissionId+" / "+captive.SubjectId+" / captured at "+captive.SourceStageId+" / returned tick "+captive.RecoveredTick;Refresh();});
                     var cellRect=cell.GetComponent<RectTransform>();cellRect.offsetMin=new Vector2(4,-(i/2+1)*140+4);cellRect.offsetMax=new Vector2(-4,-i/2*140-4);continue;
                 }
                 string assigned=tab=="beds"?patients.ElementAtOrDefault(i):tab=="staff"?staff.ElementAtOrDefault(i):null;
@@ -119,6 +119,7 @@ namespace Orionis.Presentation
                 if(unit!=null){var card=slot.gameObject.AddComponent<PersonnelCardView>();card.Bind(session,unit.Id);card.DetailsLabel.fontSize=12;}
                 var outline=slot.gameObject.AddComponent<Outline>();outline.effectColor=unit==null?new Color(.32f,.39f,.45f):Color.Lerp(PrototypeUi.ParseColor(unit.Color),Color.white,.25f);outline.effectDistance=new Vector2(1,-1);
             }
+            if(captives&&state.Expedition?.Returned==true&&CaptiveRecovery.Plan(state).Count>0)PrototypeUi.Button("Admit secured mission captives",transform,new Vector2(.02f,.80f),new Vector2(.98f,.87f),"Admit secured people to available Holding",new Color(.12f,.3f,.36f),()=>Run(session.AdmitMissionCaptives));
             if(count==0)PrototypeUi.Label(content,"Open Inventory to inspect stored items and resource tabs.",16);
             PrototypeUi.Label(PrototypeUi.Rect("Room interior status",transform,new Vector2(.02f,0),new Vector2(.98f,.10f)),message.Length>0?message:BaseWork.ResponseRoom(state,room.Id)?(state.Workforce.BaseResponseRooms.Contains(room.Id)?"Base Response: ordinary work waits; existing Actor progress is retained.":"Local Response: assigned staff can assist other base rooms after local/Group staff."):tab=="beds"?"Beds are separate from staff. Base: "+state.Base.PersonnelRecovery.BaseHealthPerTick+" HP/tick; bed: "+state.Base.PersonnelRecovery.BedHealthPerTick+" HP/tick.":"Select a staff card or a Unit from Personnel to manage assignments.",12);
         }

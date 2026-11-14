@@ -68,6 +68,7 @@ namespace Orionis.Domain
         }
         public static void Validate(CampaignState s, RecoveredItem item)
         {
+            if(item.ArmorHp.HasValue&&(Profile(s,item.Id)?.Slot!="armor"||item.ArmorHp<0||item.ArmorHp>(s.Base.CharacterLoadouts?.ArmorHp["STANDARD"]??1000)))throw new InvalidOperationException("Invalid physical armor durability.");
             if (item.EquippedUnitId == null) return;
             var profile = Profile(s, item.Id);
             if (profile == null || s.Base.Cargo.Items.Single(i => i.Id == item.Id).Quantity != 1 || !s.Base.Units.Any(u => u.Id == item.EquippedUnitId) || s.Base.Storage?.Find(s.Base.Rooms.SingleOrDefault(r => r.Id == item.RoomId)?.Definition.Id)?.Tabs.Any(t => t.Classes.Contains("EQ")) != true || !item.Retained || !CargoExamination.EquipmentReady(s, item) ||

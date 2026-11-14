@@ -8,7 +8,7 @@ namespace Orionis.Domain
     public sealed class BaseExecutionCatalog
     {public string ResponseRoomDefinitionId {get;} public IReadOnlyList<GroupToolProvider> GroupTools {get;} public BaseExecutionCatalog(string responseRoomDefinitionId,IEnumerable<GroupToolProvider> groupTools){ResponseRoomDefinitionId=responseRoomDefinitionId;GroupTools=groupTools.ToArray();}}
     public sealed class WorkforceState
-    {public IReadOnlyList<string> BaseResponseRooms {get;} public WorkforceState(IEnumerable<string> baseResponseRooms){BaseResponseRooms=(baseResponseRooms??throw new ArgumentNullException(nameof(baseResponseRooms))).ToArray();}}
+    {public IReadOnlyList<string> BaseResponseRooms {get;}public bool AutoProcessQueues {get;}public bool AutoAnalyzeUnknown {get;}public bool AutoAdmitCargo {get;}public IReadOnlyList<string> ManualQueueStarts {get;} public WorkforceState(IEnumerable<string> baseResponseRooms,bool autoProcessQueues=true,IEnumerable<string> manualQueueStarts=null,bool autoAnalyzeUnknown=true,bool autoAdmitCargo=true){BaseResponseRooms=(baseResponseRooms??throw new ArgumentNullException(nameof(baseResponseRooms))).ToArray();AutoAdmitCargo=autoAdmitCargo;AutoAnalyzeUnknown=autoAnalyzeUnknown;AutoProcessQueues=autoProcessQueues;ManualQueueStarts=(manualQueueStarts??Array.Empty<string>()).ToArray();}}
     // Capability/eligibility is separate from availability and the tick's busy set.
     public static class BaseWork
     {
@@ -24,8 +24,8 @@ namespace Orionis.Domain
         public static bool HasTool(CampaignState s,string room,string actor,string service,int charges=0)=>service==null||PersonalTool(s,actor,service,charges)||GroupTool(s,room,service);
         public static string ToolSource(CampaignState s,string room,string actor,string service,int charges=0)=>service==null?"No Tool required":PersonalTool(s,actor,service,charges)?"Personal / "+service:GroupTool(s,room,service)?"Group / "+service:"Missing / "+service;
         public static CampaignState SetBaseResponse(CampaignState s,string room,bool active)
-        {if(!ResponseRoom(s,room))throw new InvalidOperationException("Choose a Response Room.");var rooms=s.Workforce.BaseResponseRooms.Where(r=>r!=room).Concat(active?new[]{room}:Array.Empty<string>());return new CampaignState(s.Base,s.Random,s.Clock,s.Assignments,s.Receiving,s.Transfers,s.Expedition,s.Teams,s.Cargo,s.Personnel,s.Construction,s.Cores,new WorkforceState(rooms), completedWork: s.CompletedWork);}
+        {if(!ResponseRoom(s,room))throw new InvalidOperationException("Choose a Response Room.");var rooms=s.Workforce.BaseResponseRooms.Where(r=>r!=room).Concat(active?new[]{room}:Array.Empty<string>());return new CampaignState(s.Base,s.Random,s.Clock,s.Assignments,s.Receiving,s.Transfers,s.Expedition,s.Teams,s.Cargo,s.Personnel,s.Construction,s.Cores,new WorkforceState(rooms,s.Workforce.AutoProcessQueues,s.Workforce.ManualQueueStarts,s.Workforce.AutoAnalyzeUnknown,s.Workforce.AutoAdmitCargo), completedWork: s.CompletedWork,captives: s.Captives);}
         public static void Validate(CampaignState s)
-        {if(s.Workforce.BaseResponseRooms.Distinct().Count()!=s.Workforce.BaseResponseRooms.Count||s.Workforce.BaseResponseRooms.Any(r=>!ResponseRoom(s,r)))throw new InvalidOperationException("Invalid Base Response assignment.");}
+        {if(s.Workforce.BaseResponseRooms.Distinct().Count()!=s.Workforce.BaseResponseRooms.Count||s.Workforce.BaseResponseRooms.Any(r=>!ResponseRoom(s,r))||s.Workforce.ManualQueueStarts.Any(string.IsNullOrWhiteSpace)||s.Workforce.ManualQueueStarts.Count!=s.Workforce.ManualQueueStarts.Distinct().Count())throw new InvalidOperationException("Invalid Base Response assignment or queue authorization.");}
     }
 }

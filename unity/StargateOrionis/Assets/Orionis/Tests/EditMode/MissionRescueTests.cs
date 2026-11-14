@@ -35,14 +35,14 @@ namespace Orionis.Tests
         { var c = new CampaignSaveCodec(Json); return new CampaignSession(c.Deserialize(c.Serialize(new SavedSession(s.State, null))).Campaign, null); }
         [Test] public void NormalRescueReturnsThroughTheGateAndPersistsAftermathWithoutRepeatedExtraction()
         {
-            var s = Create(); var tick = s.State.Clock.ElapsedTicks; Assert.That(MissionRescue.CanDepart(s.State), Is.True);
+            var s = Create(); var tick = s.State.Clock.ElapsedTicks;var treatedCharges=s.State.Expedition.Party.Single(x=>x.UnitId=="unit-37").Tools.Single().Charges; Assert.That(MissionRescue.CanDepart(s.State), Is.True);
             s.StartFieldWork("extract-operative", "unit-6", null); s = Reload(s);
             Assert.That(s.State.Expedition.Travel.Field.Work.ToolId, Is.Null); s.AdvanceFieldWork(); s = Reload(s);
             Assert.That(s.State.Clock.ElapsedTicks, Is.EqualTo(tick + 1));
             var subject = s.State.Expedition.Travel.Field.Subjects.Single(x => x.Id == "operative-01");
             Assert.That(subject.StageId, Is.EqualTo(s.State.Base.Mission.GateStageId)); Assert.That(subject.Evacuation, Is.EqualTo("AT_GATE"));
             Assert.That(s.State.Expedition.StageId, Is.EqualTo("stage-holding-area"));
-            Assert.That(s.State.Expedition.Travel.Field.Objectives["extract-operative"], Is.EqualTo("ACTIVE"));
+            Assert.That(s.State.Expedition.Travel.Field.Objectives["extract-operative"], Is.EqualTo("COMPLETED"));
             Assert.Throws<InvalidOperationException>(s.ExtractMission);
             s.MoveParty("door-mainhall-to-holding"); s.MoveParty("door-yard-to-mainhall"); s.MoveParty("door-gate-to-yard");
             Assert.Throws<InvalidOperationException>(s.ExtractMission); s.RedialGate(); var end = s.State.Clock.ElapsedTicks;
@@ -51,22 +51,36 @@ namespace Orionis.Tests
             Assert.That(s.State.Expedition.Travel.Field.Subjects.Single(x => x.Id == "operative-01").Evacuation, Is.EqualTo("EXTRACTED"));
             Assert.That(s.State.Expedition.Travel.Field.Objectives["extract-operative"], Is.EqualTo("COMPLETED"));
             Assert.That(MissionCombat.Inspect(s.State).PartyHealth["unit-6"], Is.EqualTo(hp)); Assert.That(hp, Is.LessThan(100));
-            Assert.That(s.State.Expedition.Party.Single(x => x.UnitId == "unit-37").Tools.Single().Charges, Is.Zero);
+            var expectedCharges=s.State.Base.PersonnelRecovery?.RefillToolsOnReturn==true?s.State.Base.Mission.Personnel.Single(p=>p.UnitId=="unit-37").Tools.Single().Charges:treatedCharges;
+            Assert.That(s.State.Expedition.Party.Single(x => x.UnitId == "unit-37").Tools.Single().Charges, Is.EqualTo(expectedCharges),"Return follows the authored Tool refill policy.");
             var before = s.State; Assert.Throws<InvalidOperationException>(s.ExtractMission); Assert.Throws<InvalidOperationException>(() => s.MoveParty("door-gate-to-yard")); Assert.That(s.State, Is.SameAs(before));
             Assert.That(Expeditions.IsDeployed(s.State, "unit-6"), Is.False); s.AssignUnit("unit-6", "r1"); s.AdvanceOneTick(); s = Reload(s);
             Assert.That(s.State.Expedition.ExtractedTick, Is.EqualTo(end)); Assert.That(s.State.Assignments.Single().UnitId, Is.EqualTo("unit-6"));
             var charges = s.State.Expedition.Party.SelectMany(m => m.Tools).Select(t => t.InstanceId + ":" + t.Charges).ToArray();
             var preparationTick = s.State.Clock.ElapsedTicks;
             s.PrepareRedeployment(); s = Reload(s); s.AdvanceOneTick(); s.UnassignUnit("unit-6");
-            Assert.That(PersonnelCondition.Health(s.State, "unit-6"), Is.EqualTo(hp));
+            var healedHealth=Math.Min(100,hp+2*(s.State.Base.PersonnelRecovery?.BaseHealthPerTick??0));
+            Assert.That(PersonnelCondition.Health(s.State, "unit-6"), Is.EqualTo(healedHealth));
             Assert.That(s.State.Clock.ElapsedTicks, Is.EqualTo(preparationTick + 1), "Preparing redeployment itself spends no time.");
             s.Deploy(new[] { "unit-6", "unit-10", "unit-37", "unit-46" }); s = Reload(s);
-            Assert.That(MissionCombat.Inspect(s.State).PartyHealth["unit-6"], Is.EqualTo(hp));
+            Assert.That(MissionCombat.Inspect(s.State).PartyHealth["unit-6"], Is.EqualTo(healedHealth));
             Assert.That(s.State.Expedition.Party.SelectMany(m => m.Tools).Select(t => t.InstanceId + ":" + t.Charges), Is.EqualTo(charges));
             s.ChooseGate(false); s.MoveParty("door-gate-to-yard"); s.Respond("yard-ignore", "unit-6"); s.Engage("incident-yard-guards"); s.AdvanceCombatRound();
             var damaged = MissionCombat.Inspect(s.State).PartyHealth["unit-6"]; s = Reload(s);
             Assert.That(damaged, Is.LessThan(hp)); Assert.That(MissionCombat.Inspect(s.State).PartyHealth["unit-6"], Is.EqualTo(damaged));
-            Assert.That(s.State.Expedition.Party.Single(m => m.UnitId == "unit-37").Tools.Single().Charges, Is.Zero);
+            Assert.That(s.State.Expedition.Party.Single(m => m.UnitId == "unit-37").Tools.Single().Charges, Is.EqualTo(expectedCharges));
+        }
+        [Test] public void EvacuatedOperativeCannotTalkAndAnOlderOpenConversationClosesWithoutReversingDeparture()
+        {
+            var s=Create();Work(s,"extract-operative");s=Reload(s);var state=s.State;var scene=state.Base.Mission.Travel.Conversations.Single(c=>c.Id=="dialogue-operative");
+            Assert.That(DialogueRules.SpeakerPresent(state,scene),Is.False);Assert.Throws<InvalidOperationException>(()=>s.Talk(scene.Id));Assert.That(s.State,Is.SameAs(state));
+            // Previous builds could open this scene after departure. Preserve the
+            // real receipts and physical state while exercising that older UI state.
+            var t=state.Expedition.Travel;var stale=new TravelState(t.Visits.ToDictionary(p=>p.Key,p=>p.Value),t.OpenDoors,t.Knowledge,t.Npcs,t.StartedConversations,scene.Id,scene.StartNodeId,t.History,t.Field);
+            s=new CampaignSession(MissionField.Replace(state,stale),null);s=Reload(s);var before=s.State;var history=before.Expedition.Travel.History.Select(h=>h.EntryId).ToArray();var tick=before.Clock.ElapsedTicks;
+            Assert.Throws<InvalidOperationException>(()=>s.Respond("operative-ready","unit-6"));Assert.That(s.State,Is.SameAs(before));s.ContinueConversation();s=Reload(s);
+            Assert.That(s.State.Expedition.Travel.SceneId,Is.Null);Assert.That(s.State.Clock.ElapsedTicks,Is.EqualTo(tick));Assert.That(s.State.Expedition.Travel.History.Select(h=>h.EntryId),Is.EqualTo(history));
+            var subject=s.State.Expedition.Travel.Field.Subjects.Single(x=>x.Id=="operative-01");Assert.That(subject.StageId,Is.EqualTo(s.State.Base.Mission.GateStageId));Assert.That(subject.Evacuation,Is.EqualTo("AT_GATE"));Assert.That(s.State.Expedition.Travel.Field.Objectives["extract-operative"],Is.EqualTo("COMPLETED"));
         }
         [Test] public void PersonnelMigrationRejectsInvalidStateAndKeepsIncapacitatedUnitsUnavailable()
         {

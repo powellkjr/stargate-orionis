@@ -1,5 +1,16 @@
 # Personnel name pools
 
+October29 profile pass: profession pools now include explicit `assignments`
+from stable Unit ID to given name. These are presentation authoring, applied
+before the older shuffled fallback; surname selection and Unit ordering remain
+unchanged. `personnel-profile-policy.json` records the user's masculine/feminine
+portrait conventions and editorial given-name groupings. Already-compatible and
+unisex names are retained. Nineteen given names were reassigned; Tabitha Godfrey
+remains unit-30. Adelaide was appended to Scientist's pool to supply its ninth
+female profile, making97 unique given names /193 first-and-last components.
+The original batch provenance below is retained as history. Before files and
+the current mapping report are in `artwork/personnel-configuration/first-pass/`.
+
 `personnel-names.json` contains the ordered name pools used by the staffing demo.
 Batch `profession-reference-v1` (2026-09-09) replaces all previous names: 16 given
 names and 16 surnames per profession, 192 components in total. All 96 given names

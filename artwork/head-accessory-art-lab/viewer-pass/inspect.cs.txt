@@ -1,0 +1,6 @@
+var view=UnityEngine.Object.FindFirstObjectByType<Orionis.ArtLab.GameActionPreview>();
+var accessories=view.parts.headAccessories;
+return new {view.headName,view.bodyName,view.SelectedLabel,fitCount=accessories.catalog.fits.Length,
+  adaptedHeads=accessories.catalog.fits.Where(f=>!string.IsNullOrEmpty(f.head)).Select(f=>f.head).Distinct().ToArray(),
+  selected=Orionis.ArtLab.HeadAccessoryPreview.Slots.Select(slot=>new{slot,id=accessories.Selected(slot)}).ToArray(),
+  headNames=view.parts.heads};

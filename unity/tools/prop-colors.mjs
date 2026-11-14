@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'../..');
+const [command='export',kind='character']=process.argv.slice(2);
+if(!['character','room'].includes(kind))throw Error('Choose character or room lab');
+const project=path.join(root,'unity',kind==='room'?'OrionisRoomArtLab':'OrionisArtLab');
+const descriptor=JSON.parse(fs.readFileSync(path.join(project,'Library/Pipeline/.unity-pipeline-port'),'utf8'));
+const norm=p=>path.resolve(p).replaceAll('\\','/').toLowerCase();if(norm(project)!==norm(descriptor.projectPath))throw Error('Wrong lab descriptor');
+const codes={protected:()=>fs.readFileSync(path.join(root,'artwork/prop-colors-wave1/check-protected.cs.txt'),'utf8'),'export-gates':()=>fs.readFileSync(path.join(root,'artwork/prop-colors-wave1/export-gates.cs.txt'),'utf8'),gates:()=>fs.readFileSync(path.join(root,'artwork/prop-colors-wave1/render-gates.cs.txt'),'utf8'),review:()=>fs.readFileSync(path.join(root,'artwork/prop-colors-wave1/render-recolors.cs.txt'),'utf8'),export:()=>fs.readFileSync(path.join(root,'artwork/prop-colors-wave1/export-geometry.cs.txt'),'utf8'),refresh:()=> 'UnityEditor.AssetDatabase.Refresh(); return "Refresh requested";',build:()=> 'return Orionis.PropArt.Editor.PropColorBuilder.Build();',open:()=> 'Orionis.PropArt.Editor.PropColorWindow.Open(); return "Prop Color Lab opened";',verify:()=> 'return Orionis.PropArt.Editor.PropColorBuilder.Verify();'};
+if(!codes[command])throw Error('Use export, refresh, build, open or verify; then character or room');
+const response=await fetch(`http://127.0.0.1:${descriptor.port}/api/exec`,{method:'POST',headers:{Authorization:`Bearer ${descriptor.evalToken}`,'Content-Type':'application/json'},body:JSON.stringify({command:'eval',parameters:{code:codes[command](),timeout:60000}}),signal:AbortSignal.timeout(65000)});
+const result=await response.json();console.log(JSON.stringify(result));if(!response.ok||result.success===false||result.result?.success===false)process.exitCode=1;

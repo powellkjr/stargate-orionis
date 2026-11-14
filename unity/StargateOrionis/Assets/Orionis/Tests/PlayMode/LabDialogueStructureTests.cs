@@ -43,23 +43,28 @@ namespace Orionis.Tests
             Button Button(string name)=>root.GetComponentsInChildren<Button>().Single(x=>x.name==name);
             try{
                 yield return null;Button("Load prototype").onClick.Invoke();yield return null;yield return null;
-                Assert.That(root.GetComponentsInChildren<Button>().Any(x=>x.name=="map-action-action-characterize-lab-device"),Is.False);
+                Assert.That(root.GetComponentsInChildren<Button>().Any(x=>x.name=="party-action-action-characterize-lab-device-actor-unit-25"),Is.False);
                 Assert.That(root.GetComponentsInChildren<Transform>().Any(x=>x.name=="Map NPC lab-mounted-rifle-01"),Is.False);
                 Assert.Throws<InvalidOperationException>(()=>Work(b.Session,"secure-lab-device"));
-                Button("map-action-group-search-analysis-lab").onClick.Invoke();yield return null;
+                Button("party-action-group-search-analysis-lab-actor-unit-6").onClick.Invoke();yield return null;
                 Assert.That(b.Session.State.Expedition.Travel.Field.Work.Assignments.Count,Is.EqualTo(4));var start=b.Session.State.Clock.ElapsedTicks;
                 Button("Save prototype").onClick.Invoke();Button("Load prototype").onClick.Invoke();yield return null;yield return null;
                 Assert.That(b.Session.State.Expedition.Travel.Field.Work.Assignments.Select(a=>a.ActorId),Is.EquivalentTo(new[]{"unit-6","unit-25","unit-37","unit-46"}));
-                Button("map-action-Complete field work").onClick.Invoke();Assert.That(b.Session.State.Expedition.Travel.Field.Work,Is.Null,string.Join(" / ",root.GetComponentsInChildren<Text>().Where(t=>t.name=="Travel status").Select(t=>t.text)));yield return null;yield return null;
+                Button("party-confirm-unit-6").onClick.Invoke();
+                float deadline=Time.realtimeSinceStartup+20;
+                while(b.Session.State.Expedition.Travel.Field.Work!=null&&Time.realtimeSinceStartup<deadline)yield return null;
+                Assert.That(b.Session.State.Expedition.Travel.Field.Work,Is.Null,string.Join(" / ",root.GetComponentsInChildren<Text>().Where(t=>t.name=="Travel status").Select(t=>t.text)));yield return null;yield return null;
                 Assert.That(b.Session.State.Clock.ElapsedTicks,Is.EqualTo(start+20));Assert.That(b.Session.State.Expedition.Travel.Field.Completed.Count(w=>w.GroupId=="search-analysis-lab"),Is.EqualTo(4));
-                Assert.That(b.Session.State.Expedition.Travel.Knowledge,Does.Contain("lab-test-observations-known"));Assert.That(Button("map-action-action-characterize-lab-device").interactable,Is.True);
-                Button("map-action-action-characterize-lab-device").onClick.Invoke();yield return null;
-                Button("map-action-action-characterize-lab-device-actor-unit-25").onClick.Invoke();yield return null;
-                Button("map-action-Complete field work").onClick.Invoke();yield return null;yield return null;
+                Assert.That(b.Session.State.Expedition.Travel.Knowledge,Does.Contain("lab-test-observations-known"));Assert.That(Button("party-action-action-characterize-lab-device-actor-unit-25").interactable,Is.True);
+                Button("party-action-action-characterize-lab-device-actor-unit-25").onClick.Invoke();yield return null;
+                Button("party-confirm-unit-25").onClick.Invoke();deadline=Time.realtimeSinceStartup+20;
+                while(b.Session.State.Expedition.Travel.Field.Work!=null&&Time.realtimeSinceStartup<deadline)yield return null;
                 Assert.That(MissionField.Records(b.Session.State,true).Count(),Is.EqualTo(1));Assert.Throws<InvalidOperationException>(()=>Work(b.Session,"secure-lab-device"));
                 Work(b.Session,"create-lab-report");Assert.That(MissionField.Records(b.Session.State),Does.Contain("Scientific analysis report"));
                 Work(b.Session,"detach-lab-device");Assert.That(MissionField.InstanceValue(b.Session.State,"lab-mounted-rifle-01","mountState"),Is.EqualTo("DETACHED"));Work(b.Session,"secure-lab-device");
                 s=Reload(b.Session);Assert.That(s.State.Cargo,Is.Empty);Assert.That(s.State.Expedition.Travel.Knowledge,Does.Not.Contain("ELECTROMAGNETIC_ACCELERATION_II"));
+                s.SetAutomaticAdmission(false);
+                s.SetAutomaticUnknownAnalysis(false);
                 s.MoveParty("door-processing-to-lab");s.MoveParty("door-mainhall-to-processing");s.MoveParty("door-yard-to-mainhall");s.MoveParty("door-gate-to-yard");s.RedialGate();s.ExtractMission();s=Reload(s);
                 Assert.That(s.State.Cargo.Select(i=>i.Id),Is.EquivalentTo(new[]{"lab-mounted-rifle-01"}));Assert.That(MissionField.Records(s.State).Count(),Is.EqualTo(1));
                 var payload=Newtonsoft.Json.Linq.JObject.Parse(s.State.Cargo.Single().Payload);Assert.That((string)payload["state"]["mountState"],Is.EqualTo("DETACHED"));Assert.That(payload["knowledge"]["instanceFindings"].ToString(),Does.Contain("LAB_DEVICE_PULSE_CHARACTERIZED"));
@@ -74,12 +79,11 @@ namespace Orionis.Tests
             var processing=Reload(initial);Hall(processing);Work(processing,"hack-door-mainhall-to-processing");processing.MoveParty("door-mainhall-to-processing");processing.Talk("dialogue-processing-worker");baselines.Add(processing);
             int visited=0;var queue=new Queue<CampaignSession>(baselines);var seen=new HashSet<string>();
             while(queue.Count>0){var s=queue.Dequeue();var t=s.State.Expedition.Travel;var scene=s.State.Base.Mission.Travel.Conversations.Single(c=>c.Id==t.SceneId);var node=scene.Nodes.Single(n=>n.Id==t.NodeId);if(!seen.Add(scene.Id+"/"+node.Id))continue;
-                foreach(var response in node.Responses){var branch=Reload(s);string selected=null;var root=new GameObject("Readable dialogue test",typeof(RectTransform));var view=root.AddComponent<MissionDialogueView>();var tick=branch.State.Clock.ElapsedTicks;
-                    try{view.Show(branch,null,id=>selected=id,(r,a)=>branch.Respond(r,a),()=>branch.ContinueConversation(),null);yield return null;var choice=root.GetComponentsInChildren<Button>().Single(b=>b.name=="Choose response "+response.Id);var actors=MissionTravel.EligibleActors(branch.State,response).ToArray();Assert.That(choice.interactable,Is.EqualTo(actors.Length>0));if(actors.Length==0)continue;
-                        var before=branch.State;choice.onClick.Invoke();Assert.That(selected,Is.EqualTo(response.Id));Assert.That(branch.State,Is.SameAs(before));foreach(Transform child in root.transform)UnityEngine.Object.Destroy(child.gameObject);yield return null;
-                        view.Show(branch,selected,id=>selected=id,(r,a)=>branch.Respond(r,a),()=>branch.ContinueConversation(),null);yield return null;var speaker=root.GetComponentsInChildren<Button>().Single(b=>b.name=="Choose speaker "+actors[0]);Assert.That(speaker.GetComponentInChildren<Text>().text,Does.Contain(branch.State.Base.Units.Single(u=>u.Id==actors[0]).Name));speaker.onClick.Invoke();branch=Reload(branch);visited++;
-                        if(branch.State.Expedition.Travel.SceneId!=null){var next=scene.Nodes.Single(n=>n.Id==branch.State.Expedition.Travel.NodeId);if(next.End){foreach(Transform child in root.transform)UnityEngine.Object.Destroy(child.gameObject);yield return null;view.Show(branch,null,id=>{},(r,a)=>{},()=>branch.ContinueConversation(),null);yield return null;root.GetComponentsInChildren<Button>().Single(b=>b.name=="Read conversation continue").onClick.Invoke();Assert.That(branch.State.Expedition.Travel.SceneId,Is.Null);}else queue.Enqueue(branch);}
-                        Assert.That(branch.State.Clock.ElapsedTicks,Is.EqualTo(tick));
+                foreach(var response in node.Responses){var branch=Reload(s);var root=new GameObject("Party dialogue graph test",typeof(RectTransform),typeof(Canvas));root.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;var map=new GameObject("Dialogue map",typeof(RectTransform));var rect=map.GetComponent<RectTransform>();rect.SetParent(root.transform,false);rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=rect.offsetMax=Vector2.zero;var tick=branch.State.Clock.ElapsedTicks;
+                    try{map.AddComponent<MissionMapView>().Bind(branch);yield return null;yield return null;var actors=MissionTravel.EligibleActors(branch.State,response).ToArray();var choices=root.GetComponentsInChildren<MissionPartyActionButton>().Where(b=>b.ActionId=="response-"+response.Id).ToArray();Assert.That(choices.Length,Is.GreaterThan(0));Assert.That(root.GetComponentsInChildren<Text>().Any(t=>t.text==scene.NpcId),Is.False);if(actors.Length==0){Assert.That(choices.All(c=>!c.GetComponent<Button>().interactable),Is.True);continue;}
+                        var choice=choices.Single(b=>b.ActorId==actors[0]).GetComponent<Button>();Assert.That(choice.interactable,Is.True);choice.GetComponent<MapActionHex>().OnPointerEnter(null);Assert.That(root.GetComponentsInChildren<Text>().Any(t=>t.text.Contains(response.Text)),Is.True,"The full response is available on hover.");var before=branch.State;choice.onClick.Invoke();yield return null;Assert.That(branch.State,Is.SameAs(before));root.GetComponentsInChildren<Button>().Single(b=>b.name=="party-confirm-"+actors[0]).onClick.Invoke();yield return null;visited++;
+                        if(branch.State.Expedition.Travel.SceneId!=null){var next=scene.Nodes.Single(n=>n.Id==branch.State.Expedition.Travel.NodeId);if(next.End){root.GetComponentsInChildren<Button>().Single(b=>b.name=="party-continue-unit-6").onClick.Invoke();Assert.That(branch.State.Expedition.Travel.SceneId,Is.Null);}else queue.Enqueue(Reload(branch));}
+                        branch=Reload(branch);Assert.That(branch.State.Clock.ElapsedTicks,Is.EqualTo(tick));
                     }finally{UnityEngine.Object.Destroy(root);}
                 }
             }

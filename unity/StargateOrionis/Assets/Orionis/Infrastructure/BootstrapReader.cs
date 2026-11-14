@@ -20,6 +20,7 @@ namespace Orionis.Infrastructure
         public List<SaveCompatibility> saveCompatibility;
         public JObject receiving;
         public JObject mission;
+        public JArray missionPackages;
         public JObject missionMap;
         public JObject missionCombat;
         public JObject missionCare;
@@ -30,16 +31,18 @@ namespace Orionis.Infrastructure
         public JObject roomStorage;
         public JObject missionCargo;
         public JObject cargoHandling;
-        public JObject cargoProcessing;
+        public JObject cargoProcessing;public JObject workshopSalvage,previousSalvageCargo;
         public JObject unitEquipment;
-        public JObject roomPlanning;
+        public JObject characterLoadouts;
+        public JObject roomPlanning;public JArray previousHallwayDefinitions;public JObject previousHallwayReceiving,previousHallwayCoreSetup;
         public JObject roomConstruction;
         public JObject resourceCargoEconomy;
         public JObject resourceProcessing;
         public JObject previousResourceProcessing;
         public JObject roomCoreSetup;
         public JObject baseExecution;
-        public JObject previousOffworldMission,previousOffworldCombat,previousOffworldInteractionMission;
+        public JObject previousRestraintMission,previousClearanceMission,previousStatusMission,previousStatusCombat;
+        public JObject previousHudContactsMission,previousUiPolishMission;public JObject previousMedicalMission,previousMaterialOutputProcessing;public JObject previousFollowthroughCargo;public JObject previousCheckpointMission;public JObject previousUnpackingProcessing;public JObject previousMaterialLegacyCargo,previousMaterialCargo,previousOfficeMission;public JObject previousOffworldMission,previousOffworldCombat,previousOffworldInteractionMission;
         public JObject previousProcessingMission;
         public JObject previousToolChargeMission;
         public JObject previousToolTierMission, previousToolTierReceiving;
@@ -48,10 +51,10 @@ namespace Orionis.Infrastructure
         public JObject previousExpansionSnapshot;
         public List<NameMigration> nameMigrations;
         public sealed class NameMigration { public string unitId, fromName, toName; }
-        public sealed class SaveCompatibility { public string fromFingerprint, toFingerprint; public int maxSaveVersion; }
+        public sealed class SaveCompatibility { public string fromFingerprint, toFingerprint,definitionScope; public int maxSaveVersion; }
         public sealed class Source { public string path, sha256; }
-        public sealed class Definition { public string id, name, color; public int width, height; public Dictionary<int, int> staffingByTier; [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public int teamSlots; [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public string teamExperienceSharing; }
-        public sealed class Room { public string id, definitionId; public int col, row, width, height, constructionTier; }
+        public sealed class Definition { public string id, name, color; [JsonProperty(DefaultValueHandling=DefaultValueHandling.Ignore)] public bool circulation; [JsonConverter(typeof(GridNumberConverter))] public float width, height; public Dictionary<int, int> staffingByTier; [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public int teamSlots; [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public string teamExperienceSharing; }
+        public sealed class Room { public string id, definitionId; [JsonConverter(typeof(GridNumberConverter))] public float col, row, width, height; public int constructionTier; }
         public sealed class Unit
         {
             public string id, name, profession, branch, color;
@@ -84,10 +87,10 @@ namespace Orionis.Infrastructure
             foreach (var d in source.roomDefinitions)
             {
                 Require(d != null && !string.IsNullOrWhiteSpace(d.id) && !string.IsNullOrWhiteSpace(d.name), "invalid room definition.");
-                Require(d.width > 0 && d.height > 0 && !definitions.ContainsKey(d.id), "duplicate/invalid room definition: " + d.id);
+                Require(d.width > 0 && d.height > 0 && BaseGrid.Aligned(d.width) && BaseGrid.Aligned(d.height) && !definitions.ContainsKey(d.id), "duplicate/invalid room definition: " + d.id);
                 Require(d.staffingByTier != null && d.staffingByTier.Count > 0 && d.staffingByTier.All(p => p.Key >= 1 && p.Key <= 3 && p.Value >= 0), "missing/invalid authored staffing capacity.");
                 Require(d.teamSlots == 0 || d.teamSlots == 4 && d.width == 1 && d.height == 1 && d.staffingByTier.All(p => p.Value == p.Key + 3) && d.staffingByTier.TryGetValue(1, out var slots) && slots == 4, "invalid Ready Room capacity/footprint.");
-                definitions.Add(d.id, new RoomDefinition(d.id, d.name, d.color, d.width, d.height, d.staffingByTier, d.teamSlots, d.teamExperienceSharing));
+                definitions.Add(d.id, new RoomDefinition(d.id, d.name, d.color, d.width, d.height, d.staffingByTier, d.teamSlots, d.teamExperienceSharing,d.circulation));
             }
             var ids = new HashSet<string>();
             var cells = new HashSet<string>();
@@ -98,11 +101,11 @@ namespace Orionis.Infrastructure
                 Require(r.definitionId != null && definitions.ContainsKey(r.definitionId), "unknown room definition.");
                 var d = definitions[r.definitionId];
                 Require(d.StaffingByTier.ContainsKey(r.constructionTier), "unsupported authored construction tier: " + r.id);
-                Require(r.width == d.Width && r.height == d.Height && r.col >= 0 && r.row >= 0 &&
+                Require(r.width == d.Width && r.height == d.Height && BaseGrid.Aligned(r.col) && BaseGrid.Aligned(r.row) && r.col >= 0 && r.row >= 0 &&
                     r.col + r.width <= 12 && r.row + r.height <= 10 && r.constructionTier >= 1 && r.constructionTier <= 3,
                     "invalid room footprint/tier: " + r.id);
-                for (int x = r.col; x < r.col + r.width; x++)
-                    for (int y = r.row; y < r.row + r.height; y++)
+                for (float x = r.col; x < r.col + r.width; x+=BaseGrid.Step)
+                    for (float y = r.row; y < r.row + r.height; y+=BaseGrid.Step)
                         Require(cells.Add(x + "," + y), "overlapping room instances.");
                 rooms.Add(new RoomInstance(r.id, d, r.col, r.row, r.constructionTier));
             }
@@ -120,11 +123,20 @@ namespace Orionis.Infrastructure
                     u.color, u.perception, u.stamina, u.endurance));
             }
             var data = new BootstrapData(source.baseName, rooms, units);
-            var mission = MissionReader.Read(source.mission, data);
+            var mission = MissionReader.Read(source.mission, data,source.previousUiPolishMission);
             var combat = CombatReader.Read(source.missionCombat, mission);
             var care = CareReader.Read(source.missionCare, mission, combat);
             var cargo = CargoReader.Read(source.missionCargo, mission);
-            return new BootstrapData(source.baseName, rooms, units, ReceivingReader.Read(source.receiving, data), mission, MissionMapReader.Read(source.missionMap, mission), combat, care, RescueReader.Read(source.missionRescue, mission, care, combat), RoomStorageReader.Read(source.roomStorage, data), cargo, HandlingReader.Read(source.cargoHandling, cargo, data), CargoProcessingReader.Read(source.cargoProcessing, source.missionCargo, data), UnitEquipmentReader.Read(source.unitEquipment, cargo), RoomPlanningReader.Read(source.roomPlanning, definitions), ConstructionSetupReader.Read(source.roomConstruction), ResourceCargoEconomyReader.Read(source.resourceCargoEconomy),ResourceProcessingReader.Read(source.resourceProcessing,source.previousResourceProcessing!=null&&JToken.DeepEquals(source.resourceProcessing,source.previousResourceProcessing)),source.personnelRecovery?.ToObject<PersonnelRecoveryRules>(),RoomCoreReader.Read(source.roomCoreSetup),BaseExecutionReader.Read(source.baseExecution));
+            var packages=MissionPackageReader.Read(source.missionPackages,data,source.mission?["personnel"],out var extraCaches);
+            if(cargo!=null){foreach(var cache in cargo.Caches)cache.MissionId=mission.Id;cargo=cargo.Merge(extraCaches);}
+            var cargoProjection=(JObject)source.missionCargo?.DeepClone();
+            if(cargoProjection!=null&&cargoProjection["additionalCaches"]==null)cargoProjection["additionalCaches"]=new JArray();
+            if(cargoProjection!=null)foreach(var package in source.missionPackages??new JArray())foreach(var cache in package["caches"]??new JArray())((JArray)cargoProjection["additionalCaches"]).Add(cache.DeepClone());
+            var resource=ResourceProcessingReader.Read(source.resourceProcessing,source.previousResourceProcessing!=null&&JToken.DeepEquals(source.resourceProcessing,source.previousResourceProcessing));if(resource!=null)resource.MissionId=mission.Id;
+            var result=new BootstrapData(source.baseName, rooms, units, ReceivingReader.Read(source.receiving, data), mission, MissionMapReader.Read(source.missionMap, mission), combat, care, RescueReader.Read(source.missionRescue, mission, care, combat), RoomStorageReader.Read(source.roomStorage, data), cargo, HandlingReader.Read(source.cargoHandling, cargo, data), CargoProcessingReader.Read(source.cargoProcessing, cargoProjection, data), UnitEquipmentReader.Read(source.unitEquipment, cargo), RoomPlanningReader.Read(source.roomPlanning, definitions), ConstructionSetupReader.Read(source.roomConstruction), ResourceCargoEconomyReader.Read(source.resourceCargoEconomy),resource,source.personnelRecovery?.ToObject<PersonnelRecoveryRules>(),RoomCoreReader.Read(source.roomCoreSetup),BaseExecutionReader.Read(source.baseExecution));
+            result.WithSalvage(WorkshopSalvageReader.Read(source.workshopSalvage,result));
+            result.WithCharacterLoadouts(CharacterLoadoutReader.Read(source.characterLoadouts));
+            if(mission!=null)packages.Insert(0,new MissionPackage(mission,result.MissionMap,combat,care,result.Rescue));return result.WithMissions(packages);
         }
     }
 }

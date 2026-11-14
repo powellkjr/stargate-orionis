@@ -21,6 +21,7 @@ namespace Orionis.Domain
         public RoomCoreState Cores {get;}
         public WorkforceState Workforce {get;}
         public IReadOnlyList<CompletedOperation> CompletedWork {get;private set;}
+        public IReadOnlyList<CaptiveRecord> Captives {get;}
         public BootstrapData Base { get; }
         public RandomState Random { get; }
         public CampaignClock Clock { get; }
@@ -32,8 +33,9 @@ namespace Orionis.Domain
         public IReadOnlyList<SGTeam> Teams { get; }
         public IReadOnlyList<PersonnelRecord> Personnel { get; }
         public CampaignState(BootstrapData data, RandomState random, CampaignClock clock = null, IEnumerable<StaffAssignment> assignments = null,
-            IEnumerable<ReceivingOrder> receiving = null, IEnumerable<StaffTransfer> transfers = null, ExpeditionState expedition = null, IEnumerable<SGTeam> teams = null, IEnumerable<RecoveredItem> cargo = null, IEnumerable<PersonnelRecord> personnel = null, ConstructionState construction = null, RoomCoreState cores = null, WorkforceState workforce = null,IEnumerable<CompletedOperation> completedWork=null)
+            IEnumerable<ReceivingOrder> receiving = null, IEnumerable<StaffTransfer> transfers = null, ExpeditionState expedition = null, IEnumerable<SGTeam> teams = null, IEnumerable<RecoveredItem> cargo = null, IEnumerable<PersonnelRecord> personnel = null, ConstructionState construction = null, RoomCoreState cores = null, WorkforceState workforce = null,IEnumerable<CompletedOperation> completedWork=null,IEnumerable<CaptiveRecord> captives=null)
         {
+            Captives=(captives??Enumerable.Empty<CaptiveRecord>()).ToList().AsReadOnly();
             CompletedWork=(completedWork??Enumerable.Empty<CompletedOperation>()).ToList().AsReadOnly();
             Workforce=workforce??new WorkforceState(System.Array.Empty<string>());
             Cores=cores??RoomCores.Seed(data);
@@ -59,6 +61,7 @@ namespace Orionis.Domain
             RoomCores.Validate(this);
             BaseWork.Validate(this);
             BaseOperations.ValidateHistory(this);
+            CaptiveRecovery.Validate(this);
             if(data.Execution!=null)CompletedWork=BaseOperations.Capture(this,CompletedWork);
         }
     }

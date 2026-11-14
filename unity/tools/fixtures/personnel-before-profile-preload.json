@@ -1,0 +1,1018 @@
+{
+  "baseName": "Default test base",
+  "roomDefinitions": [
+    {
+      "id": "cultural_platform",
+      "name": "Cultural Platform",
+      "color": "#bd7390",
+      "width": 2,
+      "height": 2,
+      "staffingByTier": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "id": "analysis",
+      "name": "Analysis",
+      "color": "#4ea8de",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 2,
+        "2": 2,
+        "3": 2
+      }
+    },
+    {
+      "id": "containment",
+      "name": "Containment",
+      "color": "#52796f",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 2,
+        "2": 2,
+        "3": 2
+      }
+    },
+    {
+      "id": "data_storage",
+      "name": "Data Storage",
+      "color": "#355070",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "id": "equipment_storage",
+      "name": "Equipment Storage",
+      "color": "#607d8b",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "id": "gate_room",
+      "name": "Gate Room",
+      "color": "#d4a72c",
+      "width": 3,
+      "height": 3,
+      "staffingByTier": {
+        "1": 4
+      }
+    },
+    {
+      "id": "holding",
+      "name": "Holding",
+      "color": "#4f8f6f",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 2,
+        "2": 2,
+        "3": 2
+      }
+    },
+    {
+      "id": "infirmary",
+      "name": "Infirmary",
+      "color": "#65b87a",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 2,
+        "2": 2,
+        "3": 2
+      }
+    },
+    {
+      "id": "living_quarters",
+      "name": "Living Quarters",
+      "color": "#91c788",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "id": "maintenance",
+      "name": "Maintenance",
+      "color": "#e07a3f",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 2
+      }
+    },
+    {
+      "id": "material_storage",
+      "name": "Material Storage",
+      "color": "#8d6e63",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "id": "generator",
+      "name": "Generator",
+      "color": "#d4b23c",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "id": "ration_storage",
+      "name": "Ration Storage",
+      "color": "#c9a66b",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "id": "receiving",
+      "name": "Receiving",
+      "color": "#f2a65a",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 2,
+        "2": 4,
+        "3": 6
+      }
+    },
+    {
+      "id": "research",
+      "name": "Research",
+      "color": "#4361ee",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 2,
+        "2": 2,
+        "3": 2
+      }
+    },
+    {
+      "id": "response_room",
+      "name": "Response Room",
+      "color": "#c94c4c",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 2,
+        "2": 3,
+        "3": 4
+      }
+    },
+    {
+      "id": "supply_storage",
+      "name": "Supply Storage",
+      "color": "#b07d62",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "id": "tech_platform",
+      "name": "Tech Platform",
+      "color": "#9b5de5",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "id": "workshop",
+      "name": "Workshop",
+      "color": "#6c757d",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 2,
+        "2": 2,
+        "3": 2
+      }
+    },
+    {
+      "id": "ready_room",
+      "name": "SG Team Ready Room",
+      "color": "#477e94",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 4,
+        "2": 5,
+        "3": 6
+      },
+      "teamSlots": 4,
+      "teamExperienceSharing": "ALL_ASSIGNED_MEMBERS_EQUAL"
+    },
+    {
+      "id": "warehouse",
+      "name": "Warehouse",
+      "color": "#8c9781",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 0
+      }
+    },
+    {
+      "id": "communications",
+      "name": "Communications",
+      "color": "#4d82a5",
+      "width": 1,
+      "height": 1,
+      "staffingByTier": {
+        "1": 2,
+        "2": 3,
+        "3": 4
+      }
+    },
+    {
+      "id": "hallway",
+      "name": "Hallway",
+      "color": "#768d99",
+      "width": 0.5,
+      "height": 0.5,
+      "staffingByTier": {
+        "1": 0
+      },
+      "circulation": true
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r1",
+      "definitionId": "gate_room",
+      "col": 1,
+      "row": 3,
+      "width": 3,
+      "height": 3,
+      "constructionTier": 1
+    },
+    {
+      "id": "r2",
+      "definitionId": "receiving",
+      "col": 4,
+      "row": 3,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r3",
+      "definitionId": "holding",
+      "col": 5,
+      "row": 3,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r4",
+      "definitionId": "analysis",
+      "col": 6,
+      "row": 3,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r5",
+      "definitionId": "workshop",
+      "col": 7,
+      "row": 3,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r6",
+      "definitionId": "ready_room",
+      "col": 8,
+      "row": 3,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r7",
+      "definitionId": "material_storage",
+      "col": 4,
+      "row": 4,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r8",
+      "definitionId": "supply_storage",
+      "col": 5,
+      "row": 4,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r9",
+      "definitionId": "equipment_storage",
+      "col": 6,
+      "row": 4,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r10",
+      "definitionId": "containment",
+      "col": 7,
+      "row": 4,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r11",
+      "definitionId": "warehouse",
+      "col": 8,
+      "row": 4,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r12",
+      "definitionId": "maintenance",
+      "col": 7,
+      "row": 5,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r13",
+      "definitionId": "infirmary",
+      "col": 4,
+      "row": 5,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r14",
+      "definitionId": "living_quarters",
+      "col": 5,
+      "row": 5,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r15",
+      "definitionId": "generator",
+      "col": 6,
+      "row": 5,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    },
+    {
+      "id": "r16",
+      "definitionId": "ration_storage",
+      "col": 8,
+      "row": 5,
+      "width": 1,
+      "height": 1,
+      "constructionTier": 1
+    }
+  ],
+  "units": [
+    {
+      "id": "unit-1",
+      "name": "Wade Callahan",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": "",
+      "color": "#d1495b",
+      "perception": 6,
+      "stamina": 92,
+      "endurance": 8
+    },
+    {
+      "id": "unit-2",
+      "name": "Blake Prescott",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": "Marksman 3",
+      "color": "#d1495b",
+      "perception": 6,
+      "stamina": 92,
+      "endurance": 8
+    },
+    {
+      "id": "unit-3",
+      "name": "Jillian Burke",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": "Guardian 3",
+      "color": "#d1495b",
+      "perception": 6,
+      "stamina": 92,
+      "endurance": 8
+    },
+    {
+      "id": "unit-4",
+      "name": "Morgan Conrad",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": "Tactician 3",
+      "color": "#d1495b",
+      "perception": 6,
+      "stamina": 92,
+      "endurance": 8
+    },
+    {
+      "id": "unit-5",
+      "name": "Sydney Donovan",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": "SCOUT 3",
+      "color": "#d1495b",
+      "perception": 6,
+      "stamina": 92,
+      "endurance": 8
+    },
+    {
+      "id": "unit-6",
+      "name": "Brooke Griffin",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": "TECHNICIAN 3",
+      "color": "#d1495b",
+      "perception": 6,
+      "stamina": 92,
+      "endurance": 8
+    },
+    {
+      "id": "unit-7",
+      "name": "Connor Carver",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": "SCIENTIST 3",
+      "color": "#d1495b",
+      "perception": 6,
+      "stamina": 92,
+      "endurance": 8
+    },
+    {
+      "id": "unit-8",
+      "name": "Ashley Strickland",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": "MEDIC 3",
+      "color": "#d1495b",
+      "perception": 6,
+      "stamina": 92,
+      "endurance": 8
+    },
+    {
+      "id": "unit-9",
+      "name": "Brett Lawson",
+      "profession": "SOLDIER",
+      "tier": 3,
+      "branch": "DIPLOMAT 3",
+      "color": "#d1495b",
+      "perception": 9,
+      "stamina": 92,
+      "endurance": 8
+    },
+    {
+      "id": "unit-10",
+      "name": "River Fielding",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": "",
+      "color": "#2a9d8f",
+      "perception": 7,
+      "stamina": 90,
+      "endurance": 8
+    },
+    {
+      "id": "unit-11",
+      "name": "Hazel Hill",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": "Pathfinder 3",
+      "color": "#2a9d8f",
+      "perception": 7,
+      "stamina": 90,
+      "endurance": 8
+    },
+    {
+      "id": "unit-12",
+      "name": "Briar Brookfield",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": "Tracker 3",
+      "color": "#2a9d8f",
+      "perception": 7,
+      "stamina": 90,
+      "endurance": 8
+    },
+    {
+      "id": "unit-13",
+      "name": "Clay Hartley",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": "Observer 3",
+      "color": "#2a9d8f",
+      "perception": 7,
+      "stamina": 90,
+      "endurance": 8
+    },
+    {
+      "id": "unit-14",
+      "name": "Laurel Oakley",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": "SOLDIER 3",
+      "color": "#2a9d8f",
+      "perception": 7,
+      "stamina": 90,
+      "endurance": 8
+    },
+    {
+      "id": "unit-15",
+      "name": "Heather Hollis",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": "TECHNICIAN 3",
+      "color": "#2a9d8f",
+      "perception": 7,
+      "stamina": 90,
+      "endurance": 8
+    },
+    {
+      "id": "unit-16",
+      "name": "Glenn Hawthorn",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": "SCIENTIST 3",
+      "color": "#2a9d8f",
+      "perception": 7,
+      "stamina": 90,
+      "endurance": 8
+    },
+    {
+      "id": "unit-17",
+      "name": "Meadow Meadows",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": "MEDIC 3",
+      "color": "#2a9d8f",
+      "perception": 9,
+      "stamina": 90,
+      "endurance": 8
+    },
+    {
+      "id": "unit-18",
+      "name": "Forrest Linden",
+      "profession": "SCOUT",
+      "tier": 3,
+      "branch": "DIPLOMAT 3",
+      "color": "#2a9d8f",
+      "perception": 7,
+      "stamina": 90,
+      "endurance": 8
+    },
+    {
+      "id": "unit-19",
+      "name": "Dorothy Cartwright",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": "",
+      "color": "#f4a261",
+      "perception": 6,
+      "stamina": 84,
+      "endurance": 7
+    },
+    {
+      "id": "unit-20",
+      "name": "Ernest Weaver",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": "Demolitions 3",
+      "color": "#f4a261",
+      "perception": 9,
+      "stamina": 84,
+      "endurance": 7
+    },
+    {
+      "id": "unit-21",
+      "name": "Beatrice Turner",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": "Integrations 3",
+      "color": "#f4a261",
+      "perception": 6,
+      "stamina": 84,
+      "endurance": 7
+    },
+    {
+      "id": "unit-22",
+      "name": "Winifred Whitworth",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": "Overdrive 3",
+      "color": "#f4a261",
+      "perception": 9,
+      "stamina": 84,
+      "endurance": 7
+    },
+    {
+      "id": "unit-23",
+      "name": "Gilbert Brass",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": "SOLDIER 3",
+      "color": "#f4a261",
+      "perception": 6,
+      "stamina": 84,
+      "endurance": 7
+    },
+    {
+      "id": "unit-24",
+      "name": "Edith Millwright",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": "SCOUT 3",
+      "color": "#f4a261",
+      "perception": 6,
+      "stamina": 84,
+      "endurance": 7
+    },
+    {
+      "id": "unit-25",
+      "name": "Florence Copper",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": "SCIENTIST 3",
+      "color": "#f4a261",
+      "perception": 6,
+      "stamina": 84,
+      "endurance": 7
+    },
+    {
+      "id": "unit-26",
+      "name": "Walter Wainwright",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": "MEDIC 3",
+      "color": "#f4a261",
+      "perception": 6,
+      "stamina": 84,
+      "endurance": 7
+    },
+    {
+      "id": "unit-27",
+      "name": "Harriet Crompton",
+      "profession": "TECHNICIAN",
+      "tier": 3,
+      "branch": "DIPLOMAT 3",
+      "color": "#f4a261",
+      "perception": 6,
+      "stamina": 84,
+      "endurance": 7
+    },
+    {
+      "id": "unit-28",
+      "name": "Victor Osborne",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": "",
+      "color": "#7b6ef6",
+      "perception": 8,
+      "stamina": 78,
+      "endurance": 6
+    },
+    {
+      "id": "unit-29",
+      "name": "Wilhelmina Fenwick",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": "Applied 3",
+      "color": "#7b6ef6",
+      "perception": 8,
+      "stamina": 78,
+      "endurance": 6
+    },
+    {
+      "id": "unit-30",
+      "name": "Tabitha Godfrey",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": "Operational 3",
+      "color": "#7b6ef6",
+      "perception": 9,
+      "stamina": 78,
+      "endurance": 6
+    },
+    {
+      "id": "unit-31",
+      "name": "Henrietta Wilcox",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": "Strategic 3",
+      "color": "#7b6ef6",
+      "perception": 8,
+      "stamina": 78,
+      "endurance": 6
+    },
+    {
+      "id": "unit-32",
+      "name": "Cecily Davenport",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": "SOLDIER 3",
+      "color": "#7b6ef6",
+      "perception": 8,
+      "stamina": 78,
+      "endurance": 6
+    },
+    {
+      "id": "unit-33",
+      "name": "Edgar Tremaine",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": "SCOUT 3",
+      "color": "#7b6ef6",
+      "perception": 8,
+      "stamina": 78,
+      "endurance": 6
+    },
+    {
+      "id": "unit-34",
+      "name": "Frances Bancroft",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": "TECHNICIAN 3",
+      "color": "#7b6ef6",
+      "perception": 8,
+      "stamina": 78,
+      "endurance": 6
+    },
+    {
+      "id": "unit-35",
+      "name": "Rosalind Pemberton",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": "MEDIC 3",
+      "color": "#7b6ef6",
+      "perception": 8,
+      "stamina": 78,
+      "endurance": 6
+    },
+    {
+      "id": "unit-36",
+      "name": "Eleanor Harwood",
+      "profession": "SCIENTIST",
+      "tier": 3,
+      "branch": "DIPLOMAT 3",
+      "color": "#7b6ef6",
+      "perception": 8,
+      "stamina": 78,
+      "endurance": 6
+    },
+    {
+      "id": "unit-37",
+      "name": "Gabriel Campbell",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": "",
+      "color": "#4cc9f0",
+      "perception": 7,
+      "stamina": 86,
+      "endurance": 7
+    },
+    {
+      "id": "unit-38",
+      "name": "Daniel Wallace",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": "Trauma 3",
+      "color": "#4cc9f0",
+      "perception": 7,
+      "stamina": 86,
+      "endurance": 7
+    },
+    {
+      "id": "unit-39",
+      "name": "Hannah Palmer",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": "Field Medicine 3",
+      "color": "#4cc9f0",
+      "perception": 7,
+      "stamina": 86,
+      "endurance": 7
+    },
+    {
+      "id": "unit-40",
+      "name": "Jacob Fisher",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": "Epidemiology 3",
+      "color": "#4cc9f0",
+      "perception": 7,
+      "stamina": 86,
+      "endurance": 7
+    },
+    {
+      "id": "unit-41",
+      "name": "Chloe Graham",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": "SOLDIER 3",
+      "color": "#4cc9f0",
+      "perception": 7,
+      "stamina": 86,
+      "endurance": 7
+    },
+    {
+      "id": "unit-42",
+      "name": "Emma Jennings",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": "SCOUT 3",
+      "color": "#4cc9f0",
+      "perception": 7,
+      "stamina": 86,
+      "endurance": 7
+    },
+    {
+      "id": "unit-43",
+      "name": "Benjamin Williams",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": "TECHNICIAN 3",
+      "color": "#4cc9f0",
+      "perception": 7,
+      "stamina": 86,
+      "endurance": 7
+    },
+    {
+      "id": "unit-44",
+      "name": "Olivia Sullivan",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": "SCIENTIST 3",
+      "color": "#4cc9f0",
+      "perception": 7,
+      "stamina": 86,
+      "endurance": 7
+    },
+    {
+      "id": "unit-45",
+      "name": "Matthew Davidson",
+      "profession": "MEDIC",
+      "tier": 3,
+      "branch": "DIPLOMAT 3",
+      "color": "#4cc9f0",
+      "perception": 7,
+      "stamina": 86,
+      "endurance": 7
+    },
+    {
+      "id": "unit-46",
+      "name": "Fabian Devereux",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": "",
+      "color": "#b8a14f",
+      "perception": 5,
+      "stamina": 80,
+      "endurance": 6
+    },
+    {
+      "id": "unit-47",
+      "name": "Lavinia Ashford",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": "Negotiator 3",
+      "color": "#b8a14f",
+      "perception": 5,
+      "stamina": 80,
+      "endurance": 6
+    },
+    {
+      "id": "unit-48",
+      "name": "Octavian Belvedere",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": "Ambassador 3",
+      "color": "#b8a14f",
+      "perception": 5,
+      "stamina": 80,
+      "endurance": 6
+    },
+    {
+      "id": "unit-49",
+      "name": "Maximilian Harrington",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": "Arbiter 3",
+      "color": "#b8a14f",
+      "perception": 5,
+      "stamina": 80,
+      "endurance": 6
+    },
+    {
+      "id": "unit-50",
+      "name": "Desmond Fairfax",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": "SOLDIER 3",
+      "color": "#b8a14f",
+      "perception": 5,
+      "stamina": 80,
+      "endurance": 6
+    },
+    {
+      "id": "unit-51",
+      "name": "Montgomery Montague",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": "SCOUT 3",
+      "color": "#b8a14f",
+      "perception": 5,
+      "stamina": 80,
+      "endurance": 6
+    },
+    {
+      "id": "unit-52",
+      "name": "Isadora Kensington",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": "TECHNICIAN 3",
+      "color": "#b8a14f",
+      "perception": 5,
+      "stamina": 80,
+      "endurance": 6
+    },
+    {
+      "id": "unit-53",
+      "name": "Valentina Ravenscroft",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": "SCIENTIST 3",
+      "color": "#b8a14f",
+      "perception": 5,
+      "stamina": 80,
+      "endurance": 6
+    },
+    {
+      "id": "unit-54",
+      "name": "Reginald Langley",
+      "profession": "DIPLOMAT",
+      "tier": 3,
+      "branch": "MEDIC 3",
+      "color": "#b8a14f",
+      "perception": 5,
+      "stamina": 80,
+      "endurance": 6
+    }
+  ]
+}

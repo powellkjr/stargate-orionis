@@ -30,7 +30,7 @@ export function buildPersonnelRoster(classCatalog,namePools,classMatrix){
     const firstNames=shuffledNames(namePools[base.id].first,`${base.id}:first`);
     const lastNames=shuffledNames(namePools[base.id].last,`${base.id}:last`);
     const add=(kind,branch=null)=>{
-      const first=firstNames[index%firstNames.length],last=lastNames[index%lastNames.length];index++;
+      const first=namePools[base.id].assignments?.[`unit-${serial}`]??firstNames[index%firstNames.length],last=lastNames[index%lastNames.length];index++;
       roster.push({id:`unit-${serial++}`,name:`${first} ${last}`,classId:base.id,
         baseTier:kind==='base'?0:2,specializationId:kind==='specialization'?branch:null,specializationTier:kind==='specialization'?0:-1,
         crossPathId:kind==='cross'?branch:null,crossPathTier:kind==='cross'?0:-1,sortGroup:kind,...personnelPresentation(`unit-${serial-1}`)});

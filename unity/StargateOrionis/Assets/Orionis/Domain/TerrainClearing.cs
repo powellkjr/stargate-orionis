@@ -91,7 +91,7 @@ namespace Orionis.Domain
                 }
             }
             long capacity=s.Base.Rooms.Where(r=>r.Definition.Id==setup.SupplyStorageDefinitionId).Sum(r=>(long)s.Base.Storage.Find(r.Definition.Id).CapacityByTier[r.ConstructionTier]);
-            if(w.Supply.Values.Sum()+w.Clearings.Where(o=>!o.Completed).Sum(o=>setup.RockSupply-o.CreditedSupply)>capacity+.000001)throw new InvalidOperationException("Supply Storage cannot reserve the clearing outputs.");
+            if(w.Supply.Where(p=>setup.StartingSupply.ContainsKey(p.Key)).Sum(p=>p.Value)+w.Clearings.Where(o=>!o.Completed).Sum(o=>setup.RockSupply-o.CreditedSupply)>capacity+.000001)throw new InvalidOperationException("Supply Storage cannot reserve the clearing outputs.");
         }
     }
 }

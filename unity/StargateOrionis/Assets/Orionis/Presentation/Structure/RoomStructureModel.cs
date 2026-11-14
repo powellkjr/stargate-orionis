@@ -14,10 +14,13 @@ namespace Orionis.Presentation.Structure
         public readonly Dictionary<string,bool> DoorOpen=new Dictionary<string,bool>();
         public static RoomStructureModel Build(IEnumerable<RoomStructureGroup> groups)
         {
-            var result=new RoomStructureModel();var edges=new HashSet<Vector2Int>();var junctions=new HashSet<Vector3>();
-            foreach(var group in groups.OrderBy(g=>g.Id,StringComparer.Ordinal)){
+            var result=new RoomStructureModel();var source=groups.ToArray();var junctions=new HashSet<Vector3>();
+            // A deliberately placed doorway takes precedence over the facing
+            // room's ordinary wall. Each physical boundary is still drawn once.
+            var owners=source.SelectMany(g=>RoomArtTopology.Exterior(g.Cells).Select(e=>new{Group=g.Id,Edge=e,Door=g.Doors.ContainsKey(e)})).GroupBy(x=>x.Edge.Cell*2+RoomArtTopology.Neighbor(x.Edge.Side)).ToDictionary(g=>g.Key,g=>g.OrderByDescending(x=>x.Door).ThenBy(x=>x.Group,StringComparer.Ordinal).First().Group);
+            foreach(var group in source.OrderBy(g=>g.Id,StringComparer.Ordinal)){
                 var modules=RoomArtTopology.Build(group.Cells,group.Doors.Keys);var owned=new HashSet<RoomArtEdge>();
-                foreach(var edge in RoomArtTopology.Exterior(group.Cells))if(edges.Add(edge.Cell*2+RoomArtTopology.Neighbor(edge.Side)))owned.Add(edge);
+                foreach(var edge in RoomArtTopology.Exterior(group.Cells))if(owners[edge.Cell*2+RoomArtTopology.Neighbor(edge.Side)]==group.Id)owned.Add(edge);
                 foreach(var m in modules){
                     if(m.Role==RoomArtRole.Floor)continue;
                     if(m.Side.HasValue&&!owned.Contains(new RoomArtEdge(m.Cell,m.Side.Value)))continue;

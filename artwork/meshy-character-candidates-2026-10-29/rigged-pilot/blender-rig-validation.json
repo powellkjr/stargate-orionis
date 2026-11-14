@@ -1,0 +1,120 @@
+{
+  "status": "Shared-rig fitting pilot validated in Blender and Unity; close-up polish remains under review",
+  "scene": "Meshy Light Field Technician Shared Rig Pilot",
+  "body": "Generated_Body_01_Light_Field_Technician",
+  "rig": "ToonSoldiers_PilotSharedRig",
+  "source": "generated-outfit-01",
+  "vertices": 10324,
+  "triangles": 18400,
+  "bones": [
+    "Bip001 Pelvis",
+    "Bip001 Spine",
+    "Bip001 Neck",
+    "Bip001 Head",
+    "Bip001 L Clavicle",
+    "Bip001 L UpperArm",
+    "Bip001 L Forearm",
+    "Bip001 L Hand",
+    "WeaponContainer_L",
+    "Bip001 R Clavicle",
+    "Bip001 R UpperArm",
+    "Bip001 R Forearm",
+    "Bip001 R Hand",
+    "WeaponContainer",
+    "Backpack_container",
+    "Bip001 L Thigh",
+    "Bip001 L Calf",
+    "Bip001 L Foot",
+    "Bip001 L Toe0",
+    "Bip001 R Thigh",
+    "Bip001 R Calf",
+    "Bip001 R Foot",
+    "Bip001 R Toe0"
+  ],
+  "max_influences": 4,
+  "unweighted_vertices": 0,
+  "weight_sum_max_error": 2.220446049250313e-16,
+  "rest_max_position_error_m": 3.2315267173288476e-07,
+  "source_uvs_and_topology_preserved": true,
+  "fit": {
+    "arm_abs_x_from": [
+      0.0,
+      0.26,
+      0.36,
+      0.59,
+      0.8,
+      1.0100358724594116
+    ],
+    "arm_abs_x_to": [
+      0.0,
+      0.26,
+      0.373916,
+      0.775596,
+      1.113138,
+      1.376762
+    ],
+    "arm_depth": [
+      {
+        "side": -1,
+        "x": [
+          0.36,
+          0.59,
+          0.8,
+          0.98
+        ],
+        "depth_correction": [
+          -0.05953775625228882,
+          -0.05191664144992828,
+          0.10045166278481484,
+          -0.051414639391005046
+        ]
+      },
+      {
+        "side": 1,
+        "x": [
+          0.36,
+          0.59,
+          0.8,
+          0.98
+        ],
+        "depth_correction": [
+          -0.08073076139688493,
+          -0.07779583082199096,
+          0.06620829144716263,
+          -0.09981045469641686
+        ]
+      }
+    ],
+    "lower_body_center_correction": -0.003634810447692871,
+    "max_vertex_displacement_m": 0.3847728933898819
+  },
+  "weight_transfer": "Nearest source triangle barycentric interpolation, side constraints, 80 local weight-smoothing passes, normalized top four influences",
+  "transfer_distance_m": {
+    "median": 0.035920532420277596,
+    "maximum": 0.15771083533763885
+  },
+  "native_bounds": [
+    [
+      -1.010035753250122,
+      -0.3427793085575104,
+      0.0013747215270996094
+    ],
+    [
+      1.0100358724594116,
+      0.3194756805896759,
+      2.1400017738342285
+    ]
+  ],
+  "fitted_bounds": [
+    [
+      -1.3767618503758936,
+      -0.3427793085575104,
+      0.0013747215270996094
+    ],
+    [
+      1.376762,
+      0.3194756805896759,
+      2.1400017738342285
+    ]
+  ]
+}

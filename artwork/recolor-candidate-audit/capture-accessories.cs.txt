@@ -1,0 +1,51 @@
+if (new System.IO.DirectoryInfo(UnityEngine.Application.dataPath).Parent.Name != "OrionisArtLab") throw new System.Exception("Wrong character lab");
+string folder = System.IO.Path.GetFullPath("../../artwork/recolor-candidate-audit");
+System.IO.Directory.CreateDirectory(folder);
+string pack = "Assets/Toon_Soldiers/ToonSoldiers_2/models/";
+var paths = Orionis.CharacterArt.CharacterAppearanceLibrary.Load().accessories.parts.Select(p => UnityEditor.AssetDatabase.GetAssetPath(p.prefab)).ToArray();
+var report = new Newtonsoft.Json.Linq.JArray();
+foreach (string path in paths) {
+    var source = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(path);
+    if (!source) continue;
+    var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+    UnityEngine.RenderTexture rt = null; UnityEngine.Texture2D image = null;
+    var previous = UnityEngine.RenderTexture.active;
+    try {
+        var model = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(source, scene);
+        foreach (var behaviour in model.GetComponentsInChildren<UnityEngine.Behaviour>(true)) behaviour.enabled = false;
+        foreach (var transform in model.GetComponentsInChildren<UnityEngine.Transform>(true)) transform.gameObject.layer = 29;
+        var renderers = model.GetComponentsInChildren<UnityEngine.Renderer>(true);
+        if (renderers.Length == 0) continue;
+        var bounds = renderers[0].bounds; foreach (var renderer in renderers.Skip(1)) bounds.Encapsulate(renderer.bounds);
+        model.transform.position -= bounds.center;
+        var materials = renderers.SelectMany(r => r.sharedMaterials).Where(m => m != null).Distinct().ToArray();
+        var meshes = model.GetComponentsInChildren<UnityEngine.MeshFilter>(true).Where(f => f.sharedMesh).Select(f => f.sharedMesh).ToArray();
+        string id = System.IO.Path.GetFileNameWithoutExtension(path);
+        report.Add(new Newtonsoft.Json.Linq.JObject { ["id"] = id, ["path"] = path, ["rendererCount"] = renderers.Length,
+            ["meshCount"] = meshes.Length, ["materialCount"] = materials.Length,
+            ["materials"] = Newtonsoft.Json.Linq.JArray.FromObject(materials.Select(m => new { path = UnityEditor.AssetDatabase.GetAssetPath(m), shader = m.shader.name, textures = m.GetTexturePropertyNames().Where(p => m.GetTexture(p)).Select(p => new { property = p, path = UnityEditor.AssetDatabase.GetAssetPath(m.GetTexture(p)) }).ToArray() })),
+            ["image"] = id + ".png" });
+        var cameraObject = new UnityEngine.GameObject("Audit camera"); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cameraObject, scene);
+        var camera = cameraObject.AddComponent<UnityEngine.Camera>(); camera.enabled = false; camera.orthographic = true;
+        camera.clearFlags = UnityEngine.CameraClearFlags.SolidColor; camera.backgroundColor = new UnityEngine.Color(.075f,.09f,.115f);
+        camera.cullingMask = 1 << 29; camera.overrideSceneCullingMask = UnityEditor.SceneManagement.EditorSceneManager.GetSceneCullingMask(scene);
+        camera.nearClipPlane = .01f; camera.farClipPlane = 100;
+        float radius = UnityEngine.Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z);
+        camera.orthographicSize = radius * .72f; camera.transform.position = new UnityEngine.Vector3(1,.6f,1).normalized * (radius * 4 + 1); camera.transform.LookAt(UnityEngine.Vector3.zero);
+        foreach (var angle in new[] { new UnityEngine.Vector3(35,-30,0), new UnityEngine.Vector3(20,145,0) }) {
+            var lightObject = new UnityEngine.GameObject("Audit light"); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(lightObject,scene);
+            var light = lightObject.AddComponent<UnityEngine.Light>(); light.type = UnityEngine.LightType.Directional; light.intensity = .8f; light.cullingMask = 1 << 29; lightObject.transform.rotation = UnityEngine.Quaternion.Euler(angle);
+        }
+        rt = new UnityEngine.RenderTexture(384,384,24); rt.Create(); camera.targetTexture = rt; camera.Render(); UnityEngine.RenderTexture.active = rt;
+        image = new UnityEngine.Texture2D(384,384,UnityEngine.TextureFormat.RGB24,false); image.ReadPixels(new UnityEngine.Rect(0,0,384,384),0,0); image.Apply();
+        System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder,id+".png"),image.EncodeToPNG());
+    } finally {
+        UnityEngine.RenderTexture.active = previous; if (image) UnityEngine.Object.DestroyImmediate(image);
+        if (rt) { rt.Release(); UnityEngine.Object.DestroyImmediate(rt); }
+        UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
+    }
+}
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"accessory-material-inventory.json"), report.ToString());
+var accessories = Orionis.CharacterArt.CharacterAppearanceLibrary.Load().accessories.parts;
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"accessory-inventory.json"),Newtonsoft.Json.JsonConvert.SerializeObject(accessories.Select(p => new { p.id,p.label,p.field,p.recolorable,path=UnityEditor.AssetDatabase.GetAssetPath(p.prefab) }),Newtonsoft.Json.Formatting.Indented));
+return new { passed=true, props=report.Count, accessories=accessories.Length, assetsUnchanged=true };

@@ -11,7 +11,18 @@ namespace Orionis.Tests
     public sealed class RoomConstructionTests
     {
         private string fixture;
-        private CampaignState Fresh() { var legacy=JObject.Parse(File.ReadAllText("Assets/Orionis/Data/Generated/bootstrap.json"));((JObject)legacy["roomConstruction"]["terrain"]).Property("variation")?.Remove();fixture=legacy.ToString(); return RoomConstruction.SeedStaff(new CampaignState(BootstrapReader.Read(fixture), new RandomState(1,1))); }
+        [Test] public void HalfCellHallwayKeepsPhysicalIdentityAndBlocksOverlappingPlans()
+        {
+            var state=Fresh();var room=state.Base.Planning.Rooms.Single(p=>p.Room.Id=="hallway");Assert.That(room.Room.Width,Is.EqualTo(.5f));Assert.That(room.Room.Height,Is.EqualTo(.5f));Assert.That(room.Room.StaffingCapacity(1),Is.Zero);Assert.That(room.Construction[1].Hours,Is.EqualTo(24));
+            Assert.That(RoomConstruction.PlacementBlocker(state,"hallway",1,.25f,2),Does.Contain("half-cell"));
+            state=RoomConstruction.Start(state,"hallway",1,.5f,2);string id=state.Construction.Sites.Last().RoomId;
+            Assert.That(RoomConstruction.PlacementBlocker(state,"hallway",1,.5f,2),Does.Contain("overlaps"));Assert.That(RoomConstruction.PlacementBlocker(state,"hallway",1,0,2),Is.Null);
+            var codec=new CampaignSaveCodec(fixture);state=codec.Deserialize(codec.Serialize(new SavedSession(state,null))).Campaign;Assert.That(state.Construction.Sites.Single().Col,Is.EqualTo(.5f));
+            for(int tick=0;tick<500&&!state.Base.Rooms.Any(r=>r.Id==id);tick++)state=ReceivingWork.AdvanceTick(state);
+            Assert.That(state.Base.Rooms.Single(r=>r.Id==id).Col,Is.EqualTo(.5f));Assert.That(state.Base.Rooms.Single(r=>r.Id==id).Definition.Circulation,Is.True);
+            state=codec.Deserialize(codec.Serialize(new SavedSession(state,null))).Campaign;Assert.That(state.Base.Rooms.Count(r=>r.Id==id),Is.EqualTo(1));
+        }
+        private CampaignState Fresh(bool sequential=true) { var legacy=JObject.Parse(File.ReadAllText("Assets/Orionis/Data/Generated/bootstrap.json"));((JObject)legacy["roomConstruction"]["terrain"]).Property("variation")?.Remove();if(sequential)legacy["roomConstruction"]["execution"]["generalWorkShare"]=0;fixture=legacy.ToString(); return RoomConstruction.SeedStaff(new CampaignState(BootstrapReader.Read(fixture), new RandomState(1,1))); }
         [Test] public void StaffedSequentialBubblesSpendOnceSurviveSaveAndBecomeTheSamePhysicalRoom()
         {
             var state = Fresh();
@@ -67,7 +78,7 @@ namespace Orionis.Tests
             Assert.That(state.Construction.Clearings.Single().Bubbles.Count(b=>b.CompletedTick.HasValue),Is.EqualTo(1));
             Assert.That(state.Construction.Clearings.Single().Bubbles.First().ActorId,Is.EqualTo("unit-37"),"Medic can perform untrained work without a Tool.");
             var codec=new CampaignSaveCodec(fixture);var record=JObject.Parse(codec.Serialize(new SavedSession(Fresh(),null)));
-            record["schemaVersion"]=22;record.Property("archivedCargoSupply")?.Remove();record.Property("clearings").Remove();record.Property("resourceProcessingFingerprint").Remove();record.Property("personnelRecoveryFingerprint").Remove();
+            record["schemaVersion"]=22;record.Property("archivedCargoSupply")?.Remove();record.Property("completedWork")?.Remove();record.Property("workforce")?.Remove();record.Property("baseExecutionFingerprint")?.Remove();record.Property("roomCores")?.Remove();record.Property("roomCoreFingerprint")?.Remove();record.Property("clearings").Remove();record.Property("resourceProcessingFingerprint").Remove();record.Property("personnelRecoveryFingerprint").Remove();
             Assert.That(codec.Deserialize(record.ToString()).Campaign.Construction.Clearings,Is.Empty);
         }
         [Test] public void ConstructionRequiresLocalSecurityAndRejectsActorSubstitution()
@@ -141,14 +152,14 @@ namespace Orionis.Tests
         [Test] public void Schema21ConstructionLoadPreservesStockAndProgress()
         {
             var state=Fresh();state=RoomConstruction.Start(state,"ready_room",1,0,2,"unit-22");state=ReceivingWork.AdvanceTick(state);
-            var codec=new CampaignSaveCodec(fixture);var old=JObject.Parse(codec.Serialize(new SavedSession(state,null)));old["schemaVersion"]=21;old.Property("archivedCargoSupply")?.Remove();old.Property("roomGroups").Remove();foreach(JObject site in old["constructionSites"])site.Property("fromTier").Remove();
+            var codec=new CampaignSaveCodec(fixture);var old=JObject.Parse(codec.Serialize(new SavedSession(state,null)));old["schemaVersion"]=21;old.Property("archivedCargoSupply")?.Remove();old.Property("completedWork")?.Remove();old.Property("workforce")?.Remove();old.Property("baseExecutionFingerprint")?.Remove();old.Property("roomCores")?.Remove();old.Property("roomCoreFingerprint")?.Remove();old.Property("roomGroups").Remove();foreach(JObject site in old["constructionSites"])site.Property("fromTier").Remove();
             old.Property("resourceProcessingFingerprint").Remove();old.Property("personnelRecoveryFingerprint").Remove();
             var restored=codec.Deserialize(old.ToString()).Campaign;
             Assert.That(restored.Construction.Supply["S1"],Is.EqualTo(476));Assert.That(restored.Construction.Sites[0].WorkedTicks,Is.EqualTo(1));Assert.That(restored.Construction.Groups,Is.Empty);
         }
         [Test] public void AutomaticConstructionUsesOnlyMaintenanceStaffAndRefreshesAfterAssignmentChanges()
         {
-            var state=Fresh();state=Staffing.Unassign(state,"unit-22");
+            var state=Fresh(false);state=Staffing.Unassign(state,"unit-22");
             Assert.That(RoomConstruction.ResolveTechnician(state),Is.Null,"An idle roster Technician is not a local Maintenance Actor.");
             Assert.That(RoomConstruction.BuildBlocker(state,"cultural_platform",1,0,6),Does.Contain("Maintenance"));
             state=Staffing.Assign(state,"unit-22","r12");

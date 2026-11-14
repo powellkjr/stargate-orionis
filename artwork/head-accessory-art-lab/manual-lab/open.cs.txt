@@ -1,0 +1,3 @@
+Orionis.Editor.AccessoryFitWindow.Open();
+var window=UnityEngine.Resources.FindObjectsOfTypeAll<Orionis.Editor.AccessoryFitWindow>().Single();
+return new{opened=true,window=window.titleContent.text};

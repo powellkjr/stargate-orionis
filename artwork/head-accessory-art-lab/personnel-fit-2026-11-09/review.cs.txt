@@ -1,0 +1,8 @@
+string folder=System.IO.Path.GetFullPath("../../artwork/head-accessory-art-lab/personnel-fit-2026-11-09");
+var parts=new[]{("hair","accessory-06-bun-hair"),("hair","accessory-03-bob-hair"),("hair","accessory-07-ponytail-hair"),("hair","accessory-08-close-cropped-hair"),("eyewear","accessory-09-rectangular-glasses"),("headgear","headgear-13-sensor-helmet"),("headband","headgear-11-medical-headlamp"),("headband","headgear-12-scientific-sensor-headset")};
+foreach(var pair in parts){
+ var look=new Orionis.CharacterArt.CharacterLook{head="Generated_Head_01_Female",body="TS_Body_01_infantry",skinColor="#DDA87FFF",bodyTint="#3B4C57FF",bodyPalette="red"};
+ Orionis.CharacterArt.CharacterAccessoryLibrary.Set(look,pair.Item1,pair.Item2);
+ Orionis.Editor.PersonnelAppearanceWindow.CaptureFitAngles(look,System.IO.Path.Combine(folder,pair.Item2));
+}
+return "Eight reported designs captured on Female Head01";

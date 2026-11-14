@@ -1,0 +1,5 @@
+# Likely original female head concept prompt
+
+Provenance: supplied in chat October29,2026. User said “i think those were the prompts”; exact generation provenance remains unconfirmed. Recorded as historical input, not a request to generate new assets.
+
+> Create a 3x3 concept sheet of 9 original female head variants for a stylized military sci-fi Unity game, using the supplied Toon Soldiers reference images for proportions and style. All heads are adult, bald or near-bald, with no helmets, hair, glasses, facial hair, masks, or accessories. Match the existing head scale, neck length, neck cut line, and chunky low-poly cartoon geometry. Use a clear anime-inspired style with clean cel shading, readable forms, stylized facial structure, expressive brows, and natural skin tones. Vary face shape, jaw, cheeks, nose, brow, and expression subtly across all 9 heads. Show 9 isolated complete heads, evenly spaced in a 3x3 grid, front-facing 3/4 view, plain background, no overlap, no text, no bodies.

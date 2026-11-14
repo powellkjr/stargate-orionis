@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><LangVersion>9.0</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateAssemblyInfo>false</GenerateAssemblyInfo><DefineConstants>UNITY_EDITOR</DefineConstants><NoWarn>CS0649;CS8632;CS0618;CS1701</NoWarn><BaseIntermediateOutputPath>obj/presentation/</BaseIntermediateOutputPath><UseSharedCompilation>false</UseSharedCompilation></PropertyGroup>
+  <ItemGroup>
+    <KnownFrameworkReference Update="Microsoft.NETCore.App;Microsoft.AspNetCore.App;Microsoft.WindowsDesktop.App;Microsoft.WindowsDesktop.App.WPF;Microsoft.WindowsDesktop.App.WindowsForms" TargetingPackVersion="8.0.21" LatestRuntimeFrameworkVersion="8.0.21" DefaultRuntimeFrameworkVersion="8.0.21" />
+    <Compile Include="C:/Users/Powel/Documents/projects/git/stargate-orionis/unity/StargateOrionis/Assets/Orionis/Domain/*.cs" />
+    <Compile Include="C:/Users/Powel/Documents/projects/git/stargate-orionis/unity/StargateOrionis/Assets/Orionis/Application/*.cs" />
+    <Compile Include="C:/Users/Powel/Documents/projects/git/stargate-orionis/unity/StargateOrionis/Assets/Orionis/Infrastructure/*.cs" />
+    <Compile Include="C:/Users/Powel/Documents/projects/git/stargate-orionis/unity/StargateOrionis/Assets/Orionis/Presentation/**/*.cs" />
+<Reference Include="PropArtCompile"><HintPath>bin/Debug/net8.0/PropArtCompile.dll</HintPath></Reference>
+    <Reference Include="Orionis.CharacterArt"><HintPath>C:/Users/Powel/Documents/projects/git/stargate-orionis/unity/StargateOrionis/Library/ScriptAssemblies/Orionis.CharacterArt.dll</HintPath></Reference>
+    <Reference Include="C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/Managed/UnityEngine/*.dll" />
+    <Reference Include="C:/Users/Powel/Documents/projects/git/stargate-orionis/unity/StargateOrionis/Library/ScriptAssemblies/Unity*.dll" />
+    <Reference Include="Newtonsoft.Json"><HintPath>C:/Users/Powel/Documents/projects/git/stargate-orionis/unity/StargateOrionis/Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll</HintPath></Reference>
+    <Reference Include="nunit.framework"><HintPath>C:/Users/Powel/Documents/projects/git/stargate-orionis/unity/StargateOrionis/Library/PackageCache/com.unity.ext.nunit@44f7d31723bd/net472/unity-custom/nunit.framework.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

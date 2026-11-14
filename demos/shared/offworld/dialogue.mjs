@@ -34,6 +34,7 @@ export function validateDialogue(scenes,indexes,fail,catalog){
     if(!scene||typeof scene!=='object'||Array.isArray(scene)){fail('dialogueScenes','scene must be an object');continue;}
     const path=scene.dialogueSceneId;
     if(scene.startWhen!==undefined)validateTrigger(scene.startWhen,indexes,fail,path);
+    if(scene.onStartEffectsUnlessKnowledge!==undefined&&(typeof scene.onStartEffectsUnlessKnowledge!=='string'||!scene.onStartEffectsUnlessKnowledge.trim()))fail(path,'onStartEffectsUnlessKnowledge needs a Knowledge ID');
     if(typeof path!=='string'||!path||ids.has(path))fail('dialogueScenes','missing or duplicate scene ID');ids.add(path);
     const participants=Object.values(scene.participants??{});
     if(!scene.participants?.left||!scene.participants?.right)fail(path,'left and right participants required');
@@ -80,6 +81,7 @@ export function validateDialogue(scenes,indexes,fail,catalog){
         if(e.when)conditions([e.when]);
         if(npcEffectTypes.includes(e.type))validateNpcEffect(e,indexes.instances,fail,path);
         else if(e.type==='ADD_KNOWLEDGE'){if(typeof e.knowledgeId!=='string'||!e.knowledgeId)fail(path,'knowledgeId required');}
+        else if(e.type==='ADD_TO_PARTY_STORAGE'){if(!['PARTY_STORAGE','PARTY_STORAGE_WHEN_COLLECTED'].includes(indexes.instances[e.instanceId]?.recovery?.category))fail(path,'grant needs an authored portable item');}
         else if(e.type==='HAND_OVER_PARTY_ITEM'){if(!['PARTY_STORAGE','PARTY_STORAGE_WHEN_COLLECTED'].includes(indexes.instances[e.instanceId]?.recovery?.category)||!indexes.instances[e.recipientId])fail(path,'handover needs portable item and recipient');}
         else if(e.type==='EMIT_EVENT'){
           if(e.event!==undefined&&e.eventArchetypeId!==undefined&&e.event!==e.eventArchetypeId)fail(path,'conflicting dialogue event IDs');
@@ -103,7 +105,7 @@ export function validateDialogue(scenes,indexes,fail,catalog){
         const b=n.branchByNpcState;
         if(n.speaker!=='SYSTEM'||n.side!=='NONE'||!indexes.instances[b.instanceId]?.npcState||!Array.isArray(b.cases)||!b.cases.length||n.responses||n.nextNodeId||n.endConversation||n.effects)fail(path,'invalid silent branch');
         else for(const c of b.cases){
-          if(!nodes.has(c.nextNodeId)||!c.when||!Object.keys(c.when).length||Object.entries(c.when).some(([k,v])=>!['suspicionBelow','suspicionAtLeast','hostilityBelow','hostilityAtLeast'].includes(k)||!Number.isFinite(v)||v<0||v>100))fail(path,'invalid NPC branch case');
+          if(!nodes.has(c.nextNodeId)||!c.when||!Object.keys(c.when).length||Object.entries(c.when).some(([k,v])=>k==='knowledgeAll'?(!Array.isArray(v)||!v.length||v.some(id=>typeof id!=='string'||!id)):(!['suspicionBelow','suspicionAtLeast','hostilityBelow','hostilityAtLeast'].includes(k)||!Number.isFinite(v)||v<0||v>100)))fail(path,'invalid NPC branch case');
         }
         continue;
       }
@@ -136,6 +138,9 @@ function dialogueOpening(scene,s){
   const variant=(scene.variants??[]).find(v=>dialogueTrigger(s,v.when));
   return {nodeId:variant?.startNodeId??scene.startNodeId,variantId:variant?.variantId??null};
 }
+function speakerPresent(m,s,scene){
+  return Object.values(scene.participants).filter(id=>id!=='ACTIVE_SGC_SPEAKER').every(id=>m.indexes.instances[id]?.stageId===s.currentStageId&&s.instanceStates[id]?.custody==='LOCAL'&&!['DOWN','CAPTURED','FLED'].includes(s.instanceStates[id]?.combatState));
+}
 export function dialogueEligibility(m,s,scene,actorId,automatic=false){
   if(!scene||s.dialogue||s.status!=='ACTIVE'||s.gateState.choicePending||localCombat(m,s).length||activeWork(s).length)return false;
   if(scene.startWhen&&(!automatic||!dialogueTrigger(s,scene.startWhen)))return false;
@@ -149,6 +154,10 @@ function effects(m,s,list){
   for(const e of list??[]){
     if(e.when&&!condition(s,e.when))continue;
     if(npcEffectTypes.includes(e.type))applyNpcEffect(s,e);
+    else if(e.type==='ADD_TO_PARTY_STORAGE'){
+      const item=s.instanceStates[e.instanceId];
+      if(item.custody==='LOCAL'){if(m.indexes.instances[e.instanceId].stageId!==s.currentStageId)throw Error('Granted item is not local.');item.custody='PARTY_STORAGE';if(!s.partyStorage.includes(e.instanceId))s.partyStorage.push(e.instanceId);}
+    }
     else if(e.type==='HAND_OVER_PARTY_ITEM'){
       const item=s.instanceStates[e.instanceId],recipient=s.instanceStates[e.recipientId];
       if(item?.custody!=='PARTY_STORAGE'||!s.partyStorage.includes(e.instanceId)||recipient?.custody!=='LOCAL'||m.indexes.instances[e.recipientId].stageId!==s.currentStageId)throw Error('Party item or recipient unavailable.');
@@ -180,7 +189,7 @@ function enter(m,s,id,visited=new Set()){
   if(visited.has(id))throw Error('Silent dialogue branch cycle.');visited.add(id);
   if(node.branchByNpcState){
     const b=node.branchByNpcState,n=s.instanceStates[b.instanceId]?.npcState;
-    const match=b.cases.find(c=>n&&Object.entries(c.when).every(([k,v])=>k.endsWith('Below')?n[k.replace('Below','')]<v:n[k.replace('AtLeast','')]>=v));
+    const match=b.cases.find(c=>n&&Object.entries(c.when).every(([k,v])=>k==='knowledgeAll'?v.every(id=>knows(s,id)):k.endsWith('Below')?n[k.replace('Below','')]<v:n[k.replace('AtLeast','')]>=v));
     if(!match)throw Error('No matching dialogue branch.');
     return enter(m,s,match.nextNodeId,visited);
   }
@@ -193,7 +202,7 @@ export function startDialogue(m,s,id,actorId,automatic=false){
   const opening=dialogueOpening(scene,s);
   transaction(m,s,draft=>{
     draft.dialogue={sceneId:id,actorId:actorId??null,fixedActorId:actorId??null,nodeId:null,variantId:opening.variantId,history:[]};
-    effects(m,draft,scene.onStartEffects);enter(m,draft,opening.nodeId);
+    if(!scene.onStartEffectsUnlessKnowledge||!knows(draft,scene.onStartEffectsUnlessKnowledge))effects(m,draft,scene.onStartEffects);enter(m,draft,opening.nodeId);
   });
 }
 export function refreshDialogue(m,s){
@@ -207,7 +216,7 @@ export function refreshDialogue(m,s){
   s.dialogueStarts??=[];s.dialogueStarts.push(key(scene));return true;
 }
 export function dialogueResponses(m,s,actorId){
-  if(!s.dialogue)return [];
+  if(!s.dialogue||!speakerPresent(m,s,dialogueScene(m,s.dialogue.sceneId)))return [];
   const node=dialogueScene(m,s.dialogue.sceneId).nodes.find(n=>n.nodeId===s.dialogue.nodeId);
   const fixed=Object.hasOwn(s.dialogue,'fixedActorId')?s.dialogue.fixedActorId:s.dialogue.actorId;
   const actors=s.units.filter(u=>(!fixed||u.unitId===fixed)&&(!actorId||u.unitId===actorId)&&u.currentStageId===s.currentStageId&&u.partyStatus==='ACTIVE_PARTY'&&u.activityState==='IDLE');
@@ -236,6 +245,7 @@ export function respondDialogue(m,s,id,actorId){
 function finish(s){s.dialogueHistory??=[];s.dialogueHistory.push(structuredClone(s.dialogue));s.resultEvents.push({type:'DIALOGUE_ENDED',sceneId:s.dialogue.sceneId,atSeconds:s.missionElapsedSeconds});s.dialogue=null;}
 export function continueDialogue(m,s){
   if(!s.dialogue)throw Error('No conversation.');
+  if(!speakerPresent(m,s,dialogueScene(m,s.dialogue.sceneId))){transaction(m,s,draft=>finish(draft));return;}
   const node=dialogueScene(m,s.dialogue.sceneId).nodes.find(n=>n.nodeId===s.dialogue.nodeId);
   if(node.responses?.length)throw Error('Choose a response.');
   transaction(m,s,draft=>{if(node.nextNodeId)enter(m,draft,node.nextNodeId);else finish(draft);});

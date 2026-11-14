@@ -20,8 +20,8 @@ export function validateBase(base,schemas){
  const ids=new Set(),cells=new Set();
  for(const r of base.rooms){
   const d=schemas.find(d=>d.identity.id===r.roomId);if(!d||!/^r[1-9][0-9]*$/.test(r.instanceId)||ids.has(r.instanceId))throw Error('Invalid physical room.');ids.add(r.instanceId);
-  if(!Number.isInteger(r.col)||!Number.isInteger(r.row)||r.col<0||r.row<0||r.width!==d.form.footprint.width||r.height!==d.form.footprint.height||r.col+r.width>12||r.row+r.height>10)throw Error('Invalid room footprint.');
-  for(let x=r.col;x<r.col+r.width;x++)for(let y=r.row;y<r.row+r.height;y++){const cell=`${x},${y}`;if(cells.has(cell))throw Error('Overlapping rooms.');cells.add(cell);}
+  if(!Number.isInteger(r.col*2)||!Number.isInteger(r.row*2)||r.col<0||r.row<0||r.width!==d.form.footprint.width||r.height!==d.form.footprint.height||r.col+r.width>12||r.row+r.height>10)throw Error('Invalid room footprint.');
+  for(let x=r.col;x<r.col+r.width;x+=.5)for(let y=r.row;y<r.row+r.height;y+=.5){const cell=`${x},${y}`;if(cells.has(cell))throw Error('Overlapping rooms.');cells.add(cell);}
   if(d.rules.construction.constructionLimit==='unique'&&base.rooms.filter(v=>v.roomId===r.roomId).length>1)throw Error('Duplicate unique room.');
  }
  const groupIds=new Set();for(const g of base.groups){if(!/^g[1-9][0-9]*$/.test(g.id)||groupIds.has(g.id)||!Array.isArray(g.children)||g.children.length!==2)throw Error('Invalid room group.');groupIds.add(g.id);}

@@ -12,8 +12,74 @@ namespace Orionis.Tests
     public sealed class RecoveredCargoTests
     {
         private const string Rifle = "missing-operative-rifle-01";
+        [Test] public void AutomaticUnknownRoutingReservesContainmentQueuesAnalysisAndStoresKnownObjects()
+        {
+            var s=ReturnWithDiscovery();var payload=s.State.Cargo.Single(i=>i.Id==Rifle).Payload;
+            s.SetAutomaticAdmission(true);s.SetAutomaticUnknownAnalysis(true);
+            Assert.That(s.State.Receiving.Any(o=>o.InstanceId==Rifle),Is.True,"Doctrine admits through the existing Receiving contract.");
+            foreach(var profession in new[]{"TECHNICIAN","SCIENTIST"})s.AssignUnit(s.State.Base.Receiving.Workers.First(w=>w.Qualifications.ContainsKey(profession)&&w.ToolServices.Contains(profession=="TECHNICIAN"?"TET1":"SCT1")).UnitId,"r2");
+            for(int n=0;n<20&&!ResourceCargo.IntakeComplete(s.State,s.State.Cargo.Single(i=>i.Id==Rifle));n++)s.AdvanceOneTick();
+            var item=s.State.Cargo.Single(i=>i.Id==Rifle);Assert.That(item.RoomId,Is.EqualTo("r10"));Assert.That(item.Examination,Is.Null);
+            var reference=item.ManifestId;Assert.That(reference,Does.Contain("-Cargo#"));
+            s.AdvanceOneTick();item=s.State.Cargo.Single(i=>i.Id==Rifle);
+            Assert.That(item.CustodyRoomId,Is.EqualTo("r4"));Assert.That(item.RoomId,Is.EqualTo("r10"),"Analysis retains fallback allocation.");
+            s=Reload(s);Assert.That(s.State.Workforce.AutoAnalyzeUnknown,Is.True);
+            var scientist=s.State.Base.Receiving.Workers.First(w=>w.Qualifications.ContainsKey("SCIENTIST")&&w.ToolServices.Contains("SCT1"));s.AssignUnit(scientist.UnitId,"r4");
+            for(int n=0;n<s.State.Base.Processing.Step.DurationTicks;n++)s.AdvanceOneTick();
+            item=s.State.Cargo.Single(i=>i.Id==Rifle);Assert.That(CargoExamination.Identified(s.State,item),Is.True);Assert.That(item.RoomId,Is.EqualTo("r11"));Assert.That(item.CustodyRoomId,Is.EqualTo("r11"));Assert.That(item.Payload,Is.EqualTo(payload));
+            s.SetCargoDestination(Rifle,"Equipment");s.AdvanceOneTick();s=Reload(s);item=s.State.Cargo.Single(i=>i.Id==Rifle);
+            Assert.That(item.RoomId,Is.EqualTo("r9"));Assert.That(item.Destination,Is.EqualTo("Equipment"));Assert.That(item.ManifestId,Is.EqualTo(reference));
+            var codec=new CampaignSaveCodec(Json);var legacy=JObject.Parse(codec.Serialize(new SavedSession(s.State,null)));foreach(JObject row in legacy["cargo"]){row.Property("manifestId")?.Remove();row.Property("destination")?.Remove();}((JObject)legacy["workforce"]).Property("AutoAnalyzeUnknown")?.Remove();
+            var old=codec.Deserialize(legacy.ToString()).Campaign;Assert.That(old.Workforce.AutoAnalyzeUnknown,Is.True);Assert.That(old.Cargo.Single(i=>i.Id==Rifle).Destination,Is.EqualTo("Equipment"));Assert.That(old.Cargo.Single(i=>i.Id==Rifle).ManifestId,Is.Not.Null);
+            s.MoveCargo(Rifle,"r11");s.AdvanceOneTick();Assert.That(s.State.Cargo.Single(i=>i.Id==Rifle).RoomId,Is.EqualTo("r11"));Assert.That(s.State.Cargo.Single(i=>i.Id==Rifle).Destination,Is.EqualTo("Warehouse"),"Right-side storage choice must not bounce back to Equipment.");
+            s.SetAutomaticQueues(false);Assert.That(s.State.Workforce.AutoAnalyzeUnknown,Is.True,"Queue start preference does not erase routing doctrine.");
+            s.ResetCargoObject(Rifle);Assert.That(s.State.Cargo.Single(i=>i.Id==Rifle).ManifestId,Is.EqualTo(reference));Assert.That(s.State.Cargo.Single(i=>i.Id==Rifle).Examination,Is.Null);
+        }
+        [Test] public void AutomaticRoutingCapacityBlockRetainsIncomingCustodyAndUnknownChoicesStayUnavailable()
+        {
+            var source=JObject.Parse(Json);source["roomStorage"]["profiles"].Single(p=>(string)p["definitionId"]=="containment")["tabs"][0]["capacityByTier"]["1"]=0;
+            var s=ReturnWithDiscovery(source.ToString());Inspect(s);var before=s.State.Cargo.Single(i=>i.Id==Rifle);
+            Assert.Throws<InvalidOperationException>(()=>s.SetCargoDestination(Rifle,"Equipment"));
+            s.SetAutomaticUnknownAnalysis(true);var item=s.State.Cargo.Single(i=>i.Id==Rifle);
+            Assert.That(item.RoomId,Is.Null);Assert.That(item.CustodyRoomId,Is.EqualTo(before.CustodyRoomId));Assert.That(item.Examination,Is.Null);Assert.That(CargoRouting.Blocker(s.State,item),Does.Contain("Containment capacity"));
+            s.SetAutomaticUnknownAnalysis(false);s=Reload(s,source.ToString());Assert.That(s.State.Workforce.AutoAnalyzeUnknown,Is.False);
+        }
+        [Test] public void AdmissionDoctrineWorksIndependentlyOfAnalysisAndPersists()
+        {
+            var defaults=new CampaignState(BootstrapReader.Read(Json),new RandomState(1,1));Assert.That(defaults.Workforce.AutoAdmitCargo,Is.True);Assert.That(defaults.Workforce.AutoAnalyzeUnknown,Is.True);
+
+            var s=ReturnWithDiscovery();s.SetAutomaticAdmission(true);Assert.That(s.State.Workforce.AutoAnalyzeUnknown,Is.False);Assert.That(s.State.Receiving.Any(o=>o.InstanceId==Rifle),Is.True);
+            foreach(var profession in new[]{"TECHNICIAN","SCIENTIST"})s.AssignUnit(s.State.Base.Receiving.Workers.First(w=>w.Qualifications.ContainsKey(profession)&&w.ToolServices.Contains(profession=="TECHNICIAN"?"TET1":"SCT1")).UnitId,"r2");
+            for(int n=0;n<20&&!ResourceCargo.IntakeComplete(s.State,s.State.Cargo.Single(i=>i.Id==Rifle));n++)s.AdvanceOneTick();s=Reload(s);var item=s.State.Cargo.Single(i=>i.Id==Rifle);
+            Assert.That(s.State.Workforce.AutoAdmitCargo,Is.True);Assert.That(item.RoomId,Is.Null);Assert.That(item.CustodyRoomId,Is.EqualTo("r2"));Assert.That(item.Examination,Is.Null,"Admission does not enable Analysis routing.");
+        }
+        [Test] public void FullWarehouseRetainsAnalysisCustodyAndContainmentReservationUntilEquipmentChoiceFits()
+        {
+            var source=JObject.Parse(Json);source["cargoProcessing"]["unpacking"]["itemIds"]=new JArray();
+            source["roomStorage"]["profiles"].Single(p=>(string)p["definitionId"]=="warehouse")["capacityByTier"]["1"]=0;
+            var s=ReturnWithDiscovery(source.ToString());Inspect(s);s.AdmitIncoming("equipment-crate-01","r2");for(int n=0;n<4;n++)s.AdvanceOneTick();
+            s.MoveCargo(Rifle,"r10");s.StartCargoExamination(Rifle,"r4");s.SetAutomaticUnknownAnalysis(true);
+            var scientist=s.State.Base.Receiving.Workers.First(w=>w.Qualifications.ContainsKey("SCIENTIST")&&w.ToolServices.Contains("SCT1"));s.AssignUnit(scientist.UnitId,"r4");
+            for(int n=0;n<s.State.Base.Processing.Step.DurationTicks;n++)s.AdvanceOneTick();
+            var item=s.State.Cargo.Single(i=>i.Id==Rifle);var queued=s.State.Cargo.Single(i=>i.Id=="equipment-crate-01");
+            Assert.That(CargoExamination.Identified(s.State,item),Is.True);Assert.That(item.CustodyRoomId,Is.EqualTo("r4"));Assert.That(item.RoomId,Is.EqualTo("r10"));Assert.That(CargoRouting.Blocker(s.State,item),Does.Contain("Warehouse storage allocation"));
+            Assert.That(queued.RoomId,Is.EqualTo("r10"));Assert.That(queued.Examination,Is.Null);Assert.That(CargoRouting.Blocker(s.State,queued),Does.Contain("Queued for Analysis"));
+            s.SetCargoDestination(Rifle,"Equipment");s.AdvanceOneTick();s=Reload(s,source.ToString());
+            Assert.That(s.State.Cargo.Single(i=>i.Id==Rifle).RoomId,Is.EqualTo("r9"));Assert.That(s.State.Cargo.Single(i=>i.Id=="equipment-crate-01").CustodyRoomId,Is.EqualTo("r4"));
+        }
+        private static void Historical(JObject record,int version)
+        {
+            foreach(var key in new[]{"completedWork","workforce","baseExecutionFingerprint","roomCores","roomCoreFingerprint","resourceProcessingFingerprint","personnelRecoveryFingerprint","clearings","constructionSites","constructionFingerprint","supplyStock","excavatedCells","roomGroups","personnel","baseDoors","missionReferences"})record.Property(key)?.Remove();
+            if(version<19)foreach(JObject item in record["cargo"]??new JArray()){item.Property("storageLocationId")?.Remove();item.Property("custodyRoomId")?.Remove();}
+            if(version<18){record.Property("equipmentFingerprint")?.Remove();foreach(JObject item in record["cargo"]??new JArray())item.Property("equippedUnitId")?.Remove();foreach(JObject member in record["expedition"]?["party"]??new JArray())member.Property("equipment")?.Remove();}
+        }
         private string Json => File.ReadAllText("Assets/Orionis/Data/Generated/bootstrap.json");
-        private CampaignSession New(string json = null) => new CampaignSession(new CampaignState(BootstrapReader.Read(json ?? Json), new RandomState(1, 1)), null);
+        [Test] public void EmptyCargoSelectionIsNotAnUnpackableItem()
+        {
+            var state=new CampaignState(BootstrapReader.Read(Json),new RandomState(1,1));
+            Assert.That(ResourceCargo.Unpackable(state,null),Is.False,"An empty room or a transferred selection must not interrupt the cargo UI refresh.");
+        }
+        private CampaignSession New(string json = null) {var s=new CampaignSession(new CampaignState(BootstrapReader.Read(json ?? Json),new RandomState(1,1)),null);s.SetAutomaticAdmission(false);s.SetAutomaticUnknownAnalysis(false);return s;}
         private void Fight(CampaignSession s, string id) { s.Engage(id); while (MissionCombat.Active(s.State) != null) s.AdvanceCombatRound(); }
         private void Work(CampaignSession s, string id)
         { var a = MissionField.Candidates(s.State, MissionField.Requirements(s.State, id)).First(); s.StartFieldWork(id, a.ActorId, a.ToolId); s.AdvanceFieldWork(); }
@@ -98,7 +164,9 @@ namespace Orionis.Tests
         { var codec = new CampaignSaveCodec(json ?? Json); return new CampaignSession(codec.Deserialize(codec.Serialize(new SavedSession(s.State, null))).Campaign, null); }
         [Test] public void StorageToAnalysisRevealsPropertiesAndEquipmentTransferSurvivesReload()
         {
-            var s = ReturnWithDiscovery(); Inspect(s); var payload = s.State.Cargo.Single(i => i.Id == Rifle).Payload;
+            var fixture=JObject.Parse(Json);fixture["cargoProcessing"]["unpacking"]["itemIds"]=new JArray(); // Inert storage ballast for this capacity test, not a material-recovery subject.
+            var fixtureJson=fixture.ToString();
+            var s = ReturnWithDiscovery(fixtureJson); Inspect(s); var payload = s.State.Cargo.Single(i => i.Id == Rifle).Payload;
             Assert.That(CargoHandling.Condition(s.State, s.State.Cargo.Single(i => i.Id == Rifle)), Is.EqualTo("INTACT"));
             var transferTick = s.State.Clock.ElapsedTicks;
             RecoveredCargo.CheckStorageTransfer(s.State, Rifle, "r11");
@@ -117,11 +185,11 @@ namespace Orionis.Tests
             s.MoveCargo("equipment-crate-01", "r10"); before = s.State;
             Assert.Throws<InvalidOperationException>(() => s.StartCargoExamination("equipment-crate-01", "r4"));
             Assert.That(s.State, Is.SameAs(before), "A full Analysis workspace cannot move custody or release either reservation.");
-            s.AssignUnit(scientist.UnitId, "r4"); s.AdvanceOneTick(); s = Reload(s);
+            s.AssignUnit(scientist.UnitId, "r4"); s.AdvanceOneTick(); s = Reload(s,fixtureJson);
             var processing = s.State.Cargo.Single(i => i.Id == Rifle);
             Assert.That(processing.RoomId, Is.EqualTo("r10")); Assert.That(processing.CustodyRoomId, Is.EqualTo("r4"));
-            var codec = new CampaignSaveCodec(Json); var reserved = JObject.Parse(codec.Serialize(new SavedSession(s.State, null)));
-            var full = JObject.Parse(Json); full["roomStorage"]["profiles"].Single(p => (string)p["definitionId"] == "containment")["tabs"][0]["capacityByTier"]["1"] = 0;
+            var codec = new CampaignSaveCodec(fixtureJson); var reserved = JObject.Parse(codec.Serialize(new SavedSession(s.State, null)));
+            var full = JObject.Parse(fixtureJson); full["roomStorage"]["profiles"].Single(p => (string)p["definitionId"] == "containment")["tabs"][0]["capacityByTier"]["1"] = 0;
             Assert.Catch(() => new CampaignSaveCodec(full.ToString()).Deserialize(reserved.ToString()), "Analysis custody must not release reserved Containment capacity.");
             Assert.That(s.State.Cargo.Single(i => i.Id == Rifle).Examination.Ticks, Is.EqualTo(1));
             Assert.That(CargoExamination.Known(s.State, s.State.Cargo.Single(i => i.Id == Rifle)), Does.Not.Contain("ASGARD"));
@@ -129,16 +197,16 @@ namespace Orionis.Tests
             s.AdvanceOneTick();
             Assert.That(CargoExamination.Known(s.State, s.State.Cargo.Single(i => i.Id == Rifle)), Does.Contain("ASGARD").And.Contain("ELECTROMAGNETIC_ACCELERATION_II_IMPLEMENTATION"));
             Assert.That(RecoveredCargo.Name(s.State, s.State.Cargo.Single(i => i.Id == Rifle)), Is.EqualTo("Asgard Electromagnetic Rifle"));
-            custodyTick = s.State.Clock.ElapsedTicks; s.ReturnCargoToStorage(Rifle); s = Reload(s);
+            custodyTick = s.State.Clock.ElapsedTicks; s.ReturnCargoToStorage(Rifle); s = Reload(s,fixtureJson);
             Assert.That(s.State.Clock.ElapsedTicks, Is.EqualTo(custodyTick), "Returning to reserved storage changes custody only.");
             Assert.That(s.State.Cargo.Single(i => i.Id == Rifle).CustodyRoomId, Is.EqualTo("r10"));
-            s.MoveCargo(Rifle, "r9"); s.ResetMission(); s = Reload(s);
-            var item = s.State.Cargo.Single(i => i.Id == Rifle);
-            Assert.That(item.RoomId, Is.EqualTo("r9")); Assert.That(item.Retained, Is.True); Assert.That(item.Payload, Is.EqualTo(payload));
-            Assert.That(RecoveredCargo.Name(s.State, item), Is.EqualTo("Asgard Electromagnetic Rifle"));
             // The crate can be held without invented condition or extra properties.
             s.MoveCargo("equipment-crate-01", "r11"); s.MoveCargo("equipment-crate-01", "r10");
             Assert.That(s.State.Cargo.Single(i => i.Id == "equipment-crate-01").Examination, Is.Null);
+            s.MoveCargo(Rifle, "r9"); s.PrepareRedeployment(); s = Reload(s,fixtureJson);
+            var item = s.State.Cargo.Single(i => i.Id == Rifle);
+            Assert.That(item.RoomId, Is.EqualTo("r9")); Assert.That(item.Retained, Is.True); Assert.That(item.Payload, Is.EqualTo(payload));
+            Assert.That(RecoveredCargo.Name(s.State, item), Is.EqualTo("Asgard Electromagnetic Rifle"));
         }
         [Test] public void StorageCustodyMigrationPreservesCompletedFindingsAndStopsLegacyStorageWork()
         {
@@ -158,7 +226,7 @@ namespace Orionis.Tests
                     row["examination"]["roomId"] = "r10"; row["examination"]["primaryRoomId"] = "r10";
                     ((JObject)row["examination"]).Property("legacyStorageFinding").Remove();
                 }
-                var restored = codec.Deserialize(record.ToString()).Campaign; var item = restored.Cargo.Single(i => i.Id == Rifle);
+                Historical(record,18);var restored = codec.Deserialize(record.ToString()).Campaign; var item = restored.Cargo.Single(i => i.Id == Rifle);
                 Assert.That(item.RoomId, Is.EqualTo("r10")); Assert.That(item.CustodyRoomId, Is.EqualTo("r10"));
                 Assert.That(item.Examination != null, Is.EqualTo(completed));
                 Assert.That(CargoExamination.Identified(restored, item), Is.EqualTo(completed));
@@ -242,6 +310,7 @@ namespace Orionis.Tests
         private string PersonalEquipmentFixture(string crateTag)
         {
             var j = JObject.Parse(Json); var entry = j["missionCargo"]["items"].Single(i => (string)i["instance"]["instanceId"] == "equipment-crate-01");
+            j["cargoProcessing"]["unpacking"]["itemIds"]=new JArray(); // This synthetic fixture replaces the material container with equipment.
             entry["item"]["name"] = "Fixture " + crateTag.ToLowerInvariant();
             entry["item"]["storage"]["storageClasses"] = new JArray("INV", "CC", "EQ");
             entry["item"]["possibleReality"] = new JObject { ["inherentTags"] = new JArray("PHYSICAL_OBJECT", crateTag) };
@@ -252,7 +321,7 @@ namespace Orionis.Tests
             }
             return j.ToString();
         }
-        private void PreparePersonalEquipment(CampaignSession s, string id)
+        private void PreparePersonalEquipment(CampaignSession s, string id,bool equipmentStorage=true)
         {
             if (id == Rifle) Inspect(s);
             else
@@ -267,7 +336,33 @@ namespace Orionis.Tests
             }
             s.MoveCargo(id, "r10");
             var scientist = s.State.Base.Receiving.Workers.First(w => w.Qualifications.ContainsKey("SCIENTIST") && w.ToolServices.Contains("SCT1"));
-            if (s.State.Cargo.Single(i => i.Id == id).Examination == null) s.StartCargoExamination(id, "r4"); s.AssignUnit(scientist.UnitId, "r4"); s.AdvanceOneTick(); s.AdvanceOneTick(); s.MoveCargo(id, "r9");
+            if (s.State.Cargo.Single(i => i.Id == id).Examination == null) s.StartCargoExamination(id, "r4"); s.AssignUnit(scientist.UnitId, "r4"); s.AdvanceOneTick(); s.AdvanceOneTick(); if(equipmentStorage)s.MoveCargo(id, "r9");
+        }
+        [Test] public void InspectedCoilRifleGetsItsAuthoredIdentityWithoutInventingPatternKnowledge()
+        {
+            var s=New();s.Deploy(new[]{"unit-6","unit-25","unit-37","unit-46"});s.ChooseGate(false);s.MoveParty("door-gate-to-yard");s.Respond("yard-ignore","unit-6");Fight(s,"incident-yard-guards");s.MoveParty("door-yard-to-mainhall");Work(s,"hack-door-mainhall-to-holding");s.MoveParty("door-mainhall-to-holding");Fight(s,"incident-holding-guards");Work(s,"small-talk-worker-holding");Work(s,s.State.Base.Cargo.Reveal.Id);s.MoveParty("door-stage-hidden-store");Work(s,"collect-equipment-crate-02");s.MoveParty("door-stage-hidden-store");s.MoveParty("door-mainhall-to-holding");s.MoveParty("door-yard-to-mainhall");s.MoveParty("door-gate-to-yard");s.RedialGate();s.ExtractMission();var knowledge=s.State.Expedition.Travel.Knowledge.ToArray();const string id="missing-operative-rifle-02";var payload=s.State.Cargo.Single(i=>i.Id==id).Payload;
+            PreparePersonalEquipment(s,id);s=Reload(s);var item=s.State.Cargo.Single(i=>i.Id==id);Assert.That(CargoExamination.Identified(s.State,item),Is.True);Assert.That(item.RoomId,Is.EqualTo("r9"));Assert.That(RecoveredCargo.Name(s.State,item),Is.EqualTo(s.State.Base.Processing.Subjects.Single(i=>i.InstanceId==id).Name).And.Not.StartsWith("Unknown"));Assert.That(item.Payload,Is.EqualTo(payload));Assert.That(s.State.Expedition.Travel.Knowledge,Is.EqualTo(knowledge));Assert.That(s.State.Base.Cargo.Items.Single(i=>i.Id=="equipment-crate-02").ReceivingName,Is.EqualTo("Material cache"));
+        }
+        [TestCase(false,false)][TestCase(true,false)][TestCase(false,true)] public void MaterialCacheUnpacksToMaterialsAndPreservesHistoricalSupplyCredits(bool legacyContainment,bool historicalSupply)
+        {
+            string source=Json;
+            if(historicalSupply){var old=JObject.Parse(Json);old["cargoProcessing"]=old["previousMaterialOutputProcessing"].DeepClone();source=old.ToString();}
+            var s=ReturnWithDiscovery(source);const string id="equipment-crate-01";
+            var unpacking=s.State.Base.Processing.UnpackingItemIds;
+            if(legacyContainment)s.State.Base.Processing.UnpackingItemIds=Array.Empty<string>();
+            s.AdmitIncoming(id,"r2");s.AssignUnit("unit-25","r2");for(int i=0;i<12&&!s.State.Receiving.Any(o=>o.InstanceId==id&&ReceivingWork.IsComplete(RecoveredCargo.Catalog(s.State),o));i++)s.AdvanceOneTick();
+            if(legacyContainment){s.MoveCargo(id,"r10");s.State.Base.Processing.UnpackingItemIds=unpacking;s.UnpackCache(id,"r2");}
+            var original=s.State.Cargo.Single(i=>i.Id==id);Assert.That(original.ResourceWork,Is.Not.Null);Assert.That(original.Examination,Is.Null);Assert.That(original.CustodyRoomId,Is.EqualTo("r2"));Assert.That(original.RoomId,Is.EqualTo(legacyContainment?"r10":null));
+            Assert.Throws<InvalidOperationException>(()=>s.MoveCargo(id,"r10"));Assert.Throws<InvalidOperationException>(()=>s.StartCargoExamination(id,"r4"));
+            var stock=s.State.Construction.Supply.ToDictionary(p=>p.Key,p=>p.Value);
+            s=Reload(s,source);for(int tick=0;tick<30&&!ResourceCargo.Consumed(s.State,s.State.Cargo.Single(i=>i.Id==id));tick++)s.AdvanceOneTick();
+            var item=s.State.Cargo.Single(i=>i.Id==id);Assert.That(ResourceCargo.Consumed(s.State,item),Is.True);
+            Assert.That(item.Payload,Is.EqualTo(original.Payload));Assert.That(item.SourceContainerId,Is.EqualTo(original.SourceContainerId));Assert.That(item.RoomId,Is.Null);Assert.That(item.CustodyRoomId,Is.Null);
+            foreach(var output in ResourceCargo.Totals(s.State,item))Assert.That(s.State.Construction.Supply[output.Key],Is.EqualTo((stock.TryGetValue(output.Key,out var before)?before:0)+output.Value));
+            Assert.That(ResourceCargo.OutputFamily(s.State,item),Is.EqualTo(historicalSupply?"SUPPLY":"MATERIAL"));
+            if(historicalSupply){var oldCodec=new CampaignSaveCodec(source);s=new CampaignSession(new CampaignSaveCodec(Json).Deserialize(oldCodec.Serialize(new SavedSession(s.State,null))).Campaign,null);}
+            s=Reload(s);var deposited=s.State.Construction.Supply.ToDictionary(p=>p.Key,p=>p.Value);s.RetryResourceOutputs();s.AdvanceOneTick();Assert.That(s.State.Construction.Supply,Is.EquivalentTo(deposited));
+            Assert.Throws<InvalidOperationException>(()=>s.UnpackCache(id,"r2"));
         }
         [Test] public void PersonalEquipmentWeaponArmorSnapshotsAffectCombatAndDoNotRewriteReturnedHistory()
         {
@@ -276,14 +371,14 @@ namespace Orionis.Tests
             s.IssueEquipment(Rifle, "unit-6"); s.IssueEquipment("equipment-crate-01", "unit-6"); s = Reload(s, json);
             Assert.That(s.State.Cargo.All(i => i.RoomId == "r9" && i.EquippedUnitId == "unit-6"), Is.True, "Assigned storage remains Equipment Storage; personal custody changes.");
             Assert.That(UnitEquipment.Loadout(s.State, "unit-6").Select(i => i.Slot), Is.EquivalentTo(new[] { "weapon", "armor" }));
-            s.ResetMission();
+            s.PrepareRedeployment();
             if (s.State.Assignments.Any(a => a.UnitId == "unit-6")) s.UnassignUnit("unit-6");
             var party = new[] { "unit-6" }.Concat(s.State.Base.Units.Where(u => u.Id != "unit-6" && !s.State.Assignments.Any(a => a.UnitId == u.Id)).Take(3).Select(u => u.Id)).ToArray();
             s.Deploy(party); s.ChooseGate(true);
             var tools = s.State.Expedition.Party.First().Tools.Select(t => t.InstanceId).ToArray();
-            s.MoveParty("door-gate-to-yard"); s.Respond("yard-ignore", "unit-6"); s.Engage("incident-yard-guards"); s.AdvanceCombatRound();
-            Assert.That(MissionCombat.Inspect(s.State).GuardHealth["guard-yard-01"], Is.EqualTo(66));
-            Assert.That(MissionCombat.Inspect(s.State).PartyHealth["unit-6"], Is.EqualTo(94));
+            s.MoveParty("door-gate-to-yard"); s.Respond("yard-ignore", "unit-6"); s.Engage("incident-yard-guards");var targets=MissionCombat.Inspect(s.State).Targets;int hits=targets.Count(t=>t.Key.StartsWith("guard-")&&t.Value=="unit-6");int initialHealth=MissionCombat.Inspect(s.State).PartyHealth["unit-6"];s.AdvanceCombatRound();
+            Assert.That(MissionCombat.Inspect(s.State).GuardHealth.Where(p=>p.Key.StartsWith("guard-yard-")).Sum(p=>p.Value), Is.EqualTo(300-84),"Equipped rifle contributes30 damage beside three18-damage members, regardless of seeded targeting.");
+            Assert.That(MissionCombat.Inspect(s.State).PartyHealth["unit-6"], Is.EqualTo(initialHealth-hits*3),"Armor removes two damage from each five-damage shot that actually targets this Unit.");
             s = Reload(s, json);
             var before = s.State; Assert.Throws<InvalidOperationException>(() => s.ReturnEquipment(Rifle, "r9")); Assert.That(s.State, Is.SameAs(before));
             var codec = new CampaignSaveCodec(json); var forged = JObject.Parse(codec.Serialize(new SavedSession(s.State, null)));
@@ -315,7 +410,7 @@ namespace Orionis.Tests
             var record = JObject.Parse(codec.Serialize(new SavedSession(s.State, null))); record["schemaVersion"] = 17;record.Property("archivedCargoSupply")?.Remove(); record.Property("equipmentFingerprint").Remove();
             foreach (JObject item in record["cargo"]) item.Property("equippedUnitId").Remove();
             foreach (JObject member in record["expedition"]["party"]) member.Property("equipment").Remove();
-            var restored = codec.Deserialize(record.ToString()).Campaign;
+            Historical(record,17);var restored = codec.Deserialize(record.ToString()).Campaign;
             Assert.That(restored.Cargo.All(i => i.EquippedUnitId == null), Is.True);
             Assert.That(restored.Expedition.Party.All(m => m.Equipment.Count == 0), Is.True);
             Assert.That(MissionCombat.Inspect(restored).PartyHealth["unit-6"], Is.EqualTo(before));
@@ -324,7 +419,7 @@ namespace Orionis.Tests
         {
             var s = New(); s.Deploy(new[] { "unit-6" }); s.ChooseGate(false); var codec = new CampaignSaveCodec(Json);
             var j = JObject.Parse(codec.Serialize(new SavedSession(s.State, null))); j["schemaVersion"] = 14;j.Property("archivedCargoSupply")?.Remove(); j.Property("cargo").Remove(); j.Property("cargoFingerprint").Remove();
-            var state = codec.Deserialize(j.ToString()).Campaign; Assert.That(state.Cargo, Is.Empty); Assert.That(state.Expedition.Party.Single().UnitId, Is.EqualTo("unit-6"));
+            Historical(j,14);j.Property("processingFingerprint")?.Remove();j.Property("handlingFingerprint")?.Remove();var state = codec.Deserialize(j.ToString()).Campaign; Assert.That(state.Cargo, Is.Empty); Assert.That(state.Expedition.Party.Single().UnitId, Is.EqualTo("unit-6"));
         }
         [Test] public void JoinedAnalysisUsesGroupStaffAndSplitRetainsStickyScientistProgress()
         {

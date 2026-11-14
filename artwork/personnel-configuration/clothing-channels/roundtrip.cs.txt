@@ -1,0 +1,13 @@
+var library=Orionis.CharacterArt.CharacterAppearanceLibrary.Load();
+var look=new Orionis.CharacterArt.CharacterLook{head="Generated_Head_03_Female",body="TS_Body_09_general",bodyPrimaryColor="#EF641DFF",bodySecondaryColor="#227AD8FF",skinColor="#73DD5CFF"};
+Orionis.Editor.CharacterAppearanceStore.Validate(look,library);
+string file=System.IO.Path.GetFullPath("../../artwork/personnel-configuration/clothing-channels/roundtrip-"+System.Guid.NewGuid().ToString("N")+".json");
+try{
+ System.IO.File.WriteAllText(file,"{\"version\":1,\"revision\":0,\"units\":{},\"npcs\":{}}");
+ var data=Orionis.Editor.CharacterAppearanceStore.Save(file,"units","unit-1",null,look);
+ var restored=Orionis.Editor.CharacterAppearanceStore.Read(file)["units"]["unit-1"].ToObject<Orionis.CharacterArt.CharacterLook>();
+ if(restored.bodyPrimaryColor!=look.bodyPrimaryColor||restored.bodySecondaryColor!=look.bodySecondaryColor||restored.skinColor!=look.skinColor)throw new System.Exception("Clothing channel persistence failed");
+ var legacy=UnityEngine.JsonUtility.FromJson<Orionis.CharacterArt.CharacterLook>("{\"head\":\"Generated_Head_03_Female\",\"body\":\"TS_Body_09_general\",\"bodyTint\":\"#3B4C57FF\"}");
+ if(!string.IsNullOrEmpty(legacy.bodyPrimaryColor)||!string.IsNullOrEmpty(legacy.bodySecondaryColor)||legacy.bodyTint!="#3B4C57FF")throw new System.Exception("Legacy appearance defaults changed");
+ return new{passed=true,channelsRoundtrip=true,legacyTintPreserved=true};
+}finally{if(System.IO.File.Exists(file))System.IO.File.Delete(file);}

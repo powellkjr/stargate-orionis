@@ -1,0 +1,1546 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a1fe387e3978e7449618444db9515db, type: 3}
+  m_Name: ModuleCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Orionis.ImportTests.HeroSaverModuleCatalog
+  options:
+  - slot: Back
+    label: airshipCaptain
+    capture: 2026-11-14T02-19-40-529Z
+    head: 0
+    parts:
+    - name: back
+      socket: 
+      model: {fileID: 919132149155446097, guid: 9ee644b7e0a61ff46ba2009c6ac66b97, type: 3}
+      material: {fileID: 2100000, guid: c399ea44bfcd2b847a1c86386a87b3a5, type: 2}
+      grip: {fileID: 0}
+  - slot: Chest
+    label: airshipCaptain
+    capture: 2026-11-14T02-19-40-529Z
+    head: 0
+    parts:
+    - name: chest
+      socket: 
+      model: {fileID: 919132149155446097, guid: b88b03f811b2b93498b462f641b10b89, type: 3}
+      material: {fileID: 2100000, guid: 510caae4402c89342ab9e5b56dab5b6a, type: 2}
+      grip: {fileID: 0}
+  - slot: Outer chest
+    label: airshipCaptainOuter
+    capture: 2026-11-14T02-19-40-529Z
+    head: 0
+    parts:
+    - name: chestOuter
+      socket: 
+      model: {fileID: 919132149155446097, guid: ed2f76a3e01f6d64dbfb7382fccf62ad, type: 3}
+      material: {fileID: 2100000, guid: 3ad95924db3d58b4391e01c1ca4cf3cb, type: 2}
+      grip: {fileID: 0}
+  - slot: Feet
+    label: airshipCaptain
+    capture: 2026-11-14T02-19-40-529Z
+    head: 0
+    parts:
+    - name: feetR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 2cb61f666de32774b8d80e2407744c28, type: 3}
+      material: {fileID: 2100000, guid: e98461e4771ed20419c80751d183f3c5, type: 2}
+      grip: {fileID: 0}
+    - name: feetL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 6a8209cd6bbd2f04eabd0f2e898598be, type: 3}
+      material: {fileID: 2100000, guid: a6664d371ae88bf4aaf1af70422de769, type: 2}
+      grip: {fileID: 0}
+  - slot: Gloves
+    label: airshipCaptainAlt / airshipCaptain
+    capture: 2026-11-14T02-19-40-529Z
+    head: 0
+    parts:
+    - name: glovesR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 871ac3e45af767145943034e7c6e16b3, type: 3}
+      material: {fileID: 2100000, guid: d931e1ca269e2774689f26d0790973a1, type: 2}
+      grip: {fileID: 0}
+    - name: glovesL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 6a69c15b55cf5f047b8559d556940fa5, type: 3}
+      material: {fileID: 2100000, guid: 3d5b6c65c4f4e3448824b480d750d6a1, type: 2}
+      grip: {fileID: 0}
+  - slot: Helmet
+    label: airshipCaptain
+    capture: 2026-11-14T02-19-40-529Z
+    head: 1
+    parts:
+    - name: helm
+      socket: 
+      model: {fileID: 919132149155446097, guid: b59aa33b05d46924d8ebf18269ed0a7c, type: 3}
+      material: {fileID: 2100000, guid: 9315b617f1c29464ba3f974e3ee8626c, type: 2}
+      grip: {fileID: 0}
+  - slot: Legs
+    label: airshipCaptain
+    capture: 2026-11-14T02-19-40-529Z
+    head: 0
+    parts:
+    - name: legs
+      socket: 
+      model: {fileID: 919132149155446097, guid: 695c7722c2be9e64486693e39d5a43a5, type: 3}
+      material: {fileID: 2100000, guid: 12542b57b3aeed249af126fa01a4eba8, type: 2}
+      grip: {fileID: 0}
+  - slot: Shoulders
+    label: airshipCaptain
+    capture: 2026-11-14T02-19-40-529Z
+    head: 0
+    parts:
+    - name: shouldersL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 0a1657d9688149a4887d292488e10c62, type: 3}
+      material: {fileID: 2100000, guid: b8ff0f7b44625ca45903de5f0abda014, type: 2}
+      grip: {fileID: 0}
+  - slot: Eyebrows
+    label: fcSet4
+    capture: 2026-11-14T02-19-40-529Z
+    head: 1
+    parts:
+    - name: eyebrowL
+      socket: 
+      model: {fileID: 919132149155446097, guid: eed719dc1b0c6b94990e3e84126e7359, type: 3}
+      material: {fileID: 2100000, guid: ecace7b76c274dc49b554337f0a670ab, type: 2}
+      grip: {fileID: 0}
+    - name: eyebrowR
+      socket: 
+      model: {fileID: 919132149155446097, guid: fd3f4fc8d174c614dba40301a3488893, type: 3}
+      material: {fileID: 2100000, guid: 445bf3457aceec64a9941206aaa193bb, type: 2}
+      grip: {fileID: 0}
+  - slot: Beard upper
+    label: dwarvenMaleTextured01
+    capture: 2026-11-14T02-19-40-529Z
+    head: 1
+    parts:
+    - name: beardUpper
+      socket: 
+      model: {fileID: 919132149155446097, guid: 99acc9b727bd5e34da3b98d0f1429bab, type: 3}
+      material: {fileID: 2100000, guid: 3c911b7a53126e6449f9d0d7fd650966, type: 2}
+      grip: {fileID: 0}
+  - slot: Beard lower
+    label: beard01Open
+    capture: 2026-11-14T02-19-40-529Z
+    head: 1
+    parts:
+    - name: beardLower
+      socket: 
+      model: {fileID: 919132149155446097, guid: 0f9f32595accece4aae28baf684269c5, type: 3}
+      material: {fileID: 2100000, guid: 5082c95b3047deb46865180c4bc05026, type: 2}
+      grip: {fileID: 0}
+  - slot: Right hand
+    label: pistolModernSemiauto
+    capture: 2026-11-14T02-19-40-529Z
+    head: 0
+    parts:
+    - name: itemR
+      socket: hand.R
+      model: {fileID: 919132149155446097, guid: 2393d2827c70b5d43bda08acc9f013a4, type: 3}
+      material: {fileID: 2100000, guid: f47c0e7508e049e4582785edbe19bfe0, type: 2}
+      grip: {fileID: 11400000, guid: 378cd81b4d505184a9a530079c805b67, type: 2}
+  - slot: Left hand
+    label: pistolMaximus
+    capture: 2026-11-14T02-19-40-529Z
+    head: 0
+    parts:
+    - name: itemL
+      socket: hand.L
+      model: {fileID: 919132149155446097, guid: f6357417ab5635e419f54923831b8a74, type: 3}
+      material: {fileID: 2100000, guid: 649807b5f9890294b906e08d2d2f535f, type: 2}
+      grip: {fileID: 11400000, guid: cec83898cb7e7dc45aae6612bd5ad31a, type: 2}
+  - slot: Belt right
+    label: pistolModernSemiautoHolster / connect
+    capture: 2026-11-14T02-19-40-529Z
+    head: 0
+    parts:
+    - name: sideItemR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 073ff99d328a09746ac956d1b73f5e55, type: 3}
+      material: {fileID: 2100000, guid: be661d90ab4fb184b88fb1608c9a9ade, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemBindR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 2af83faf1f327c04ea36b5ffe7120e67, type: 3}
+      material: {fileID: 2100000, guid: 8aeabcd84fe03744fae167d0cc1c3fe3, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt left
+    label: pistolModernSemiautoHolsterOnly / connect
+    capture: 2026-11-14T02-19-40-529Z
+    head: 0
+    parts:
+    - name: sideItemL
+      socket: 
+      model: {fileID: 919132149155446097, guid: fb2a880528b6706409ef2cf41c181464, type: 3}
+      material: {fileID: 2100000, guid: f85bb1d7ccf4ec449af1c10dffbc113a, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemBindL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 7e98ac53f8da3f845baa3d0283654dd0, type: 3}
+      material: {fileID: 2100000, guid: a7f711e11db5e11429da834d36d28399, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt right
+    label: connect / bagColdWeatherSide
+    capture: 2026-11-14T02-24-26-113Z
+    head: 0
+    parts:
+    - name: sideItemBindR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 62b644744055e2c44a2c2c62083c14d1, type: 3}
+      material: {fileID: 2100000, guid: 7561f262e28be7d4184024bf35a12cf0, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemR
+      socket: 
+      model: {fileID: 919132149155446097, guid: da4bee224e1622d4482e589906565e7c, type: 3}
+      material: {fileID: 2100000, guid: e2d1ed75750d0044dbb54eb30b4a456a, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt left
+    label: connect / pouchLionguard
+    capture: 2026-11-14T02-24-26-113Z
+    head: 0
+    parts:
+    - name: sideItemBindL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 00a273f4fbaf46c4f95220bb89930ea9, type: 3}
+      material: {fileID: 2100000, guid: 650929cd156398b44b2fd5fffe7b4e02, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 6989f2667d47a3048a5e77fa67ab4b99, type: 3}
+      material: {fileID: 2100000, guid: 9beab18d258a4854ca4cf0c5a049da4a, type: 2}
+      grip: {fileID: 0}
+  - slot: Chest
+    label: caster
+    capture: 2026-11-14T02-24-26-113Z
+    head: 0
+    parts:
+    - name: chest
+      socket: 
+      model: {fileID: 919132149155446097, guid: 5ed60b4e55b9fe04b967279d2b941de6, type: 3}
+      material: {fileID: 2100000, guid: 77ad3b6c20d91a646811f25c477470d1, type: 2}
+      grip: {fileID: 0}
+  - slot: Feet
+    label: caster
+    capture: 2026-11-14T02-24-26-113Z
+    head: 0
+    parts:
+    - name: feetR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 076dd5a21b4875549a7d8328ba7696ec, type: 3}
+      material: {fileID: 2100000, guid: 4b802c13605837549ae4831096145b59, type: 2}
+      grip: {fileID: 0}
+    - name: feetL
+      socket: 
+      model: {fileID: 919132149155446097, guid: c0c95a307e20b6c4391fe8bf4ca35cb0, type: 3}
+      material: {fileID: 2100000, guid: e17fdc5d7da8fd045a84706e4ee62d61, type: 2}
+      grip: {fileID: 0}
+  - slot: Gloves
+    label: caster
+    capture: 2026-11-14T02-24-26-113Z
+    head: 0
+    parts:
+    - name: glovesR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 30cd0287db48fc14eafb2d30bd88140a, type: 3}
+      material: {fileID: 2100000, guid: 722c47d66c8dee643929e0db6f116197, type: 2}
+      grip: {fileID: 0}
+    - name: glovesL
+      socket: 
+      model: {fileID: 919132149155446097, guid: e6a5a038e70319348bcadcc2f13311b5, type: 3}
+      material: {fileID: 2100000, guid: 18184914b5c8a6644a97d72f2c5c781d, type: 2}
+      grip: {fileID: 0}
+  - slot: Legs
+    label: casterPants
+    capture: 2026-11-14T02-24-26-113Z
+    head: 0
+    parts:
+    - name: legs
+      socket: 
+      model: {fileID: 919132149155446097, guid: f5e8910ad7a60bf478f1a87b07e19d59, type: 3}
+      material: {fileID: 2100000, guid: 895596e53c0503f419a3f9c5c21a7143, type: 2}
+      grip: {fileID: 0}
+  - slot: Shoulders
+    label: caster
+    capture: 2026-11-14T02-24-26-113Z
+    head: 0
+    parts:
+    - name: shouldersL
+      socket: 
+      model: {fileID: 919132149155446097, guid: de16a74d48bea334493c242b1a6cae14, type: 3}
+      material: {fileID: 2100000, guid: ee1a57b0318eae645a1ccb34d07cc9af, type: 2}
+      grip: {fileID: 0}
+    - name: shouldersR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 93b2422829326534ebebbe5b1e67ebe8, type: 3}
+      material: {fileID: 2100000, guid: 2834c8060113cfe4eb6d4a7ce7d281b0, type: 2}
+      grip: {fileID: 0}
+  - slot: Outer legs
+    label: casterSkirt
+    capture: 2026-11-14T02-24-26-113Z
+    head: 0
+    parts:
+    - name: legsOuter
+      socket: 
+      model: {fileID: 919132149155446097, guid: 811a319705963bb4ab2631f15474b76c, type: 3}
+      material: {fileID: 2100000, guid: c83f1428c9fc2cc42be523fe3edc02b2, type: 2}
+      grip: {fileID: 0}
+  - slot: Hair
+    label: sweptBackMedium
+    capture: 2026-11-14T02-24-26-113Z
+    head: 1
+    parts:
+    - name: hairZ
+      socket: 
+      model: {fileID: 919132149155446097, guid: 249da53134d2c804c9fa69bf98e7ff7b, type: 3}
+      material: {fileID: 2100000, guid: c13feab25a4fcbc4cb32d5fb773edb1e, type: 2}
+      grip: {fileID: 0}
+  - slot: Eyebrows
+    label: fcSet1
+    capture: 2026-11-14T02-24-26-113Z
+    head: 1
+    parts:
+    - name: eyebrowL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 3ed12bd00b02d0246910bf77142bf2d6, type: 3}
+      material: {fileID: 2100000, guid: a155264f1977b664991b3a0721b630ba, type: 2}
+      grip: {fileID: 0}
+    - name: eyebrowR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 32f60c8bf141d8a45916f44db1dc97ce, type: 3}
+      material: {fileID: 2100000, guid: 5c43f8be71cf7be49bfe88d10613a7d6, type: 2}
+      grip: {fileID: 0}
+  - slot: Beard upper
+    label: beard01Mustache
+    capture: 2026-11-14T02-24-26-113Z
+    head: 1
+    parts:
+    - name: beardUpper
+      socket: 
+      model: {fileID: 919132149155446097, guid: 7dae7070deef72040b0a6017f3155971, type: 3}
+      material: {fileID: 2100000, guid: 836ddd46fac00a54ea246a8b84d2edc1, type: 2}
+      grip: {fileID: 0}
+  - slot: Beard lower
+    label: chinstrap
+    capture: 2026-11-14T02-24-26-113Z
+    head: 1
+    parts:
+    - name: beardLower
+      socket: 
+      model: {fileID: 919132149155446097, guid: e12232a623b481049b3cab5f47146fee, type: 3}
+      material: {fileID: 2100000, guid: 8772266c3249b9d4e969f8903f814059, type: 2}
+      grip: {fileID: 0}
+  - slot: Right hand
+    label: heavyExhaustCannon
+    capture: 2026-11-14T02-24-26-113Z
+    head: 0
+    parts:
+    - name: itemR
+      socket: hand.R
+      model: {fileID: 919132149155446097, guid: 2e2b1f77a501dac45a82c43d728b8b34, type: 3}
+      material: {fileID: 2100000, guid: 8f328541c6f682441b81fc8c79a36c05, type: 2}
+      grip: {fileID: 11400000, guid: 3e2cab8e178e2fc4c8994b9126bd61e8, type: 2}
+  - slot: Left hand
+    label: rifleCombatPathfinder
+    capture: 2026-11-14T02-24-26-113Z
+    head: 0
+    parts:
+    - name: itemL
+      socket: hand.L
+      model: {fileID: 919132149155446097, guid: e476a555635f9ec44a74426eb53919f6, type: 3}
+      material: {fileID: 2100000, guid: 90e9a6ce96fdf8149baf7bf463ff99c0, type: 2}
+      grip: {fileID: 11400000, guid: 225ccc68307d76b42a3075213b70ae0b, type: 2}
+  - slot: Back
+    label: utilityCarryFrameBag
+    capture: 2026-11-14T02-24-26-113Z
+    head: 0
+    parts:
+    - name: back
+      socket: 
+      model: {fileID: 919132149155446097, guid: 987e73cac68c46c4182cf8ace5188434, type: 3}
+      material: {fileID: 2100000, guid: 4c9442e90e9125f4e8e733ffeeb97173, type: 2}
+      grip: {fileID: 0}
+  - slot: Eyebrows
+    label: triangle
+    capture: 2026-11-14T02-32-55-559Z
+    head: 1
+    parts:
+    - name: eyebrowL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 376cc5544ae801e41bfb3a807a291070, type: 3}
+      material: {fileID: 2100000, guid: 6508d184dbcb3314db7493fb6ad7a086, type: 2}
+      grip: {fileID: 0}
+    - name: eyebrowR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 6e01a2494b394f746b012bf5b3a74e87, type: 3}
+      material: {fileID: 2100000, guid: 22eb5e5ad20b594478c843ffab5eb539, type: 2}
+      grip: {fileID: 0}
+  - slot: Beard upper
+    label: copStache
+    capture: 2026-11-14T02-32-55-559Z
+    head: 1
+    parts:
+    - name: beardUpper
+      socket: 
+      model: {fileID: 919132149155446097, guid: 9a5dac2d69de86d40acd305faf666bba, type: 3}
+      material: {fileID: 2100000, guid: 94a9d100c0fb6e04d9208f7b52646685, type: 2}
+      grip: {fileID: 0}
+  - slot: Beard lower
+    label: beard01
+    capture: 2026-11-14T02-32-55-559Z
+    head: 1
+    parts:
+    - name: beardLower
+      socket: 
+      model: {fileID: 919132149155446097, guid: c80c010b7a271a44398906845992158c, type: 3}
+      material: {fileID: 2100000, guid: bea459bd34f6f634ab0bc6b8483b8f2c, type: 2}
+      grip: {fileID: 0}
+  - slot: Hair
+    label: halfPonytailShort
+    capture: 2026-11-14T02-32-55-559Z
+    head: 1
+    parts:
+    - name: hairZ
+      socket: 
+      model: {fileID: 919132149155446097, guid: 60d6e8f8afa925748a1bbbcb17205efe, type: 3}
+      material: {fileID: 2100000, guid: e873d587640f61e40a54d0cb8b676c24, type: 2}
+      grip: {fileID: 0}
+  - slot: Feet
+    label: bootsMidAnkleLaced
+    capture: 2026-11-14T02-32-55-559Z
+    head: 0
+    parts:
+    - name: feetR
+      socket: 
+      model: {fileID: 919132149155446097, guid: b4498fd0be456c04ca4b6506b48b85da, type: 3}
+      material: {fileID: 2100000, guid: f740272c2e1ef43469c31f2b7c0e17ef, type: 2}
+      grip: {fileID: 0}
+    - name: feetL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 1623a62adc60f684bae7fdf9233f2c57, type: 3}
+      material: {fileID: 2100000, guid: e854f9717acb81d4d980f0edd7d3d7eb, type: 2}
+      grip: {fileID: 0}
+  - slot: Legs
+    label: pantsOveralls
+    capture: 2026-11-14T02-32-55-559Z
+    head: 0
+    parts:
+    - name: legs
+      socket: 
+      model: {fileID: 919132149155446097, guid: 0c4663e3bf156784191c1b47e2ce4fe5, type: 3}
+      material: {fileID: 2100000, guid: 710ec44bca857f640b5b8c6867f20fa5, type: 2}
+      grip: {fileID: 0}
+  - slot: Chest
+    label: jacketBomberTShirt
+    capture: 2026-11-14T02-32-55-559Z
+    head: 0
+    parts:
+    - name: chest
+      socket: 
+      model: {fileID: 919132149155446097, guid: 316a090714e5e2f46afdc3773079dd8a, type: 3}
+      material: {fileID: 2100000, guid: b882e3d4221041b4fb6723002ee817aa, type: 2}
+      grip: {fileID: 0}
+  - slot: Gloves
+    label: mechanicFuture
+    capture: 2026-11-14T02-32-55-559Z
+    head: 0
+    parts:
+    - name: glovesR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 6ec258e7ebe6a5148bc34ea9142d83a3, type: 3}
+      material: {fileID: 2100000, guid: 0a597518b149f7f4684d16b5d1b60b05, type: 2}
+      grip: {fileID: 0}
+    - name: glovesL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 24e8d95ac0d2a6a4b883beff1beb278d, type: 3}
+      material: {fileID: 2100000, guid: 80f2b326dd61d594d971570b295aa17e, type: 2}
+      grip: {fileID: 0}
+  - slot: Outer chest
+    label: overallsOuter
+    capture: 2026-11-14T02-32-55-559Z
+    head: 0
+    parts:
+    - name: chestOuter
+      socket: 
+      model: {fileID: 919132149155446097, guid: 0626118ed775ff94cb349dbf338cc513, type: 3}
+      material: {fileID: 2100000, guid: 0f64632760642004ca7450c9bfb588bf, type: 2}
+      grip: {fileID: 0}
+  - slot: Right hand
+    label: caneScifi
+    capture: 2026-11-14T02-32-55-559Z
+    head: 0
+    parts:
+    - name: itemR
+      socket: hand.R
+      model: {fileID: 919132149155446097, guid: a300b3005c60a4140b9419e9b887ed23, type: 3}
+      material: {fileID: 2100000, guid: e9512eb5853a5d846b664015363f9ecd, type: 2}
+      grip: {fileID: 11400000, guid: 5344a14fa48faa849b4a54b90acfc0b6, type: 2}
+  - slot: Back
+    label: bagScifiAntennae
+    capture: 2026-11-14T02-32-55-559Z
+    head: 0
+    parts:
+    - name: back
+      socket: 
+      model: {fileID: 919132149155446097, guid: c29754addda50224fa85800c5c97dc1e, type: 3}
+      material: {fileID: 2100000, guid: 1090afd325c41bc4eb0399498308ecb1, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt right
+    label: deck / cylinderScifi
+    capture: 2026-11-14T02-32-55-559Z
+    head: 0
+    parts:
+    - name: sideItemR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 7d24a4d3943d46b4f86a9cc110b60396, type: 3}
+      material: {fileID: 2100000, guid: 58b610c91f7891a4bbcbf9d28879e145, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemBindR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 2e63ff30facff554e9a75393bf593a82, type: 3}
+      material: {fileID: 2100000, guid: fde02609ecb70a74daa8308911f78e34, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt left
+    label: cyberdeck / cylinderScifi
+    capture: 2026-11-14T02-32-55-559Z
+    head: 0
+    parts:
+    - name: sideItemL
+      socket: 
+      model: {fileID: 919132149155446097, guid: c40875f481a509f429cd3a4f53f28f32, type: 3}
+      material: {fileID: 2100000, guid: 382df5ccbaf69a64288a6f2d131ae411, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemBindL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 64b2b2dbc97cc5746b8f3f303165f704, type: 3}
+      material: {fileID: 2100000, guid: 01c24c11d8a3d454ca8b9762db8f1fc9, type: 2}
+      grip: {fileID: 0}
+  - slot: Left hand
+    label: scanner
+    capture: 2026-11-14T02-32-55-559Z
+    head: 0
+    parts:
+    - name: itemL
+      socket: hand.L
+      model: {fileID: 919132149155446097, guid: c1d1eaf891f76ba49be1db8513be7911, type: 3}
+      material: {fileID: 2100000, guid: f56feb9817754fe41866c656a131ef30, type: 2}
+      grip: {fileID: 11400000, guid: a8a56c15bc10c3747adf6df618765b1d, type: 2}
+  - slot: Hair
+    label: frenchTwist
+    capture: 2026-11-14T02-38-00-046Z
+    head: 1
+    parts:
+    - name: hairZ
+      socket: 
+      model: {fileID: 919132149155446097, guid: ffa8b354d5061344ab618597ac62cf10, type: 3}
+      material: {fileID: 2100000, guid: 4815bfc9ea8c4514bb197b051dbf4fc3, type: 2}
+      grip: {fileID: 0}
+  - slot: Eyebrows
+    label: standard
+    capture: 2026-11-14T02-38-00-046Z
+    head: 1
+    parts:
+    - name: eyebrowL
+      socket: 
+      model: {fileID: 919132149155446097, guid: f2c608165d2cbda42bfcbf6e5c9fbddb, type: 3}
+      material: {fileID: 2100000, guid: 29b61fc4836572246b9902abc16e6535, type: 2}
+      grip: {fileID: 0}
+    - name: eyebrowR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 78594cc4f58c2194aaef94f91245e188, type: 3}
+      material: {fileID: 2100000, guid: 9de247ddb2f1ca54385ac7d629c56c40, type: 2}
+      grip: {fileID: 0}
+  - slot: Feet
+    label: sleuth
+    capture: 2026-11-14T02-38-00-046Z
+    head: 0
+    parts:
+    - name: feetR
+      socket: 
+      model: {fileID: 919132149155446097, guid: fdf0e6d5d7838c546b031c587b32e0d8, type: 3}
+      material: {fileID: 2100000, guid: 9f3078c5e7ae85f4cadb813eafe3566c, type: 2}
+      grip: {fileID: 0}
+    - name: feetL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 387bfa2f665dbc544a3eb019cd4029db, type: 3}
+      material: {fileID: 2100000, guid: faf1d551a97d10e46851bdc8a3bee630, type: 2}
+      grip: {fileID: 0}
+  - slot: Legs
+    label: sleuth
+    capture: 2026-11-14T02-38-00-046Z
+    head: 0
+    parts:
+    - name: legs
+      socket: 
+      model: {fileID: 919132149155446097, guid: 58a75dc7afbabe946831581e6b446d46, type: 3}
+      material: {fileID: 2100000, guid: b8021cc0a24d0d340be5dae2fc2c4676, type: 2}
+      grip: {fileID: 0}
+  - slot: Chest
+    label: sleuth
+    capture: 2026-11-14T02-38-00-046Z
+    head: 0
+    parts:
+    - name: chest
+      socket: 
+      model: {fileID: 919132149155446097, guid: 98a22450bf809124a953ddd2d05f72a5, type: 3}
+      material: {fileID: 2100000, guid: 6ee2ab1ee9256a7458b261bf4a6e56d3, type: 2}
+      grip: {fileID: 0}
+  - slot: Gloves
+    label: sleuth
+    capture: 2026-11-14T02-38-00-046Z
+    head: 0
+    parts:
+    - name: glovesR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 702a5c00a1e1464499de6f00dd9f5e07, type: 3}
+      material: {fileID: 2100000, guid: 913979d38a59e534f886bd386d241a55, type: 2}
+      grip: {fileID: 0}
+    - name: glovesL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 4f416caf0d38a0d4da9de63e76ab0856, type: 3}
+      material: {fileID: 2100000, guid: b67db00b2df0bc34294e93d88ceecfa7, type: 2}
+      grip: {fileID: 0}
+  - slot: Outer chest
+    label: sleuthCoat
+    capture: 2026-11-14T02-38-00-046Z
+    head: 0
+    parts:
+    - name: chestOuter
+      socket: 
+      model: {fileID: 919132149155446097, guid: 151cabca1c6ee1449b40c1186e88f7f2, type: 3}
+      material: {fileID: 2100000, guid: 7185a0c2e488a054989e34a033b75adc, type: 2}
+      grip: {fileID: 0}
+  - slot: Helmet
+    label: sleuth
+    capture: 2026-11-14T02-38-00-046Z
+    head: 1
+    parts:
+    - name: helm
+      socket: 
+      model: {fileID: 919132149155446097, guid: 13a6b8f786d17eb4f9cb5cf5134fd858, type: 3}
+      material: {fileID: 2100000, guid: 0cae5dd43fa4db84bbfb9afcbf29477d, type: 2}
+      grip: {fileID: 0}
+  - slot: Right hand
+    label: daggerRitual
+    capture: 2026-11-14T02-38-00-046Z
+    head: 0
+    parts:
+    - name: itemR
+      socket: hand.R
+      model: {fileID: 919132149155446097, guid: 87a3d96375c6de04b8697a52e15980fa, type: 3}
+      material: {fileID: 2100000, guid: 090038b78e76854498927d4f1bf782a4, type: 2}
+      grip: {fileID: 11400000, guid: db457c842e1cb914f9714dfe1768ca34, type: 2}
+  - slot: Left hand
+    label: daggerAssault
+    capture: 2026-11-14T02-38-00-046Z
+    head: 0
+    parts:
+    - name: itemL
+      socket: hand.L
+      model: {fileID: 919132149155446097, guid: 50eef7d5a06cf804798c75b10013f5e8, type: 3}
+      material: {fileID: 2100000, guid: f6d883ce4207e78488c302758539194b, type: 2}
+      grip: {fileID: 11400000, guid: 16e4b121ccd9e5f4888f8c5f53bcf741, type: 2}
+  - slot: Belt right
+    label: yakutSheath / connect
+    capture: 2026-11-14T02-38-00-046Z
+    head: 0
+    parts:
+    - name: sideItemR
+      socket: 
+      model: {fileID: 919132149155446097, guid: ff6cd428a630819459a66d975e2cd510, type: 3}
+      material: {fileID: 2100000, guid: 65787e842e3aa0c4fa20338e43213b37, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemBindR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 7a54504a759219448b601c0cc7a6bcbb, type: 3}
+      material: {fileID: 2100000, guid: d750bd5f07eeb0244915814f37eb5193, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt left
+    label: daggerDeathAssassinSheath / connect
+    capture: 2026-11-14T02-38-00-046Z
+    head: 0
+    parts:
+    - name: sideItemL
+      socket: 
+      model: {fileID: 919132149155446097, guid: f1be5383397f9d8479ba38278097a4f4, type: 3}
+      material: {fileID: 2100000, guid: d43d882f206550047b89a2443a64418c, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemBindL
+      socket: 
+      model: {fileID: 919132149155446097, guid: fd2c1148cfc2e3f4981386d7519dc501, type: 3}
+      material: {fileID: 2100000, guid: a13102281e39bdf4d842b6ddb3ee3531, type: 2}
+      grip: {fileID: 0}
+  - slot: Hair
+    label: frenchTwist
+    capture: 2026-11-14T02-53-54-703Z
+    head: 1
+    parts:
+    - name: hairZ
+      socket: 
+      model: {fileID: 919132149155446097, guid: e72fea94d0b6c6d409ae298fc65014e3, type: 3}
+      material: {fileID: 2100000, guid: 9183410d503f7294092658bfe3704215, type: 2}
+      grip: {fileID: 0}
+  - slot: Eyebrows
+    label: standard
+    capture: 2026-11-14T02-53-54-703Z
+    head: 1
+    parts:
+    - name: eyebrowL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 533161bffb54696478269e82bc821956, type: 3}
+      material: {fileID: 2100000, guid: cc46bd575b953cd48b20a2eab8f28425, type: 2}
+      grip: {fileID: 0}
+    - name: eyebrowR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 84146d967b3b2a74682f707452b6babd, type: 3}
+      material: {fileID: 2100000, guid: 04e2cf6260dafa94fa53070797f6df33, type: 2}
+      grip: {fileID: 0}
+  - slot: Feet
+    label: sleuth
+    capture: 2026-11-14T02-53-54-703Z
+    head: 0
+    parts:
+    - name: feetR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 10a67fc1f40a8104eb59853ec3c8f56d, type: 3}
+      material: {fileID: 2100000, guid: e544149b30c3eb84ab78cbd90812a7f5, type: 2}
+      grip: {fileID: 0}
+    - name: feetL
+      socket: 
+      model: {fileID: 919132149155446097, guid: e81253fa883788f44aa1992d02f4194d, type: 3}
+      material: {fileID: 2100000, guid: 538f66bc17d6215459d868c56b5118cf, type: 2}
+      grip: {fileID: 0}
+  - slot: Legs
+    label: sleuth
+    capture: 2026-11-14T02-53-54-703Z
+    head: 0
+    parts:
+    - name: legs
+      socket: 
+      model: {fileID: 919132149155446097, guid: 9538cd7c1d8ef4541a636f1b919d68be, type: 3}
+      material: {fileID: 2100000, guid: 48e71234777c35a42b90809572e6ca30, type: 2}
+      grip: {fileID: 0}
+  - slot: Chest
+    label: sleuth
+    capture: 2026-11-14T02-53-54-703Z
+    head: 0
+    parts:
+    - name: chest
+      socket: 
+      model: {fileID: 919132149155446097, guid: 1022b3021a225c14abe70818dbe5a79c, type: 3}
+      material: {fileID: 2100000, guid: 9771e1255cacf8e45a80f6dd1e993be4, type: 2}
+      grip: {fileID: 0}
+  - slot: Gloves
+    label: sleuth
+    capture: 2026-11-14T02-53-54-703Z
+    head: 0
+    parts:
+    - name: glovesR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 8a13afd35159713458bdb2f3ef0e326a, type: 3}
+      material: {fileID: 2100000, guid: 741490aae3ad2544997dee2acb62064f, type: 2}
+      grip: {fileID: 0}
+    - name: glovesL
+      socket: 
+      model: {fileID: 919132149155446097, guid: b27331b54ffa03e45bfd0c04aad53493, type: 3}
+      material: {fileID: 2100000, guid: 943d423ba0eb83e4ea1d1698f342b6b8, type: 2}
+      grip: {fileID: 0}
+  - slot: Outer chest
+    label: sleuthCoat
+    capture: 2026-11-14T02-53-54-703Z
+    head: 0
+    parts:
+    - name: chestOuter
+      socket: 
+      model: {fileID: 919132149155446097, guid: 73c2ba3c4ff08514cb76a98010416c1e, type: 3}
+      material: {fileID: 2100000, guid: f657432212475a84bb9a9637c97171bf, type: 2}
+      grip: {fileID: 0}
+  - slot: Helmet
+    label: sleuth
+    capture: 2026-11-14T02-53-54-703Z
+    head: 1
+    parts:
+    - name: helm
+      socket: 
+      model: {fileID: 919132149155446097, guid: 9422babe61b495a42802fe77943072af, type: 3}
+      material: {fileID: 2100000, guid: 0d81aa54e75dbfd44b23770b676a0b39, type: 2}
+      grip: {fileID: 0}
+  - slot: Right hand
+    label: daggerRitual
+    capture: 2026-11-14T02-53-54-703Z
+    head: 0
+    parts:
+    - name: itemR
+      socket: hand.R
+      model: {fileID: 919132149155446097, guid: 7f0bfa74bbc37f247a3a5f16eb22c1b2, type: 3}
+      material: {fileID: 2100000, guid: 6b4dccc4cb5dddc4689513a2dbc3ba86, type: 2}
+      grip: {fileID: 11400000, guid: ca10e4ca7d5783744b773cecfb495327, type: 2}
+  - slot: Left hand
+    label: daggerAssault
+    capture: 2026-11-14T02-53-54-703Z
+    head: 0
+    parts:
+    - name: itemL
+      socket: hand.L
+      model: {fileID: 919132149155446097, guid: 2eabf370203412945b99a5494b636e0d, type: 3}
+      material: {fileID: 2100000, guid: ca0b9c8cf2ea23541a283d59e252c012, type: 2}
+      grip: {fileID: 11400000, guid: 076879ca56ae8e94a8e3daf538b89c87, type: 2}
+  - slot: Belt right
+    label: yakutSheath / connect
+    capture: 2026-11-14T02-53-54-703Z
+    head: 0
+    parts:
+    - name: sideItemR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 7b7d02ae2af40f54f923e407ec8488ee, type: 3}
+      material: {fileID: 2100000, guid: 5aebfa0f06fd06d45aaff5f1df4cd600, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemBindR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 3e8b381c1af156b49ac3b612c9d7b85e, type: 3}
+      material: {fileID: 2100000, guid: 0fee474c1552ab7499b0c1ee4c7a39a6, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt left
+    label: daggerDeathAssassinSheath / connect
+    capture: 2026-11-14T02-53-54-703Z
+    head: 0
+    parts:
+    - name: sideItemL
+      socket: 
+      model: {fileID: 919132149155446097, guid: b21f587746b6776449dc7555a4bed089, type: 3}
+      material: {fileID: 2100000, guid: ce12f7802152cce44841d5f393b3f424, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemBindL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 1733cae6a7bc2a1498e24bc4cce124ba, type: 3}
+      material: {fileID: 2100000, guid: a06dcde90c3372a42a9e3920387d162c, type: 2}
+      grip: {fileID: 0}
+  - slot: Hair
+    label: frenchTwist
+    capture: 2026-11-14T02-56-57-063Z
+    head: 1
+    parts:
+    - name: hairZ
+      socket: 
+      model: {fileID: 919132149155446097, guid: efc8218e85e67034d890a3ce3a570817, type: 3}
+      material: {fileID: 2100000, guid: d55415e1d13306243aacc0b498fc9823, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt right
+    label: connect / bagWithVials
+    capture: 2026-11-14T02-56-57-063Z
+    head: 0
+    parts:
+    - name: sideItemBindR
+      socket: 
+      model: {fileID: 919132149155446097, guid: eb2934624d674b443b2a49ba21fe1f7a, type: 3}
+      material: {fileID: 2100000, guid: 22368da9d5fb4c7489cda4c9d07d1b06, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemR
+      socket: 
+      model: {fileID: 919132149155446097, guid: bc712e0f460fd734ca61a647a1faaf14, type: 3}
+      material: {fileID: 2100000, guid: 97419b48445780341a6323dc88eddf61, type: 2}
+      grip: {fileID: 0}
+  - slot: Feet
+    label: trenchcoatDetective
+    capture: 2026-11-14T02-56-57-063Z
+    head: 0
+    parts:
+    - name: feetR
+      socket: 
+      model: {fileID: 919132149155446097, guid: aca796df789353b42940e21975c2e49e, type: 3}
+      material: {fileID: 2100000, guid: 6e496e085eca7f84bb72318fc4b65616, type: 2}
+      grip: {fileID: 0}
+    - name: feetL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 7e5bdb3aa13e84e48aba652595076bf8, type: 3}
+      material: {fileID: 2100000, guid: c6033fd62af04df4cbd0fa93627cd0b7, type: 2}
+      grip: {fileID: 0}
+  - slot: Legs
+    label: trenchcoatDetective
+    capture: 2026-11-14T02-56-57-063Z
+    head: 0
+    parts:
+    - name: legs
+      socket: 
+      model: {fileID: 919132149155446097, guid: ede5cdf9a060a324c9218939aa678ba0, type: 3}
+      material: {fileID: 2100000, guid: 27c67e8119539f54da9926aeae88510c, type: 2}
+      grip: {fileID: 0}
+  - slot: Chest
+    label: eightiesJacketUndershirt
+    capture: 2026-11-14T02-56-57-063Z
+    head: 0
+    parts:
+    - name: chest
+      socket: 
+      model: {fileID: 919132149155446097, guid: 260de9d3a3fadda469b8c9cdb44cb1ea, type: 3}
+      material: {fileID: 2100000, guid: dfa903f4a6a568c4fb3d0d91a8125981, type: 2}
+      grip: {fileID: 0}
+  - slot: Outer chest
+    label: coatSteampunkButtons
+    capture: 2026-11-14T02-56-57-063Z
+    head: 0
+    parts:
+    - name: chestOuter
+      socket: 
+      model: {fileID: 919132149155446097, guid: 64e3772df03300340843a5f5349f19de, type: 3}
+      material: {fileID: 2100000, guid: fcced78efe0ea4949938e79b05f92eb7, type: 2}
+      grip: {fileID: 0}
+  - slot: Helmet
+    label: hatSteampunkLaces
+    capture: 2026-11-14T02-56-57-063Z
+    head: 1
+    parts:
+    - name: helm
+      socket: 
+      model: {fileID: 919132149155446097, guid: 5aaaccdd3e276c841bc0f961eacc90cf, type: 3}
+      material: {fileID: 2100000, guid: 506a150ec1c466d47851aebc56487797, type: 2}
+      grip: {fileID: 0}
+  - slot: Face upper
+    label: gogglesSteampunkBolts
+    capture: 2026-11-14T02-56-57-063Z
+    head: 1
+    parts:
+    - name: faceUpper
+      socket: 
+      model: {fileID: 919132149155446097, guid: 92dbe1936209d4c4d8e880d143585f08, type: 3}
+      material: {fileID: 2100000, guid: 14937c3cb6d06f049afaf6427f89608d, type: 2}
+      grip: {fileID: 0}
+  - slot: Shoulders
+    label: steampunk
+    capture: 2026-11-14T02-56-57-063Z
+    head: 0
+    parts:
+    - name: shouldersR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 78a637380d7d79b429bdfd2daa9abbe5, type: 3}
+      material: {fileID: 2100000, guid: e7963ae6d8899434b8d9eae09b2b090c, type: 2}
+      grip: {fileID: 0}
+    - name: shouldersL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 3335aebf04000da429964fb18b9ebc6c, type: 3}
+      material: {fileID: 2100000, guid: 25ea763d0d09df54ab34008310b620bd, type: 2}
+      grip: {fileID: 0}
+  - slot: Eyebrows
+    label: archedAngularThin
+    capture: 2026-11-14T02-56-57-063Z
+    head: 1
+    parts:
+    - name: eyebrowL
+      socket: 
+      model: {fileID: 919132149155446097, guid: b9fd929d382c1fd4bb04046fc3102a43, type: 3}
+      material: {fileID: 2100000, guid: 5d027880a15680a4e8a623757bbe08f6, type: 2}
+      grip: {fileID: 0}
+    - name: eyebrowR
+      socket: 
+      model: {fileID: 919132149155446097, guid: c3c9b865de8e61746b71571095b4ffd4, type: 3}
+      material: {fileID: 2100000, guid: d9f9d175ec9f3684986eebfc634e825d, type: 2}
+      grip: {fileID: 0}
+  - slot: Face lower
+    label: orderOfEternity
+    capture: 2026-11-14T02-56-57-063Z
+    head: 1
+    parts:
+    - name: faceLower
+      socket: 
+      model: {fileID: 919132149155446097, guid: 37120594fa07bec43a6e7e078c57369e, type: 3}
+      material: {fileID: 2100000, guid: 9b122eb5d5297dc4397ffa4c943a1c25, type: 2}
+      grip: {fileID: 0}
+  - slot: Gloves
+    label: arcaneMachinist
+    capture: 2026-11-14T02-56-57-063Z
+    head: 0
+    parts:
+    - name: glovesR
+      socket: 
+      model: {fileID: 919132149155446097, guid: c84638e4cfb9985499ed7b552d2aed6b, type: 3}
+      material: {fileID: 2100000, guid: f4b5a15c8b8f5fc44bd21b373a58100b, type: 2}
+      grip: {fileID: 0}
+    - name: glovesL
+      socket: 
+      model: {fileID: 919132149155446097, guid: bd2dfc829aeb61f41aa002194478a2bc, type: 3}
+      material: {fileID: 2100000, guid: ae82c9cab342ada4fa93b4d064218af7, type: 2}
+      grip: {fileID: 0}
+  - slot: Right hand
+    label: heavyPlasmaThrower
+    capture: 2026-11-14T02-56-57-063Z
+    head: 0
+    parts:
+    - name: itemR
+      socket: hand.R
+      model: {fileID: 919132149155446097, guid: f3d53d4fe3b0b76448362f7d11884826, type: 3}
+      material: {fileID: 2100000, guid: aae637eb70a966a47b1bb81052e17d42, type: 2}
+      grip: {fileID: 11400000, guid: f6b412b98c503a14facf689c1c388b71, type: 2}
+  - slot: Left hand
+    label: heavyRailgun
+    capture: 2026-11-14T02-56-57-063Z
+    head: 0
+    parts:
+    - name: itemL
+      socket: hand.L
+      model: {fileID: 919132149155446097, guid: 2a524cc6b8445814da584c3f77214a61, type: 3}
+      material: {fileID: 2100000, guid: 8b0df9cb33f6c764b8b64fd7a5343169, type: 2}
+      grip: {fileID: 11400000, guid: aef9c6056bc29ba4bbae48fa228af985, type: 2}
+  - slot: Belt left
+    label: flashlightCyberpunk / cylinderScifi
+    capture: 2026-11-14T02-56-57-063Z
+    head: 0
+    parts:
+    - name: sideItemL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 7b7a382382fb8344498a5e16af110ece, type: 3}
+      material: {fileID: 2100000, guid: 4aa3d4f3b8b6da14d91adc26880bc709, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemBindL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 86234abc2027f1644af800fd903c1afa, type: 3}
+      material: {fileID: 2100000, guid: 5a0e81dace092c3449db78a8a93a3c8c, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt right
+    label: connect / bookCompassLocked
+    capture: 2026-11-14T03-10-06-900Z
+    head: 0
+    parts:
+    - name: sideItemBindR
+      socket: 
+      model: {fileID: 919132149155446097, guid: eba98fdbd385b1948bf3b5256e3a15e1, type: 3}
+      material: {fileID: 2100000, guid: 60d8bb299a881434e90d33cfc7d76084, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemR
+      socket: 
+      model: {fileID: 919132149155446097, guid: c42ea85b0a1993045acaea9540d34ec0, type: 3}
+      material: {fileID: 2100000, guid: e15c6079e243df046840f3726dcd57d5, type: 2}
+      grip: {fileID: 0}
+  - slot: Eyebrows
+    label: archedAngularThin
+    capture: 2026-11-14T03-10-06-900Z
+    head: 1
+    parts:
+    - name: eyebrowL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 38b467732d4a51f4b983952607a18bfe, type: 3}
+      material: {fileID: 2100000, guid: d386ce3dd376bf140bbee81440ec1473, type: 2}
+      grip: {fileID: 0}
+    - name: eyebrowR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 19991632cbfd7ab42b48044b00fcfb96, type: 3}
+      material: {fileID: 2100000, guid: 2e12f877384004847b6998d978bab53b, type: 2}
+      grip: {fileID: 0}
+  - slot: Feet
+    label: outlawWestern
+    capture: 2026-11-14T03-10-06-900Z
+    head: 0
+    parts:
+    - name: feetR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 57ec03e0ef86cec4c8ea68c840451cd8, type: 3}
+      material: {fileID: 2100000, guid: 2c53ceaf46d10e443916552af3642b04, type: 2}
+      grip: {fileID: 0}
+    - name: feetL
+      socket: 
+      model: {fileID: 919132149155446097, guid: d18fd9f1ebc7cfc4bb348acb5933edd6, type: 3}
+      material: {fileID: 2100000, guid: 5fa61ff818a8f8f4c8ddb8ac9f99ad7d, type: 2}
+      grip: {fileID: 0}
+  - slot: Hair
+    label: frenchTwist
+    capture: 2026-11-14T03-10-06-900Z
+    head: 1
+    parts:
+    - name: hairZ
+      socket: 
+      model: {fileID: 919132149155446097, guid: 3c72d2f7c56f94e45bcd002c46db59ff, type: 3}
+      material: {fileID: 2100000, guid: e95b1a098476fde40ad9e5a8a74d1f96, type: 2}
+      grip: {fileID: 0}
+  - slot: Helmet
+    label: outlawWestern
+    capture: 2026-11-14T03-10-06-900Z
+    head: 1
+    parts:
+    - name: helm
+      socket: 
+      model: {fileID: 919132149155446097, guid: 8ce44a7bf5e2fd24db90472d8393aad9, type: 3}
+      material: {fileID: 2100000, guid: feb1f911869606c4395cefafdeed12d5, type: 2}
+      grip: {fileID: 0}
+  - slot: Outer chest
+    label: outlawWesternCoat
+    capture: 2026-11-14T03-10-06-900Z
+    head: 0
+    parts:
+    - name: chestOuter
+      socket: 
+      model: {fileID: 919132149155446097, guid: 24fb949c07a451e4881952d961a44d4b, type: 3}
+      material: {fileID: 2100000, guid: 3022cf2c3e6e51a48988e9e3498bde57, type: 2}
+      grip: {fileID: 0}
+  - slot: Legs
+    label: outlawWestern
+    capture: 2026-11-14T03-10-06-900Z
+    head: 0
+    parts:
+    - name: legs
+      socket: 
+      model: {fileID: 919132149155446097, guid: 095e354b57a7fa145a87bd9f46ed1e8f, type: 3}
+      material: {fileID: 2100000, guid: 891c86e3d2f8c0b4992e9b11b9ef48a3, type: 2}
+      grip: {fileID: 0}
+  - slot: Chest
+    label: outlawWesternShirt
+    capture: 2026-11-14T03-10-06-900Z
+    head: 0
+    parts:
+    - name: chest
+      socket: 
+      model: {fileID: 919132149155446097, guid: b3b2c7e8e62d18540be4d2f83912d783, type: 3}
+      material: {fileID: 2100000, guid: 1d0b4ea9f1c6dc648a9f4bc462713b19, type: 2}
+      grip: {fileID: 0}
+  - slot: Face lower
+    label: outlawWestern
+    capture: 2026-11-14T03-10-06-900Z
+    head: 1
+    parts:
+    - name: faceLower
+      socket: 
+      model: {fileID: 919132149155446097, guid: 2471d0a0f1a14fa459af99df45d76b85, type: 3}
+      material: {fileID: 2100000, guid: 8c1c3e364bdd8e44697bf967bc8922dc, type: 2}
+      grip: {fileID: 0}
+  - slot: Face upper
+    label: glassesModernSport
+    capture: 2026-11-14T03-10-06-900Z
+    head: 1
+    parts:
+    - name: faceUpper
+      socket: 
+      model: {fileID: 919132149155446097, guid: b2d55c131fe3b4d43bf2444b4bbc2d8b, type: 3}
+      material: {fileID: 2100000, guid: b135f63a527734149b7ab8ec23f35f8d, type: 2}
+      grip: {fileID: 0}
+  - slot: Back
+    label: bagScifiFlameThrower
+    capture: 2026-11-14T03-10-06-900Z
+    head: 0
+    parts:
+    - name: back
+      socket: 
+      model: {fileID: 919132149155446097, guid: 802236861b3eff244946be7433bd4200, type: 3}
+      material: {fileID: 2100000, guid: 669724e244d0b7d40b8c6690eb00d5c8, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt left
+    label: connect / waterskin01
+    capture: 2026-11-14T03-10-06-900Z
+    head: 0
+    parts:
+    - name: sideItemBindL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 9767b5d854e0a6b40a85b3f7814d7202, type: 3}
+      material: {fileID: 2100000, guid: a88fa10a767091d46ab858304d04506d, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 78b75830853753848a5d849a9b935304, type: 3}
+      material: {fileID: 2100000, guid: 93dfe6fbf42a8b747b4d0a896cbfc59a, type: 2}
+      grip: {fileID: 0}
+  - slot: Left hand
+    label: syringeSurgical
+    capture: 2026-11-14T03-10-06-900Z
+    head: 0
+    parts:
+    - name: itemL
+      socket: hand.L
+      model: {fileID: 919132149155446097, guid: 59b697966ad0c5749af5fb54b6f997e9, type: 3}
+      material: {fileID: 2100000, guid: bbface34c2cb2aa43958bfa136ea610e, type: 2}
+      grip: {fileID: 11400000, guid: eb6bda7587c724747b05554e19d4956c, type: 2}
+  - slot: Right hand
+    label: cargoScifi02
+    capture: 2026-11-14T03-10-06-900Z
+    head: 0
+    parts:
+    - name: itemR
+      socket: hand.R
+      model: {fileID: 919132149155446097, guid: 443329de0c52e3344a0626a1457430e6, type: 3}
+      material: {fileID: 2100000, guid: 8a77d8af56962b2408da08ccaa7d9b01, type: 2}
+      grip: {fileID: 11400000, guid: 64e60a898a935b04eb36d5c8c1b12d7c, type: 2}
+  - slot: Belt right
+    label: connect / pouchSetToolsEmpty
+    capture: 2026-11-14T03-14-59-740Z
+    head: 0
+    parts:
+    - name: sideItemBindR
+      socket: 
+      model: {fileID: 919132149155446097, guid: e2345d155446a9d46a95bcb56ddf702b, type: 3}
+      material: {fileID: 2100000, guid: 64a174a94b1b68c4a89b1ff863e4ebb9, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 65ef584c5db4ab04bafebc8bf34655fa, type: 3}
+      material: {fileID: 2100000, guid: a920c6c5006ea7745a53821ee49cd67e, type: 2}
+      grip: {fileID: 0}
+  - slot: Hair
+    label: frenchTwist
+    capture: 2026-11-14T03-14-59-740Z
+    head: 1
+    parts:
+    - name: hairZ
+      socket: 
+      model: {fileID: 919132149155446097, guid: 9cd57e78433a31a47970eafb8ce978e1, type: 3}
+      material: {fileID: 2100000, guid: 4d8461eecf9d02e4082824ba4686bffa, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt left
+    label: connect / pouchSetTools
+    capture: 2026-11-14T03-14-59-740Z
+    head: 0
+    parts:
+    - name: sideItemBindL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 1fe66088d25f1bc419e42150037dc4c7, type: 3}
+      material: {fileID: 2100000, guid: 41405b88c903b804aafa065e6182591a, type: 2}
+      grip: {fileID: 0}
+    - name: sideItemL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 237dac81dceb90946a060b8f9ba71d1c, type: 3}
+      material: {fileID: 2100000, guid: 1953ef04f1e01b44593ba8f8d6a5f757, type: 2}
+      grip: {fileID: 0}
+  - slot: Feet
+    label: army
+    capture: 2026-11-14T03-14-59-740Z
+    head: 0
+    parts:
+    - name: feetR
+      socket: 
+      model: {fileID: 919132149155446097, guid: a58a7f1b5c8476d4794c987e99fa1fd7, type: 3}
+      material: {fileID: 2100000, guid: a2202bab9aa5845499ef93d4296ad39e, type: 2}
+      grip: {fileID: 0}
+    - name: feetL
+      socket: 
+      model: {fileID: 919132149155446097, guid: cb1f6e6668aca9f4da22bfa4c499f9f2, type: 3}
+      material: {fileID: 2100000, guid: 826e157fda7ade5478ac44ffed00b255, type: 2}
+      grip: {fileID: 0}
+  - slot: Chest
+    label: army
+    capture: 2026-11-14T03-14-59-740Z
+    head: 0
+    parts:
+    - name: chest
+      socket: 
+      model: {fileID: 919132149155446097, guid: f349b472ddfd3a94c9126ff112f40710, type: 3}
+      material: {fileID: 2100000, guid: 3caa945e9c2ce4942aac34795c319b3b, type: 2}
+      grip: {fileID: 0}
+  - slot: Legs
+    label: army
+    capture: 2026-11-14T03-14-59-740Z
+    head: 0
+    parts:
+    - name: legs
+      socket: 
+      model: {fileID: 919132149155446097, guid: 4c2b06ec417d3994ab09494e634408e1, type: 3}
+      material: {fileID: 2100000, guid: 089bd325c74c91d4d950f6a343439cda, type: 2}
+      grip: {fileID: 0}
+  - slot: Helmet
+    label: army
+    capture: 2026-11-14T03-14-59-740Z
+    head: 1
+    parts:
+    - name: helm
+      socket: 
+      model: {fileID: 919132149155446097, guid: 64feaa0a8ba1c1c4fada78d36cdbde4d, type: 3}
+      material: {fileID: 2100000, guid: 5a25989de33e1f341b67894fcae38924, type: 2}
+      grip: {fileID: 0}
+  - slot: Eyebrows
+    label: archedAngularThin
+    capture: 2026-11-14T03-14-59-740Z
+    head: 1
+    parts:
+    - name: eyebrowL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 069dfe39cec0e594f9e651a09858111e, type: 3}
+      material: {fileID: 2100000, guid: 7b0ec3b9b713a824086ffffe6e2e8888, type: 2}
+      grip: {fileID: 0}
+    - name: eyebrowR
+      socket: 
+      model: {fileID: 919132149155446097, guid: e7cf83be6e5029f4d89afd38648300e4, type: 3}
+      material: {fileID: 2100000, guid: ce4adaf54802df0489bce748d6d85fbf, type: 2}
+      grip: {fileID: 0}
+  - slot: Face upper
+    label: glassesAviators
+    capture: 2026-11-14T03-14-59-740Z
+    head: 1
+    parts:
+    - name: faceUpper
+      socket: 
+      model: {fileID: 919132149155446097, guid: 40050d0c91af1054d9d3ea49a060c79f, type: 3}
+      material: {fileID: 2100000, guid: 99bf559bbf4ee324e88d6b6c3da82d52, type: 2}
+      grip: {fileID: 0}
+  - slot: Face lower
+    label: maskSurgical
+    capture: 2026-11-14T03-14-59-740Z
+    head: 1
+    parts:
+    - name: faceLower
+      socket: 
+      model: {fileID: 919132149155446097, guid: 6dddd7bf88dfd6e40a0fe634e0e27839, type: 3}
+      material: {fileID: 2100000, guid: 49a8929d63102c84db074b535fd239b8, type: 2}
+      grip: {fileID: 0}
+  - slot: Gloves
+    label: seekerAlt
+    capture: 2026-11-14T03-14-59-740Z
+    head: 0
+    parts:
+    - name: glovesR
+      socket: 
+      model: {fileID: 919132149155446097, guid: cabfb9753086b144187376fe9e3b032c, type: 3}
+      material: {fileID: 2100000, guid: 8832f7fc99906344eb41565c8c45691f, type: 2}
+      grip: {fileID: 0}
+    - name: glovesL
+      socket: 
+      model: {fileID: 919132149155446097, guid: bc12265f3c2c25241b90daaf11d9e931, type: 3}
+      material: {fileID: 2100000, guid: 74f9ae0c40724e8498e59f02281db3f7, type: 2}
+      grip: {fileID: 0}
+  - slot: Back
+    label: spaceSuit
+    capture: 2026-11-14T03-14-59-740Z
+    head: 0
+    parts:
+    - name: back
+      socket: 
+      model: {fileID: 919132149155446097, guid: b9aee6983ae80804c8c848ae2e2f8287, type: 3}
+      material: {fileID: 2100000, guid: 03ee5907941eddf48baf5e24fcbae81a, type: 2}
+      grip: {fileID: 0}
+  - slot: Left hand
+    label: ropeCoil
+    capture: 2026-11-14T03-14-59-740Z
+    head: 0
+    parts:
+    - name: itemL
+      socket: hand.L
+      model: {fileID: 919132149155446097, guid: 5ab28218bec1a384bbc9e56cfc6440d9, type: 3}
+      material: {fileID: 2100000, guid: 5c6dc1b30d6eca54d854e74e8406dc0c, type: 2}
+      grip: {fileID: 11400000, guid: 331b3137c226ce24d9d678d5fab2ee61, type: 2}
+  - slot: Right hand
+    label: hammerClaw
+    capture: 2026-11-14T03-14-59-740Z
+    head: 0
+    parts:
+    - name: itemR
+      socket: hand.R
+      model: {fileID: 919132149155446097, guid: f6fb090fee24d564eab4e8cb1bc143e9, type: 3}
+      material: {fileID: 2100000, guid: 6f59de5728992fa469067e1dc24f17f5, type: 2}
+      grip: {fileID: 11400000, guid: fbdd7fd1e0e9f6a4099bb04df4a1316e, type: 2}
+  - slot: Hair
+    label: frenchTwist
+    capture: 2026-11-14T03-22-15-841Z
+    head: 1
+    parts:
+    - name: hairZ
+      socket: 
+      model: {fileID: 919132149155446097, guid: a0e6d0d1ffad6bf4abc74e3a480765e6, type: 3}
+      material: {fileID: 2100000, guid: f87c8b16a4b559940aecf1578c3d8211, type: 2}
+      grip: {fileID: 0}
+  - slot: Eyebrows
+    label: archedAngularThin
+    capture: 2026-11-14T03-22-15-841Z
+    head: 1
+    parts:
+    - name: eyebrowL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 8ea5b1cee4060bd409aec75a266cc126, type: 3}
+      material: {fileID: 2100000, guid: 3df4710142e80b6479f4db0f908aee45, type: 2}
+      grip: {fileID: 0}
+    - name: eyebrowR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 9b77d63f3ebdac94b91604f33773100b, type: 3}
+      material: {fileID: 2100000, guid: 7e5cd273d928b294294ab9e369720d6c, type: 2}
+      grip: {fileID: 0}
+  - slot: Feet
+    label: peasant
+    capture: 2026-11-14T03-22-15-841Z
+    head: 0
+    parts:
+    - name: feetR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 645a763702de9154faeb86148ec72f1b, type: 3}
+      material: {fileID: 2100000, guid: 76b78bff2f18a174b8caf480448ad372, type: 2}
+      grip: {fileID: 0}
+    - name: feetL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 78a8de7a88ad55742a3080bbc1b307e7, type: 3}
+      material: {fileID: 2100000, guid: 6c93923d4190cf84ca59d4a2a8b31483, type: 2}
+      grip: {fileID: 0}
+  - slot: Legs
+    label: trenchcoatDetective
+    capture: 2026-11-14T03-22-15-841Z
+    head: 0
+    parts:
+    - name: legs
+      socket: 
+      model: {fileID: 919132149155446097, guid: a59f876cbec0ab54aa69c9718e63f217, type: 3}
+      material: {fileID: 2100000, guid: 1646192cabccc30418538e48eb9ca633, type: 2}
+      grip: {fileID: 0}
+  - slot: Helmet
+    label: policeNoirSargent
+    capture: 2026-11-14T03-22-15-841Z
+    head: 1
+    parts:
+    - name: helm
+      socket: 
+      model: {fileID: 919132149155446097, guid: 142e7b7561d8a6f4ea01c91e6345d6b3, type: 3}
+      material: {fileID: 2100000, guid: 2dfc0b90930f6484d9bb9d643e866828, type: 2}
+      grip: {fileID: 0}
+  - slot: Mask
+    label: weldingMask
+    capture: 2026-11-14T03-22-15-841Z
+    head: 1
+    parts:
+    - name: mask
+      socket: 
+      model: {fileID: 919132149155446097, guid: 8d70c2620af03a049ab2c10464ed4c9a, type: 3}
+      material: {fileID: 2100000, guid: b1a58a554889ae340acb7c486ed7dad1, type: 2}
+      grip: {fileID: 0}
+  - slot: Face upper
+    label: blindfold
+    capture: 2026-11-14T03-22-15-841Z
+    head: 1
+    parts:
+    - name: faceUpper
+      socket: 
+      model: {fileID: 919132149155446097, guid: 4048f768008c9ba43a5253843a98b6e0, type: 3}
+      material: {fileID: 2100000, guid: 6772c7d564030b341a5309d14a27ed82, type: 2}
+      grip: {fileID: 0}
+  - slot: Face lower
+    label: stealthAssassin
+    capture: 2026-11-14T03-22-15-841Z
+    head: 1
+    parts:
+    - name: faceLower
+      socket: 
+      model: {fileID: 919132149155446097, guid: de8c61c9e6a9ea647a0a56c5b79c83e1, type: 3}
+      material: {fileID: 2100000, guid: 8403e2e81cb2d3843b9d87884429f3d7, type: 2}
+      grip: {fileID: 0}
+  - slot: Chest
+    label: policeNoir
+    capture: 2026-11-14T03-22-15-841Z
+    head: 0
+    parts:
+    - name: chest
+      socket: 
+      model: {fileID: 919132149155446097, guid: 1a53b30c541eda2498955efa59a48187, type: 3}
+      material: {fileID: 2100000, guid: 6802482b2a8ca1544859d4786c80a53a, type: 2}
+      grip: {fileID: 0}
+  - slot: Gloves
+    label: manacle
+    capture: 2026-11-14T03-22-15-841Z
+    head: 0
+    parts:
+    - name: glovesR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 7230ae50e0109c04882d5c59def224ec, type: 3}
+      material: {fileID: 2100000, guid: 9b24832fe52d6984cb889828742a828d, type: 2}
+      grip: {fileID: 0}
+    - name: glovesL
+      socket: 
+      model: {fileID: 919132149155446097, guid: 558ebfc7918cc0a48b13a8354c2f685e, type: 3}
+      material: {fileID: 2100000, guid: cac3979cbc4462648a436eb8f5d38637, type: 2}
+      grip: {fileID: 0}
+  - slot: Right hand
+    label: caneScifi
+    capture: 2026-11-14T03-22-15-841Z
+    head: 0
+    parts:
+    - name: itemR
+      socket: hand.R
+      model: {fileID: 919132149155446097, guid: 2e3d1410ae82a1646a8172f2fccf2fb5, type: 3}
+      material: {fileID: 2100000, guid: 729c121562f7a1543bf3848e6b1fb25e, type: 2}
+      grip: {fileID: 11400000, guid: 88b01d27ceba05f46930dc294e774eb4, type: 2}
+  - slot: Left hand
+    label: walkieTalkieScifi
+    capture: 2026-11-14T03-22-15-841Z
+    head: 0
+    parts:
+    - name: itemL
+      socket: hand.L
+      model: {fileID: 919132149155446097, guid: 73679da19747df34495c40daa7d913de, type: 3}
+      material: {fileID: 2100000, guid: f4e507bd3456ace4399affa39986558e, type: 2}
+      grip: {fileID: 11400000, guid: 6b8651f2a47954b4b85351cffcc19d4a, type: 2}
+  - slot: Belt left
+    label: soccerBall
+    capture: 2026-11-14T03-22-15-841Z
+    head: 0
+    parts:
+    - name: sideItemL
+      socket: 
+      model: {fileID: 919132149155446097, guid: c3450139f18b4ed4ba14febb22672fee, type: 3}
+      material: {fileID: 2100000, guid: 9c0859b09a40f2e4bab0fc8fdd3548b1, type: 2}
+      grip: {fileID: 0}
+  - slot: Belt right
+    label: scifiOrb
+    capture: 2026-11-14T03-22-15-841Z
+    head: 0
+    parts:
+    - name: sideItemR
+      socket: 
+      model: {fileID: 919132149155446097, guid: 60fdfd40ab02c75479524701dc46f8f2, type: 3}
+      material: {fileID: 2100000, guid: 7fd15b781bf280c408ce0c262180dcf3, type: 2}
+      grip: {fileID: 0}
+  outfits:
+  - label: "airshipCaptain \xB7 02-19-40"
+    options: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e000000
+    assembledReference: {fileID: 6593789928500752288, guid: 0c4827a531c6083459a2cdccd4a90242, type: 3}
+  - label: "caster \xB7 02-24-26"
+    options: 0f000000100000001100000012000000130000001400000015000000160000001700000018000000190000001a0000001b0000001c0000001d000000
+    assembledReference: {fileID: 5660716800351168007, guid: 354e659d2081a6a4ca0ecfa55ee9875b, type: 3}
+  - label: "jacketBomberTShirt \xB7 02-32-55"
+    options: 1e0000001f000000200000002100000022000000230000002400000025000000260000002700000028000000290000002a0000002b000000
+    assembledReference: {fileID: 980829891174350648, guid: 9bd1dd9fd6e87cf4fbf32f90a644dd3a, type: 3}
+  - label: "sleuth \xB7 02-38-00"
+    options: 2c0000002d0000002e0000002f0000003000000031000000320000003300000034000000350000003600000037000000
+    assembledReference: {fileID: 2543214156628999731, guid: 4839f65226263f54589f5323996f1cd3, type: 3}
+  - label: "sleuth \xB7 02-53-54"
+    options: 38000000390000003a0000003b0000003c0000003d0000003e0000003f00000040000000410000004200000043000000
+    assembledReference: {fileID: 4159387084841782287, guid: 0bd68f79547c2e54f93f8e1c5c387e02, type: 3}
+  - label: "eightiesJacketUndershirt \xB7 02-56-57"
+    options: 4400000045000000460000004700000048000000490000004a0000004b0000004c0000004d0000004e0000004f000000500000005100000052000000
+    assembledReference: {fileID: 1924689922510468524, guid: 81df6d639d28f184491b8e633432d9ab, type: 3}
+  - label: "outlawWesternShirt \xB7 03-10-06"
+    options: 530000005400000055000000560000005700000058000000590000005a0000005b0000005c0000005d0000005e0000005f00000060000000
+    assembledReference: {fileID: 2435192979823775417, guid: d09c31dd30272f24c8de28de4a935850, type: 3}
+  - label: "army \xB7 03-14-59"
+    options: 6100000062000000630000006400000065000000660000006700000068000000690000006a0000006b0000006c0000006d0000006e000000
+    assembledReference: {fileID: 5702486544533004055, guid: 2502b2b24069c6845bdf9a55c60efc46, type: 3}
+  - label: "policeNoir \xB7 03-22-15"
+    options: 6f000000700000007100000072000000730000007400000075000000760000007700000078000000790000007a0000007b0000007c000000
+    assembledReference: {fileID: 3758265027508436850, guid: 0333b068be847ef479466446b5b62565, type: 3}
+  headFits:
+  - e00: 0.9851621
+    e01: 0.17144836
+    e02: -0.007819777
+    e03: -0.51170135
+    e10: -0.17145859
+    e11: 0.98115987
+    e12: -0.08903549
+    e13: 0.0594929
+    e20: -0.0075925374
+    e21: 0.08905515
+    e22: 0.9959978
+    e23: -0.265785
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  - e00: 0.98393303
+    e01: 0.17833452
+    e02: -0.008519878
+    e03: -0.525259
+    e10: -0.17835169
+    e11: 0.9796079
+    e12: -0.09251515
+    e13: 0.060887035
+    e20: -0.008152505
+    e21: 0.09254824
+    e22: 0.99567485
+    e23: -0.2725848
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1

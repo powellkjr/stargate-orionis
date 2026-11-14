@@ -94,3 +94,12 @@ still unfamiliar. A separate two-tick Receiving handling review reveals those
 facts while retaining a primary Containment reservation. Explicit Warehouse
 transfer and independent retention intent now persist under schema 16. Equipment
 use remains uncleared. See [the next playtest](unity-warehouse-clearance.md).
+
+
+October 29 follow-up: Material-cache Receiving work uses the existing cache
+bubble graph, conversion parameters and Core allocation with the authored
+MATERIAL family (M1/M2/M3). Material and Supply deposits respect their separate
+storage capacities. Calculated outcomes, including older Supply credits, remain
+unchanged across save/load; finished caches never pay again. New caches queue
+after Receiving intake. Legacy caches in Containment can be redirected to
+Receiving; no deep Analysis or institutional Theory grant is involved.

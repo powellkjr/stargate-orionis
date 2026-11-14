@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workshop-salvage-prototype.schema.json",
+  "type": "object",
+  "required": [
+    "format",
+    "recipes"
+  ],
+  "properties": {
+    "format": {
+      "const": "orionis-workshop-salvage-1"
+    },
+    "contentStatus": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "recipes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "itemId",
+          "roomDefinitionId",
+          "profession",
+          "minimumTier",
+          "toolService",
+          "roomService",
+          "durationTicks",
+          "outputs",
+          "consumesWhole"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "roomDefinitionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "profession": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minimumTier": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "toolService": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roomService": {
+            "type": "null"
+          },
+          "durationTicks": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputs": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "enum": [
+                "M1",
+                "M2",
+                "M3",
+                "S1",
+                "S2",
+                "S3"
+              ]
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "consumesWhole": {
+            "const": true
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

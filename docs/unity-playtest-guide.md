@@ -118,6 +118,26 @@ and view rebuilds. Animation never deposits resources or advances Recipes.
 
 ## Mission lab and dialogue follow-up (October27)
 
+The mission map now shows numbered target references. **0** always means the
+current room. The strip above the party starts with the room name, followed by
+the reference list; drag/scroll it horizontally when necessary. Only visible
+interactive subjects and discovered exits receive references. The same visible
+state reproduces the same numbers after Load; discovering a new subject may
+update the list. Reference numbers are presentation, not new physical IDs.
+
+Each bottom party card shows the Unit's portrait, Profession, health, Tool
+charges and eligible room-action hexes. The hex pairs a target number with its
+skill symbol; its border uses that Unit's existing color. Unavailable actions
+are dimmed with a lock. Hover or keyboard focus displays a general description,
+requirements and cost **below the party**. Longer action rows scroll sideways.
+Click an action to replace that slot with **Confirm/check** and **Abort/X**.
+Field actions reserve the existing sticky Actor/Tool before confirmation; Abort
+spends no time or charges. Save/Load retains that pending field work. Global
+commands wait for confirmation too; extraction then opens its existing review.
+Guard speech stays across the top of the map. Choose a Reply hex on a party card,
+read its full text on hover, then Confirm or Abort in place. Terminal replies
+still use Continue. Door markers move the party directly and point toward travel.
+
 The Analysis Lab has a group Search action. Each available party member takes
 one authored station and works in parallel for one hour; four Units do not turn
 that into four elapsed hours or divide it into fifteen minutes. Confirm completes
@@ -133,9 +153,21 @@ knowledge-cargo database/handoff is still outside this adapter. Reset mission
 clears expedition records. The physical device follows the existing Receiving,
 reserved storage, temporary Analysis custody and return-to-storage route.
 
-Dialogue presents numbered written responses followed by full-name speaker
-choices. Back changes the chosen response without committing it. Read terminal
-replies before Continue; movement resumes afterward. Map hexes use the same
-response/Actor rules. Primitive walls/doors now overlay known indoor floors and
-base room Groups; missing base door anchors and mission CT are documented in
-the structural handoff rather than inferred.
+Drag either main map to tilt/rotate it; use its minimap to pan. Travel arrows
+follow the displayed map orientation. Exhausted target numbers disappear and
+remain reserved for that target across visits and Save/Load; new targets receive
+the next number. Marking uses a closed-box symbol; the physical crate remains
+at source until extraction review.
+
+Base planning uses half-cell placement. Choose Hallway in Other to build explicit
+0.5x0.5 circulation sections; two people should comfortably pass along their
+width. Existing rooms retain their sizes. Hallway sections use24h /24 S1 shell
+construction and1 power each. Rock clearing still clears a whole original square.
+Rotate door changes the selected room or plan's cardinal doorway and shows a cyan
+preview; joined internal edges are excluded. Adjacent ordinary rooms create no
+alleys. Mission CT remains unauthored; it is not inferred from base CT.
+
+Doctrine is beside Operations. Select automatic processing or manual queue starts;
+manual waiting jobs show Start in Operations. This controls Receiving, handling,
+Analysis and recovered-resource processing; explicit construction commands retain
+their existing execution. Save/Load retains Doctrine and explicit door sides.

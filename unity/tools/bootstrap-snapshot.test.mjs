@@ -5,6 +5,25 @@ import {ROOM_CATEGORY_ORDER} from '../../demos/shared/js/rooms.js';
 import {buildSnapshot} from './bootstrap-snapshot.mjs';
 import {deploymentRoster} from '../../demos/shared/offworld/roster.mjs';
 
+test('profile name migration retains exact earlier catalog scopes with their original version limits',()=>{
+ const s=buildSnapshot();const room=s.saveCompatibility.find(c=>c.definitionScope==='ROOM_CATALOG'),hallway=s.saveCompatibility.find(c=>c.definitionScope==='HALLWAY');
+ assert.equal(room.fromFingerprint,'144d2206e873d4aa7407b01ee3c31cf9d9846f1db3937958e13ba7d3b17d717f');assert.equal(room.maxSaveVersion,31);
+ assert.equal(hallway.fromFingerprint,'0e2e7860f1beb11a57e04fd5d545f4bf5c91f848fe5f71dd1301026fa4f9047e');assert.equal(hallway.maxSaveVersion,35);assert.equal(hallway.toFingerprint,room.toFingerprint);
+});
+
+test('Office and security graphs preserve authored variants, requirements and event consequences',()=>{
+ const snapshot=buildSnapshot(),mission=JSON.parse(readFileSync(new URL('../../demos/shared/data/offworld/missing-operative-001.finalized.json',import.meta.url),'utf8'));
+ for(const id of ['dialogue-reynolds','dialogue-mcguffin-cover']){
+  const authored=mission.dialogueScenes.find(s=>s.dialogueSceneId===id),actual=snapshot.mission.travel.conversations.find(s=>s.id===id);
+  assert.equal(actual.rules.MinimumVisit,authored.startWhen.stageVisitCount.minimum);
+  assert.deepEqual(actual.rules.Variants,authored.variants.map(v=>({...v.when.enteredFromStage?{FromStage:v.when.enteredFromStage}:{},...v.when.knowledge?{Knowledge:[v.when.knowledge]}:{},StartNode:v.startNodeId})));
+  assert.deepEqual(actual.nodes.map(n=>n.id),authored.nodes.map(n=>n.nodeId));
+  for(const node of authored.nodes){const projected=actual.nodes.find(n=>n.id===node.nodeId);assert.equal(projected.nextNodeId,node.nextNodeId??null);if(node.branchByNpcState)assert.deepEqual(projected.branch.Cases.map(c=>c.NextNode),node.branchByNpcState.cases.map(c=>c.nextNodeId));for(const response of node.responses??[]){const r=projected.responses.find(r=>r.id===response.responseId);assert.deepEqual(r.requirements.Knowledge,[...response.requirements?.knowledgeAll??[],...response.requirements?.knowledge?[response.requirements.knowledge]:[]]);assert.equal(r.requirements.AssetId,response.conditions?.[0]?.assetInstanceId??null);assert.deepEqual(r.effects.map(e=>e.type),(response.effects??[]).map(e=>e.type));}}
+ }
+ assert.deepEqual(snapshot.mission.travel.field.workflows.DialogueEvents.map(b=>b.Id),mission.eventBindings.map(b=>b.bindingId));
+ assert(snapshot.previousOfficeMission);assert(snapshot.previousMaterialCargo);
+});
+
 test('safe packages preserve authored physical identity in the shared cargo catalog',()=>{
  const snapshot=buildSnapshot();const mission=JSON.parse(readFileSync(new URL('../../demos/shared/data/offworld/missing-operative-001.finalized.json',import.meta.url),'utf8'));
  for(const id of ['safe-intel-01','safe-loot-01']){const cache=snapshot.missionCargo.additionalCaches.find(c=>c.containerId===id);assert.equal(cache.collection.stageId,'stage-hidden-safe');assert.equal(cache.collection.id,`collect-${id}`);assert.equal(cache.items.length,1);const original=mission.instances.find(i=>i.instanceId===id);assert.equal(cache.items[0].instance.instanceId,id);assert.equal(cache.items[0].item.id,original.itemId);assert.deepEqual(cache.items[0].physicalPayload.reality,original.physicalItem.reality);}
@@ -94,7 +113,7 @@ test('offworld expansion preserves authored hidden-route gates and pinned legacy
  for(const source of authored.transitions.filter(t=>t.revealedWhen))assert.equal(snapshot.mission.travel.transitions.find(t=>t.id===source.transitionId).requiredKnowledge,source.revealedWhen.factId);
  assert.equal(snapshot.missionCombat.encounters.length,4);
  assert.deepEqual(snapshot.resourceProcessing.actions.map(a=>a.id),['inspect-mining-system','isolate-mining-power','collect-supply-cache']);
- for(const action of snapshot.mission.travel.field.actions.filter(a=>a.socialEffects&&!a.workGroupId)){assert.ok([1,20].includes(action.ticks));assert.ok(!action.label.includes('hidden'));assert.ok(action.outcomeText.length>0);}
+ for(const action of snapshot.mission.travel.field.actions.filter(a=>a.socialEffects&&!a.workGroupId)){assert.ok([1,20].includes(action.ticks));assert.ok(!action.label.includes('hidden'));assert.ok(action.outcomeText==null||action.outcomeText.length>0);}
  const pin=JSON.parse(readFileSync(new URL('./fixtures/mission-before-offworld-expansion.json',import.meta.url),'utf8'));assert.deepEqual(snapshot.previousOffworldMission,pin.mission);assert.deepEqual(snapshot.previousOffworldCombat,pin.combat);
 });
 
@@ -106,5 +125,11 @@ test('lab work and door geometry project authored requirements without granting 
  const detach=f.actions.find(a=>a.id==='detach-lab-device');assert.equal(detach.condition.value,'MOUNTED');assert.equal(detach.service,'TECH_SERVICE_II');assert.equal(detach.ticks,20);
  const cache=s.missionCargo.additionalCaches.find(c=>c.collection.id==='secure-lab-device');assert.equal(cache.items[0].instance.instanceId,'lab-mounted-rifle-01');assert.equal(cache.collection.condition.value,'DETACHED');
  assert.equal(s.previousLabCargo.additionalCaches.some(c=>c.collection.id==='secure-lab-device'),false);
- assert.equal(s.missionMap.doors.length,s.mission.travel.transitions.length);assert.equal(s.missionMap.doors.filter(d=>d.provisional).length,2);
+ assert.equal(s.missionMap.doors.length,s.mission.travel.transitions.length);assert.equal(s.missionMap.doors.filter(d=>d.provisional).length,6);
+});
+
+test('expanded yards fit the approved gate while preserving centered valid door anchors',()=>{
+ const s=buildSnapshot(),gate=s.missionMap.stages.find(r=>r.id==='stage-gate-yard'),yard=s.missionMap.stages.find(r=>r.id==='stage-outer-yard');
+ for(const [stage,width,height] of [[gate,6,3],[yard,8,3]]){assert.equal(stage.cells.length,width*height);assert.equal(Math.max(...stage.cells.map(c=>c.x))-Math.min(...stage.cells.map(c=>c.x))+1,width);assert.equal(Math.max(...stage.cells.map(c=>c.y))-Math.min(...stage.cells.map(c=>c.y))+1,height);}
+ const door=s.missionMap.doors.find(d=>d.id==='door-gate-to-yard');assert.equal(door.fromCell.x,8);assert.equal(Math.abs(door.fromCell.x-door.toCell.x)+Math.abs(door.fromCell.y-door.toCell.y),1);
 });

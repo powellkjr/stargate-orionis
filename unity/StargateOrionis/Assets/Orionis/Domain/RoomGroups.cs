@@ -71,7 +71,7 @@ namespace Orionis.Domain
             var group=ForRoom(s,room)??throw new InvalidOperationException("This room is not grouped.");
             return Replace(s,Groups(s).Select(g=>g.Id==group.Id?g.WithActive(false):g.Id==group.Primary||g.Id==group.Secondary?g.WithActive(true):g));
         }
-        private static CampaignState Replace(CampaignState s,IEnumerable<RoomGroup> groups)=>new CampaignState(s.Base,s.Random,s.Clock,s.Assignments,s.Receiving,s.Transfers,s.Expedition,s.Teams,s.Cargo,s.Personnel,new ConstructionState(s.Construction.Supply.ToDictionary(p=>p.Key,p=>p.Value),s.Construction.Sites,s.Construction.Excavated,groups,s.Construction.Clearings,s.Construction.ArchivedCargoSupply.ToDictionary(p=>p.Key,p=>p.Value)), cores: s.Cores, workforce: s.Workforce, completedWork: s.CompletedWork);
+        private static CampaignState Replace(CampaignState s,IEnumerable<RoomGroup> groups)=>new CampaignState(s.Base,s.Random,s.Clock,s.Assignments,s.Receiving,s.Transfers,s.Expedition,s.Teams,s.Cargo,s.Personnel,new ConstructionState(s.Construction.Supply.ToDictionary(p=>p.Key,p=>p.Value),s.Construction.Sites,s.Construction.Excavated,groups,s.Construction.Clearings,s.Construction.ArchivedCargoSupply.ToDictionary(p=>p.Key,p=>p.Value)), cores: s.Cores, workforce: s.Workforce, completedWork: s.CompletedWork,captives: s.Captives);
         public static void Validate(CampaignState s)
         {
             var groups=Groups(s).ToList();var ids=new HashSet<string>();

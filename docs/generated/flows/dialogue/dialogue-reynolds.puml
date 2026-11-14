@@ -24,10 +24,16 @@ rectangle "reynolds-return-diplomat\ntext: We are following up on the medical si
 rectangle "reynolds-return-soldier\ntext: We are checking the route back to the Gate. Keep your patrol\nout of our way.\nsource: SOLDIER\neffects:\n  - \n    type: CHANGE_NPC_SUSPICION\n    instanceId: reynolds-01\n    delta: 15\nendConversation: true\nrequirements:\n  profession: SOLDIER\n  minimumTier: 1" as n97953e237c98e5794eaa #E5DAF5
 rectangle "reynolds-return-leave\ntext: Back the way we came.\nsource: NEUTRAL\neffects:\n  []\nendConversation: true" as nfd8d46c4ee5d050b0ac2 #E5DAF5
 rectangle "reynolds-return-engage\ntext: Stand down, or we will force our way through.\nsource: NEUTRAL\neffects:\n  - \n    type: START_HOSTILE_INCIDENT\n    incidentId: incident-security-guards\nendConversation: true" as n8c59531f6e97b078d63d #E5DAF5
+rectangle "reynolds-task-return\nspeaker: reynolds-01\nside: RIGHT\ntext: Back on the overseer’s checks? Holding, Processing, and the\nanalysis lab are down the hall. Keep the corridors clear." as n7ff39f0d2c92d8bc8867 #EAF1F8
+rectangle "reynolds-task-checking\ntext: We are still checking those rooms.\nsource: NEUTRAL\nendConversation: true" as ne8429be3123e7bdbb1f3 #E5DAF5
+rectangle "reynolds-task-reporting\ntext: We are taking an update to the overseer.\nsource: NEUTRAL\nendConversation: true" as n063c7c32447544a1f1ca #E5DAF5
 rectangle "return-from-office\nwhen:\n  enteredFromStage: stage-overseer-office\nstartNodeId: reynolds-return" as nf05431c1a5c2eafe885b #FFF1CC
+rectangle "already-briefed\nwhen:\n  knowledge: facility-room-codes-known\nstartNodeId: reynolds-task-return" as n3c7478415c559dc5b085 #FFF1CC
 ncced28c6dc3f99c2396a --> n4f91b3879cb5ce5c5fe4 : "default start"
 ncced28c6dc3f99c2396a --> nf05431c1a5c2eafe885b : "authored variant order"
 nf05431c1a5c2eafe885b --> na709f51566acb89ad7ba : "when matched"
+ncced28c6dc3f99c2396a --> n3c7478415c559dc5b085 : "authored variant order"
+n3c7478415c559dc5b085 --> n7ff39f0d2c92d8bc8867 : "when matched"
 n4f91b3879cb5ce5c5fe4 --> n637bbc9ff0f10f0aded2 : "choose response, then qualified Actor"
 n637bbc9ff0f10f0aded2 --> n361e48d0308f20e32dba
 n4f91b3879cb5ce5c5fe4 --> n5d4f896e304850416b70 : "choose response, then qualified Actor"
@@ -40,4 +46,8 @@ na709f51566acb89ad7ba --> nfd8d46c4ee5d050b0ac2 : "choose response, then qualifi
 nfd8d46c4ee5d050b0ac2 --> n361e48d0308f20e32dba
 na709f51566acb89ad7ba --> n8c59531f6e97b078d63d : "choose response, then qualified Actor"
 n8c59531f6e97b078d63d --> n361e48d0308f20e32dba
+n7ff39f0d2c92d8bc8867 --> ne8429be3123e7bdbb1f3 : "choose response, then qualified Actor"
+ne8429be3123e7bdbb1f3 --> n361e48d0308f20e32dba
+n7ff39f0d2c92d8bc8867 --> n063c7c32447544a1f1ca : "choose response, then qualified Actor"
+n063c7c32447544a1f1ca --> n361e48d0308f20e32dba
 @enduml

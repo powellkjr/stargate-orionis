@@ -1,0 +1,66 @@
+{
+  "partyHealth": 100,
+  "partyDamage": 18,
+  "encounters": [
+    {
+      "id": "incident-holding-guards",
+      "stageId": "stage-holding-area",
+      "hostileHealth": 150,
+      "hostileDamage": 5,
+      "participants": [
+        {
+          "id": "guard-holding-01",
+          "label": "npc guard poorly trained"
+        }
+      ]
+    },
+    {
+      "id": "incident-yard-guards",
+      "stageId": "stage-outer-yard",
+      "hostileHealth": 150,
+      "hostileDamage": 5,
+      "participants": [
+        {
+          "id": "guard-yard-01",
+          "label": "npc guard poorly trained"
+        },
+        {
+          "id": "guard-yard-02",
+          "label": "npc guard poorly trained"
+        }
+      ]
+    },
+    {
+      "id": "incident-security-guards",
+      "stageId": "stage-security-hall",
+      "hostileHealth": 150,
+      "hostileDamage": 5,
+      "participants": [
+        {
+          "id": "guard-security-01",
+          "label": "npc guard poorly trained"
+        },
+        {
+          "id": "guard-security-02",
+          "label": "npc guard poorly trained"
+        },
+        {
+          "id": "reynolds-01",
+          "label": "Security supervisor"
+        }
+      ]
+    },
+    {
+      "id": "incident-office-guards",
+      "stageId": "stage-overseer-office",
+      "hostileHealth": 150,
+      "hostileDamage": 5,
+      "participants": [
+        {
+          "id": "mcguffin-01",
+          "label": "Overseer"
+        }
+      ]
+    }
+  ]
+}

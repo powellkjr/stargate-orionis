@@ -65,7 +65,7 @@ namespace Orionis.Presentation
                 var holder = s.Base.Units.FirstOrDefault(u => u.Id == chosen.EquippedUnitId);
                 PrototypeUi.ScrollLabel("Stored equipment details", transform, new Vector2(.47f, .48f), new Vector2(.98f, .77f),
                     RecoveredCargo.Name(s, chosen) + "\nCondition: " + CargoHandling.Condition(s, chosen) + "\nQuantity: " + d.Quantity +
-                    "\nInstance: " + chosen.Id + "\nKnown properties: " + string.Join(", ", CargoExamination.Known(s, chosen)) + "\nAssigned storage: " + room.Definition.Name + " " + room.Id + "\nCustody: " + (holder == null ? "In storage" : holder.Name + " / equipped") + (stats == null ? "" : "\n" + (stats.Slot == "weapon" ? "Damage per round: " + stats.Damage : "Damage absorbed per hit: " + stats.Protection)), 18);
+                    "\nInstance: " + chosen.Id + "\nKnown properties: " + string.Join(", ", CargoExamination.Known(s, chosen)) + "\nAssigned storage: " + room.Definition.Name + " " + room.Id + "\nCustody: " + (holder == null ? "In storage" : holder.Name + " / equipped") + (stats == null ? "" : "\n" + (stats.Slot == "weapon" ? "Damage per round: " + stats.Damage : s.Base.CharacterLoadouts!=null ? "Armor HP: "+(chosen.ArmorHp??s.Base.CharacterLoadouts.ArmorHp["STANDARD"])+" / "+s.Base.CharacterLoadouts.ArmorHp["STANDARD"] : "Damage absorbed per hit: " + stats.Protection)), 18);
                 int n = 0;
                 if (chosen.EquippedUnitId == null)
                 foreach (var destination in s.Base.Rooms.Where(r => s.Base.Storage.Find(r.Definition.Id)?.Tabs.Any(t => t.Classes.Contains("CC")) == true || r.Definition.Id == s.Base.Handling.OrdinaryStorageDefinitionId))

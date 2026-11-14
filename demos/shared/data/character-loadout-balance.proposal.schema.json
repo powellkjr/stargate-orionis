@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review-only character loadout and HP balance proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "status",
+    "scope",
+    "rules",
+    "armor",
+    "weapons",
+    "bodies",
+    "roles",
+    "npcs"
+  ],
+  "properties": {
+    "format": {
+      "const": "orionis-character-loadout-balance-proposal-1"
+    },
+    "status": {
+      "const": "REVIEW_ONLY"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseHp",
+        "weaponSlots",
+        "armorSlots",
+        "armorModel",
+        "armorFirst",
+        "attacksPerAction",
+        "zeroHealth",
+        "notes"
+      ],
+      "properties": {
+        "baseHp": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "weaponSlots": {
+          "const": [
+            "primary",
+            "secondary"
+          ]
+        },
+        "armorSlots": {
+          "const": 1
+        },
+        "armorModel": {
+          "const": "SEPARATE_DEPLETING_HP_BUFFER"
+        },
+        "armorFirst": {
+          "const": true
+        },
+        "attacksPerAction": {
+          "const": 1
+        },
+        "zeroHealth": {
+          "const": "DOWN"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "armor": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/armor"
+      }
+    },
+    "weapons": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/weapon"
+      }
+    },
+    "bodies": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/body"
+      }
+    },
+    "roles": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/role"
+      }
+    },
+    "npcs": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/npc"
+      }
+    }
+  },
+  "$defs": {
+    "armor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "bonusHp",
+        "note"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bonusHp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "weapon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "modelId",
+        "kind",
+        "damage",
+        "range",
+        "note"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "WEAPON",
+            "WORK_TOOL",
+            "SUPPORT_TOOL"
+          ]
+        },
+        "damage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "range": {
+          "enum": [
+            "MELEE",
+            "RANGED",
+            "NONE"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "suggestedArmor",
+        "note"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suggestedArmor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "primary",
+        "secondary",
+        "body",
+        "armor",
+        "bodyAlternatives",
+        "civilian",
+        "note"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "secondary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "armor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bodyAlternatives": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "civilian": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "npc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "primary",
+        "secondary",
+        "body",
+        "armor",
+        "role",
+        "note"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "secondary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "armor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

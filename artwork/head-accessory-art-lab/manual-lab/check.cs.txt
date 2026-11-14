@@ -1,0 +1,38 @@
+string folder=System.IO.Path.GetFullPath("../../artwork/head-accessory-art-lab/manual-lab");
+System.IO.Directory.CreateDirectory(folder);
+string file=System.IO.Path.Combine(folder,"check-"+System.Guid.NewGuid().ToString("N")+".json");
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var type=typeof(Orionis.Editor.AccessoryFitWindow);
+var reports=new Newtonsoft.Json.Linq.JArray();
+try{
+ foreach(string id in new[]{"accessory-06-bun-hair","accessory-09-rectangular-glasses","headgear-13-sensor-helmet","headgear-11-medical-headlamp"}){
+  var shared=new Orionis.CharacterArt.CharacterAccessoryFit{id=id,manual=true,position=new UnityEngine.Vector3(.012f,.025f,-.018f),rotation=new UnityEngine.Vector3(3,7,-2),scale=new UnityEngine.Vector3(1.1f,.9f,1.05f),pivot=new UnityEngine.Vector3(0,2.4f,.03f)};
+  Orionis.Editor.AccessoryFitStore.Save(shared,Newtonsoft.Json.Linq.JValue.CreateNull(),file);
+  var first=Orionis.Editor.AccessoryFitStore.Record(id,"",file);
+  var individual=first.ToObject<Orionis.CharacterArt.CharacterAccessoryFit>();individual.head="Generated_Head_01_Female";individual.position.x=.032f;
+  Orionis.Editor.AccessoryFitStore.Save(individual,null,file);
+  bool staleRejected=false;try{Orionis.Editor.AccessoryFitStore.Save(shared,null,file);}catch(System.Exception exception){staleRejected=exception.Message.Contains("changed elsewhere");}
+  if(!staleRejected)throw new System.Exception("Stale fit write accepted");
+  var fits=Orionis.Editor.AccessoryFitStore.LoadCombined(file);
+  if(Orionis.CharacterArt.CharacterAccessoryFitting.Manual(fits,id,individual.head).position.x!=.032f||Orionis.CharacterArt.CharacterAccessoryFitting.Manual(fits,id,"Generated_Head_02_Female").position.x!=.012f)throw new System.Exception("Head-specific fit precedence failed");
+  if(Orionis.CharacterArt.CharacterAccessoryFitting.Item(fits,id).manual)throw new System.Exception("Manual record replaced automatic item lookup");
+  var window=UnityEngine.ScriptableObject.CreateInstance<Orionis.Editor.AccessoryFitWindow>();
+  try{
+   type.GetField("headId",flags).SetValue(window,individual.head);type.GetField("partId",flags).SetValue(window,id);
+   type.GetMethod("LoadDraft",flags).Invoke(window,null);
+   type.GetField("draft",flags).SetValue(window,individual);type.GetMethod("Rebuild",flags).Invoke(window,null);
+   var transform=(UnityEngine.Transform)type.GetField("manualTransform",flags).GetValue(window);
+   var expected=individual.position+individual.pivot-UnityEngine.Quaternion.Euler(individual.rotation)*UnityEngine.Vector3.Scale(individual.scale,individual.pivot);
+   if(UnityEngine.Vector3.Distance(transform.localPosition,expected)>.00001f||UnityEngine.Vector3.Distance(transform.localScale,individual.scale)>.00001f)throw new System.Exception("Preview adjustment differs from saved fit");
+   if(!transform.GetComponentsInChildren<UnityEngine.Transform>().Any(node=>node.name=="Head fit"))throw new System.Exception("Automatic starting fit missing");
+   individual.replaceAutomatic=true;type.GetMethod("Rebuild",flags).Invoke(window,null);
+   transform=(UnityEngine.Transform)type.GetField("manualTransform",flags).GetValue(window);
+   if(transform.GetComponentsInChildren<UnityEngine.Transform>().Any(node=>node.name=="Head fit"))throw new System.Exception("Raw accessory mode retained automatic fitting");
+  }finally{UnityEngine.Object.DestroyImmediate(window);}
+  reports.Add(new Newtonsoft.Json.Linq.JObject{["id"]=id,["saveReload"]=true,["staleWriteRejected"]=true,["perHeadPrecedence"]=true,["previewMatchesSavedTransform"]=true,["rawStartingFit"]=true});
+ }
+ var invalid=new Orionis.CharacterArt.CharacterAccessoryFit{id="accessory-06-bun-hair",scale=UnityEngine.Vector3.zero};
+ bool invalidRejected=false;try{Orionis.Editor.AccessoryFitStore.Validate(invalid);}catch{invalidRejected=true;}
+ if(!invalidRejected)throw new System.Exception("Invalid scale accepted");
+ System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"checks.json"),reports.ToString());return new{passed=true,designs=reports.Count,invalidScaleRejected=invalidRejected};
+}finally{if(System.IO.File.Exists(file))System.IO.File.Delete(file);}

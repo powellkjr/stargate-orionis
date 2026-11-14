@@ -1,0 +1,10 @@
+string folder=System.IO.Path.GetFullPath("../../artwork/head-accessory-art-lab/personnel-fit-2026-11-09");
+var library=Orionis.CharacterArt.CharacterAppearanceLibrary.Load();
+var rows=new Newtonsoft.Json.Linq.JArray();
+foreach(var part in library.parts.Where(part=>part.id.StartsWith("TS_Body_"))){
+ var mesh=part.mesh;var points=mesh.vertices;var weights=mesh.boneWeights;
+ var hands=Enumerable.Range(0,points.Length).Where(i=>part.bones[weights[i].boneIndex0].Contains("Hand")&&weights[i].weight0>.5f).ToArray();
+ rows.Add(new Newtonsoft.Json.Linq.JObject{["id"]=part.id,["vertices"]=Newtonsoft.Json.Linq.JArray.FromObject(points.Select(p=>new[]{p.x,p.y,p.z})),["uv"]=Newtonsoft.Json.Linq.JArray.FromObject(mesh.uv.Select(p=>new[]{p.x,p.y})),["triangles"]=Newtonsoft.Json.Linq.JArray.FromObject(mesh.triangles),["hands"]=Newtonsoft.Json.Linq.JArray.FromObject(hands)});
+}
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"native-body-geometry.json"),rows.ToString(Newtonsoft.Json.Formatting.None));
+return rows.Select(row=>new{id=(string)row["id"],handVertices=row["hands"].Count()}).ToArray();

@@ -3,6 +3,19 @@
 // SVG markup is never accepted as an appearance value. Every part is composable, so the
 // same appearance record also drives the 48x48 icon and the 14x14 map token.
 import {isHexColor,mix,shade} from './palette.mjs';
+import accessoryCatalog from '../data/accessories.json' with {type:'json'};
+const ACC_BY_ID=accessoryCatalog.accessories;
+function paintAccessory(s,t,a,accessoryId){
+  const entry=ACC_BY_ID[accessoryId];if(!entry)return;
+  const slot=entry.slot;
+  if(slot==='Eyewear')paintEyewear(s,t,a,accessoryId);
+  else if(slot==='Facial hair')paintFacialHairAccessory(s,t,a,accessoryId);
+  else if(slot==='Headgear')paintHeadgear(s,t,a,accessoryId);
+  else if(slot==='Comms')paintComms(s,t,a,accessoryId);
+  else if(slot==='Face gear')paintFaceGear(s,t,a,accessoryId);
+  // Hair and Headband slots have no dedicated 2D bust art yet; they affect the
+  // hair/head silhouette which is already represented by hairStyle/headgear.
+}
 export const BUST_WIDTH=48,BUST_HEIGHT=64;
 export const styles=Object.freeze({
   face:['square','soft','oval','angular'],
@@ -14,24 +27,38 @@ export const styles=Object.freeze({
   uniform:['field','jacket','plate'],
   collar:['split','band','stand'],
 });
+export const accessorySlots=Object.freeze(['Hair','Eyewear','Facial hair','Headgear','Comms','Face gear','Headband']);
 export const appearanceDefaults=Object.freeze({
   backgroundColor:'#000000',faceStyle:'square',skinColor:'#ac785a',hairStyle:'crop',
   hairColor:'#342c30',browStyle:'level',eyeStyle:'neutral',eyeColor:'#2f2422',
   mouthStyle:'neutral',facialHairStyle:'none',facialHairColor:null,
   uniformStyle:'field',uniformColor:'#3b4c57',collarStyle:'split',collarColor:'#d1495b',
+  accessories:[],
 });
 // Unknown style names and malformed colors fall back to the default record instead of failing.
 // A null or 'transparent' background is preserved so the bust can render with no backdrop.
+// Accessories are an array of accessory IDs; unknown IDs are ignored.
 export function normalizeAppearance(appearance={}){
   const out={};
   for(const [key,fallback] of Object.entries(appearanceDefaults)){
     const value=appearance[key];
-    if(key==='backgroundColor')out[key]=value===null||value==='transparent'?null:isHexColor(value)?value:fallback;
+    if(key==='accessories'){
+      const arr=Array.isArray(value)?value:[];
+      out[key]=arr.filter((v,i)=>arr.indexOf(v)===i&&typeof v==='string');
+    } else if(key==='backgroundColor')out[key]=value===null||value==='transparent'?null:isHexColor(value)?value:fallback;
     else if(key.endsWith('Color'))out[key]=isHexColor(value)?value:fallback;
     else out[key]=styles[key.replace(/Style$/,'')].includes(value)?value:fallback;
   }
   out.facialHairColor=isHexColor(appearance.facialHairColor)?appearance.facialHairColor:out.hairColor;
   return Object.freeze(out);
+}
+export function accessorySlot(accessoryId,catalog){
+  const entry=catalog[accessoryId];return entry?entry.slot:null;
+}
+export function accessoriesBySlot(appearance,catalog){
+  const result={};for(const slot of accessorySlots)result[slot]=null;
+  for(const id of (appearance?.accessories??[])){const slot=accessorySlot(id,catalog);if(slot&&!result[slot])result[slot]=id;}
+  return result;
 }
 // Tones are derived from the record's own colors; the simulator never stores hand-picked shading.
 export function tonalPalette(appearance={}){
@@ -337,7 +364,121 @@ function paintMouth(s,t,a){
   put(s,23,42,t.skin.mid,'mouth','mouth');put(s,24,42,t.skin.mid,'mouth','mouth');
   put(s,23,43,t.skin.light,'mouth','mouth');put(s,24,43,t.skin.light,'mouth','mouth');
 }
-const PART_ORDER=['background','uniform','collar','neck','ear','face','hair','facialHair','brows','eyes','nose','mouth'];
+const PART_ORDER=['background','uniform','collar','neck','ear','face','hair','facialHair','brows','eyes','nose','mouth','accessory'];
+function paintEyewear(s,t,a,accessoryId){
+  const eyeY=23,eyeH=4;const frames=[14,24];
+  if(accessoryId==='accessory-09-rectangular-glasses'){
+    for(const fx of frames)for(let y=eyeY;y<eyeY+eyeH;y++){put(s,fx,y,t.skin.dark,'accessory','glasses');put(s,fx+5,y,t.skin.dark,'accessory','glasses');}
+    putRun(s,eyeY,14,19,t.skin.dark,'accessory','glasses');putRun(s,eyeY,24,29,t.skin.dark,'accessory','glasses');
+    putRun(s,eyeY+eyeH-1,14,19,t.skin.dark,'accessory','glasses');putRun(s,eyeY+eyeH-1,24,29,t.skin.dark,'accessory','glasses');
+  }else if(accessoryId==='accessory-10-round-glasses'){
+    for(const fx of frames)paintDisk(s,fx+2.5,eyeY+2,3,t.skin.dark,'accessory','glasses');
+  }else if(accessoryId==='accessory-11-sunglasses'){
+    for(const fx of frames)for(let y=eyeY;y<eyeY+eyeH;y++){put(s,fx,y,'#1a1a1a','accessory','glasses');put(s,fx+5,y,'#1a1a1a','accessory','glasses');}
+    putRun(s,eyeY,14,19,'#1a1a1a','accessory','glasses');putRun(s,eyeY,24,29,'#1a1a1a','accessory','glasses');
+    putRun(s,eyeY+eyeH-1,14,19,'#1a1a1a','accessory','glasses');putRun(s,eyeY+eyeH-1,24,29,'#1a1a1a','accessory','glasses');
+  }else if(accessoryId==='accessory-12-tactical-goggles'){
+    for(const fx of frames)for(let y=eyeY-1;y<eyeY+eyeH+1;y++){put(s,fx-1,y,'#2a2a2a','accessory','goggles');put(s,fx+6,y,'#2a2a2a','accessory','goggles');}
+    putRun(s,eyeY-1,13,20,'#2a2a2a','accessory','goggles');putRun(s,eyeY-1,23,30,'#2a2a2a','accessory','goggles');
+    putRun(s,eyeY+eyeH,13,20,'#2a2a2a','accessory','goggles');putRun(s,eyeY+eyeH,23,30,'#2a2a2a','accessory','goggles');
+    putRun(s,24,20,23,'#2a2a2a','accessory','goggles');
+  }else if(accessoryId==='accessory-13-lab-safety-visor'){
+    putRun(s,eyeY-1,13,31,'#d0d0d0','accessory','visor');putRun(s,eyeY+eyeH,13,31,'#d0d0d0','accessory','visor');
+    for(let y=eyeY;y<eyeY+eyeH;y++){put(s,13,y,'#d0d0d0','accessory','visor');put(s,31,y,'#d0d0d0','accessory','visor');}
+  }
+}
+function paintFacialHairAccessory(s,t,a,accessoryId){
+  const b=t.beard;const mouthZone=(x,y)=>y>=36&&y<=38&&x>=20&&x<=27;
+  const skinAt=(x,y)=>inside(x,y)&&s.tags[y*W+x]==='skin';
+  if(accessoryId==='accessory-14-goatee'){
+    for(let y=40;y<=44;y++)for(let x=22;x<=25;x++)if(skinAt(x,y))put(s,x,y,(x+y)%3===0?b.mid:b.base,'accessory','goatee');
+  }else if(accessoryId==='accessory-15-short-beard'){
+    for(let y=35;y<=42;y++)for(let x=0;x<W;x++)if(skinAt(x,y)&&!mouthZone(x,y)&&(y>=39||x<=20||x>=27))put(s,x,y,(x+y)%4===0?b.mid:b.base,'accessory','short-beard');
+  }else if(accessoryId==='accessory-16-full-beard'){
+    for(let y=34;y<=FACE_BOTTOM;y++)for(let x=0;x<W;x++)if(skinAt(x,y)&&!mouthZone(x,y))put(s,x,y,(x+y)%3===0?b.mid:b.base,'accessory','full-beard');
+    for(const y of [35,36])for(let x=20;x<=27;x++)if(skinAt(x,y)&&!(y===35&&(x===23||x===24)))put(s,x,y,(x+y)%3===0?b.mid:b.base,'accessory','full-beard');
+  }
+}
+function paintHeadgear(s,t,a,accessoryId){
+  if(accessoryId==='headgear-04-security-beret'){
+    putRun(s,14,12,35,'#1a1a1a','accessory','beret');putRun(s,15,14,33,'#1a1a1a','accessory','beret');
+    for(let y=16;y<=20;y++){put(s,14,y,'#222222','accessory','beret');put(s,33,y,'#222222','accessory','beret');}
+    putRun(s,17,16,31,'#222222','accessory','beret');
+  }else if(accessoryId==='headgear-01-combat-helmet'){
+    putRun(s,12,14,33,'#3a3a3a','accessory','helmet');putRun(s,13,13,34,'#3a3a3a','accessory','helmet');
+    for(let y=14;y<=20;y++){put(s,13,y,'#444444','accessory','helmet');put(s,34,y,'#444444','accessory','helmet');}
+    putRun(s,15,15,32,'#444444','accessory','helmet');putRun(s,21,15,32,'#444444','accessory','helmet');
+    putRun(s,14,15,32,'#5a5a5a','accessory','helmet');
+  }else if(accessoryId==='headgear-02-heavy-tactical-helmet'){
+    putRun(s,11,13,34,'#333333','accessory','helmet');putRun(s,12,12,35,'#333333','accessory','helmet');
+    for(let y=13;y<=21;y++){put(s,12,y,'#3a3a3a','accessory','helmet');put(s,35,y,'#3a3a3a','accessory','helmet');}
+    putRun(s,14,14,33,'#3a3a3a','accessory','helmet');putRun(s,22,14,33,'#3a3a3a','accessory','helmet');
+    putRun(s,13,15,32,'#4a4a4a','accessory','helmet');putRun(s,15,16,31,'#4a4a4a','accessory','helmet');
+  }else if(accessoryId==='headgear-03-recon-helmet'){
+    putRun(s,13,15,32,'#4a4a4a','accessory','helmet');putRun(s,14,14,33,'#4a4a4a','accessory','helmet');
+    for(let y=15;y<=20;y++){put(s,14,y,'#5a5a5a','accessory','helmet');put(s,33,y,'#5a5a5a','accessory','helmet');}
+    putRun(s,16,15,32,'#5a5a5a','accessory','helmet');putRun(s,21,16,31,'#5a5a5a','accessory','helmet');
+    putRun(s,13,16,31,'#6a6a6a','accessory','helmet');
+  }else if(accessoryId==='headgear-09-engineering-hard-hat'){
+    putRun(s,13,13,34,'#f4b41a','accessory','hardhat');putRun(s,14,14,33,'#f4b41a','accessory','hardhat');
+    for(let y=15;y<=19;y++){put(s,14,y,'#e0a010','accessory','hardhat');put(s,33,y,'#e0a010','accessory','hardhat');}
+    putRun(s,16,15,32,'#e0a010','accessory','hardhat');putRun(s,20,15,32,'#e0a010','accessory','hardhat');
+  }else if(accessoryId==='headgear-10-welding-visor'){
+    putRun(s,12,14,33,'#2a2a2a','accessory','headgear-visor');putRun(s,13,13,34,'#2a2a2a','accessory','headgear-visor');
+    putRun(s,14,14,33,'#1a1a1a','accessory','headgear-visor');putRun(s,15,14,33,'#1a1a1a','accessory','headgear-visor');
+    putRun(s,14,16,31,'#444444','accessory','headgear-visor');
+  }else if(accessoryId==='headgear-11-medical-headlamp'){
+    putRun(s,14,14,33,'#3a3a3a','accessory','headlamp');putRun(s,15,15,32,'#3a3a3a','accessory','headlamp');
+    put(s,23,13,'#ffffff','accessory','lamp');put(s,24,13,'#ffffff','accessory','lamp');
+    putRun(s,14,22,25,'#4a4a4a','accessory','headlamp');
+  }else if(accessoryId==='headgear-12-scientific-sensor-headset'){
+    putRun(s,13,14,33,'#3a3a3a','accessory','sensor');putRun(s,14,15,32,'#3a3a3a','accessory','sensor');
+    put(s,22,12,'#4a4a4a','accessory','sensor');put(s,25,12,'#4a4a4a','accessory','sensor');
+    putRun(s,15,16,31,'#4a4a4a','accessory','sensor');putRun(s,21,16,24,'#6a6a6a','accessory','sensor');
+  }
+}
+function paintComms(s,t,a,accessoryId){
+  const earY=24;
+  if(accessoryId==='headgear-05-single-ear-headset'){
+    put(s,7,earY,'#3a3a3a','accessory','headset');put(s,8,earY+1,'#3a3a3a','accessory','headset');put(s,7,earY+2,'#3a3a3a','accessory','headset');
+    putRun(s,earY,8,12,'#3a3a3a','accessory','headset');put(s,23,earY-1,'#3a3a3a','accessory','mic');put(s,23,earY,'#3a3a3a','accessory','mic');put(s,23,earY+1,'#3a3a3a','accessory','mic');
+  }else if(accessoryId==='headgear-06-dual-ear-headset'){
+    put(s,7,earY,'#3a3a3a','accessory','headset');put(s,8,earY+1,'#3a3a3a','accessory','headset');put(s,7,earY+2,'#3a3a3a','accessory','headset');
+    put(s,39,earY,'#3a3a3a','accessory','headset');put(s,38,earY+1,'#3a3a3a','accessory','headset');put(s,39,earY+2,'#3a3a3a','accessory','headset');
+    putRun(s,earY,8,12,'#3a3a3a','accessory','headset');putRun(s,earY,35,39,'#3a3a3a','accessory','headset');
+    put(s,23,earY-1,'#3a3a3a','accessory','mic');put(s,23,earY,'#3a3a3a','accessory','mic');put(s,23,earY+1,'#3a3a3a','accessory','mic');
+  }else if(accessoryId==='headgear-07-tactical-earpiece'){
+    put(s,7,earY,'#2a2a2a','accessory','earpiece');put(s,8,earY+1,'#2a2a2a','accessory','earpiece');put(s,7,earY+2,'#2a2a2a','accessory','earpiece');
+  }else if(accessoryId==='headgear-08-diplomatic-headset'){
+    put(s,7,earY,'#3a3a3a','accessory','headset');put(s,8,earY+1,'#3a3a3a','accessory','headset');put(s,7,earY+2,'#3a3a3a','accessory','headset');
+    putRun(s,earY,8,12,'#3a3a3a','accessory','headset');put(s,23,earY-1,'#3a3a3a','accessory','mic');put(s,23,earY,'#3a3a3a','accessory','mic');put(s,23,earY+1,'#3a3a3a','accessory','mic');
+    put(s,39,earY,'#3a3a3a','accessory','headset');putRun(s,earY,34,38,'#3a3a3a','accessory','headset');
+  }
+}
+function paintFaceGear(s,t,a,accessoryId){
+  const skinAt=(x,y)=>inside(x,y)&&s.tags[y*W+x]==='skin';
+  if(accessoryId==='headgear-13-sensor-helmet'){
+    putRun(s,11,13,34,'#5a5a5a','accessory','sensor');putRun(s,12,12,35,'#5a5a5a','accessory','sensor');
+    for(let y=13;y<=20;y++){put(s,12,y,'#6a6a6a','accessory','sensor');put(s,35,y,'#6a6a6a','accessory','sensor');}
+    putRun(s,14,14,33,'#6a6a6a','accessory','sensor');putRun(s,21,15,32,'#6a6a6a','accessory','sensor');
+    put(s,23,10,'#6a6a6a','accessory','antenna');put(s,24,10,'#6a6a6a','accessory','antenna');
+    putRun(s,10,22,25,'#8a8a8a','accessory','sensor-array');
+  }else if(accessoryId==='headgear-14-military-respirator'){
+    putRun(s,23,19,28,'#3a3a3a','accessory','respirator');putRun(s,24,20,27,'#3a3a3a','accessory','respirator');
+    for(let y=25;y<=28;y++){put(s,19,y,'#3a3a3a','accessory','respirator');put(s,28,y,'#3a3a3a','accessory','respirator');}
+    putRun(s,26,19,28,'#3a3a3a','accessory','respirator');putRun(s,25,21,26,'#2a2a2a','accessory','filter');
+    putRun(s,25,26,26,'#2a2a2a','accessory','filter');
+  }else if(accessoryId==='headgear-15-tactical-face-shield'){
+    putRun(s,13,15,32,'#b0c4de','accessory','shield');putRun(s,14,14,33,'#b0c4de','accessory','shield');
+    putRun(s,15,15,32,'#a0b4ce','accessory','shield');putRun(s,16,16,31,'#a0b4ce','accessory','shield');
+    putRun(s,14,20,27,'#8a9ab0','accessory','shield');putRun(s,23,13,27,'#8a9ab0','accessory','shield');
+  }else if(accessoryId==='headgear-16-offworld-exploration-helmet'){
+    putRun(s,10,12,35,'#5a6a7a','accessory','helmet');putRun(s,11,11,36,'#5a6a7a','accessory','helmet');
+    for(let y=12;y<=19;y++){put(s,11,y,'#6a7a8a','accessory','helmet');put(s,36,y,'#6a7a8a','accessory','helmet');}
+    putRun(s,13,14,33,'#6a7a8a','accessory','helmet');putRun(s,20,14,33,'#6a7a8a','accessory','helmet');
+    putRun(s,12,15,32,'#7a8a9a','accessory','helmet');putRun(s,10,13,34,'#8a9aba','accessory','visor-strip');
+  }
+}
 function renderSvg(s){
   const groups=[];
   for(const part of PART_ORDER){
@@ -379,6 +520,9 @@ export function portraitBustSurface(appearance={}){
   paintEyes(s,t,a);
   paintNose(s,t,a);
   paintMouth(s,t,a);
+  // Paint accessories after the base portrait so they overlay naturally.
+  // One accessory per slot; later slots paint over earlier ones on shared space.
+  for(const slot of accessorySlots){const id=(a.accessories??[]).find(x=>accessorySlot(x,ACC_BY_ID)===slot);if(id)paintAccessory(s,t,a,id);}
   return {width:W,height:H,appearance:a,tones:t,pixels:s.pixels,parts:s.parts,tags:s.tags};
 }
 export function portraitBustSvg(appearance={}){return renderSvg(portraitBustSurface(appearance));}
