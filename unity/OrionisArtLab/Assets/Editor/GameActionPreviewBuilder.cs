@@ -151,7 +151,10 @@ namespace Orionis.Editor
             foreach(var item in view.equipment)item.SetActive(false);
             camera.transform.position=new Vector3(0,8,8);camera.transform.LookAt(new Vector3(0,1.3f,0));camera.orthographicSize=2.5f;
             var pipeline=AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>("Assets/Orionis/Art/ToonSoldiersProof/ArtLabPipeline.asset");
+            RiggedCharacterCandidateBuilder.Build(view);
+            HeadGridBatchBuilder.Build(view);
             CharacterPartsBuilder.Build(view,Pack);
+            ReweightedBodyBuilder.AddToPreview(view);
             foreach(var profile in view.professions)
             {
                 Require(view.parts.colors.Any(m=>m.name=="ToonSoldiers_"+profile.palette),"Missing profession palette.");

@@ -13,8 +13,8 @@ namespace Orionis.Editor
         public static void Build(GameActionPreview view,string pack)
         {
             var panel=view.gameObject.AddComponent<CharacterPartsPanel>();panel.preview=view;view.parts=panel;
-            panel.bodies=view.sourceRenderers.Where(r=>r.name.StartsWith("TS_Body_",StringComparison.Ordinal)).Select(r=>r.name).OrderBy(n=>n).ToArray();
-            panel.heads=view.sourceRenderers.Where(r=>r.name.StartsWith("TS_Head_",StringComparison.Ordinal)).Select(r=>r.name).OrderBy(n=>n).ToArray();
+            panel.bodies=view.sourceRenderers.Where(r=>r.name.StartsWith("TS_Body_",StringComparison.Ordinal)||r.name.StartsWith("Generated_Body_",StringComparison.Ordinal)).Select(r=>r.name).OrderBy(n=>n).ToArray();
+            panel.heads=view.sourceRenderers.Where(r=>r.name.StartsWith("TS_Head_",StringComparison.Ordinal)||r.name.StartsWith("Generated_Head_",StringComparison.Ordinal)).Select(r=>r.name).OrderBy(n=>n).ToArray();
             GameObject[] Attach(string folder,string prefix,string socketName)
             {
                 var socket=view.actor.GetComponentsInChildren<Transform>(true).Single(t=>t.name==socketName);
@@ -33,6 +33,8 @@ namespace Orionis.Editor
             panel.colors=AssetDatabase.FindAssets("t:Material",new[]{pack+"/models/Materials/Color"})
                 .Select(AssetDatabase.GUIDToAssetPath).OrderBy(p=>p).Select(AssetDatabase.LoadAssetAtPath<Material>).ToArray();
             AdditionalPropBuilder.Build(panel,pack);
+            GeneratedCharacterCandidateBuilder.Build(panel);
+            HeadAccessoryArtLabBuilder.Attach(view);
             File.WriteAllText(Path.Combine(Evidence,"parts-catalog.json"),JsonUtility.ToJson(new Catalog{
                 bodies=panel.bodies,heads=panel.heads,backpacks=panel.backpacks.Select(o=>o.name).ToArray(),
                 handProps=panel.weapons.Select(o=>o.name).ToArray(),colors=panel.colors.Select(AssetDatabase.GetAssetPath).ToArray()},true));

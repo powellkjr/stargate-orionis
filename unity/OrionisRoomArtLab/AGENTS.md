@@ -11,5 +11,12 @@ The lab owns presentation only. Keep physical-room identity, authored footprints
 join legality and construction tiers authoritative in the game/shared data.
 Preview objects must remain disposable and isolated from normal scenes.
 
+The Mission Map Editor is an explicitly authorized authoring tool: its Load/Save
+may edit shared authored mission Stage cells and transition endpoints, plus
+schema-backed mapPresentation metadata. Save only on the user's explicit Save/
+Save As command, run the existing mission compiler, preserve unowned fields and
+stable IDs, and reject stale writes. Do not alter Services, Recipes, gameplay
+rules or campaign saves, or automatically project edited missions into the game.
+
 Keep purchased Synty files unchanged and untracked. Do not import into or promote
 assets to the game without a separate request. User-facing shell examples use Bash.

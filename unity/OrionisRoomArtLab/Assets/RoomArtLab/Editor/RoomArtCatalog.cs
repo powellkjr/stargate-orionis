@@ -58,6 +58,7 @@ namespace Orionis.RoomArtLab
             .SelectMany(y => Enumerable.Range(0, width).Select(x => new Vector2Int(x, y))).ToArray();
         public static IReadOnlyList<RoomArtLayout> For(RoomArtDefinition room)
         {
+            if (room.id == "hallway") return new[] { new RoomArtLayout("Circulation tile 0.5×0.5", 1, 1, false) };
             var result = new List<RoomArtLayout> { new RoomArtLayout($"Single / self-large {room.width}×{room.height}", room.width, room.height, false) };
             foreach (var size in new[] { new Vector2Int(2, 1), new Vector2Int(1, 2), new Vector2Int(2, 2) })
                 if (Blocker(room, Cells(size.x, size.y), room.tiers[0]) == null)

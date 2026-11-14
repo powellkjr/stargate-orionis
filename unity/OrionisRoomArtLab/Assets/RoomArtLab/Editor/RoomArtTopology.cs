@@ -41,7 +41,7 @@ namespace Orionis.RoomArtLab
             return cells.OrderBy(c => c.y).ThenBy(c => c.x).SelectMany(c => Enum.GetValues(typeof(RoomArtSide))
                 .Cast<RoomArtSide>().Where(side => !cells.Contains(c + Neighbor(side))).Select(side => new RoomArtEdge(c, side))).ToList();
         }
-        public static IReadOnlyList<RoomArtModule> Build(IEnumerable<Vector2Int> source, IEnumerable<RoomArtEdge> doors)
+        public static IReadOnlyList<RoomArtModule> Build(IEnumerable<Vector2Int> source, IEnumerable<RoomArtEdge> doors, float cellSize = CellSize)
         {
             var cells = new HashSet<Vector2Int>(source);
             if (cells.Count == 0) throw new ArgumentException("Select a nonempty footprint.");
@@ -50,9 +50,9 @@ namespace Orionis.RoomArtLab
             var modules = new List<RoomArtModule>();
             foreach (var c in cells.OrderBy(c => c.y).ThenBy(c => c.x))
                 modules.Add(new RoomArtModule { Role = RoomArtRole.Floor, Cell = c,
-                    Position = new Vector3((c.x + .5f) * CellSize, -.08f, (c.y + .5f) * CellSize), Size = new Vector3(CellSize, .16f, CellSize) });
+                    Position = new Vector3((c.x + .5f) * cellSize, -.08f, (c.y + .5f) * cellSize), Size = new Vector3(cellSize, .16f, cellSize) });
             var anchors = new HashSet<Vector2Int>();
-            float segmentLength = (CellSize - JunctionSize) / 3;
+            float segmentLength = (cellSize - JunctionSize) / 3;
             foreach (var e in edges)
             {
                 var c = e.Cell;
@@ -64,8 +64,8 @@ namespace Orionis.RoomArtLab
                     default: a = c; b = c + Vector2Int.up; break;
                 }
                 anchors.Add(a); anchors.Add(b);
-                var start = new Vector3(a.x * CellSize, 0, a.y * CellSize);
-                var end = new Vector3(b.x * CellSize, 0, b.y * CellSize);
+                var start = new Vector3(a.x * cellSize, 0, a.y * cellSize);
+                var end = new Vector3(b.x * cellSize, 0, b.y * cellSize);
                 var direction = (end - start).normalized;
                 var rotation = Quaternion.LookRotation(Vector3.Cross(direction, Vector3.up), Vector3.up);
                 for (int i = 0; i < 3; i++)
@@ -88,7 +88,7 @@ namespace Orionis.RoomArtLab
             // Only perimeter endpoints become generic square connectors. Interior vertices never enter this set.
             foreach (var a in anchors.OrderBy(a => a.y).ThenBy(a => a.x))
                 modules.Add(new RoomArtModule { Role = RoomArtRole.Junction, Cell = a,
-                    Position = new Vector3(a.x * CellSize, WallHeight / 2, a.y * CellSize),
+                    Position = new Vector3(a.x * cellSize, WallHeight / 2, a.y * cellSize),
                     Size = new Vector3(JunctionSize, WallHeight, JunctionSize) });
             return modules.AsReadOnly();
         }

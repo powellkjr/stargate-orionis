@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using Orionis.PropArt;
 using UnityEngine;
 
 namespace Orionis.ArtLab
@@ -15,10 +17,14 @@ namespace Orionis.ArtLab
     public sealed class CharacterPartsPanel : MonoBehaviour
     {
         public GameActionPreview preview;
+        public HeadAccessoryPreview headAccessories;
         public string[] bodies,heads;
         public GameObject[] backpacks,weapons;
         public Material[] colors;
         public PreviewReferenceProp[] referenceProps=Array.Empty<PreviewReferenceProp>();
+        public GameObject candidateRoot;
+        public GameObject[] candidateHeads=Array.Empty<GameObject>(),candidateBodies=Array.Empty<GameObject>();
+        public string[] candidateBodyLabels=Array.Empty<string>();
         public int ReferenceIndex {get;private set;}
         public bool StagedPropVisible=>ReferenceIndex>0&&referenceProps[ReferenceIndex-1].reviewedEquipment==0;
         public bool open;
@@ -31,6 +37,10 @@ namespace Orionis.ArtLab
         int tab;
         string referenceSearch="";
         float propYaw;
+        readonly Dictionary<string,string> propPaint=new Dictionary<string,string>();
+        readonly Dictionary<string,string> propAccent=new Dictionary<string,string>();
+        string colorProp="";
+        string editingProp="",paintInput="",accentInput="";
         readonly string[] tabs={"Body","Head","Backpack","Hand prop","Colors","Other props"};
         void Initialize()
         {
@@ -44,6 +54,20 @@ namespace Orionis.ArtLab
             preview.SetEquipment(0);WeaponIndex=index;ApplyAttachments();
         }
         public void ClearWeapon(){WeaponIndex=ReferenceIndex=0;ApplyAttachments();}
+        public void ClearCandidates()
+        {
+            foreach(var obj in candidateHeads.Concat(candidateBodies))obj.SetActive(false);
+        }
+        public void SelectCandidateHead(int index)
+        {
+            string name=index==0?"TS_Head_00_unequipped":heads.Single(n=>n.StartsWith("Generated_Head_"+index.ToString("00")+"_",StringComparison.Ordinal));
+            SelectHead(Array.IndexOf(heads,name));
+        }
+        public void SelectCandidateBody(int index)
+        {
+            string name=index==0?"TS_Body_07_unequipped":bodies.Single(n=>n.StartsWith("Generated_Body_"+index.ToString("00")+"_",StringComparison.Ordinal));
+            SelectBody(Array.IndexOf(bodies,name));
+        }
         public void SelectReferenceProp(int index)
         {
             preview.SetEquipment(index==0?0:referenceProps[index-1].reviewedEquipment);
@@ -71,7 +95,9 @@ namespace Orionis.ArtLab
         }
         public void ResetParts()
         {
-            BackpackIndex=WeaponIndex=BodyColor=HeadColor=ReferenceIndex=0;ApplyColors();ApplyAttachments();
+            propPaint.Clear();propAccent.Clear();editingProp="";
+            if(headAccessories!=null)headAccessories.Clear();
+            ClearCandidates();BackpackIndex=WeaponIndex=BodyColor=HeadColor=ReferenceIndex=0;ApplyColors();ApplyAttachments();
         }
         public void ApplyProfession(PreviewProfession profile)
         {
@@ -87,6 +113,70 @@ namespace Orionis.ArtLab
                 if(referenceProps[i].reviewedEquipment==0)referenceProps[i].instance.SetActive(i+1==ReferenceIndex);
         }
         public void RestoreProfession(){preview.SelectProfession(preview.ProfessionIndex);}
+        public void ApplyPropColors(GameObject root)
+        {
+            foreach(var renderer in root.GetComponentsInChildren<Renderer>(true))
+            {
+                var entry=PaintEntry(renderer);
+                if(entry==null)continue;
+                propPaint.TryGetValue(entry.id,out var paint);
+                propAccent.TryGetValue(entry.id,out var accent);
+                PropPaint.Apply(renderer.gameObject,entry.id,paint,accent);
+            }
+        }
+        static PropPaintEntry PaintEntry(Renderer renderer)
+        {
+            var filter=renderer.GetComponent<MeshFilter>();
+            var mesh=filter?filter.sharedMesh:renderer is SkinnedMeshRenderer skin?skin.sharedMesh:null;
+            return PropPaint.Entries.FirstOrDefault(entry=>entry.meshes!=null&&entry.meshes.Contains(mesh));
+        }
+        public void SetPropColor(string id,string paint,string accent)
+        {
+            propPaint[id]=paint;propAccent[id]=accent;
+            ApplyPropColors(preview.actor.gameObject);
+            foreach(var equipment in preview.equipment)if(equipment.activeSelf)ApplyPropColors(equipment);
+            if(StagedPropVisible)ApplyPropColors(referenceProps[ReferenceIndex-1].instance);
+        }
+        void DrawPropColors()
+        {
+            var roots=new List<GameObject>{preview.actor.gameObject};
+            roots.AddRange(preview.equipment.Where(item=>item.activeSelf));
+            if(StagedPropVisible)roots.Add(referenceProps[ReferenceIndex-1].instance);
+            var entries=roots.SelectMany(root=>root.GetComponentsInChildren<Renderer>())
+                .Where(renderer=>renderer.enabled&&renderer.gameObject.activeInHierarchy)
+                .Select(PaintEntry).Where(entry=>entry!=null).Distinct().ToArray();
+            GUILayout.Label("Equipment and headwear paint",GUI.skin.box);
+            if(entries.Length==0)GUILayout.Label("Select a recolorable backpack, tool or headwear item.");
+            else
+            {
+                if(!entries.Any(entry=>entry.id==colorProp))colorProp=entries[0].id;
+                foreach(var entry in entries)
+                    if(GUILayout.Toggle(colorProp==entry.id,entry.id.Replace('_',' ').Replace('-',' '),GUI.skin.button))colorProp=entry.id;
+                var selected=entries.First(entry=>entry.id==colorProp);
+                var saved=PropPaint.Saved(colorProp);
+                string paint=propPaint.TryGetValue(colorProp,out var local)?local:saved.paint;
+                string accent=propAccent.TryGetValue(colorProp,out local)?local:saved.accent;
+                if(editingProp!=colorProp){editingProp=colorProp;paintInput=paint;accentInput=accent;}
+                string nextPaint=DrawPaintChannel("Paint / reservoir",paint,ref paintInput);
+                string nextAccent=selected.accent?DrawPaintChannel("Accent trim",accent,ref accentInput):accent;
+                if(nextPaint!=paint||nextAccent!=accent)SetPropColor(colorProp,nextPaint,nextAccent);
+                if(GUILayout.Button("Original prop colors")){SetPropColor(colorProp,"","");paintInput=accentInput="";}
+            }
+#if UNITY_EDITOR
+            if(GUILayout.Button("Open saved prop colors"))UnityEditor.EditorApplication.ExecuteMenuItem("Orionis/Art/Prop Color Lab");
+#endif
+        }
+        static string DrawPaintChannel(string label,string current,ref string input)
+        {
+            GUILayout.Label(label+" hex");
+            input=GUILayout.TextField(input??"");
+            string result=string.IsNullOrEmpty(input)||ColorUtility.TryParseHtmlString(input,out _)?input:current;
+            GUILayout.BeginHorizontal();
+            string[] labels={"Orange","Blue","Green","White"},values={"#F25C14","#287BDA","#36895B","#D5D9DC"};
+            for(int i=0;i<labels.Length;i++)if(GUILayout.Button(labels[i]))result=input=values[i];
+            GUILayout.EndHorizontal();
+            return result;
+        }
         void OnGUI()
         {
             if(!open)return;
@@ -107,13 +197,25 @@ namespace Orionis.ArtLab
                 GUILayout.Label("Find prop");referenceSearch=GUILayout.TextField(referenceSearch);
                 if(StagedPropVisible){GUILayout.Label("Prop rotation");float rotation=GUILayout.HorizontalSlider(propYaw,0,360);if(rotation!=propYaw)SetPropRotation(rotation);}
             }
+            if(tab==0||tab==1)GUILayout.Label("Heads and bodies mix independently. Generated parts use the shared rig and their own textures; close-up joint/grip polish remains under review.",wrap);
             scroll=GUILayout.BeginScrollView(scroll);
-            if(tab==0)Choose(bodies,preview.bodyName,SelectBody);
-            if(tab==1)Choose(heads,preview.headName,SelectHead);
+            if(tab==0)
+            {
+                GUILayout.Label("Rigged bodies",GUI.skin.box);
+                Choose(bodies,preview.bodyName,SelectBody);
+            }
+            if(tab==1)
+            {
+                if(headAccessories!=null)headAccessories.DrawChoices();
+                GUILayout.Label("Rigged heads",GUI.skin.box);
+                Choose(heads,preview.headName,SelectHead);
+            }
             if(tab==2)ChooseObjects(backpacks,BackpackIndex,SelectBackpack);
             if(tab==3)ChooseObjects(weapons,WeaponIndex,SelectWeapon);
             if(tab==4)
             {
+                if(headAccessories!=null)headAccessories.DrawColors();
+                DrawPropColors();
                 var names=new[]{"Original"}.Concat(colors.Select(m=>m.name.Replace("ToonSoldiers_",""))).ToArray();
                 GUILayout.Label("Body color");int b=GUILayout.SelectionGrid(BodyColor,names,2);
                 GUILayout.Label("Head color");int h=GUILayout.SelectionGrid(HeadColor,names,2);
@@ -135,7 +237,7 @@ namespace Orionis.ArtLab
         void Choose(string[] names,string selected,Action<int> select)
         {
             for(int i=0;i<names.Length;i++)
-                if(GUILayout.Toggle(names[i]==selected,names[i].Replace("TS_Body_","").Replace("TS_Head_",""),GUI.skin.button)&&names[i]!=selected)select(i);
+                if(GUILayout.Toggle(names[i]==selected,names[i].Replace("TS_Body_","").Replace("TS_Head_","").Replace("Generated_Body_","New body · ").Replace("Reweighted_Body_","Reweighted · ").Replace("Generated_Head_","New head · ").Replace('_',' '),GUI.skin.button)&&names[i]!=selected)select(i);
         }
         void ChooseObjects(GameObject[] objects,int selected,Action<int> select)
         {

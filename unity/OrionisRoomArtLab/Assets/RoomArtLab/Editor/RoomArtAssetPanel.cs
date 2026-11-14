@@ -32,6 +32,11 @@ namespace Orionis.RoomArtLab
         public RoomArtAssetTarget Target => catalog?.targets.FirstOrDefault(t => t.id == targetId);
         public string LayoutKey = "comparison", SelectedPlacement;
         public Func<string, bool> PlacementFits;
+        public RoomArtSnapMode SnapMode = RoomArtSnapMode.Free;
+        public RoomArtAnchor Anchor = RoomArtAnchor.Automatic;
+        public float GridSize = .25f;
+        public bool ShowAnchors = true;
+        public Action<RoomArtPlacement> SnapSelected;
         public RoomArtAssetPanel() { Reload(); }
         private void Reload()
         {
@@ -183,18 +188,27 @@ namespace Orionis.RoomArtLab
         }
         private void DrawPlacements()
         {
+            GUILayout.Label("Placement snapping", EditorStyles.boldLabel);
+            SnapMode = (RoomArtSnapMode)EditorGUILayout.EnumPopup("Snap to", SnapMode);
+            Anchor = (RoomArtAnchor)EditorGUILayout.EnumPopup("Object anchor", Anchor);
+            ShowAnchors = EditorGUILayout.Toggle("Show anchor points", ShowAnchors);
+            if (SnapMode == RoomArtSnapMode.Grid) GridSize = Mathf.Clamp(EditorGUILayout.FloatField("Grid spacing (m)", GridSize), .05f, 4);
+            EditorGUILayout.HelpBox("Choose snapping before dropping or moving an item. Automatic uses its nearest footprint edge/corner. Front is the object's +Z side.", MessageType.None);
             var entries = Placements.For(targetId, LayoutKey);
             int selected = Array.FindIndex(entries, p => p.id == SelectedPlacement) + 1;
             int next = EditorGUILayout.Popup("Placed items", selected, new[] { $"None · {entries.Length} placed" }.Concat(entries.Select(p => catalog.assets.First(a => a.id == p.assetId).label + " · " + p.id.Substring(0, 4))).ToArray());
             if (next != selected) { SelectedPlacement = next == 0 ? null : entries[next - 1].id; PlacementsChanged?.Invoke(); }
             var entry = entries.FirstOrDefault(p => p.id == SelectedPlacement);
             if (entry == null) return;
+            if (GUILayout.Button("Apply snapping to selected item")) { SnapSelected?.Invoke(entry); return; }
             if (PlacementFits != null && !PlacementFits(entry.id)) EditorGUILayout.HelpBox("Overhangs this room/group. Move, resize or remove it.", MessageType.Warning);
             EditorGUI.BeginChangeCheck();
             var xz = EditorGUILayout.Vector2Field("Position X / Z", new Vector2(entry.position.x, entry.position.z));
             entry.position = new Vector3(xz.x, 0, xz.y);
             entry.yaw = EditorGUILayout.FloatField("Rotation", entry.yaw);
             entry.scale = EditorGUILayout.Slider("Scale", entry.scale, .05f, 4);
+            string propId=System.IO.Path.GetFileNameWithoutExtension(catalog.assets.First(a=>a.id==entry.assetId).path);
+            if(Orionis.PropArt.PropPaint.Find(propId)!=null){entry.customPropColors=EditorGUILayout.Toggle("Local prop colors",entry.customPropColors);if(entry.customPropColors){entry.paintColor=EditorGUILayout.TextField("Paint (#hex / blank)",entry.paintColor??"");entry.accentColor=EditorGUILayout.TextField("Accent (#hex / blank)",entry.accentColor??"");}}
             if (EditorGUI.EndChangeCheck()) { try { Placements.Put(entry); PlacementsChanged?.Invoke(); } catch (Exception e) { error = e.Message; } }
             EditorGUILayout.BeginHorizontal();
             if (GUILayout.Button("Rotate 90°")) { entry.yaw += 90; Placements.Put(entry); PlacementsChanged?.Invoke(); }

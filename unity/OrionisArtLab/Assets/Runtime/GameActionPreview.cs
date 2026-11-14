@@ -60,6 +60,14 @@ namespace Orionis.ArtLab
         string search="";
         bool showLibrary, paused, repeat=true, useAuxiliary;
         float elevation=45,yaw,zoom=2.5f,speed=1;
+        bool focusHead;
+        public float ViewPitch => elevation;
+        public float ViewRotation => yaw;
+        public float ViewZoom => zoom;
+        public Rect ViewerRect => new Rect(
+            Mathf.Min(350,Screen.width*.45f),0,
+            Screen.width-Mathf.Min(350,Screen.width*.45f)-(parts!=null&&parts.open?Mathf.Min(300,Screen.width*.3f):0),
+            Screen.height);
         double time;
         int selectedEquipment;
         int selectedProfession;
@@ -128,7 +136,38 @@ namespace Orionis.ArtLab
             if(parts!=null)parts.ClearWeapon();
         }
         public void SetView(float pitch,float rotation)
-        {elevation=Mathf.Clamp(pitch,5,90);yaw=Mathf.Repeat(rotation,360);ApplyView();}
+        {elevation=Mathf.Clamp(pitch,-45,85);yaw=Mathf.Repeat(rotation,360);ApplyView();}
+        public void SetZoom(float value){zoom=Mathf.Clamp(value,.25f,4);ApplyView();}
+        public void SetPaused(bool value)
+        {
+            paused=value;
+            if(graph.IsValid())playable.SetSpeed(paused?0:speed);
+        }
+        public void HandleViewerInput(Event input)
+        {
+            int control=GUIUtility.GetControlID("Character art viewer".GetHashCode(),FocusType.Passive);
+            bool inside=ViewerRect.Contains(input.mousePosition);
+            if(input.type==EventType.MouseDown&&inside&&(input.button==0||input.button==1))
+            {
+                GUIUtility.hotControl=control;
+                input.Use();
+            }
+            else if(input.type==EventType.MouseDrag&&GUIUtility.hotControl==control)
+            {
+                SetView(elevation+input.delta.y*.3f,yaw-input.delta.x*.4f);
+                input.Use();
+            }
+            else if(input.type==EventType.MouseUp&&GUIUtility.hotControl==control)
+            {
+                GUIUtility.hotControl=0;
+                input.Use();
+            }
+            else if(input.type==EventType.ScrollWheel&&inside)
+            {
+                SetZoom(zoom*Mathf.Exp(input.delta.y*.08f));
+                input.Use();
+            }
+        }
         public void Sample(float normalized)
         {
             time=normalized*current.length;playable.SetTime(time);graph.Evaluate(.000001f);
@@ -141,6 +180,7 @@ namespace Orionis.ArtLab
         }
         void ApplyGeometry()
         {
+            if(parts!=null&&parts.headAccessories!=null)parts.headAccessories.ApplyPlacement();
             // Explicit renderer selection prevents all modular variants appearing together.
             foreach(var r in sourceRenderers)
             {
@@ -148,13 +188,23 @@ namespace Orionis.ArtLab
                 if(chosen)r.gameObject.SetActive(true);
                 r.enabled=chosen;
             }
-            for(int i=0;i<equipment.Length;i++)equipment[i].SetActive(selectedEquipment==i+1);
+            for(int i=0;i<equipment.Length;i++){equipment[i].SetActive(selectedEquipment==i+1);if(selectedEquipment==i+1)ApplyPropColors(equipment[i]);}
+            ApplyPropColors(actor.gameObject);
             if(medicalKit!=null)medicalKit.SetActive(professions[selectedProfession].label=="Medical"&&!(parts!=null&&parts.StagedPropVisible));
+        }
+        void ApplyPropColors(GameObject root)
+        {
+            if(parts!=null)parts.ApplyPropColors(root);
+            else Orionis.PropArt.PropPaint.Apply(root);
         }
         void ApplyView()
         {
             actor.transform.SetPositionAndRotation(Vector3.zero,Quaternion.Euler(0,yaw,0));
             var center=new Vector3(0,1.3f,0);float p=elevation*Mathf.Deg2Rad;
+            if(focusHead)
+                foreach(var renderer in sourceRenderers)
+                    if(renderer.name==headName){center=renderer.bounds.center;break;}
+            if(parts!=null&&parts.candidateRoot!=null)parts.candidateRoot.transform.rotation=Quaternion.Euler(0,yaw,0);
             if(parts!=null&&parts.StagedPropVisible)center.x=.4f;
             // Native death clips can displace the hips well away from the standing root.
             // Follow the fallen body's bounds so it remains visible during inspection.
@@ -180,6 +230,7 @@ namespace Orionis.ArtLab
         }
         void OnGUI()
         {
+            HandleViewerInput(Event.current);
             // The scene camera leaves the sidebar outside its viewport.
             // Clear it explicitly so changed labels/sliders do not leave old pixels.
             GUI.DrawTexture(new Rect(0,0,Mathf.Min(350,Screen.width*.45f),Screen.height),Texture2D.blackTexture);
@@ -190,13 +241,16 @@ namespace Orionis.ArtLab
             if(parts!=null&&GUILayout.Button(parts.open?"Hide parts panel":"Try character parts / colors"))parts.open=!parts.open;
             int profession=GUILayout.SelectionGrid(selectedProfession,Array.ConvertAll(professions,p=>p.label),3);
             if(profession!=selectedProfession)SelectProfession(profession);
-            GUILayout.Label("Camera angle: "+elevation.ToString("0")+"°");elevation=GUILayout.HorizontalSlider(elevation,5,90);
+            GUILayout.Label("Camera angle: "+elevation.ToString("0")+"°");elevation=GUILayout.HorizontalSlider(elevation,-45,85);
             GUILayout.Label("Character rotation: "+yaw.ToString("0")+"°");yaw=GUILayout.HorizontalSlider(yaw,0,359.9f);
-            GUILayout.Label("Zoom");zoom=GUILayout.HorizontalSlider(zoom,1,4);
+            GUILayout.Label("Zoom");zoom=GUILayout.HorizontalSlider(zoom,.25f,4);
+            bool nextFocus=GUILayout.Toggle(focusHead,"Focus head");
+            if(nextFocus!=focusHead){focusHead=nextFocus;zoom=focusHead?.55f:2.5f;}
+            GUILayout.Label("Drag viewer to rotate / tilt. Scroll to zoom.",wrap);
             GUILayout.BeginHorizontal();
-            if(GUILayout.Button(paused?"Play":"Pause"))paused=!paused;
+            if(GUILayout.Button(paused?"Play":"Pause"))SetPaused(!paused);
             if(GUILayout.Button("Restart"))Sample(0);
-            if(GUILayout.Button("Reset view")){elevation=45;yaw=0;zoom=2.5f;}
+            if(GUILayout.Button("Reset view")){elevation=45;yaw=0;zoom=2.5f;focusHead=false;}
             GUILayout.EndHorizontal();
             repeat=GUILayout.Toggle(repeat,"Repeat");GUILayout.Label("Speed: "+speed.ToString("0.00")+"×");speed=GUILayout.HorizontalSlider(speed,.1f,2);
             var map=professions[selectedProfession].equipmentSlotMap;

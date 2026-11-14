@@ -25,6 +25,7 @@ namespace Orionis.RoomArtLab
         private bool resizingAssets;
         private RoomArtPlacement movingPlacement;
         private Vector3 moveOffset;
+        private readonly Dictionary<string, Bounds> placementBounds = new Dictionary<string, Bounds>();
         private bool orbitDragging;
         private int orbitControl, propControl;
         private bool Mission => assetPanel?.TargetId?.StartsWith("mission:", StringComparison.Ordinal) == true;
@@ -42,12 +43,14 @@ namespace Orionis.RoomArtLab
             assetPanel.TargetChanged = () => { doors.Clear(); selected = -1; CancelPreviewGesture(); Regenerate(); };
             assetPanel.PlacementsChanged = RefreshPlacements;
             assetPanel.PlacementFits = id => preview != null && preview.Fits(id);
+            assetPanel.SnapSelected = entry => { ApplySnapping(entry, entry.position); assetPanel.Placements.Put(entry); RefreshPlacements(); };
             preview = new RoomArtPreview(); Reload();
         }
+        private void OnProjectChange() { placementBounds.Clear(); Repaint(); }
         private void OnDisable() { CancelPreviewGesture(); preview?.Dispose(); preview = null; assetPanel?.Dispose(); assetPanel = null; }
         private void Reload()
         {
-            try { catalog = RoomArtCatalog.Load(); error = null; roomIndex = Mathf.Clamp(roomIndex, 0, catalog.rooms.Length - 1); ResetRoom(); }
+            try { placementBounds.Clear(); catalog = RoomArtCatalog.Load(); error = null; roomIndex = Mathf.Clamp(roomIndex, 0, catalog.rooms.Length - 1); ResetRoom(); }
             catch (Exception e) { error = e.Message; }
         }
         private void ResetRoom() { CancelPreviewGesture(); layoutIndex = tierIndex = 0; doors.Clear(); selected = -1; assetPanel?.FollowBase(catalog.rooms[roomIndex].id); Regenerate(); }
@@ -70,7 +73,9 @@ namespace Orionis.RoomArtLab
                 preview.Groups = Comparing ? RoomArtComparison.Groups(room, room.tiers[tierIndex]) : Array.Empty<RoomArtGroupPreview>();
                 edges = Comparing ? RoomArtComparison.Edges(preview.Groups) : RoomArtTopology.Exterior(cells);
                 doors.RemoveWhere(d => !edges.Contains(d));
-                modules = Comparing ? RoomArtComparison.Build(preview.Groups, doors) : RoomArtTopology.Build(cells, doors); error = null;
+                modules = Comparing ? RoomArtComparison.Build(preview.Groups, doors) :
+                    RoomArtTopology.Build(cells, doors, !Mission && room.id == "hallway" ? 2 : RoomArtTopology.CellSize);
+                error = null;
                 selected = Mathf.Clamp(selected, -1, modules.Count - 1);
                 preview.Rebuild(modules, Mission ? 1 : room.tiers[tierIndex], selected);
                 assetPanel.LayoutKey = Mission ? "mission" : Comparing ? "comparison" : $"single:{layout.Width}x{layout.Height}";
@@ -83,6 +88,28 @@ namespace Orionis.RoomArtLab
             preview.SelectedPlacement = assetPanel.SelectedPlacement;
             preview.SetPlacements(assetPanel.Placements.For(assetPanel.TargetId, assetPanel.LayoutKey), assetPanel.Catalog);
             Repaint();
+        }
+        private void ApplySnapping(RoomArtPlacement entry, Vector3 desired)
+        {
+            entry.anchor = assetPanel.Anchor; entry.snapMode = assetPanel.SnapMode;
+            if (entry.snapMode == RoomArtSnapMode.Free) { entry.position = new Vector3(desired.x, 0, desired.z); return; }
+            if (!placementBounds.TryGetValue(entry.assetId, out var bounds)) {
+                using (var library = new RoomArtPropLibrary()) {
+                    var go = library.Build(assetPanel.Catalog.assets.Single(a => a.id == entry.assetId));
+                    try { bounds = RoomArtPropLibrary.Bounds(go); placementBounds[entry.assetId] = bounds; }
+                    finally { DestroyImmediate(go); }
+                }
+            }
+            entry.position = RoomArtSnapping.Position(desired, bounds, entry.yaw, entry.scale,
+                entry.snapMode, entry.anchor, assetPanel.GridSize, modules);
+        }
+        public void AddCharacter()
+        {
+            const string id = "unity/OrionisRoomArtLab/Assets/RoomArtLab/Art/ScaleCharacter/Source/Orionis/Resources/OffworldCharacters/SOLDIER.prefab";
+            var floor = modules.First(m => m.Role == RoomArtRole.Floor);
+            var position = new Vector3(floor.Position.x, 0, floor.Position.z);
+            var entry = assetPanel.Placements.Add(assetPanel.TargetId, assetPanel.LayoutKey, id, position);
+            assetPanel.SelectedPlacement = entry.id; visible = true; RefreshPlacements();
         }
         private void HandlePlacementInput(Rect rect)
         {
@@ -112,6 +139,7 @@ namespace Orionis.RoomArtLab
                         preview.TryFloor(rect, ev.mousePosition, out var position);
                         assetPanel.Assignments.Set(assetPanel.TargetId, assetId, true);
                         var placed = assetPanel.Placements.Add(assetPanel.TargetId, assetPanel.LayoutKey, assetId, position);
+                        ApplySnapping(placed, position); assetPanel.Placements.Put(placed);
                         assetPanel.SelectedPlacement = placed.id; error = null; RefreshPlacements();
                     } catch (Exception e) { error = e.Message; }
                     DragAndDrop.SetGenericData(RoomArtAssetPanel.DragKey, null);
@@ -131,7 +159,7 @@ namespace Orionis.RoomArtLab
             }
             if (ev.type == EventType.MouseDrag && movingPlacement != null) {
                 if (preview.TryFloor(rect, ev.mousePosition, out var position)) {
-                    movingPlacement.position = position + moveOffset; movingPlacement.position.y = 0; preview.MovePlacement(movingPlacement);
+                    ApplySnapping(movingPlacement, position + moveOffset); preview.MovePlacement(movingPlacement);
                 }
                 Repaint(); ev.Use();
             }
@@ -175,13 +203,19 @@ namespace Orionis.RoomArtLab
             GUILayout.BeginArea(new Rect(0, 0, panelWidth, position.height));
             scroll = EditorGUILayout.BeginScrollView(scroll);
             EditorGUILayout.LabelField("ROOM ART LAB", EditorStyles.boldLabel);
+            if (GUILayout.Button("Prop Color Lab")) Orionis.PropArt.Editor.PropColorWindow.Open();
+            if (GUILayout.Button("Open Mission Map Editor")) MissionMapEditorWindow.Open();
+            if (GUILayout.Button("Test actor destination movement")) DestinationMovementWindow.Open();
             EditorGUILayout.HelpBox("Independent presentation preview. Doors are art test placements; no gameplay connectivity is changed.", MessageType.Info);
             if (GUILayout.Button("Reload canonical catalog")) Reload();
             if (catalog != null) DrawControls();
             if (error != null) EditorGUILayout.HelpBox(error, MessageType.Error);
             EditorGUILayout.EndScrollView(); GUILayout.EndArea();
             var rect = new Rect(panelWidth + 5, 0, position.width - panelWidth - assetPanelWidth - 10, position.height - 58);
-            if (visible) preview?.Draw(rect);
+            if (visible && preview != null) {
+                preview.ShowAnchors = assetPanel.ShowAnchors; preview.HighlightAnchor = assetPanel.Anchor;
+                preview.Draw(rect);
+            }
             else GUI.Box(rect, "Preview cleared. Use Regenerate.");
             if (catalog != null) HandlePlacementInput(rect);
             if (catalog != null) HandleCameraInput(rect);
@@ -206,8 +240,12 @@ namespace Orionis.RoomArtLab
                 int next = EditorGUILayout.Popup("Room type", Mathf.Max(0, current), indices.Select(i => catalog.rooms[i].name).ToArray());
                 if (current < 0 || indices[next] != roomIndex) { roomIndex = indices[next]; ResetRoom(); }
             } else EditorGUILayout.HelpBox("No matching room types.", MessageType.Info);
+            preview.GateOpen = EditorGUILayout.Toggle("Gate connection open",preview.GateOpen);
             var room = catalog.rooms[roomIndex];
             EditorGUILayout.LabelField(room.id + " · " + room.category, EditorStyles.wordWrappedMiniLabel);
+            if (!Mission && GUILayout.Button(room.id == ReceivingInteriorPreview.RoomId
+                ? "Preview Receiving 2.5×2.5 interior" : "Preview furnished interior"))
+                DestinationMovementWindow.OpenFurnishedInterior(room.id);
             EditorGUILayout.LabelField(string.IsNullOrEmpty(room.joinGroup) ? "Non-joinable physical room" : "Join group: " + room.joinGroup);
             var layouts = RoomArtLayouts.For(room);
             if (Mission) EditorGUILayout.HelpBox(assetPanel.Target.label + "\nAuthored mission footprint · CT1 art style", MessageType.Info);
@@ -226,6 +264,9 @@ namespace Orionis.RoomArtLab
             if (GUILayout.Button("Reset")) { visible = true; preview.Yaw = 25; preview.Pitch = 60; preview.Zoom = 1; ResetRoom(); }
             EditorGUILayout.EndHorizontal();
             EditorGUI.BeginChangeCheck();
+            if (GUILayout.Button("Add character for scale")) {
+                try { AddCharacter(); error = null; } catch (Exception e) { error = e.Message; }
+            }
             preview.Grid = EditorGUILayout.Toggle("Logical cell grid", preview.Grid);
             preview.TierLights = EditorGUILayout.Toggle("Construction tier lights", preview.TierLights);
             preview.DoorOpen = EditorGUILayout.Slider("Door open amount", preview.DoorOpen, 0, 1);

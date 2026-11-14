@@ -1,6 +1,30 @@
 {
   "sources": [
     {
+      "path": "demos/shared/data/character-loadout-balance.proposal.json",
+      "sha256": "6aa9e5160ceb4f1c4655682c1c21b3f381072bf0df33361d500bf9f415971104"
+    },
+    {
+      "path": "demos/shared/data/character-loadout-balance.proposal.schema.json",
+      "sha256": "c74991a2e55a39cf7d30a4caed44bad18673069af26772320eed73aa15c2a4b9"
+    },
+    {
+      "path": "demos/shared/data/character-combat-policy.json",
+      "sha256": "2835ddca7ad6050b8f9f44d784dcd49844afa072a1b8744db80b30c527571a58"
+    },
+    {
+      "path": "demos/shared/data/character-combat-policy.schema.json",
+      "sha256": "23c15dc2bfb4f3cc8431af3da06c5d8040454cea61e08e0ea94ae4b580452550"
+    },
+    {
+      "path": "demos/shared/data/workshop-salvage-prototype.json",
+      "sha256": "d5b4c73faafee18b5af315073d41c2f24f5aa3e7f2fd4b7d9549969af2edfd43"
+    },
+    {
+      "path": "demos/shared/data/workshop-salvage-prototype.schema.json",
+      "sha256": "2947d0f2546d751f6253f1a2c7f63007c757229b6364a05bbc0ebf07cc620cf6"
+    },
+    {
       "path": "demos/shared/data/base-execution.schema.json",
       "sha256": "32ace34917fe0c1c1f69f23915de089eda0d02046ec3ee5afd774b9209244423"
     },
@@ -10,11 +34,11 @@
     },
     {
       "path": "demos/shared/data/receiving-core-prototype.json",
-      "sha256": "6986887443726afdbe2f35b8b50373907e9fc924ecde9e3bfe8d7fdaa08c6d03"
+      "sha256": "837ee0ed9e58bd23f2bfcf91054f35dbde908822d217ffb73da60296430f95cb"
     },
     {
       "path": "demos/shared/data/receiving-core-prototype.schema.json",
-      "sha256": "7d915183f1bda06e7f1a44071084e64d814f0c749b6742d422ab91c4051e90b6"
+      "sha256": "8deb251b0515a03fb7d8fc1a091f4242bb3726906df38e66fb19e95182d0bf71"
     },
     {
       "path": "demos/shared/data/theory/stargate_theory_simulator_import.json",
@@ -22,7 +46,7 @@
     },
     {
       "path": "demos/shared/data/rooms_schema.json",
-      "sha256": "8492faee02f9fd6d08539952454437156dc87ce78244f946e2ea8c623b8e66db"
+      "sha256": "bba9866fc0acd8d2f4c858be8daa30e30b1d16a47e4ec13e78c0d32a515ffe80"
     },
     {
       "path": "demos/shared/data/room-construction-prototype.json",
@@ -70,7 +94,7 @@
     },
     {
       "path": "demos/shared/data/personnel-names.json",
-      "sha256": "434e330d21ac56deb500250089fd2a25cce10770729b928d5168a542bbaae5d3"
+      "sha256": "5f066c11d6fdd5dcbdd91529d18d808de531adc3f5398ae9c0c02e21d4d91417"
     },
     {
       "path": "demos/shared/data/personnel-loadouts.json",
@@ -78,7 +102,7 @@
     },
     {
       "path": "demos/shared/data/personnel-presentation.json",
-      "sha256": "fc6925c508463cf2f17de7019001a900be82c6d558ab64be3b9277b604abd338"
+      "sha256": "56f521a37adb2b1a28a52c83f8edf110dbd3090495c6e42e4e83945aeada9f6e"
     },
     {
       "path": "demos/shared/data/offworld/party-presets.json",
@@ -86,7 +110,7 @@
     },
     {
       "path": "demos/shared/data/item.json",
-      "sha256": "574fef1e68a8be7a0e0934d5bc8841b75a635ee51aea8b5ebfa7161d5cfd64f3"
+      "sha256": "64ef1944163ae5b552030d486cabedb87abec669e4852043f07af9f13c662fbb"
     },
     {
       "path": "demos/shared/data/instance.json",
@@ -98,7 +122,7 @@
     },
     {
       "path": "demos/shared/data/cargo-processing-prototype.json",
-      "sha256": "45aa75d4a52f68d3d644704b401389f0033ccb2712ef583f95b7cf4f7e19a14c"
+      "sha256": "60509bdde5228ef84fb99357d9276852c164cb0162e9b8d56d09616772cb411e"
     },
     {
       "path": "demos/shared/data/unit-equipment-prototype.json",
@@ -122,7 +146,19 @@
     },
     {
       "path": "demos/shared/data/offworld/missing-operative-001.finalized.json",
-      "sha256": "54c46bb3b9aece0e1173964e33af57a752b0790d6ee3b6fcce5ce22b8cf0ad32"
+      "sha256": "13f44090b4c11cd6fb6124211edd2f7fb28c30b5ef51440e09f99f2c1834a281"
+    },
+    {
+      "path": "demos/shared/data/offworld/last-transmission-001.finalized.json",
+      "sha256": "96774459288558901658ca0d5897d31ac849f7666bf6cd1564112e4be8002361"
+    },
+    {
+      "path": "unity/tools/character-combat-projection.mjs",
+      "sha256": "22161494b4d2ac4bfb0a96580281e7086b33789a50468b8c07394d9289bad083"
+    },
+    {
+      "path": "demos/shared/js/character-loadout-balance.mjs",
+      "sha256": "f5821edec44964c96e51e597bea1abae72334f72105cc54924a924158711dd65"
     },
     {
       "path": "unity/tools/fixtures/receiving-before-communications.json",
@@ -150,11 +186,11 @@
     },
     {
       "path": "unity/tools/bootstrap-snapshot.mjs",
-      "sha256": "101e1876b7781264d72e21fb9592037b527a696c379e879d7bd812b6103e801a"
+      "sha256": "eb4d049c89663f357bbf00ebf007df926fb1f490a9e6974c7f68075dec2ba511"
     },
     {
       "path": "demos/shared/js/rooms.js",
-      "sha256": "f9b1c3834aa14bb9d13dd8985d710da4d287126d15c654e725e1030f62d01888"
+      "sha256": "990d1117733f0e799557a27910515802ea59092c3dc2b2e7788ea2bd98db55d0"
     },
     {
       "path": "demos/shared/js/resource-cargo.mjs",
@@ -162,7 +198,7 @@
     },
     {
       "path": "demos/shared/js/base-configuration.mjs",
-      "sha256": "5be81cb4105c4c2eecc082a23361f7f91a22213227d7012bdb0c1a794997c924"
+      "sha256": "c68d60cb359274dac23f2224683af1832af9c2cdb96198bdda6f3b66302b9154"
     },
     {
       "path": "demos/shared/js/room-construction.mjs",
@@ -170,7 +206,7 @@
     },
     {
       "path": "demos/shared/js/personnel-roster.mjs",
-      "sha256": "fbb476523e6e0ebf223dbe805ad65da76d291c0a801eb8b10814b4b9be3756be"
+      "sha256": "737dbae58a7ce2ccd0b79c7437cdf12522e37d90e29da9f95619b8648c84ab8d"
     },
     {
       "path": "demos/shared/offworld/roster.mjs",
@@ -178,7 +214,7 @@
     },
     {
       "path": "demos/shared/offworld/personnel-save.mjs",
-      "sha256": "d5d8573afeb49bc4f5d056e83e397f2a08e9c4f02f9c71fb2d08af55375d9485"
+      "sha256": "952e26d973c7af1acedb68bdefe893ea21231b52b8725cc8b7976af24abd4470"
     },
     {
       "path": "demos/shared/offworld/equipment.mjs",
@@ -186,19 +222,19 @@
     },
     {
       "path": "demos/shared/portraits/portrait-bust.mjs",
-      "sha256": "ad1ae071ac5e59d2ec38e65f2d4f3e569fc550c0c3f95653eb72038b61e4064b"
+      "sha256": "2fe1d1e12617f82d6d8c0aadb2806ceb26c55813e6e0195c31b141077a80f6c2"
     },
     {
       "path": "demos/shared/offworld/mission.mjs",
-      "sha256": "31cafbf5f651927448dbf5141edafee02a5e56bfb323d8dbb695b1f485c48442"
+      "sha256": "67404b8609263e98807956abcffcd98e3d2c2e8254c98a3a6198ac57aa604e79"
     },
     {
       "path": "demos/shared/offworld/runtime.mjs",
-      "sha256": "e885a616b0b47d7cedee3081c087c8a17dde266aac649abd78760ea2baba8b93"
+      "sha256": "4f351eb179b251882ee9718e94a975f06bd86c1a7f482b52438ef25c28d85927"
     },
     {
       "path": "demos/shared/offworld/dialogue.mjs",
-      "sha256": "48df039b8eb34705e04edbee1ff74e4343e99b2c6585720f4be8f8b654b08b90"
+      "sha256": "a00c18f9f370f00dfd7e9f1caa94e8969cc7147db92440afcf9c7528aea2e4fe"
     },
     {
       "path": "demos/shared/offworld/npc.mjs",
@@ -249,8 +285,16 @@
       "sha256": "bbcfefd393d36436306486b741ca2e68c20282d19adb7d2e2fea99f198371b4c"
     },
     {
+      "path": "unity/tools/fixtures/mission-before-general-restraint.json",
+      "sha256": "f5e1285d8f8ff4fef7c7c3bcf2cd4b2ffdc1b27efb01ce403a628869ba3600fe"
+    },
+    {
       "path": "unity/tools/fixtures/cargo-before-safe.json",
       "sha256": "c2f06e228d77aaa2abf849b9aa735f433ee905792d41510d1fe258993753b4a4"
+    },
+    {
+      "path": "unity/tools/fixtures/cargo-before-workshop-salvage.json",
+      "sha256": "b2b4b6b346f1ae5e8c9456fee639c0182f851429e8e82441b596da6dc7beb9ee"
     },
     {
       "path": "unity/tools/fixtures/mission-before-lab.json",
@@ -259,9 +303,73 @@
     {
       "path": "unity/tools/fixtures/cargo-before-lab.json",
       "sha256": "d34fe398446826c2ef0d66456251bb5f3e56d81b06340dd060327c825093f9b3"
+    },
+    {
+      "path": "unity/tools/fixtures/mission-before-office.json",
+      "sha256": "e628cf17bb5a29ec35f4369b9ba5172cab6c61b93a668f17924fc206a53531c5"
+    },
+    {
+      "path": "unity/tools/fixtures/cargo-before-material-label.json",
+      "sha256": "20fe26d231f90478e97f8f27b05985b1016164d4223d7109b3e087203141102f"
+    },
+    {
+      "path": "unity/tools/fixtures/cargo-before-material-label-legacy.json",
+      "sha256": "6a0028182d1f2449781ceb84de37b750f4e9e8d55cc6e4777c7a34c9482219ef"
+    },
+    {
+      "path": "unity/tools/fixtures/processing-before-unpacking.json",
+      "sha256": "a267161d5743661a0d5cfe9ad8996f58c8a5f06cfa05f9357e8d4a40d85113e6"
+    },
+    {
+      "path": "unity/tools/fixtures/mission-before-checkpoint.json",
+      "sha256": "0c4944987eadcaa4efabdd1b37093d8f51a3c82fcdd6edfce135a5b0644616dd"
+    },
+    {
+      "path": "unity/tools/offworld-package.mjs",
+      "sha256": "39e2633744f587f00aff39f2c87ed277a4ad34fb2d2a9d58e529cf68d764157d"
+    },
+    {
+      "path": "demos/shared/js/workshop-salvage.mjs",
+      "sha256": "f738eb00e1cb76bd3b5362a864f968c83327847c83759951a2a2d0b00da1f981"
+    },
+    {
+      "path": "unity/tools/fixtures/mission-before-medical-investigation.json",
+      "sha256": "6194dd68f577b59bd4c4d8eaa7c3eeefbd9a0064dad5d1d75b142d41eb8f4914"
+    },
+    {
+      "path": "unity/tools/fixtures/processing-before-material-output.json",
+      "sha256": "7c75337c461abe9de9b0ba242a1b30210a87a7cd88b7360f427ee49dff877eb4"
+    },
+    {
+      "path": "unity/tools/fixtures/personnel-before-profile-preload.json",
+      "sha256": "9fe67090d9d2e6a27012013e6514b590b38b5ccccbc3514e0fb2cf812ae10d93"
+    },
+    {
+      "path": "unity/tools/fixtures/cargo-before-followthrough.json",
+      "sha256": "336e5855d8d4c15cab57210d6f709c5f0caedb19ac8d5b30ad8c68ab0093b1cf"
+    },
+    {
+      "path": "unity/tools/fixtures/mission-before-ui-polish.json",
+      "sha256": "22cb9d9c5904ed6936e0776b58b66687eb29b6b3ba7e27de0868c199f636e923"
+    },
+    {
+      "path": "unity/tools/fixtures/mission-before-hud-contacts.json",
+      "sha256": "b4e4315f8d18eadfbb9f362cb3f6dd1475e003e1bc935c69fe309333977d96bf"
+    },
+    {
+      "path": "unity/tools/fixtures/mission-before-status-tasks.json",
+      "sha256": "9b1e2e1ed59a6902f45f51d771915c32a04ea6ec97d8e85ca59f76787699575c"
+    },
+    {
+      "path": "unity/tools/fixtures/combat-before-status-tasks.json",
+      "sha256": "8527af1a8cdbbbb4a4bcd14bde64bb61d9f92e7b0af5673d1dd0371174081415"
+    },
+    {
+      "path": "unity/tools/fixtures/mission-before-overseer-clearance.json",
+      "sha256": "a862bfcedc2203d50ef8e8abb6eaea273667354d66e96abc9af1efd4fce40906"
     }
   ],
-  "joinRuleSha256": "04200ee3027d989dc0c83e56e6cd15f72049fb32c706ea267d10c5d1f0dfad77",
+  "joinRuleSha256": "386a64e89f39b2f143b013fbfade9b20b0d2ee6026a264b9bb658b654aa832d6",
   "rooms": [
     {
       "id": "cultural_platform",
@@ -743,6 +851,23 @@
         1,
         2,
         3
+      ]
+    },
+    {
+      "id": "hallway",
+      "name": "Hallway",
+      "color": "#768d99",
+      "width": 0.5,
+      "height": 0.5,
+      "staffingByTier": {
+        "1": 0
+      },
+      "circulation": true,
+      "category": "Other",
+      "joinGroup": null,
+      "joinLayouts": [],
+      "tiers": [
+        1
       ]
     }
   ]

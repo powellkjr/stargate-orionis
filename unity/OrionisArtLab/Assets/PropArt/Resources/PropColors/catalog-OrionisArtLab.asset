@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d447f58bc209e2a458f586a54a8a2efa, type: 3}
+  m_Name: catalog-OrionisArtLab
+  m_EditorClassIdentifier: Orionis.PropArt:Orionis.PropArt:PropPaintCatalog
+  entries:
+  - id: backpack_ammobox
+    prefab: {fileID: 100000, guid: fe10b2599cca3bb4385990ad823ddf84, type: 3}
+    material: {fileID: 2100000, guid: 4ee2d28ff99ccbd45816d61fd9c8437a, type: 2}
+    meshNames:
+    - backpack_ammobox
+    meshes:
+    - {fileID: 4300000, guid: fe10b2599cca3bb4385990ad823ddf84, type: 3}
+    accent: 0
+  - id: backpack_engineer
+    prefab: {fileID: 100000, guid: e0d6160e4851cae45a6499ac79fa6abd, type: 3}
+    material: {fileID: 2100000, guid: 7479bc531c6db8f4995fcb2338840e54, type: 2}
+    meshNames:
+    - backpack_engineer
+    meshes:
+    - {fileID: 4300000, guid: e0d6160e4851cae45a6499ac79fa6abd, type: 3}
+    accent: 0
+  - id: backpack_medic
+    prefab: {fileID: 100000, guid: 67d7672421a7bfa48b8412b1a52fed70, type: 3}
+    material: {fileID: 2100000, guid: 1d893eef029056b47aa46a89492260f7, type: 2}
+    meshNames:
+    - backpack_medic
+    meshes:
+    - {fileID: 4300000, guid: 67d7672421a7bfa48b8412b1a52fed70, type: 3}
+    accent: 0
+  - id: backpack_standard
+    prefab: {fileID: 100000, guid: 61031b1d74079744ba917ed24cdbea79, type: 3}
+    material: {fileID: 2100000, guid: 94ba493179322f749af814e5e65fbf49, type: 2}
+    meshNames:
+    - backpack_standard
+    meshes:
+    - {fileID: 4300000, guid: 61031b1d74079744ba917ed24cdbea79, type: 3}
+    accent: 0
+  - id: item_ammo_box
+    prefab: {fileID: 100000, guid: 3ec2df9e048ff7f4b937d46a790b8d5e, type: 3}
+    material: {fileID: 2100000, guid: 23623a520fefb1b46ac885e431522bcc, type: 2}
+    meshNames:
+    - item_ammo_box
+    meshes:
+    - {fileID: 4300000, guid: 3ec2df9e048ff7f4b937d46a790b8d5e, type: 3}
+    accent: 0
+  - id: item_ammo_crate
+    prefab: {fileID: 100000, guid: dfd4c498a63f0cd498945f05fe6c0170, type: 3}
+    material: {fileID: 2100000, guid: cb5c14cd9d1254f49ae93039c8fec97c, type: 2}
+    meshNames:
+    - item_ammo_crate
+    meshes:
+    - {fileID: 4300000, guid: dfd4c498a63f0cd498945f05fe6c0170, type: 3}
+    accent: 0
+  - id: item_medikit
+    prefab: {fileID: 100000, guid: 85e5ce2076450354d9e443e3998e760d, type: 3}
+    material: {fileID: 2100000, guid: b65bffcd992326d4bb7fbc31a2debe6b, type: 2}
+    meshNames:
+    - item_medikit
+    meshes:
+    - {fileID: 4300000, guid: 85e5ce2076450354d9e443e3998e760d, type: 3}
+    accent: 0
+  - id: weapon_medigun
+    prefab: {fileID: 100000, guid: 84108197dd9af4844b7b1e350e420ca6, type: 3}
+    material: {fileID: 2100000, guid: bbfa8ea47572dd64ebb9ae44da266c10, type: 2}
+    meshNames:
+    - weapon_medigun
+    meshes:
+    - {fileID: 4300000, guid: 84108197dd9af4844b7b1e350e420ca6, type: 3}
+    accent: 0
+  - id: weapon_needle_gun
+    prefab: {fileID: 100000, guid: 3bc96c8603d4eb54ebf729d54c38063b, type: 3}
+    material: {fileID: 2100000, guid: 4887b03ab0f7f034c81a488ae469d122, type: 2}
+    meshNames:
+    - weapon_needle_gun
+    meshes:
+    - {fileID: 4300000, guid: 3bc96c8603d4eb54ebf729d54c38063b, type: 3}
+    accent: 0
+  - id: weapon_welder
+    prefab: {fileID: 100000, guid: 88c45e101050b9d42aa9db450c5f06c8, type: 3}
+    material: {fileID: 2100000, guid: 2ec4190b5b729e04580188c2c7e7900f, type: 2}
+    meshNames:
+    - weapon_welder
+    meshes:
+    - {fileID: 4300000, guid: 88c45e101050b9d42aa9db450c5f06c8, type: 3}
+    accent: 0
+  - id: accessory-12-tactical-goggles
+    prefab: {fileID: 5881261270117406576, guid: 2f15ad20b776bbc499cc97f94542ad38, type: 3}
+    material: {fileID: 2100000, guid: fc0c3bcb976d56f4f9a94568b684791f, type: 2}
+    meshNames:
+    - accessory-12-tactical-goggles__FIT_STUDY
+    meshes:
+    - {fileID: -7432948018201262613, guid: 02578a0a5d9b9f04f891000d63e05521, type: 3}
+    accent: 0
+  - id: headgear-01-combat-helmet
+    prefab: {fileID: 6871735145549708071, guid: a6a38af3c4fc29043998b3ac43a9df4b, type: 3}
+    material: {fileID: 2100000, guid: 05da8209b6d2ffb479e536bd294d78ce, type: 2}
+    meshNames:
+    - headgear-01-combat-helmet__FIT_STUDY
+    meshes:
+    - {fileID: -4083013239360968999, guid: fd51abc67cda96b41b809cb358cdfce3, type: 3}
+    accent: 0
+  - id: headgear-02-heavy-tactical-helmet
+    prefab: {fileID: 475168282087075703, guid: 3a956a005cd27a948aec158c6cd62109, type: 3}
+    material: {fileID: 2100000, guid: 19644b1b2463e6744b4b3088210fb03a, type: 2}
+    meshNames:
+    - headgear-02-heavy-tactical-helmet__FIT_STUDY
+    meshes:
+    - {fileID: 1472194412123353720, guid: 182f56fb9d0dbe14d8eceeb37fcb3118, type: 3}
+    accent: 0
+  - id: headgear-03-recon-helmet
+    prefab: {fileID: 5082924928817732552, guid: f90325ee0cbc945479964891bb768044, type: 3}
+    material: {fileID: 2100000, guid: 09f6ed99a961ac741bdbaf6341e9c2c7, type: 2}
+    meshNames:
+    - headgear-03-recon-helmet__FIT_STUDY
+    meshes:
+    - {fileID: -5738668906213455718, guid: 1758f7496031ca649842796ff90ae8a2, type: 3}
+    accent: 0
+  - id: headgear-04-security-beret
+    prefab: {fileID: 5819130859744178729, guid: df916ce7c2381f04aacdcc2c660c49ab, type: 3}
+    material: {fileID: 2100000, guid: 323eca978c93771408280e01c401a164, type: 2}
+    meshNames:
+    - headgear-04-security-beret__FIT_STUDY
+    meshes:
+    - {fileID: -3684001780719641122, guid: 00b9b24df72d36c47a697c3c1f00566c, type: 3}
+    accent: 0
+  - id: headgear-09-engineering-hard-hat
+    prefab: {fileID: 3272024563592619175, guid: 9f782f19bf617fe449ca6c1078b99757, type: 3}
+    material: {fileID: 2100000, guid: 8257b913f84ad9a449e8b206deb6c6eb, type: 2}
+    meshNames:
+    - headgear-09-engineering-hard-hat__FIT_STUDY
+    meshes:
+    - {fileID: -3615993125191282318, guid: e4bd2380f1ad20f40ba905d9bfc27393, type: 3}
+    accent: 1
+  - id: headgear-10-welding-visor
+    prefab: {fileID: 8370009519279811962, guid: af50f72c256527442a6db805d867d738, type: 3}
+    material: {fileID: 2100000, guid: 3df499aff7b5d69468e3b8ba3cb1efc4, type: 2}
+    meshNames:
+    - headgear-10-welding-visor__FIT_STUDY
+    meshes:
+    - {fileID: -6969701850317735400, guid: 42c5160bba53d3f478792d8a95e7bbcd, type: 3}
+    accent: 0
+  - id: headgear-13-sensor-helmet
+    prefab: {fileID: 1916038260026625467, guid: d15fd221f3f33c64d92569261307f31b, type: 3}
+    material: {fileID: 2100000, guid: e22e8b3b1d693d441979ab319ab22eeb, type: 2}
+    meshNames:
+    - headgear-13-sensor-helmet__FIT_STUDY
+    meshes:
+    - {fileID: 355871840235559540, guid: db17ce8c7ddc6cc458063e9086fef420, type: 3}
+    accent: 0
+  - id: headgear-16-offworld-exploration-helmet
+    prefab: {fileID: 7293715565288304926, guid: 1b4b9f2619eb9834ead5ddddf36b4175, type: 3}
+    material: {fileID: 2100000, guid: 15fb8dd818be6dc41a73aadbdc9302e1, type: 2}
+    meshNames:
+    - headgear-16-offworld-exploration-helmet__FIT_STUDY
+    meshes:
+    - {fileID: 5034958814411829570, guid: 7d520c3f1551cbd488713391b8b80c54, type: 3}
+    accent: 0

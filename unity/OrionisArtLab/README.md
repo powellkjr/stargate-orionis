@@ -1,13 +1,101 @@
 # Orionis Art Lab
 
+**Plain head generation references:** **Orionis > Art > Export plain head variant
+references** renders15 clean rest-pose PNGs in an isolated temporary PreviewScene,
+without replacing the ordinary scene or changing source assets. It exports the
+plain head/body, assembled front/right-side/three-quarter views, neck/collar
+close-ups and optional beret/infantry clearance context. Play must be stopped.
+From the repository root, run `node unity/tools/art-lab.mjs export-head-references`,
+then `node unity/tools/head-reference-check.mjs`. Output, camera/bone/source
+manifest and instructions: `artwork/toon-soldiers-generated-reference/README.md`.
+This prepares reference images only; it generates/imports no new models and adds
+no hairstyle system. The plain source head's painted short hair remains intact.
+
 **Try character parts / colors** opens a separate panel on the right while the
-animation controls remain on the left. It offers all 9 modular bodies, 15 heads,
+animation controls remain on the left. It offers18 rigged bodies and24 rigged heads
+(the original9 bodies/15 heads plus9 fitted bodies/9 fitted female heads),
 5 backpacks, 19 pack weapon/tool models, and the 9 supplied color variants.
 Body and head color choices are independent. **Restore profession appearance**
 clears the experiments; selecting another profession also restores its preset.
 Choices are session-only. Hand props replace existing equipment, but their grip
 against arbitrary clips is unreviewed; some heads are designed for a specific
 body (for example, gunner-only). Extra scenery/projectiles are not character parts.
+
+Sixteen new modular hair, eyewear and facial-hair fitting candidates are available
+as Project prefabs under `Assets/Orionis/Art/GeneratedHeadAccessories/Prefabs/`.
+They are now session selections in the existing **Head** tab, with recolorable
+hair/beards in **Colors**. The separate personnel tool now saves the same seven
+slots and hair/beard color through its existing Save/projection flow.
+Scalp/ear, nose/temple and beard/jaw fitting remains. Source-preserving GLBs, Blender masters,
+fit overlays and exact inventory are documented in
+[`docs/meshy-head-accessories-handoff.md`](../../docs/meshy-head-accessories-handoff.md).
+`node unity/tools/head-accessories.mjs stage|check` stages/checks the lab-only pack;
+`node unity/tools/art-lab.mjs build-accessories` rebuilds its16 matte static prefabs
+with Play stopped, without changing the ordinary scene or game project.
+
+The companion16-piece headgear/communications pack uses
+`Assets/Orionis/Art/GeneratedHeadgear/Prefabs/`. Its preserved source exports,
+fit overlays, detached microphone and opaque visor constraints are documented in
+[`docs/meshy-headgear-handoff.md`](../../docs/meshy-headgear-handoff.md).
+Use `node unity/tools/head-accessories.mjs stage headgear`, then Art Lab
+`build-headgear`; `check headgear` checks freshness. These are also static fitting
+candidates, now selectable in the same Head accessory slots and separate saved
+personnel controls; nothing is assigned automatically. Seven independent slots have
+None/remove controls and survive head/body/action changes; profession restore
+clears them. Hair/beard presets and RGB controls replace the source brown hue
+while protecting ties/bands. See
+[`artwork/head-accessory-art-lab/README.md`](../../artwork/head-accessory-art-lab/README.md)
+for usage, implementation and the requested four-items-per-pack validation.
+
+The existing **Body** and **Head** tabs mix original and generated parts through
+the same rigged selection. Pick either in either order: changing a body preserves
+the selected head, and changing a head preserves the body. Changing an action or
+equipment also preserves both choices. **Restore profession appearance** or a
+profession change restores its authored preset. Generated entries read **New
+body** / **New head** under the rigged lists; there are no duplicate unrigged
+choices. Generated materials retain their own textures and are unaffected by the
+Toon palette choices. Body design labels follow the Technician/Scientist/Diplomat
+prompt without changing profession presets or game rules.
+
+Models, textures, URP materials and reusable static prefabs live under
+`Assets/Orionis/Art/GeneratedCharacters/`. Native Blender masters and source maps
+remain in `artwork/meshy-character-candidates-2026-10-29/` at repository root.
+`node unity/tools/art-lab.mjs verify-modular` (also `verify-candidates`) checks all
+432 head/body pairs in both selection orders, all18 generated parts over four
+animations and five times, head/jaw weights, equipment sockets and restoration.
+Reports, pair images and neck/rifle-ready close-ups for all nine heads are under
+`artwork/meshy-character-candidates-2026-10-29/rigged-modular/`. Original
+Toon hands have no finger bones; continuous open/close gestures require suitable
+hand geometry/weights and a finger rig, while discrete hand-pose swaps could reuse
+the existing hand bones. No hand rig changes are included in this import.
+
+Separate personnel/NPC authoring window: **Orionis > Personnel > Configure
+personnel and NPCs**. No Play mode is needed. It reads current shared model
+bindings and allows head/body parts, separate palettes/tints, existing profile
+pictures, PNG/JPEG import and profile capture. Explicit Save writes shared
+appearance overrides and stages game presentation assets; reset restores the
+selected character's defaults. See
+[`artwork/personnel-configuration/README.md`](../../artwork/personnel-configuration/README.md)
+for data paths and maintenance commands. Existing character/animation tabs stay
+independent of these authored personnel/NPC edits.
+
+All generated bodies and heads use the existing actor's native bone Transform
+instances; imported duplicate skeletons are discarded after mesh preparation.
+Fitted meshes and source FBXs are in `GeneratedCharacters/RiggedModular/`.
+Current neck-fit masters/exports are in `rigged-modular/neck-interface-v2/` in
+the artwork batch. Lower sleeves are trimmed/fitted only on working copies;
+body neck skin has a separate matte material. `review-necks` captures all nine
+parts against original rest/rifle-ready side views without backpacks.
+The old first-body pilot remains archived outside the ordinary selection.
+Generated heads fit the native lower-neck interface without extrapolating chin
+vertices. Jaws/face follow the Head bone; lower sleeves use native Spine/Head overlap.
+This is still an art fitting study; close-up armor/grip contact needs review per clip.
+
+Generated heads now use a separate UV-preserving `base-color-matched.png` with
+subtle skin warmth/highlight correction, metallic0, smoothness0.15 and normal
+strength0.35. The original atlas and exported GLBs remain unchanged. The archived
+imagegen color study was not substituted for the UV atlas. Settings, edit method
+and study prompt: `artwork/meshy-character-candidates-2026-10-29/heads/review/skin-color-study.md`.
 
 Color variants reuse the same rig/meshes with different atlas materials. This
 is the simplest current route; duplicate colored models are unnecessary. The

@@ -15,7 +15,7 @@ namespace Orionis.RoomArtLab
         private Vector3 target;
         private float radius;
         public float Yaw = 25, Pitch = 60, Zoom = 1, DoorOpen = 1;
-        public bool Grid = true, TierLights = true;
+        public bool Grid = true, TierLights = true, GateOpen;
         public IReadOnlyList<RoomArtGroupPreview> Groups = Array.Empty<RoomArtGroupPreview>();
         private IReadOnlyList<RoomArtModule> modules;
         private GameObject furnitureRoot;
@@ -24,6 +24,7 @@ namespace Orionis.RoomArtLab
         public string SelectedPlacement;
         public string PlacementErrors { get; private set; }
         public int PlacedCount => placed.Count;
+        public Transform ContentRoot => root ? root.transform : null;
         public RoomArtPreview()
         {
             preview.camera.orthographic = true;
@@ -109,7 +110,7 @@ namespace Orionis.RoomArtLab
                     }
                 }
                 if (Grid && module.Role == RoomArtRole.Floor) {
-                    float half = RoomArtTopology.CellSize / 2;
+                    float half = module.Size.x / 2;
                     Cube(go.transform, "Cell X", new Vector3(0, .085f, -half), new Vector3(half * 2, .012f, .025f), grid);
                     Cube(go.transform, "Cell Z", new Vector3(-half, .085f, 0), new Vector3(.025f, .012f, half * 2), grid);
                 }
@@ -138,7 +139,10 @@ namespace Orionis.RoomArtLab
             if (!placed.TryGetValue(entry.id, out var go)) return;
             go.transform.localPosition = entry.position + Vector3.up * .015f;
             go.transform.localRotation = Quaternion.Euler(0, entry.yaw, 0);
-            go.transform.localScale = Vector3.one * entry.scale;
+            float baseScale = entry.assetId.EndsWith("/" + DestinationActorVisual.PrefabPath, StringComparison.Ordinal)
+                ? DestinationActorVisual.GameScale : 1;
+            go.transform.localScale = Vector3.one * (entry.scale * baseScale);
+            Orionis.PropArt.PropPaint.Apply(go, null, entry.customPropColors ? entry.paintColor : null, entry.customPropColors ? entry.accentColor : null);
         }
         private void ConfigureCamera(Rect rect)
         {
@@ -188,9 +192,12 @@ namespace Orionis.RoomArtLab
                 }
             return true;
         }
+        public bool ShowAnchors = true;
+        public RoomArtAnchor HighlightAnchor;
         public void Draw(Rect rect)
         {
             if (!root || rect.width < 1 || rect.height < 1 || Event.current.type != EventType.Repaint) return;
+            foreach(var prop in placed.Values){var gate=prop.GetComponent<Orionis.PropArt.GateOpeningSurface>();if(gate)gate.SetOpen(GateOpen);}
             preview.BeginPreview(rect, GUIStyle.none);
             ConfigureCamera(rect);
             preview.Render(true);
@@ -199,6 +206,13 @@ namespace Orionis.RoomArtLab
                 var point = preview.camera.WorldToViewportPoint(RoomArtPropLibrary.Bounds(chosen).center);
                 var label = new Rect(rect.x + point.x * rect.width - 85, rect.y + (1 - point.y) * rect.height - 24, 170, 24);
                 GUI.Label(label, "◆ " + chosen.name, EditorStyles.whiteBoldLabel);
+                var anchors = chosen.transform.Find(RoomArtSnapping.AnchorRoot);
+                if (ShowAnchors && anchors) foreach (Transform anchor in anchors) {
+                    var screen = ProjectPoint(rect, anchor.position);
+                    if (!rect.Contains(screen)) continue;
+                    var previous = GUI.color; GUI.color = anchor.name == HighlightAnchor.ToString() ? Color.yellow : Color.cyan;
+                    GUI.Label(new Rect(screen.x - 6, screen.y - 8, 20, 20), new GUIContent("●", anchor.name)); GUI.color = previous;
+                }
             }
             foreach (var group in Groups) {
                 var point = preview.camera.WorldToViewportPoint(group.Center);

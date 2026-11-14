@@ -12,6 +12,8 @@ namespace Orionis.RoomArtLab
         private readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         public static string ImportPath(RoomArtAsset asset)
         {
+            const string lab = "unity/OrionisRoomArtLab/";
+            if (asset.path.StartsWith(lab + "Assets/", StringComparison.Ordinal)) return asset.path.Substring(lab.Length);
             int offset = asset.path.IndexOf("/Assets/Synty/", StringComparison.Ordinal);
             return offset < 0 ? null : "Assets/Synty/" + asset.path.Substring(offset + "/Assets/Synty/".Length);
         }
@@ -36,10 +38,13 @@ namespace Orionis.RoomArtLab
                 } else {
                     var source = AssetDatabase.LoadAssetAtPath<GameObject>(ImportPath(asset));
                     if (!source) throw new InvalidOperationException("Asset not imported yet. Run node unity/tools/room-art-lab.mjs stage-assets and refresh this Editor.");
+                    var lods = source.GetComponent<LODGroup>();
+                    var firstLod = lods ? lods.GetLODs()[0].renderers : null;
                     // Renderers only: no vendor scripts, physics or gameplay callbacks.
                     foreach (var filter in source.GetComponentsInChildren<MeshFilter>(true)) {
+                        if (asset.pack == "Scale reference") continue; // Unarmed character; omit inactive weapon attachments.
                         var renderer = filter.GetComponent<MeshRenderer>();
-                        if (!renderer || !filter.sharedMesh || !renderer.enabled) continue;
+                        if (!renderer || !filter.sharedMesh || !renderer.enabled || (firstLod != null && !firstLod.Contains(renderer))) continue;
                         var child = new GameObject(filter.name) { hideFlags = HideFlags.HideAndDontSave };
                         child.transform.SetParent(root.transform, false);
                         var matrix = source.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix;
@@ -47,14 +52,39 @@ namespace Orionis.RoomArtLab
                         child.AddComponent<MeshFilter>().sharedMesh = filter.sharedMesh;
                         child.AddComponent<MeshRenderer>().sharedMaterials = renderer.sharedMaterials.Select(Material).ToArray();
                     }
+                    if (source.GetComponentsInChildren<SkinnedMeshRenderer>(true).Length > 0) {
+                        var model = UnityEngine.Object.Instantiate(source, root.transform, false);
+                        try {
+                            foreach (var animator in model.GetComponentsInChildren<Animator>(true)) animator.enabled = false;
+                            var idle = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/RoomArtLab/Art/ScaleCharacter/Source/Orionis/Resources/OffworldCharacters/Idle.anim");
+                            if (asset.pack == "Scale reference" && idle) idle.SampleAnimation(model, 0);
+                            foreach (var skin in model.GetComponentsInChildren<SkinnedMeshRenderer>()) {
+                                if (!skin.enabled || !skin.sharedMesh) continue;
+                                var mesh = new Mesh { name = skin.name + " static reference", hideFlags = HideFlags.HideAndDontSave };
+                                skin.BakeMesh(mesh); owned.Add(mesh);
+                                var child = new GameObject(skin.name) { hideFlags = HideFlags.HideAndDontSave };
+                                child.transform.SetParent(root.transform, false);
+                                var matrix = model.transform.worldToLocalMatrix * skin.transform.localToWorldMatrix;
+                                child.transform.localPosition = matrix.GetColumn(3); child.transform.localRotation = matrix.rotation; child.transform.localScale = matrix.lossyScale;
+                                child.AddComponent<MeshFilter>().sharedMesh = mesh;
+                                child.AddComponent<MeshRenderer>().sharedMaterials = skin.sharedMaterials.Select(Material).ToArray();
+                            }
+                        } finally { UnityEngine.Object.DestroyImmediate(model); }
+                    }
                 }
                 var bounds = Bounds(root);
                 foreach (Transform child in root.transform) child.localPosition -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+                Orionis.PropArt.PropPaint.Apply(root, Path.GetFileNameWithoutExtension(asset.path));
+                RoomArtSnapping.AddAnchors(root, Bounds(root));
+                Orionis.PropArt.GateOpeningSurface.Attach(root, Path.GetFileNameWithoutExtension(asset.path));
                 return root;
             } catch { UnityEngine.Object.DestroyImmediate(root); throw; }
         }
-        private Material Material(Material source)
+        public Material Material(Material source)
         {
+            if (source && source.shader && source.shader.name == "Orionis/Art/Meshy Furniture PBR") {
+                var copy = new Material(source) { hideFlags = HideFlags.HideAndDontSave }; owned.Add(copy); return copy;
+            }
             var result = new Material(Shader.Find("Standard")) { hideFlags = HideFlags.HideAndDontSave }; owned.Add(result);
             if (source) {
                 foreach (string property in new[] { "_Albedo_Map", "_BaseMap", "_MainTex" })
