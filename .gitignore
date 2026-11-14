@@ -34,6 +34,8 @@ __pycache__/
 /unity/OrionisRoomArtLab/*.sln*
 /unity/OrionisRoomArtLab/Assets/Synty/
 /unity/OrionisRoomArtLab/Assets/Synty.meta
+/unity/OrionisRoomArtLab/Assets/RoomArtLab/Art/ScaleCharacter/Source/
+/unity/OrionisRoomArtLab/Assets/RoomArtLab/Art/ScaleCharacter/Source.meta
 
 # Locally acquired Asset Store content; retain original vendor files on disk.
 /unity/StargateOrionis/Assets/ToonSoldiers_demo/
@@ -73,3 +75,23 @@ __pycache__/
 /unity/StargateOrionis/Assets/Kevin Iglesias.meta
 /unity/StargateOrionis/Assets/Orionis/Resources/OffworldCharacters/
 /unity/StargateOrionis/Assets/Orionis/Resources/OffworldCharacters.meta
+
+# Local diagnostics, recovery files and reproducible compiler output.
+/.testing/
+/.tmp-*
+/check-call.mjs
+/debug-access2.mjs
+/debug-accessories.mjs
+/debug2.mjs
+/trace-flow.mjs
+/trace-m.mjs
+/unity/*.log
+/unity/OrionisArtLab/Assets/_Recovery/
+/unity/OrionisArtLab/Assets/_Recovery.meta
+/artwork/**/compile/bin/
+/artwork/**/compile/obj/
+/artwork/**/compile/.cli/
+/artwork/**/*.log
+*.blend1
+*.blend2
+/artwork/toon-soldiers-head-reference-package.zip
