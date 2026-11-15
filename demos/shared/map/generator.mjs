@@ -1,6 +1,7 @@
+import {hallwayLayout, validateHallways} from './hallways.mjs';
 import {canonical, compare, namedRandom, ALGORITHM} from '../mission-author/determinism.mjs';
 
-export const MAP_ALGORITHM = 'orionis-local-layout-1';
+export const MAP_ALGORITHM = 'orionis-local-layout-2';
 export const PATTERNS = Object.freeze(['HALLWAY', 'ADJACENT', 'OPEN']);
 const directions = [[0, -1, 'NORTH', 'SOUTH'], [1, 0, 'EAST', 'WEST'], [0, 1, 'SOUTH', 'NORTH'], [-1, 0, 'WEST', 'EAST']];
 const key = (x, y) => x + ',' + y;
@@ -39,6 +40,7 @@ function candidate(request, attempt) {
   const ordered = [request.stages.find(s => s.stageId === request.entryStageId)];
   const remaining = request.stages.filter(s => s.stageId !== request.entryStageId);
   while (remaining.length) ordered.push(remaining.splice(Math.floor(random() * remaining.length), 1)[0]);
+  if (request.pattern === 'HALLWAY') return hallwayLayout(request, ordered, random);
   const sites = [{stage: ordered[0], x: 0, y: 0}], occupied = new Set(['0,0']), edges = [];
   for (const stage of ordered.slice(1)) {
     const frontier = sites.flatMap((site, index) => directions.map(([dx, dy, from, to]) =>
@@ -144,6 +146,7 @@ export function validateGeneratedMap(result, rawRequest) {
     if (!room || room.width < requirement.width || room.height < requirement.height ||
         rectangle(room.x, room.y, room.width, room.height).some(cell => !stage?.cells.some(c => c.x === cell.x && c.y === cell.y))) errors.push('Required content rectangle is missing for ' + requirement.stageId);
   }
+  errors.push(...validateHallways(result));
   return [...new Set(errors)];
 }
 
@@ -157,7 +160,7 @@ export function generateMap(rawRequest) {
         stages: layout.stages, transitions: layout.transitions, instances: [],
         mapPresentation: {version: 1, markerTypes: [], markers: [], doorAnchors: layout.anchors}},
       trace: {algorithm: MAP_ALGORITHM, randomAlgorithm: ALGORITHM, attempt, pattern: request.pattern,
-        entryStageId: request.entryStageId, placements: layout.placements, nominalTransitionIds: layout.transitions.map(e => e.transitionId),
+        entryStageId: request.entryStageId, placements: layout.placements, ...(layout.hallways ? {hallways: layout.hallways} : {}), nominalTransitionIds: layout.transitions.map(e => e.transitionId),
         diagnostics: ['Geometry preview. Mission content, locks, qualifications, and objective feasibility require a separate binding pass.'] }};
     const errors = validateGeneratedMap(result, request);
     if (errors.length) throw Error('Generator produced invalid topology: ' + errors.join('; '));

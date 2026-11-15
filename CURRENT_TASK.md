@@ -11,6 +11,91 @@ Use [REPO_MAP.md](REPO_MAP.md) for navigation and test commands.
 
 ## Current implementation scope
 
+- [ ] Map-generator/registry commit and push (In Progress). User authorized
+  local commits and remote push of this chat's completed work. Focused53 Node
+  checks and schema positive/negative validation passed; prior native12/12
+  lab checks remain valid (no subsequent native-code change). Commit hallway/
+  M1b/M2 and profession authoring handoff, then confirm
+  remote branch matches local HEAD. Exclude unrelated concurrent character-art
+  imports and36 historical inaccessible sprite deletions. Preserve live game.
+
+- [x] Profession method registry authoring handoff (Complete). Added strict
+  profession-method-registry.schema.json and a six-profession example under
+  shared data; docs/handoffs/profession-method-registry/README.md supplies the
+  authoring prompt, source rules and semantic review checklist. Bundle includes
+  current profession/specialization authority docs and relevant fixtures.
+  Schema is explicitly AUTHORING_PROPOSAL, not a runtime import or new Theory/
+  Recipe definition. Exactly six mapped professions, tier summaries, source
+  references, referenced/proposed/unresolved methods and single Actor/Tool/
+  Room Service bubble slots are enforced. Missing curricula/guidance remain
+  explicit gaps; no canonical IDs are invented. Draft2020-12 schema/example
+  validation passed;8 negative cases rejected; unresolved empty-graph case
+  passed. Source paths and example's compiled Profession/tier/Tool checked.
+  ZIP integrity passed. No runtime, Unity or live mission changes.
+  Next: other chat authors the proposal JSON and gap notes, then review/adapter
+  work resolves source IDs, dependency graphs and runtime qualification.
+
+- [x] Offworld generator M2 supported optional geography/registry (Complete;
+  lab-only). Added enrichment.mjs and CLI/lab controls reusing the existing
+  Mission Author authority registry, catalog/context eligibility and named RNG;
+  its browser UI and semantic engine are not duplicated or ported to Unity.
+  Derived registry references admitted source environments and exact compiled
+  Recipes. Optional connected recesses extend existing Stages without changing
+  nominal cells/IDs/doors/anchors, content rectangles, subjects or hidden paths.
+  Two Processing-to-Lab realizations (code entry/hack) preserve all authored
+  knowledge, Tool, Profession and effect requirements; selecting is not execution.
+  Lab shows green optional cells and method requirements. Authority fingerprints
+  join source freshness checks; compatible bindings check optional destinations.
+  Missing Last Transmission environment context stays UNRESOLVED and blocks
+  enriched export. No missing bridge/rope/lift method or new content is invented.
+  Tests34 Node/12 native EditMode passed, including150 enriched seed layouts,
+  isolated rendering/clearance for both methods and negative registry/graph
+  checks; CLI smoke tests passed. Lab compilation passed and tests cleaned up.
+  No game Editor operation, reset, source rewrite, desktop capture or concurrent
+  character changes. Next: review supported Missing Operative lab enrichment;
+  M3 still needs generated-site persistence and transition-expiry contracts.
+  See the lab README and docs/offworld-map-generator-review-2026-11-14.md.
+
+- [x] Offworld generator M1b supported content/clearance handoff (Complete).
+  Added content-binding.mjs and lab review/search/export controls. Relocation
+  preserves local positions, instance IDs/payloads, keyed furniture/activity
+  relations and authored gameplay contracts. Only existing source transitions
+  survive; incompatible hallway topology/hidden preview states block handoff.
+  Bounded ADJACENT search finds Last Transmission m1b:369 without relaxing
+  door dependencies. Existing compiler/marker validator/package projection
+  gates the candidate; package projection now preserves explicit door anchors.
+  GeneratedContentClearance reuses FurnitureNavigation and ActorAvoidance
+  separation for doors, parked NPCs, furniture and keyed routes. Reviewed copy
+  export checks fresh source SHA256 and native clearance, validates temporary
+  JSON and writes new mission/review files without overwrite or installation.
+  Tests:34 focused Node checks and9 native Unity EditMode checks passed;
+  compilation passed. Source has no Last Transmission furniture footprints,
+  explicitly reported rather than certified. Dynamic party traffic, exact/
+  pinned shape constraints and executable new hidden/blocked bindings remain
+  unsupported. No game Editor, source mission or concurrent character changes.
+  Next: M2 optional geography using actual authored environment/Recipe data;
+  retain the later persistence, OPEN-crossing and installation boundaries.
+  See docs/offworld-map-generator-review-2026-11-14.md and the lab README.
+
+- [x] Hallway and hidden-passage lab generation (Complete, November14).
+  HALLWAY version2 arranges required rooms around a seeded bending main hall,
+  branches and junctions. Separate hidden routes provide shortcuts and the
+  only access to a room with a blocked ordinary door; small maps omit features
+  they cannot support. Validation rejects hall/hidden intersections, broken
+  paths/anchors and blocked rooms without reachable hidden-only access.
+  Preserved input Stage identities: ordinary corridors extend the entry Stage,
+  hidden routes extend their source Stage. Preview states live in trace.hallways,
+  outside authored mission schemas; gameplay discovery/locks remain deferred.
+  Lab Stage view distinguishes main hall/branches, junctions, hidden routes and
+  blocked doors; 3D closes blocked edges with solid walls. Node tests9/9 pass,
+  including200 cell-level access walks; CLI batch600/600 across both missions
+  and all patterns; native lab EditMode6/6, including blocked-wall geometry and
+  isolated preview restoration. Lab compilation passed. No desktop screenshots,
+  game Editor operations, mission resets or runtime integration. Next: review
+  a newly generated HALLWAY layout in the lab, then continue M1b content binding.
+  Older accepted previews require Generate to adopt version2 route metadata.
+
+
 - [x] Verified local checkpoint commits (Complete, November14). User
   authorized verification and local commits and will handle the push. Created
   codex/verified-checkpoint-2026-11-14 and grouped exclusions/LFS, gameplay/art,

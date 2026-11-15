@@ -169,7 +169,25 @@ Offworld generator M1 lives in `demos/shared/map/generator.mjs` and the lab's
 for each layout pattern. Open **Orionis > Art > Offworld Map Generator** in
 the lab, or use `node unity/tools/room-art-lab.mjs map-generator` with its
 Editor open. `test-map-generator` checks both authored missions in all three
-patterns. Generation output is a topology preview with a trace envelope.
+patterns. Generation output is a topology preview with a trace envelope. HALLWAY
+geometry is in `demos/shared/map/hallways.mjs`: seeded main halls/branches,
+noncrossing hidden routes and blocked-door reachability are lab-only trace
+metadata, shown in the generator's Stage map. The 3D preview closes blocked
+edges; no runtime mission lock/discovery behavior is inferred.
+M1b binding lives in `demos/shared/map/content-binding.mjs`; `--content compatible`
+searches ADJACENT layouts preserving all authored door pairs, and `--content review`
+reports incompatibility on the selected pattern. `GeneratedContentClearance.cs`
+reuses FurnitureNavigation before the lab can export a separate mission and
+review sidecar. `offworld-content-binding.test.mjs` covers identity/dependency
+preservation and package anchor handling. Source furniture gaps are explicit;
+no generator operation installs a mission or certifies site persistence.
+M2 optional recesses and the derived reference registry are in
+`demos/shared/map/enrichment.mjs`. The CLI's `--enrich authored` reuses existing
+Mission Author authority/catalog/context admission; `--realization` selects an
+actual Recipe reference. `offworld-enrichment.test.mjs` checks nominal-graph
+preservation and two existing code/hack realizations. The lab checkbox shows
+optional cells and requirements without executing methods. Unsupported source
+context stays unresolved; no separate Mission Author UI/semantic engine is ported.
 The review and remaining import/persistence/OPEN-crossing boundaries are in
 `docs/offworld-map-generator-review-2026-11-14.md`.
 Its **Orionis > Art > Mission Map Editor** window edits authored mission room
@@ -1085,6 +1103,14 @@ Read the actual fixture/schema before changing it. Keep authored packs intact;
 do not split them into production content without an explicit request.
 
 ## Design authority and reconciliation
+
+Profession method registry authoring handoff:
+`docs/handoffs/profession-method-registry/README.md`, with the review-only
+`demos/shared/data/profession-method-registry.schema.json` and example JSON.
+This proposal format is not a runtime curriculum/Recipe importer; current
+executable curricula/fieldGuidance gaps and future semantic validation remain
+explicit. Existing Mission Author and M2 reference admission stay authoritative.
+
 
 - [Theory library index](docs/theory/README.md): architecture read order and
   Profession curriculum navigation.

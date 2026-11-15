@@ -11,18 +11,35 @@ in Room Art Lab. Pick Missing Operative or Last Transmission as a source for
 Stage IDs and minimum content rectangles. Set a seed and select **HALLWAY**,
 **ADJACENT** or **OPEN**, then click **Generate nominal map**.
 
-The Stage map shows colored footprints, explicit yellow transition links, Stage
-IDs and a reachability list. **3D preview** shows the same layout with door
+The Stage map shows colored room footprints, Stage IDs and a reachability list.
+HALLWAY uses blue main-hall cells, teal branches, white junction dots, dotted
+gold hidden passages and red blocked doors; ordinary doors are mint. **3D preview** shows the same layout with door
 openings or a continuous floor for OPEN. Change yaw, pitch or zoom there.
 **Validate 100 seeds per pattern** checks 300 maps. Existing accepted output
 survives window reload through its serialized preview snapshot.
 
-These are geometry previews with all input Stages treated as required major
-Stages. They carry no NPCs, loot, Recipes or executable objectives. Minimum
+Nominal generation produces geometry previews with all input Stages treated as
+required major Stages. It carries no NPCs, loot, Recipes or executable objectives.
+The separate content-review workflow below binds existing authored content. Minimum
 content dimensions come from each authored footprint's bounding rectangle.
 ADJACENT and OPEN allocate rectangular regions at the largest required slot
-size. HALLWAY preserves each requested rectangle and adds narrow corridor arms
-inside the endpoint Stage footprints. Actual transitions remain explicit.
+size. HALLWAY preserves each requested rectangle, places rooms on both sides
+of a seeded bending main hall, and joins them through branches and junctions.
+Ordinary corridor geometry belongs to the entry Stage footprint; hidden routes
+extend their source Stage footprint, retaining authored identities without
+inventing transit archetypes. Actual transitions and cardinal anchors remain
+explicit. With enough rooms, separate outer-side passages provide a shortcut
+and hidden-only access to a room whose ordinary door is blocked. Hidden paths
+never intersect ordinary corridors or unrelated rooms. Small layouts omit
+features they cannot support rather than blocking their only route.
+
+Blocked/hidden state exists only in `trace.hallways` of this nonplayable preview,
+not as canonical locks or discovery rules on mission data. Validation closes
+blocked edges, checks all required rooms remain reachable and proves blocked
+rooms are unreachable without their hidden route. Physical paths and door
+endpoints are validated too. The 3D preview renders blocked edges as solid walls;
+the Stage map is the debug view for hidden routes. Rerun Generate for older
+serialized previews to get algorithm version2 and its route metadata.
 Pinned directions, fixed placements and exact-shape constraints are deferred.
 Unsupported request fields fail validation.
 
@@ -31,6 +48,111 @@ the existing Stage cells, cardinal transition fields and door-anchor metadata.
 Its versioned generation envelope holds trace/provenance outside those records.
 The review and integration boundaries are in
 [the generator review](../../docs/offworld-map-generator-review-2026-11-14.md).
+
+
+### M2 authored optional geography
+
+The room lab **reuses the existing Mission Author**, not a Unity port of its
+browser UI. `demos/shared/mission-author/` continues to own semantic admission,
+Act/catalog policy, authority references and named random selection. The browser
+Mission Author remains available. This lab supplies geometry, content placement,
+clearance and review around those shared contracts; a semantic Draft is still
+not an executable mission by itself.
+
+Select **Missing Operative**, enable **Authored optional geography**, and click
+**Generate nominal map**. Optional recess cells are green in the Stage map and
+part of the same isolated 3D floorplan. The generated registry lists admitted
+source environments and actual access/recovery Recipe IDs. Pick a **Realization
+reference** and regenerate, or leave it seeded. For example, the existing
+`hack-door-processing-to-lab` and `enter-code-door-processing-to-lab` methods
+reference the same physical geography while retaining different Tool, Profession,
+charge and knowledge/state requirements. Selecting either never executes it,
+opens a door, grants Knowledge or chooses a party.
+
+The initial optional geography is connected floor recesses within existing
+Stages, not newly invented semantic rooms. It preserves every original floor
+cell, Stage ID, nominal edge, anchor, content rectangle and hidden route. It
+never duplicates a subject or physical payload, or silently moves existing loot
+into new geography. Additions avoid other Stages and protected hidden-route
+clearance. The prototype budget is up to two recesses, one per Stage, up to two
+cells wide/deep; these are preview tuning values, not game rules.
+
+The registry is derived from the authored Mission Author environment/purpose
+bindings and compiled mission Recipes. There is no second editable canonical
+registry. Unavailable Act policy, absent methods or missing destination context
+produce diagnostics. Last Transmission currently has no Mission Author
+environment bindings: its M2 result is UNRESOLVED and cannot export as enriched.
+Disable the enrichment toggle to use its ordinary M1b handoff. No bridges, ropes,
+lifts or other absent methods are fabricated from names or art.
+
+M2 fingerprints its authority files; enriched export rechecks those as well as
+the source mission. If a compatible enriched binding exists, static clearance
+also walks to its optional recess destinations. Gameplay execution, dynamic
+party traffic, site persistence and transition expiry remain separate work.
+
+Git Bash examples, from the repository root:
+
+```bash
+node unity/tools/offworld-map-generator.mjs --seed m2 --pattern HALLWAY --enrich authored --out .testing/m2-preview.json
+node unity/tools/offworld-map-generator.mjs --seed m2 --pattern HALLWAY --enrich authored --realization hack-door-processing-to-lab --out .testing/m2-hack.json
+node --test unity/tools/offworld-enrichment.test.mjs
+```
+
+`--enrich authored` needs a single source-backed preview; it cannot silently
+ignore batch or custom-request constraints. The reference registry and optional
+additions live in `trace.enrichment`, outside the authored mission schema.
+
+### M1b content and clearance review
+
+**Review content on selected pattern** relocates the source instances and keyed
+markers into generated content rectangles, preserving local offsets, facing,
+instance IDs, physical payloads, furniture/activity references and all gameplay
+contracts. White dots are people, purple dots are objects; authored furniture
+and activity footprints are outlined, with IDs available on hover.
+Missing instance positions use the existing browser presentation resolver and
+are labeled accordingly. No new semantic content is authored.
+
+A handoff keeps only the source's authored transitions and their IDs/state;
+extra nominal edges are walled. All required source door pairs must have a
+physical boundary. Preview-only hidden/blocked states have no executable
+bindings yet, so those HALLWAY layouts report incompatibility instead of
+silently replacing mission access rules.
+
+For a supported example, select **Last Transmission**, enter seed **m1b**, and
+click **Find compatible authored layout**. This searches at most4096 deterministic
+ADJACENT candidates without relaxing source door dependencies. The actual seed
+is shown (the example accepts `m1b:369`); direction/anchors follow the new
+geometry. Failure returns UNSATISFIED, leaving the source untouched. Arbitrary
+pinned/exact geometry constraints remain unsupported, not silently approximated.
+
+Compatible candidates pass the shared mission compiler, presentation validator
+and existing package projection, then the lab's `FurnitureNavigation` checks
+actor/wall clearance, NPC separation, door approaches and routes to keyed work
+positions. Other parked NPCs are obstacles. Counts and failures are shown.
+This is static clearance, not a certification of dynamic four-person traffic.
+Last Transmission currently has no authored furniture footprints: that gap is
+reported explicitly and unspecified game furnishing is not certified. Add
+footprints to a separate authored map copy to validate those obstacles.
+
+**Export reviewed mission copy…** requires passing compatibility and native
+clearance, checks the source fingerprint again, and validates a temporary file
+before producing a new mission JSON plus `.review.json` with seed, algorithm,
+source fingerprint, content provenance and clearance results. Existing files
+and source missions cannot be overwritten. The copy is never installed into the
+game or treated as a persisted generated site. The package projector now honors
+validated explicit door anchors rather than choosing another touching cell.
+
+Offline binding review, from the repository root in Git Bash:
+
+```bash
+node unity/tools/offworld-map-generator.mjs --source demos/shared/data/offworld/last-transmission-001.finalized.json --seed m1b --content compatible --out .testing/m1b-content-review.json
+node --test unity/tools/offworld-content-binding.test.mjs
+```
+
+CLI output remains pending native clearance; it is a review envelope rather
+than an installed or certified playable mission. `--content review` binds the
+selected pattern and reports incompatibilities. Binding cannot be combined with
+`--count` or `--request`, so it cannot silently drop a constraint.
 
 From the repository root in Git Bash:
 

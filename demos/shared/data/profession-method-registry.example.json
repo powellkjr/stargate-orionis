@@ -1,0 +1,329 @@
+{
+  "format": "orionis-profession-method-registry-proposal-1",
+  "status": "AUTHORING_PROPOSAL",
+  "version": 1,
+  "sourceRefs": [
+    {
+      "path": "docs/theory/professions/profession-context-handoff.md",
+      "kind": "DOCUMENT_SECTION",
+      "locator": "Current Profession Tiers"
+    }
+  ],
+  "professions": [
+    {
+      "professionId": "soldier",
+      "runtimeProfession": "SOLDIER",
+      "code": "SO",
+      "summary": "Soldier trained method; see the authoritative curriculum.",
+      "tierSummaries": {
+        "1": "Fight & Protect",
+        "2": "Control & Maneuver",
+        "3": "Assess & Direct"
+      },
+      "boundaryNotes": [
+        "Profession competency does not replace subject Theory, required Services, valid state or availability."
+      ],
+      "curriculumTheoryIds": [],
+      "methods": [],
+      "unresolved": [
+        {
+          "kind": "CURRICULUM_THEORY",
+          "description": "Executable curriculum Theory ID is not present in the current imported fixture. Do not invent one.",
+          "sourceRefs": [
+            {
+              "path": "docs/theory/professions/profession-context-handoff.md",
+              "kind": "DOCUMENT_SECTION",
+              "locator": "Current Profession Tiers"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "docs/theory/professions/soldier/soldier-summary.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Profession Identity"
+        },
+        {
+          "path": "docs/theory/professions/profession-context-handoff.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Current Profession Tiers"
+        }
+      ]
+    },
+    {
+      "professionId": "scout",
+      "runtimeProfession": "SCOUT",
+      "code": "ST",
+      "summary": "Scout trained method; see the authoritative curriculum.",
+      "tierSummaries": {
+        "1": "Observe, Navigate & Locate",
+        "2": "Track & Predict",
+        "3": "Recon & Exploit"
+      },
+      "boundaryNotes": [
+        "Profession competency does not replace subject Theory, required Services, valid state or availability."
+      ],
+      "curriculumTheoryIds": [],
+      "methods": [],
+      "unresolved": [
+        {
+          "kind": "CURRICULUM_THEORY",
+          "description": "Executable curriculum Theory ID is not present in the current imported fixture. Do not invent one.",
+          "sourceRefs": [
+            {
+              "path": "docs/theory/professions/profession-context-handoff.md",
+              "kind": "DOCUMENT_SECTION",
+              "locator": "Current Profession Tiers"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "docs/theory/professions/scout/scout-summary.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Profession Identity"
+        },
+        {
+          "path": "docs/theory/professions/profession-context-handoff.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Current Profession Tiers"
+        }
+      ]
+    },
+    {
+      "professionId": "technician",
+      "runtimeProfession": "TECHNICIAN",
+      "code": "TE",
+      "summary": "Technician trained method; see the authoritative curriculum.",
+      "tierSummaries": {
+        "1": "Diagnose & Restore",
+        "2": "Adapt",
+        "3": "Implement"
+      },
+      "boundaryNotes": [
+        "Profession competency does not replace subject Theory, required Services, valid state or availability."
+      ],
+      "curriculumTheoryIds": [],
+      "methods": [
+        {
+          "methodId": "reference-hack-processing-lab-door",
+          "label": "Hack the Processing-to-Lab door",
+          "status": "REFERENCED",
+          "summary": "Index the existing mission Recipe; its current LOCKED-state check, Tool requirement and effects remain authoritative.",
+          "applicationNotes": [
+            "Existing field door access example, not a general alien-system bypass or fabrication capability."
+          ],
+          "boundaryNotes": [
+            "Does not supply missing subject science or make all doors hackable."
+          ],
+          "environmentRoleIds": [
+            "INDUSTRIAL"
+          ],
+          "recipeRef": {
+            "missionId": "missing-operative-001",
+            "sourcePath": "demos/shared/data/offworld/missing-operative-001.finalized.json",
+            "recipeInstanceId": "hack-door-processing-to-lab"
+          },
+          "bubbles": [
+            {
+              "bubbleId": "reference-open-door",
+              "label": "Execute the existing door-hack action",
+              "dependsOn": [],
+              "actor": {
+                "professionId": "technician",
+                "minimumTier": 1,
+                "specializationSource": null
+              },
+              "toolServiceId": "TECH_SERVICE_I",
+              "roomServiceId": null,
+              "subjectTheoryIds": [],
+              "knownFactIds": [],
+              "stateRequirementSources": [
+                {
+                  "path": "demos/shared/data/offworld/missing-operative-001.finalized.json",
+                  "kind": "JSON_ID",
+                  "locator": "hack-door-processing-to-lab"
+                }
+              ],
+              "outcomeSources": [
+                {
+                  "path": "demos/shared/data/offworld/missing-operative-001.finalized.json",
+                  "kind": "JSON_ID",
+                  "locator": "hack-door-processing-to-lab"
+                }
+              ],
+              "proposalNotes": [
+                "Summary annotation of one existing Offworld Recipe, not a replacement Recipe graph. The existing Recipe supplies charge cost and duration."
+              ],
+              "sourceRefs": [
+                {
+                  "path": "demos/shared/data/offworld/missing-operative-001.finalized.json",
+                  "kind": "JSON_ID",
+                  "locator": "hack-door-processing-to-lab"
+                }
+              ]
+            }
+          ],
+          "unresolved": [],
+          "sourceRefs": [
+            {
+              "path": "demos/shared/data/offworld/missing-operative-001.finalized.json",
+              "kind": "JSON_ID",
+              "locator": "hack-door-processing-to-lab"
+            }
+          ]
+        }
+      ],
+      "unresolved": [
+        {
+          "kind": "CURRICULUM_THEORY",
+          "description": "Executable curriculum Theory ID is not present in the current imported fixture. Do not invent one.",
+          "sourceRefs": [
+            {
+              "path": "docs/theory/professions/profession-context-handoff.md",
+              "kind": "DOCUMENT_SECTION",
+              "locator": "Current Profession Tiers"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "docs/theory/professions/technician/technician-summary.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Profession Identity"
+        },
+        {
+          "path": "docs/theory/professions/profession-context-handoff.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Current Profession Tiers"
+        }
+      ]
+    },
+    {
+      "professionId": "scientist",
+      "runtimeProfession": "SCIENTIST",
+      "code": "SC",
+      "summary": "Scientist trained method; see the authoritative curriculum.",
+      "tierSummaries": {
+        "1": "Observe & Analyze",
+        "2": "Model & Test",
+        "3": "Explain & Generalize"
+      },
+      "boundaryNotes": [
+        "Profession competency does not replace subject Theory, required Services, valid state or availability."
+      ],
+      "curriculumTheoryIds": [],
+      "methods": [],
+      "unresolved": [
+        {
+          "kind": "CURRICULUM_THEORY",
+          "description": "Executable curriculum Theory ID is not present in the current imported fixture. Do not invent one.",
+          "sourceRefs": [
+            {
+              "path": "docs/theory/professions/profession-context-handoff.md",
+              "kind": "DOCUMENT_SECTION",
+              "locator": "Current Profession Tiers"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "docs/theory/professions/scientist/scientist-summary.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Profession Identity"
+        },
+        {
+          "path": "docs/theory/professions/profession-context-handoff.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Current Profession Tiers"
+        }
+      ]
+    },
+    {
+      "professionId": "medic",
+      "runtimeProfession": "MEDIC",
+      "code": "ME",
+      "summary": "Medic trained method; see the authoritative curriculum.",
+      "tierSummaries": {
+        "1": "Assess, Stabilize & Treat",
+        "2": "Diagnose & Manage",
+        "3": "Integrate & Recover"
+      },
+      "boundaryNotes": [
+        "Profession competency does not replace subject Theory, required Services, valid state or availability."
+      ],
+      "curriculumTheoryIds": [],
+      "methods": [],
+      "unresolved": [
+        {
+          "kind": "CURRICULUM_THEORY",
+          "description": "Executable curriculum Theory ID is not present in the current imported fixture. Do not invent one.",
+          "sourceRefs": [
+            {
+              "path": "docs/theory/professions/profession-context-handoff.md",
+              "kind": "DOCUMENT_SECTION",
+              "locator": "Current Profession Tiers"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "docs/theory/professions/medic/medic-summary.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Profession Identity"
+        },
+        {
+          "path": "docs/theory/professions/profession-context-handoff.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Current Profession Tiers"
+        }
+      ]
+    },
+    {
+      "professionId": "diplomat",
+      "runtimeProfession": "DIPLOMAT",
+      "code": "DI",
+      "summary": "Diplomat trained method; see the authoritative curriculum.",
+      "tierSummaries": {
+        "1": "Communicate & Influence",
+        "2": "Negotiate & Resolve",
+        "3": "Align & Represent"
+      },
+      "boundaryNotes": [
+        "Profession competency does not replace subject Theory, required Services, valid state or availability."
+      ],
+      "curriculumTheoryIds": [],
+      "methods": [],
+      "unresolved": [
+        {
+          "kind": "CURRICULUM_THEORY",
+          "description": "Executable curriculum Theory ID is not present in the current imported fixture. Do not invent one.",
+          "sourceRefs": [
+            {
+              "path": "docs/theory/professions/profession-context-handoff.md",
+              "kind": "DOCUMENT_SECTION",
+              "locator": "Current Profession Tiers"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "docs/theory/professions/diplomat/diplomat-summary.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Profession Identity"
+        },
+        {
+          "path": "docs/theory/professions/profession-context-handoff.md",
+          "kind": "DOCUMENT_SECTION",
+          "locator": "Current Profession Tiers"
+        }
+      ]
+    }
+  ]
+}

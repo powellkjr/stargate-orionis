@@ -66,3 +66,72 @@ test('single-stage requests are valid and unusual identifiers stay stable', () =
   assert.equal(result.status, 'VALID');
   assert.deepEqual(validateGeneratedMap(result, request), []);
 });
+
+test('hallway blocked rooms have hidden-only access and shortcuts never cross ordinary halls across both missions', () => {
+  for (const name of ['missing-operative-001', 'last-transmission-001']) {
+    const authored = JSON.parse(readFileSync(new URL('../../demos/shared/data/offworld/' + name + '.finalized.json', import.meta.url)));
+    for (let seed = 0; seed < 100; seed++) {
+      const request = {...sourceRequirements(authored), seed, pattern: 'HALLWAY'};
+      const result = generateMap(request), halls = result.trace.hallways;
+      assert.equal(result.status, 'VALID');
+      assert.deepEqual(validateGeneratedMap(result, request), []);
+      assert(halls.blockedDoorIds.length > 0);
+      assert(halls.hiddenPassages.some(p => p.purpose === 'SHORTCUT'));
+      assert(halls.junctions.length > 0);
+      const ordinary = new Set(halls.ordinaryCells.map(c => c.x + ',' + c.y));
+      for (const p of halls.hiddenPassages) for (const c of p.cells) assert(!ordinary.has(c.x + ',' + c.y));
+      // Independently walk physical cell adjacency. Crossing Stage boundaries
+      // is possible only at a nonblocked anchor; no nominal graph shortcut.
+      const owners = new Map(result.document.stages.flatMap(s => s.cells.map(c => [c.x + ',' + c.y, s.stageId])));
+      const visit = hidden => {
+        const allowed = new Set();
+        for (const a of result.document.mapPresentation.doorAnchors) {
+          if (halls.blockedDoorIds.includes(a.transitionId) || !hidden && halls.hiddenPassages.some(p => p.transitionId === a.transitionId)) continue;
+          const from = a.fromCell.x + ',' + a.fromCell.y, to = a.toCell.x + ',' + a.toCell.y;
+          allowed.add(from + '>' + to); allowed.add(to + '>' + from);
+        }
+        const room = result.trace.placements.find(p => p.stageId === request.entryStageId).room;
+        const queue = [room.x + ',' + room.y], seen = new Set(queue);
+        for (const k of queue) {
+          const [x,y] = k.split(',').map(Number);
+          for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+            const next = (x+dx) + ',' + (y+dy);
+            if (!seen.has(next) && owners.has(next) && (owners.get(k) === owners.get(next) || allowed.has(k + '>' + next))) { seen.add(next); queue.push(next); }
+          }
+        }
+        return new Set([...seen].map(k => owners.get(k)));
+      };
+      const all = visit(true), normal = visit(false);
+      assert.equal(all.size, request.stages.length);
+      for (const id of halls.blockedDoorIds) {
+        const target = result.document.transitions.find(e => e.transitionId === id).toStageId;
+        assert(!normal.has(target)); assert(all.has(target));
+      }
+    }
+  }
+});
+
+test('hallway validation rejects severed, crossing and missing hidden entrances', () => {
+  const valid = generateMap(input);
+  let broken = structuredClone(valid);
+  broken.trace.hallways.hiddenPassages[0].cells.splice(2, 1);
+  assert(validateGeneratedMap(broken, input).some(e => e.includes('Disconnected hidden')));
+  broken = structuredClone(valid);
+  broken.trace.hallways.hiddenPassages[0].cells[1] = broken.trace.hallways.ordinaryCells[0];
+  assert(validateGeneratedMap(broken, input).some(e => e.includes('crosses an ordinary')));
+  broken = structuredClone(valid);
+  const hiddenId = broken.trace.hallways.hiddenPassages[0].transitionId;
+  broken.document.transitions = broken.document.transitions.filter(e => e.transitionId !== hiddenId);
+  broken.document.mapPresentation.doorAnchors = broken.document.mapPresentation.doorAnchors.filter(a => a.transitionId !== hiddenId);
+  assert(validateGeneratedMap(broken, input).some(e => e.includes('hidden-only entrance')));
+});
+
+test('small hallway requests do not invent extra rooms or block their only entrance', () => {
+  for (let count = 1; count <= 4; count++) {
+    const request = {...input, entryStageId: 'r0', stages: Array.from({length: count}, (_, i) => ({stageId:'r'+i, archetypeId:'stage_room_basic', width:1, height:1}))};
+    const result = generateMap(request);
+    assert.equal(result.status, 'VALID');
+    assert.equal(result.document.stages.length, count);
+    assert.deepEqual(validateGeneratedMap(result, request), []);
+  }
+});

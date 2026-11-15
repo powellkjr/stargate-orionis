@@ -1,0 +1,706 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stargate-orionis.local/schemas/profession-method-registry.schema.json",
+  "title": "Profession method registry authoring proposal",
+  "description": "Review-only index of documented profession methods and existing executable Recipe references. This is not a Theory/Recipe import or runtime registry. JSON Schema checks shape; source identity, existence, consistency and graph validation require review/adapter checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "orionis-profession-method-registry-proposal-1"
+    },
+    "status": {
+      "const": "AUTHORING_PROPOSAL"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 1
+    },
+    "professions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/profession"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "professionId": {
+                "const": "soldier"
+              }
+            },
+            "required": [
+              "professionId"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "professionId": {
+                "const": "scout"
+              }
+            },
+            "required": [
+              "professionId"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "professionId": {
+                "const": "technician"
+              }
+            },
+            "required": [
+              "professionId"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "professionId": {
+                "const": "scientist"
+              }
+            },
+            "required": [
+              "professionId"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "professionId": {
+                "const": "medic"
+              }
+            },
+            "required": [
+              "professionId"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "professionId": {
+                "const": "diplomat"
+              }
+            },
+            "required": [
+              "professionId"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "status",
+    "version",
+    "sourceRefs",
+    "professions"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!(__proto__|constructor|prototype)$)\\S(?:.*\\S)?$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "DOCUMENT_SECTION",
+            "JSON_ID",
+            "JSON_POINTER"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path",
+        "kind",
+        "locator"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "professionId": {
+          "enum": [
+            "soldier",
+            "scout",
+            "technician",
+            "scientist",
+            "medic",
+            "diplomat"
+          ]
+        },
+        "minimumTier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "specializationSource": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/source"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "professionId",
+        "minimumTier",
+        "specializationSource"
+      ]
+    },
+    "bubble": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bubbleId": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "actor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/actor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "toolServiceId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roomServiceId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subjectTheoryIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "knownFactIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "stateRequirementSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "outcomeSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "proposalNotes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      },
+      "required": [
+        "bubbleId",
+        "label",
+        "dependsOn",
+        "actor",
+        "toolServiceId",
+        "roomServiceId",
+        "subjectTheoryIds",
+        "knownFactIds",
+        "stateRequirementSources",
+        "outcomeSources",
+        "proposalNotes",
+        "sourceRefs"
+      ]
+    },
+    "unresolved": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "CURRICULUM_THEORY",
+            "SUBJECT_THEORY",
+            "SPECIALIZATION_ID",
+            "TOOL_SERVICE",
+            "ROOM_SERVICE",
+            "RECIPE",
+            "STATE_CONTRACT",
+            "ENVIRONMENT_BINDING",
+            "OTHER"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "description",
+        "sourceRefs"
+      ]
+    },
+    "recipeRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "missionId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recipeInstanceId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "missionId",
+        "sourcePath",
+        "recipeInstanceId"
+      ]
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "methodId": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "REFERENCED",
+            "PROPOSED",
+            "UNRESOLVED"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applicationNotes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "boundaryNotes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "environmentRoleIds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "INDUSTRIAL",
+              "MEDICAL",
+              "LABORATORY",
+              "ADMINISTRATIVE",
+              "GATE_DISTRICT"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "recipeRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/recipeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bubbles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bubble"
+          }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unresolved"
+          }
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "methodId",
+        "label",
+        "status",
+        "summary",
+        "applicationNotes",
+        "boundaryNotes",
+        "environmentRoleIds",
+        "recipeRef",
+        "bubbles",
+        "unresolved",
+        "sourceRefs"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "REFERENCED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "recipeRef": {
+                "$ref": "#/$defs/recipeRef"
+              },
+              "unresolved": {
+                "maxItems": 0
+              },
+              "bubbles": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNRESOLVED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unresolved": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "PROPOSED",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "recipeRef": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "profession": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "professionId": {
+          "enum": [
+            "soldier",
+            "scout",
+            "technician",
+            "scientist",
+            "medic",
+            "diplomat"
+          ]
+        },
+        "runtimeProfession": {
+          "enum": [
+            "SOLDIER",
+            "SCOUT",
+            "TECHNICIAN",
+            "SCIENTIST",
+            "MEDIC",
+            "DIPLOMAT"
+          ]
+        },
+        "code": {
+          "enum": [
+            "SO",
+            "ST",
+            "TE",
+            "SC",
+            "ME",
+            "DI"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tierSummaries": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "1": {
+              "type": "string",
+              "minLength": 1
+            },
+            "2": {
+              "type": "string",
+              "minLength": 1
+            },
+            "3": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "boundaryNotes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "curriculumTheoryIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/method"
+          }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unresolved"
+          }
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "professionId",
+        "runtimeProfession",
+        "code",
+        "summary",
+        "tierSummaries",
+        "boundaryNotes",
+        "curriculumTheoryIds",
+        "methods",
+        "unresolved",
+        "sourceRefs"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "professionId": {
+              "const": "soldier"
+            },
+            "runtimeProfession": {
+              "const": "SOLDIER"
+            },
+            "code": {
+              "const": "SO"
+            }
+          }
+        },
+        {
+          "properties": {
+            "professionId": {
+              "const": "scout"
+            },
+            "runtimeProfession": {
+              "const": "SCOUT"
+            },
+            "code": {
+              "const": "ST"
+            }
+          }
+        },
+        {
+          "properties": {
+            "professionId": {
+              "const": "technician"
+            },
+            "runtimeProfession": {
+              "const": "TECHNICIAN"
+            },
+            "code": {
+              "const": "TE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "professionId": {
+              "const": "scientist"
+            },
+            "runtimeProfession": {
+              "const": "SCIENTIST"
+            },
+            "code": {
+              "const": "SC"
+            }
+          }
+        },
+        {
+          "properties": {
+            "professionId": {
+              "const": "medic"
+            },
+            "runtimeProfession": {
+              "const": "MEDIC"
+            },
+            "code": {
+              "const": "ME"
+            }
+          }
+        },
+        {
+          "properties": {
+            "professionId": {
+              "const": "diplomat"
+            },
+            "runtimeProfession": {
+              "const": "DIPLOMAT"
+            },
+            "code": {
+              "const": "DI"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
