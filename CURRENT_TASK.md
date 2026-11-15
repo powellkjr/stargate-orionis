@@ -11,13 +11,16 @@ Use [REPO_MAP.md](REPO_MAP.md) for navigation and test commands.
 
 ## Current implementation scope
 
-- [ ] Map-generator/registry commit and push (In Progress). User authorized
-  local commits and remote push of this chat's completed work. Focused53 Node
-  checks and schema positive/negative validation passed; prior native12/12
-  lab checks remain valid (no subsequent native-code change). Commit hallway/
-  M1b/M2 and profession authoring handoff, then confirm
-  remote branch matches local HEAD. Exclude unrelated concurrent character-art
-  imports and36 historical inaccessible sprite deletions. Preserve live game.
+- [x] Map-generator/registry commit and push (Complete). User authorized
+  local commits and remote push of this chat's work. Commit ec5a22e contains
+  hallway/M1b/M2, the profession schema/example and handoff documentation.
+  Pushed codex/verified-checkpoint-2026-11-14 to origin; ls-remote confirmed
+  exact local/remote equality. Focused53 Node tests passed; schema/example
+  validation passed and8 invalid cases were rejected. Prior native12/12 lab
+  checks remain valid; no subsequent native-code change. Scoped20 source/doc
+  paths with no deletions. Unrelated concurrent character imports and36
+  inaccessible historical sprite paths remain local. Game Editor and mission
+  untouched. Next: review/merge the pushed branch when desired.
 
 - [x] Profession method registry authoring handoff (Complete). Added strict
   profession-method-registry.schema.json and a six-profession example under
