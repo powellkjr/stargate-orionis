@@ -1,3 +1,36 @@
+# General Art Lab
+
+Reusable art tools, separate from game personnel and missions. The existing
+`OrionisArtLab` folder name is kept for stable Unity links and asset metadata.
+
+From the repository root in Git Bash:
+
+```bash
+bash "unity/General Art Lab.sh"
+```
+
+Use **Orionis > General Art Lab > Home**. Current tools are Modular Builder
+(male/female parts), Animation Viewer (Toon/Meshy), Accessory Fitting, Prop
+Recoloring (all prepared prop catalogs), and model comparisons. **Open** selects
+an existing scene/window. **Start Preview** starts its animation controls.
+Neither action rebuilds assets. Maintenance explicitly names generated outputs;
+older proof scenes and one-off repair chains are under Legacy Experiments.
+
+**Import HeroSaver Captures** accepts raw ZIPs, folders of ZIPs, or deliveries
+containing their original capture archive. It runs the existing external parser
+first, skips known source hashes, stages new modules and refreshes grips and
+aliases. Output/logs: `artwork/herosaver-imports/`. It preserves fixed bases,
+catalog IDs and original captures. HeroSaver now lives here under
+`Assets/ImportTests/HeroSaver/`, with its original Unity GUIDs.
+
+Personnel/NPC configuration, mission maps and room assignments are in **Game
+Content Lab**, launched with `bash "unity/Game Content Lab.sh"`. Saved appearance
+and mission data remain at their existing shared paths. Prepared appearance
+assets can be refreshed there without rebuilding their General source library.
+
+The older sections below document individual asset packs and maintenance
+commands. Their former menu paths are superseded by the navigation above.
+
 # Orionis Art Lab
 
 **Plain head generation references:** **Orionis > Art > Export plain head variant

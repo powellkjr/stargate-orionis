@@ -18,7 +18,7 @@ namespace Orionis.Editor
         public const string ScenePath=Output+"/ToonSoldiersProof.unity";
         static string Evidence=>Path.GetFullPath("../../artwork/toon-soldiers-proof");
 
-        [MenuItem("Orionis/Art/Build and verify Toon Soldiers demo")]
+        [MenuItem("Orionis/General Art Lab/Legacy Experiments/Build and verify Toon Soldiers demo")]
         public static void BuildAndVerify()
         {
             Require(new DirectoryInfo(UnityEngine.Application.dataPath).Parent.Name=="OrionisArtLab","Run this generator only in the independent OrionisArtLab project.");
@@ -158,7 +158,7 @@ namespace Orionis.Editor
             }
         }
 
-        [MenuItem("Orionis/Art/Open Toon Soldiers demo preview")]
+        [MenuItem("Orionis/General Art Lab/Legacy Experiments/Open Toon Soldiers demo preview")]
         public static void Open()
         {
             if(EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) EditorSceneManager.OpenScene(ScenePath);
@@ -317,7 +317,7 @@ namespace Orionis.Editor
             Require(set.props.All(p=>!p.instance.activeSelf)&&set.ikSwitch.localPosition==Vector3.zero,"None did not clear props/IK.");
             viewer.SetAutomaticProp(true);
         }
-        [MenuItem("Orionis/Art/Capture live Toon Soldiers preview")]
+        [MenuItem("Orionis/General Art Lab/Legacy Experiments/Capture live Toon Soldiers preview")]
         public static void CaptureLive()
         {
             Require(EditorApplication.isPlaying,"Run the Art Lab preview before capturing.");

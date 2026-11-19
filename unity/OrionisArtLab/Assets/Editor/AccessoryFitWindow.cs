@@ -31,7 +31,7 @@ namespace Orionis.Editor
         bool Dirty => draft!=null&&JsonUtility.ToJson(draft)!=loadedSignature;
         const string Source="Assets/Toon_Soldiers/ToonSoldiers_2/prefabs/ToonSoldiers_infantry.prefab";
 
-        [MenuItem("Orionis/Art/Accessory Fit Lab")]
+        [MenuItem("Orionis/General Art Lab/Characters/Open Accessory Fitting")]
         public static void Open()
         {
             var window=GetWindow<AccessoryFitWindow>();window.titleContent=new GUIContent("Accessory Fit Lab");
@@ -236,7 +236,7 @@ namespace Orionis.Editor
         void DrawViewport(Rect rect)
         {
             if(!camera)return;
-            var center=new Vector3(0,2.36f,.03f)+pan;
+            var center=(new Vector3(0,2.36f,.03f)+pan);
             var direction=Quaternion.Euler(-pitch,yaw,0)*Vector3.forward;
             camera.transform.position=center+direction*5;
             camera.transform.LookAt(center,Mathf.Abs(pitch)>89?Vector3.forward:Vector3.up);

@@ -1,0 +1,475 @@
+{
+  "assets": [
+    {
+      "asset": "teethHumanUpperMiddle",
+      "vertices": 409,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "teethHumanLowerMiddle",
+      "vertices": 467,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "bodyLower",
+      "vertices": 4015,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "03_unnamed_3",
+      "vertices": 2100,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "bodyUpper",
+      "vertices": 7021,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "eyeL",
+      "vertices": 309,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "eyeR",
+      "vertices": 309,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "face",
+      "vertices": 8691,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "eyebrowR",
+      "vertices": 408,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "eyebrowL",
+      "vertices": 408,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "sideItemBindL",
+      "vertices": 330,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "humanEarLowerR",
+      "vertices": 804,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "humanEarLowerL",
+      "vertices": 804,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "hairZ",
+      "vertices": 1257,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "chest",
+      "vertices": 2574,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "legs",
+      "vertices": 2151,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "legsOuter",
+      "vertices": 1497,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "chestOuter",
+      "vertices": 3538,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "feetR",
+      "vertices": 929,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "feetL",
+      "vertices": 929,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "itemR",
+      "vertices": 2959,
+      "uv_layers": 1,
+      "bones": 0,
+      "socket": "hand.R"
+    },
+    {
+      "asset": "sideItemR",
+      "vertices": 2959,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "sideItemBindR",
+      "vertices": 330,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "itemL",
+      "vertices": 4883,
+      "uv_layers": 1,
+      "bones": 0,
+      "socket": "hand.L"
+    },
+    {
+      "asset": "sideItemL",
+      "vertices": 3388,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    },
+    {
+      "asset": "back",
+      "vertices": 2976,
+      "uv_layers": 1,
+      "bones": 22,
+      "socket": null
+    }
+  ],
+  "joint_tests": [
+    {
+      "bone": "spine",
+      "degrees": 20,
+      "moved_vertices": 41826,
+      "finite": true,
+      "edge_ratio_p99": 1.0650993059552691,
+      "edge_ratio_max": 5.886672695778577
+    },
+    {
+      "bone": "chest",
+      "degrees": 20,
+      "moved_vertices": 36308,
+      "finite": true,
+      "edge_ratio_p99": 1.0241635408313008,
+      "edge_ratio_max": 6.538638882739938
+    },
+    {
+      "bone": "neck",
+      "degrees": 20,
+      "moved_vertices": 15237,
+      "finite": true,
+      "edge_ratio_p99": 1.0055059734012872,
+      "edge_ratio_max": 1.2871707299124715
+    },
+    {
+      "bone": "head",
+      "degrees": 20,
+      "moved_vertices": 14086,
+      "finite": true,
+      "edge_ratio_p99": 1.0000267617757088,
+      "edge_ratio_max": 1.3918727242659303
+    },
+    {
+      "bone": "upper_arm.L",
+      "degrees": 20,
+      "moved_vertices": 9005,
+      "finite": true,
+      "edge_ratio_p99": 1.000093486699769,
+      "edge_ratio_max": 1.2494942933025874
+    },
+    {
+      "bone": "upper_arm.R",
+      "degrees": 20,
+      "moved_vertices": 7355,
+      "finite": true,
+      "edge_ratio_p99": 1.00047424513959,
+      "edge_ratio_max": 3.8360065425756127
+    },
+    {
+      "bone": "forearm.L",
+      "degrees": 20,
+      "moved_vertices": 7943,
+      "finite": true,
+      "edge_ratio_p99": 1.0000359002488544,
+      "edge_ratio_max": 1.503895460102812
+    },
+    {
+      "bone": "forearm.R",
+      "degrees": 20,
+      "moved_vertices": 6018,
+      "finite": true,
+      "edge_ratio_p99": 1.0000259441696684,
+      "edge_ratio_max": 1.3182527871407483
+    },
+    {
+      "bone": "thigh.L",
+      "degrees": 20,
+      "moved_vertices": 8866,
+      "finite": true,
+      "edge_ratio_p99": 1.0382134662005245,
+      "edge_ratio_max": 3.5097932970982058
+    },
+    {
+      "bone": "thigh.R",
+      "degrees": 20,
+      "moved_vertices": 7915,
+      "finite": true,
+      "edge_ratio_p99": 1.0674315866254016,
+      "edge_ratio_max": 3.7286000339213783
+    },
+    {
+      "bone": "shin.L",
+      "degrees": 20,
+      "moved_vertices": 3443,
+      "finite": true,
+      "edge_ratio_p99": 1.0029491347561703,
+      "edge_ratio_max": 1.3806646849845243
+    },
+    {
+      "bone": "shin.R",
+      "degrees": 20,
+      "moved_vertices": 3426,
+      "finite": true,
+      "edge_ratio_p99": 1.0031911899112578,
+      "edge_ratio_max": 1.3804288901206698
+    }
+  ],
+  "fbx_roundtrip": [
+    {
+      "file": "Character.fbx",
+      "meshes": 26,
+      "bones": 22,
+      "uv_meshes": 26,
+      "textured_meshes": 26
+    },
+    {
+      "file": "teethHumanUpperMiddle.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "teethHumanLowerMiddle.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "bodyLower.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "03_unnamed_3.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "bodyUpper.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "eyeL.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "eyeR.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "face.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "eyebrowR.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "eyebrowL.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "sideItemBindL.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "humanEarLowerR.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "humanEarLowerL.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "hairZ.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "chest.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "legs.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "legsOuter.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "chestOuter.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "feetR.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "feetL.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "itemR-character-space.fbx",
+      "meshes": 1,
+      "bones": 0,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "sideItemR.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "sideItemBindR.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "itemL-character-space.fbx",
+      "meshes": 1,
+      "bones": 0,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "sideItemL.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    },
+    {
+      "file": "back.fbx",
+      "meshes": 1,
+      "bones": 22,
+      "uv_meshes": 1,
+      "textured_meshes": 1
+    }
+  ]
+}

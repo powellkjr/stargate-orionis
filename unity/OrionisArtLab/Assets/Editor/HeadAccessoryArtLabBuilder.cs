@@ -78,7 +78,7 @@ namespace Orionis.Editor
             finally{EditorSceneManager.ClosePreviewScene(temporaryScene);}
             var component=view.GetComponent<HeadAccessoryPreview>()??view.gameObject.AddComponent<HeadAccessoryPreview>();component.preview=view;component.catalog=catalog;component.actorToHeadRest=offset;view.parts.headAccessories=component;EditorUtility.SetDirty(component);EditorUtility.SetDirty(view.parts);
         }
-        [MenuItem("Orionis/Characters/Install recolorable head accessories")]
+        [MenuItem("Orionis/General Art Lab/Maintenance/Characters/Prepare recolorable head accessories")]
         public static void Install()
         {
             if(new DirectoryInfo(Application.dataPath).Parent.Name!="OrionisArtLab"||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("Install in the independent Art Lab with Play stopped.");

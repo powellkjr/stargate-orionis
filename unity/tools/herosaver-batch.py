@@ -3,7 +3,7 @@ import hashlib,io,json,zipfile
 from pathlib import Path
 from PIL import Image
 source=Path('C:/Users/Powel/Documents/projects/git/herosaver_v2/exports/new-captures-2026-11-14')
-root=Path(__file__).resolve().parents[1]/'StargateOrionis/Assets/ImportTests/HeroSaver/Batch20261114'
+root=Path(__file__).resolve().parents[1]/'OrionisArtLab/Assets/ImportTests/HeroSaver/Batch20261114'
 root.mkdir(parents=True,exist_ok=True)
 sets=[]
 for record in json.loads((source/'batch-index.json').read_text()):

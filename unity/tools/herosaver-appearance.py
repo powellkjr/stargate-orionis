@@ -6,7 +6,7 @@ from PIL import Image
 external=Path('C:/Users/Powel/Documents/projects/git/herosaver_v2')
 sys.path.insert(0,str(external/'experiments/arm-rig'))
 from analyze import read_glb,accessor
-root=Path(__file__).resolve().parents[1]/'StargateOrionis/Assets/ImportTests/HeroSaver/Exports'
+root=Path(__file__).resolve().parents[1]/'OrionisArtLab/Assets/ImportTests/HeroSaver/Exports'
 sets=json.loads((root/'manifest.json').read_text())['sets'];report=[]
 for package in sets:
  name=package['name'];source=external/'exports'/('combined-smoke' if name=='female-modular' else name)/'source/capture'

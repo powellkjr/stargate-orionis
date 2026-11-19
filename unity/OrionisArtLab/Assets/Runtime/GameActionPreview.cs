@@ -237,7 +237,7 @@ namespace Orionis.ArtLab
             float width=Mathf.Min(338,Screen.width*.44f);
             var wrap=new GUIStyle(GUI.skin.label){wordWrap=true};
             GUILayout.BeginArea(new Rect(8,8,width-8,Screen.height-16),GUI.skin.box);
-            GUILayout.Label("ORIONIS · GAME ACTIONS",GUI.skin.box);
+            GUILayout.Label("GENERAL ART LAB · ANIMATION VIEWER",GUI.skin.box);
             if(parts!=null&&GUILayout.Button(parts.open?"Hide parts panel":"Try character parts / colors"))parts.open=!parts.open;
             int profession=GUILayout.SelectionGrid(selectedProfession,Array.ConvertAll(professions,p=>p.label),3);
             if(profession!=selectedProfession)SelectProfession(profession);

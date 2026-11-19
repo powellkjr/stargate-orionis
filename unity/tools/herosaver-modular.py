@@ -9,7 +9,7 @@ import sys
 from PIL import Image, ImageChops
 
 
-root = Path(__file__).resolve().parents[1] / "StargateOrionis/Assets/ImportTests/HeroSaver"
+root = Path(__file__).resolve().parents[1] / "OrionisArtLab/Assets/ImportTests/HeroSaver"
 source = Path("C:/Users/Powel/Documents/projects/git/herosaver_v2/experiments/modular")
 output = root / "Modular"
 if "--check" in sys.argv:

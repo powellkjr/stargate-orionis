@@ -15,7 +15,7 @@ def digest(path):
 
 def main():
     source = Path("C:/Users/Powel/Documents/projects/git/herosaver_v2/experiments/color")
-    project = Path(__file__).resolve().parents[1] / "StargateOrionis"
+    project = Path(__file__).resolve().parents[1] / "OrionisArtLab"
     output = project / "Assets/ImportTests/HeroSaver"
     if "--check" in sys.argv:
         manifest = json.loads((output / "import-manifest.json").read_text())

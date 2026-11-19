@@ -16,7 +16,7 @@ namespace Orionis.Editor
     {
         public const string Folder="Assets/Orionis/Resources/CharacterAppearances";
         public static readonly string Root=Path.GetFullPath("../..");
-        [MenuItem("Orionis/Personnel/Build appearance library")]
+        [MenuItem("Orionis/General Art Lab/Maintenance/Characters/Rebuild reusable appearance library")]
         public static void Build(){BuildRegions(false);}
         public static void BuildSkinPilot(){BuildRegions(true);}
         static void BuildRegions(bool pilot)

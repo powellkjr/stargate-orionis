@@ -1,7 +1,7 @@
 """Rigidly fit complete heads and repair body-side neck joins and joint normals."""
 from pathlib import Path
 import json,collections,numpy as np
-root=Path(__file__).resolve().parents[1]/'StargateOrionis'
+root=Path(__file__).resolve().parents[1]/'OrionisArtLab'
 data=json.loads((root/'Library/base-surface-source.json').read_text())
 def topology(s):
  p=np.array(s['vertices']);_,idx,inv=np.unique(np.round(p,5),axis=0,return_index=True,return_inverse=True);edge=collections.Counter()

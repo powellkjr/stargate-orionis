@@ -17,7 +17,7 @@ export function coverage(base=root){
  return {personnel:index.units.length,npcs:index.npcs.length,total:rows.length,configured:rows.filter(r=>r.configured).length,modelPortraits:rows.filter(r=>r.sourceValid).length,resources:rows.filter(r=>r.resourceMatches).length,missing:rows.filter(r=>!r.configured||!r.sourceValid||!r.resourceMatches),rows};
 }
 async function render(){
- const project=path.join(root,'unity/OrionisArtLab');
+ const project=path.join(root,'unity/OrionisRoomArtLab');
  const descriptor=JSON.parse(fs.readFileSync(path.join(project,'Library/Pipeline/.unity-pipeline-port'),'utf8'));
  const normalize=p=>path.resolve(p).replaceAll('\\','/').toLowerCase();
  if(normalize(descriptor.projectPath)!==normalize(project))throw Error('Wrong character lab descriptor');

@@ -13,8 +13,8 @@ namespace Orionis.PropArt.Editor
     {
         PropPaintEntry[] entries; int selected; bool usePaint,useAccent; Color paint=new Color(.95f,.36f,.08f),accent=new Color(.1f,.45f,.95f);
         Scene scene;GameObject model;Camera camera;RenderTexture texture;float yaw=35;string status;JToken expected;
-        [MenuItem("Orionis/Art/Prop Color Lab")]
-        public static void Open(){GetWindow<PropColorWindow>("Prop Color Lab").Show();}
+        [MenuItem("Orionis/General Art Lab/Props/Open Recoloring")]
+        public static void Open(){GetWindow<PropColorWindow>("General Prop Recoloring").Show();}
         void OnEnable(){minSize=new Vector2(620,600);PropPaint.Reload();entries=PropPaint.Entries;Load();}
         void OnDisable(){ClosePreview();}
         void ClosePreview(){if(texture){texture.Release();DestroyImmediate(texture);texture=null;}if(scene.IsValid())EditorSceneManager.ClosePreviewScene(scene);model=null;camera=null;}
@@ -32,6 +32,8 @@ namespace Orionis.PropArt.Editor
         {
             ClosePreview();if(entries==null||entries.Length==0)return;
             scene=EditorSceneManager.NewPreviewScene();model=(GameObject)PrefabUtility.InstantiatePrefab(entries[selected].prefab,scene);
+            string sourcePath=AssetDatabase.GetAssetPath(entries[selected].prefab);
+            model.transform.localScale*=sourcePath.StartsWith("Assets/RoomArtLab/Art/",StringComparison.Ordinal)?Orionis.Scale.GameScale.FurnitureScale:Orionis.Scale.GameScale.ToonModelScale;
             foreach(var behavior in model.GetComponentsInChildren<Behaviour>(true))behavior.enabled=false;
             var renderers=model.GetComponentsInChildren<Renderer>(true);var bounds=renderers[0].bounds;foreach(var r in renderers.Skip(1))bounds.Encapsulate(r.bounds);
             model.transform.position-=bounds.center;

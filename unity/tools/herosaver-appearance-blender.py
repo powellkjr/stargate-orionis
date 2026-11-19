@@ -1,6 +1,6 @@
 import bpy,json
 from pathlib import Path
-root=Path(__file__).resolve().parents[1]/'StargateOrionis/Assets/ImportTests/HeroSaver/Exports'
+root=Path(__file__).resolve().parents[1]/'OrionisArtLab/Assets/ImportTests/HeroSaver/Exports'
 for entry in json.loads((root/'appearance-manifest.json').read_text())['sets']:
  bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
  folder=root/entry['name']/'Appearance';parts=json.loads((folder/'Source/heads.json').read_text())

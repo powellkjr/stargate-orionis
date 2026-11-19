@@ -57,11 +57,11 @@ export function validate(data,index,parts,schema,accessories=[]){
  }
  return data;
 }
-export function stage(base=root,{check=false}={}){
+export function stage(base=root,{check=false,content=false}={}){
  const manifest=read(base,'artwork/personnel-configuration/dependencies.json');
  const index=records(base),schema=read(base,'demos/shared/data/character-appearances.schema.json');
  const data=validate(read(base,'demos/shared/data/character-appearances.json'),index,manifest.parts,schema,manifest.accessories??[]);
- const lab=path.join(base,'unity/OrionisArtLab'),game=path.join(base,'unity/StargateOrionis');
+ const lab=path.join(base,'unity/OrionisArtLab'),game=path.join(base,content?'unity/OrionisRoomArtLab':'unity/StargateOrionis');
  let count=0;
  const copy=(source,target,owned)=>{
   const content=fs.readFileSync(source);if(fs.existsSync(target)&&fs.readFileSync(target).equals(content))return;
@@ -85,6 +85,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
  const command=process.argv[2]??'index';
  if(command==='index'){
   const out=path.join(root,'artwork/personnel-configuration');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'records.json'),JSON.stringify(records(),null,2)+'\n');console.log('Shared personnel and mission NPC index refreshed.');
- }else if(command==='stage'||command==='check')console.log(JSON.stringify(stage(root,{check:command==='check'})));
- else throw Error('Use index, stage or check');
+ }else if(command==='stage-content')console.log(JSON.stringify(stage(root,{content:true})));
+ else if(command==='stage'||command==='check'){const result=stage(root,{check:command==='check'});if(command==='stage')stage(root,{content:true});console.log(JSON.stringify(result));}
+ else throw Error('Use index, stage, stage-content or check');
 }

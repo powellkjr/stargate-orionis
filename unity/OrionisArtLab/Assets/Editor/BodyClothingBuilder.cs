@@ -57,7 +57,7 @@ namespace Orionis.Editor
                 AssetDatabase.SaveAssetIfDirty(part.mesh);Apply(part.id,part.materials);
             }
             CharacterAppearanceBuilder.WriteDependencies(library);
-            PersonnelAppearanceWindow.RefreshAccessoryFits();
+            // Game Content Lab reloads the shared prepared library independently.
             return new{bodies=bodies.Length,materials=bodies.Sum(part=>part.materials.Length)};
         }
     }

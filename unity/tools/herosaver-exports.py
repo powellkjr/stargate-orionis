@@ -3,7 +3,7 @@ import hashlib,json,shutil,sys
 from pathlib import Path
 from PIL import Image
 source=Path('C:/Users/Powel/Documents/projects/git/herosaver_v2/exports')
-root=Path(__file__).resolve().parents[1]/'StargateOrionis/Assets/ImportTests/HeroSaver/Exports'
+root=Path(__file__).resolve().parents[1]/'OrionisArtLab/Assets/ImportTests/HeroSaver/Exports'
 if '--check' in sys.argv:
  manifest=json.loads((root/'manifest.json').read_text());count=0
  for package in manifest['sets']:

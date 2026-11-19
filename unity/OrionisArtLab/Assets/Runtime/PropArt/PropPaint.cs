@@ -16,7 +16,7 @@ namespace Orionis.PropArt
         static PropPaintEntry[] entries;
         static Dictionary<Mesh,PropPaintEntry> meshEntries;static Dictionary<string,PropPaintEntry> idEntries;
         static TextAsset settings;static string previousSettings;static JObject settingsData;static int settingsFrame=-1;
-        public static PropPaintEntry[] Entries => entries ??= Resources.LoadAll<PropPaintCatalog>("PropColors").SelectMany(c => c.entries).ToArray();
+        public static PropPaintEntry[] Entries => entries ??= Resources.LoadAll<PropPaintCatalog>("PropColors").SelectMany(c => c.entries).GroupBy(e=>e.id).Select(group=>group.First()).ToArray();
         public static void Reload() { entries = null; meshEntries=null; idEntries=null; settings=null; settingsData=null; previousSettings=null; settingsFrame=-1; }
         public static PropPaintEntry Find(string id) { if(idEntries==null){idEntries=Entries.GroupBy(e=>e.id).ToDictionary(g=>g.Key,g=>g.First());meshEntries=new Dictionary<Mesh,PropPaintEntry>();foreach(var e in Entries)foreach(var mesh in e.meshes??Array.Empty<Mesh>())if(mesh&&!meshEntries.ContainsKey(mesh))meshEntries.Add(mesh,e);}return id!=null&&idEntries.TryGetValue(id,out var entry)?entry:null; }
         public static (string paint, string accent) Saved(string id)

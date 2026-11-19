@@ -1,0 +1,40 @@
+{
+  "representativeClothing": "Sherwani shirt, coat, trousers, skirt and shoes",
+  "hair": "Short Cut",
+  "props": [
+    "Airship Captain shotgun",
+    "Old School Toolbox"
+  ],
+  "bases": [
+    "Male",
+    "Female"
+  ],
+  "poses": [
+    "Rest",
+    "Walk",
+    "Crouch"
+  ],
+  "poseBaseChecks": 6,
+  "maxNearestHandPropGapMeters": 0.001148928,
+  "newHeldOptionsLinked": 14,
+  "restWristResetHands": 4,
+  "visibleTemporarySourceProps": 0,
+  "existingMeshesReshaped": false,
+  "sharedFixes": [
+    "Captured grip Unity references installed",
+    "Wrist posing in Rest and reset on empty slots",
+    "Temporary source props hidden before deferred destruction"
+  ],
+  "reviewCaveats": [
+    "Large props overlap in the unarmed crouch clip; equipment-specific animation polish remains.",
+    "Other wardrobe and hair designs were not individually fitted in this pass."
+  ],
+  "earlierScreenshotIssue": "Background suspension prevented frame advancement, leaving stale skin rendering and deferred source copies visible. Settled frames correct the apparent broad clothing/hair displacement.",
+  "cleanup": {
+    "isolatedCopyRemoved": true,
+    "concurrentLiveViewPreserved": true,
+    "backgroundRestored": true,
+    "passed": true
+  },
+  "passed": true
+}

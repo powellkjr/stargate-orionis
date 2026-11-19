@@ -17,7 +17,7 @@ namespace Orionis.Editor
         const string Output="Assets/Orionis/Art/GameActions";
         public const string ScenePath=Output+"/GameActions.unity";
         static string Evidence=>Path.GetFullPath("../../artwork/toon-soldiers-proof");
-        [MenuItem("Orionis/Art/Build game action shortlist")]
+        [MenuItem("Orionis/General Art Lab/Maintenance/Characters/Rebuild Animation Viewer scene")]
         public static void Build()
         {
             Require(new DirectoryInfo(Application.dataPath).Parent.Name=="OrionisArtLab","Wrong Unity project.");
@@ -246,7 +246,7 @@ namespace Orionis.Editor
         }
         static AnimationClip[] AllDeathAndInteractClips()=>ToonSoldiersProofPreview.AvailableHumanoidClips()
             .Where(c=>c.name.IndexOf("death",StringComparison.OrdinalIgnoreCase)>=0||c.name.IndexOf("interact",StringComparison.OrdinalIgnoreCase)>=0).ToArray();
-        [MenuItem("Orionis/Art/Open game action shortlist")]
+        [MenuItem("Orionis/General Art Lab/Characters/Open Animation Viewer")]
         public static void Open(){if(EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())EditorSceneManager.OpenScene(ScenePath);}
         public static void Verify()
         {

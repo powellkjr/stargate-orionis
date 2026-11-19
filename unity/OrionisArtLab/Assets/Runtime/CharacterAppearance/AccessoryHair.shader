@@ -40,4 +40,25 @@ Shader "Orionis/Accessory Hair Color"
         UsePass "Universal Render Pipeline/Lit/ShadowCaster"
         UsePass "Universal Render Pipeline/Lit/DepthOnly"
     }
+
+    // Game Content Lab retains its built-in room/map renderer.
+    SubShader
+    {
+        Tags {"RenderType"="Opaque"}
+        Cull Off
+        CGPROGRAM
+        #pragma surface Surf Standard fullforwardshadows addshadow
+        #pragma target 3.0
+        #include "UnityStandardUtils.cginc"
+        sampler2D _BaseMap,_HairMask;float4 _HairReference,_HairColor;float _ApplyHair,_DebugHair;
+        struct Input {float2 uv_BaseMap;float4 color:COLOR;};
+        void Surf(Input input,inout SurfaceOutputStandard o)
+        {
+                half3 original=tex2D(_BaseMap,input.uv_BaseMap).rgb;half mask=tex2D(_HairMask,input.uv_BaseMap).r;
+                if(_DebugHair>.5){o.Albedo=0;o.Emission=mask;o.Alpha=1;return;}
+                half shade=clamp(dot(original,half3(.2126,.7152,.0722))/max(.005,dot(_HairReference.rgb,half3(.2126,.7152,.0722))),.16,1.2);
+                o.Albedo=lerp(original,_HairColor.rgb*shade,mask*_ApplyHair);o.Smoothness=.15;o.Alpha=1;
+        }
+        ENDCG
+    }
 }

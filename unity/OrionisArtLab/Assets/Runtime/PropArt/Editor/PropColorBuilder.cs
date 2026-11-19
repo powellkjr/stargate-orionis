@@ -16,7 +16,7 @@ namespace Orionis.PropArt.Editor
             string project = new DirectoryInfo(Application.dataPath).Parent.Name;
             if (project != "OrionisArtLab" && project != "OrionisRoomArtLab") throw new Exception("Build only in an art lab");
             Directory.CreateDirectory(Folder + "/Materials"); Directory.CreateDirectory(Folder + "/Masks");
-            var rows = JArray.Parse(File.ReadAllText(Path.Combine(Root, "artwork/prop-colors-wave1/mask-manifest.json"))).Where(r => (string)r["project"] == project).ToArray();
+            var rows = JArray.Parse(File.ReadAllText(Path.Combine(Root, "artwork/prop-colors-wave1/mask-manifest.json"))).Where(r => project=="OrionisArtLab"||(string)r["project"] == project).ToArray();
             foreach (var row in rows) File.Copy(Path.Combine(Root, "artwork/prop-colors-wave1", (string)row["mask"]), Folder + "/Masks/" + row["id"] + ".png", true);
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             var shader = Shader.Find("Orionis/Prop Color Regions"); if (!shader || !shader.isSupported) throw new Exception("Prop color shader unavailable");

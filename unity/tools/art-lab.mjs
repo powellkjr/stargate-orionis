@@ -3,13 +3,14 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const project = fileURLToPath(new URL('../OrionisArtLab/', import.meta.url));
+const [command = 'status', jobId] = process.argv.slice(2);
+const contentCommand=command!=='build-personnel'&&/personnel|helmet-portraits|^verify-skin|^review-neck|^export-neck-alignment|^review-reported-fits|^review-head-grid/.test(command);
+const project = fileURLToPath(new URL(contentCommand?'../OrionisRoomArtLab/':'../OrionisArtLab/', import.meta.url));
 const normalize = p => path.resolve(p).replaceAll('\\', '/').toLowerCase();
 const descriptor = JSON.parse(await readFile(path.join(project, 'Library/Pipeline/.unity-pipeline-port'), 'utf8'));
 if (normalize(descriptor.projectPath) !== normalize(project)) {
-  throw new Error('Refusing automation: descriptor does not belong to OrionisArtLab.');
+  throw new Error('Refusing automation: descriptor does not belong to the requested lab.');
 }
-const [command = 'status', jobId] = process.argv.slice(2);
 if(command==='open-personnel-source'&&!/^unit-\d+$/.test(jobId??'unit-1'))throw new Error('Provide a personnel Unit ID.');
 const code = {
   'build-reweighted-bodies': 'return Orionis.Editor.ReweightedBodyBuilder.Install();',
@@ -21,7 +22,7 @@ const code = {
 
   'show-head-grid': 'var view=UnityEngine.Object.FindFirstObjectByType<Orionis.ArtLab.GameActionPreview>(); if(!UnityEditor.EditorApplication.isPlaying||view==null)throw new System.Exception("Play the character Art Lab first"); view.parts.headAccessories.Clear(); view.parts.open=true; view.parts.SelectHead(System.Array.IndexOf(view.parts.heads,"Generated_Head_10_Variant")); view.parts.SelectBody(System.Array.IndexOf(view.parts.bodies,"TS_Body_01_infantry")); view.SelectAction(0); view.SetView(12,20); view.Sample(.35f); return "First new head shown on existing Infantry body; select Head for all sixteen";',
 
-  'review-head-grid': 'return Orionis.Editor.HeadGridBatchChecks.ReviewPersonnel();',
+  'review-head-grid': 'return Orionis.Editor.HeadGridPersonnelChecks.ReviewPersonnel();',
   'verify-head-grid': 'return Orionis.Editor.HeadGridBatchChecks.VerifyAnimation();',
   'build-head-grid': 'return Orionis.Editor.HeadGridBatchBuilder.Install();',
   'verify-helmet-portraits': 'return Orionis.Editor.PersonnelAppearanceWindow.VerifyHelmetPortrait();',

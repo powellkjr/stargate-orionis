@@ -121,4 +121,55 @@ Shader "Orionis/Character Color Regions"
         UsePass "Universal Render Pipeline/Lit/ShadowCaster"
         UsePass "Universal Render Pipeline/Lit/DepthOnly"
     }
+
+    // Game Content Lab retains its built-in room/map renderer.
+    SubShader
+    {
+        Tags {"RenderType"="Opaque"}
+        Cull [_Cull]
+        CGPROGRAM
+        #pragma surface Surf Standard fullforwardshadows addshadow
+        #pragma target 3.0
+        #include "UnityStandardUtils.cginc"
+        sampler2D _BaseMap,_SkinMask,_HairMask,_ClothingMask,_ClothingShadeMap,_BumpMap,_MetallicGlossMap;
+float4 _BaseColor,_SkinReference,_SkinColor,_ClothingTint,_HairReference,_HairColor,_PrimaryReference,_SecondaryReference,_PrimaryColor,_SecondaryColor;
+float _ApplySkin,_DebugSkin,_BumpScale,_UseMetallicMap,_Metallic,_Smoothness,_SourceLit,_Cutoff,_ApplyHair,_HasClothingMask,_ApplyPrimary,_ApplySecondary;
+        struct Input {float2 uv_BaseMap;float4 color:COLOR;};
+        void Surf(Input input,inout SurfaceOutputStandard o)
+        {
+                half3 original=tex2D(_BaseMap,input.uv_BaseMap).rgb*_BaseColor.rgb;
+                half skin=saturate(tex2D(_SkinMask,input.uv_BaseMap).r*input.color.r);
+                half glove=saturate(input.color.g)*(1-skin);
+                half secondaryRegion=tex2D(_ClothingMask,input.uv_BaseMap).g*_HasClothingMask;
+                half primary=(1-secondaryRegion)*(1-skin)*(1-glove);
+                half secondary=secondaryRegion*(1-skin)*(1-glove);
+                if(_DebugSkin>3.5){o.Albedo=0;o.Emission=secondary;o.Alpha=1;return;}
+                if(_DebugSkin>2.5){o.Albedo=0;o.Emission=primary;o.Alpha=1;return;}
+                if(_DebugSkin>1.5){o.Albedo=0;o.Emission=glove;o.Alpha=1;return;}
+                if(_DebugSkin>.5){o.Albedo=0;o.Emission=skin;o.Alpha=1;return;}
+                half shade=clamp(dot(original,half3(.2126,.7152,.0722))/max(.015,dot(_SkinReference.rgb,half3(.2126,.7152,.0722))),.18,1.08);
+                half3 skinColor=lerp(original,_SkinColor.rgb*shade,_ApplySkin);
+                half3 clothing=original*_ClothingTint.rgb;
+                half3 shading=_HasClothingMask>.5?tex2D(_ClothingShadeMap,input.uv_BaseMap).rgb*_BaseColor.rgb:original;
+                half brightness=dot(shading,half3(.2126,.7152,.0722));
+                half primaryShade=clamp(brightness/max(.005,dot(_PrimaryReference.rgb,half3(.2126,.7152,.0722))),.10,1.35);
+                half secondaryShade=clamp(brightness/max(.005,dot(_SecondaryReference.rgb,half3(.2126,.7152,.0722))),.10,1.35);
+                half primaryWeight=(1-secondaryRegion)*_ApplyPrimary;
+                half secondaryWeight=secondaryRegion*_ApplySecondary;
+                clothing=clothing*(1-primaryWeight-secondaryWeight)
+                    +_PrimaryColor.rgb*primaryShade*primaryWeight
+                    +_SecondaryColor.rgb*secondaryShade*secondaryWeight;
+                half3 albedo=lerp(clothing,skinColor,skin);
+                albedo=lerp(albedo,original,glove);
+                half hair=tex2D(_HairMask,input.uv_BaseMap).r*_ApplyHair;
+                half hairShade=clamp(dot(original,half3(.2126,.7152,.0722))/max(.005,dot(_HairReference.rgb,half3(.2126,.7152,.0722))),.16,1.2);
+                albedo=lerp(albedo,_HairColor.rgb*hairShade,hair);
+                if(_SourceLit<.5){o.Albedo=0;o.Emission=albedo;o.Alpha=1;return;}
+                half4 packed=tex2D(_MetallicGlossMap,input.uv_BaseMap);
+                o.Albedo=albedo;o.Normal=UnpackScaleNormal(tex2D(_BumpMap,input.uv_BaseMap),_BumpScale);
+                o.Metallic=lerp(_Metallic,packed.r*_Metallic,_UseMetallicMap)*(1-skin);
+                o.Smoothness=lerp(lerp(_Smoothness,packed.a*_Smoothness,_UseMetallicMap),.15,skin);o.Alpha=1;
+        }
+        ENDCG
+    }
 }

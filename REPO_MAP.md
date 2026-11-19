@@ -1,11 +1,45 @@
 # Repository Map — start here
 
+Two separate Unity labs (project folders stay stable for saved references):
+
+- **General Art Lab** — `unity/OrionisArtLab`: reusable modular characters,
+  animations/rig diagnostics, accessory fitting, prop comparisons and recoloring.
+  Owns `Assets/ImportTests/HeroSaver/` (moved out of the game with Unity GUIDs).
+- **Game Content Lab** — `unity/OrionisRoomArtLab`: personnel/NPC appearance
+  authoring, room assignments, missions/maps, generation and movement sandbox.
+  Personnel editor/store now live in `Assets/ContentTools/Editor/`; prepared
+  `CharacterAppearances` assets are consumed from General without changing
+  shared `demos/shared/data/character-appearances.json` or mission/save paths.
+- **Playable game** stays in `unity/StargateOrionis`, separate from both labs.
+
+Launch from the repo root with `bash "unity/General Art Lab.sh"` or
+`bash "unity/Game Content Lab.sh"`. Each Editor has its named **Orionis > … >
+Home** menu. **Open** does not rebuild or start Play; **Start Preview** is
+explicit. `unity/tools/labs.mjs` targets and checks the correct project;
+legacy launcher filenames remain compatible. The current two-lab guide is
+[the organization guide](docs/art-lab-organization-plan-2026-11-15.md).
+
+General's capture import window invokes `herosaver-captures.py`, the existing
+external HeroSaver parser, then append/neutral-hand/grip/placement staging and
+Unity installers in order. Canonical module IDs and bases are preserved.
+`character-appearance-data.mjs stage-content` refreshes Content's prepared
+appearance assets; normal `stage` still publishes the game projection and
+refreshes Content. The content Editor retains its built-in room renderer;
+reusable character shaders include an equivalent built-in color-channel pass.
+
+Shared physical presentation scale is authored in
+`demos/shared/data/game-scale.json` (metres, room shell, actor reference, and
+default furniture/gate scale). `node unity/tools/game-scale.mjs` updates the
+Unity projections for all three projects, and `--check` verifies freshness.
+Existing mission footprints and room placement overrides retain their own sizes.
+
 HeroSaver isolated character import lives in
-`unity/StargateOrionis/Assets/ImportTests/HeroSaver/`. Its README describes the
+`unity/OrionisArtLab/Assets/ImportTests/HeroSaver/`. Its README describes the
 Generic prefab, diagnostic scene, URP texture packing and evidence renders.
 `unity/tools/herosaver-import.py` stages the supplied handoff and checks source
 hashes with `--check`; `herosaver-inspect-blender.py` samples source UV alpha.
-Unity's **Orionis → Import Tests** menu imports/validates or opens playback.
+Use **Orionis → General Art Lab → Home** for current character tools;
+Maintenance and Legacy Experiments contain generated-asset and historical tools.
 The diagnostic also has Idle/Walk/Crouch/LowReach and modular slots.
 `HeroSaverMotionImport.cs` configures a separate Humanoid reference with
 Unity's T-pose correction. `herosaver-modular.py` stages the modular chest,
@@ -39,6 +73,15 @@ neck-joined, normal-continuous surface copies. The viewer temporarily enables
 four-influence skinning and restores the previous budget on exit. `Repairs/`
 contains the focused rest/crouch/walk seam checks and before/after evidence.
 
+HeroSaver replacement coverage is tracked in
+[the November15 checklist](docs/herosaver-transition-checklist-2026-11-15.md),
+including requested hair/outfits/props, exact captures, alternatives and remaining
+personnel/NPC migration work. Current General catalog has37 captures,454 stable IDs
+and313 canonical appearances. All slots group repeated style names with captured
+variants retained. Representative clothing/hair/prop alignment and six
+pose/base checks are in `artwork/herosaver-imports/alignment/`. New hand choices
+have Unity grip references; Rest applies captured wrists and resets empty slots. November17 completion evidence is in `artwork/herosaver-imports/`.
+
 November14 modular equipment batch lives in `HeroSaver/Batch20261114/`.
 `unity/tools/herosaver-batch.py` stages nine timestamp-scoped captures and URP
 maps; `HeroSaverBatchImport.cs` builds Generic assembled references and
@@ -49,6 +92,18 @@ remain references, not replacement masters; clothing fit stays provisional.
 `HeroSaverCapturedGripImport.cs` links these to hand choices. The viewer applies
 static captured grips using temporary hand/glove meshes, retaining existing
 arm animation. Re-run the grip installer after regenerating the catalog.
+`HeroSaverBaseReview.Binding.cs` repairs module knee weights, rigid hip/back
+attachments, reflected props/grips and geometric body coverage. `.ModulePanel.cs`
+provides always-visible bottom groups and current-equipment JSON export.
+`HeroSaverModuleRepairImport.cs` configures confirmed duplicate redirects and
+rigid placement data from `herosaver-hip-placements.py`. Apply that repair after
+rebuilding the catalog/grips; source variants and color differences are retained.
+`herosaver-downloads.py` runs the existing external HeroSaver `package.py` parser
+on the latest Downloads inventory before any Unity staging. `herosaver-append.py`
+adds its deliveries to the manifest without reordering earlier captures;
+`herosaver-neutral-grips.py` supplies neutral module-hand lookup data for the
+lab's per-prop grips. `HeroSaverAppendImport.cs` appends choices while preserving
+existing option IDs and keeps the parser's assembled references unchanged.
 
 Playable weapon/armor HP integration: `docs/playable-character-combat-2026-11-07.md`.
 `character-combat-policy.json` promotes the approved proposal through
@@ -97,8 +152,9 @@ and `artwork/recolor-candidate-audit/candidate-list.json` rank114 current models
 The first four candidates are Medigun/Needle Gun/medic-pack reservoirs and welder
 housing. Material inventories and source views are read-only audit evidence;
 The approved25-asset implementation and nine open-gate surfaces are documented in
-`docs/prop-colors-wave1-2026-11-07.md`. Both art labs expose **Orionis > Art >
-Prop Color Lab**; saved cosmetic choices stage to labs and game. Run
+`docs/prop-colors-wave1-2026-11-07.md`. General Art Lab exposes **Orionis > General Art Lab > Props > Open
+Recoloring** for all prepared prop catalogs; saved cosmetic choices still stage
+to Content and the game. Run
 `node --test unity/tools/prop-colors.test.mjs`. Original audit evidence remains
 unchanged.
 

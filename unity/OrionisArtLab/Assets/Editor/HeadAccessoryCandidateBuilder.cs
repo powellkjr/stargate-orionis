@@ -11,9 +11,9 @@ namespace Orionis.Editor
     public static class HeadAccessoryCandidateBuilder
     {
         const string Folder="Assets/Orionis/Art/GeneratedHeadAccessories";
-        [MenuItem("Orionis/Characters/Build modular accessory candidates")]
+        [MenuItem("Orionis/General Art Lab/Maintenance/Characters/Generate modular accessory candidates")]
         public static void Build()=>BuildPack(Folder,"../../artwork/meshy-head-accessories-2026-10-30");
-        [MenuItem("Orionis/Characters/Build modular headgear candidates")]
+        [MenuItem("Orionis/General Art Lab/Maintenance/Characters/Generate modular headgear candidates")]
         public static void BuildHeadgear()=>BuildPack("Assets/Orionis/Art/GeneratedHeadgear","../../artwork/meshy-headgear-2026-10-30");
         static void BuildPack(string Folder,string evidence)
         {

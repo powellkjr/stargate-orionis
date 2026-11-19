@@ -69,7 +69,7 @@ namespace Orionis.Editor
                 var bounds = new Bounds(points[0], Vector3.zero); foreach (var p in points.Skip(1)) bounds.Encapsulate(p); return bounds;
             } finally { UnityEngine.Object.DestroyImmediate(mesh); }
         }
-        [MenuItem("Orionis/Art/Export plain head variant references")]
+        [MenuItem("Orionis/General Art Lab/Legacy Experiments/Export plain head variant references")]
         public static Report Export()
         {
             Require(new DirectoryInfo(Application.dataPath).Parent.Name == "OrionisArtLab", "Run only in the independent character Art Lab.");

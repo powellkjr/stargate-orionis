@@ -7,7 +7,7 @@ import bpy
 from mathutils import Vector
 
 
-root = Path(__file__).resolve().parents[1] / "StargateOrionis/Assets/ImportTests/HeroSaver"
+root = Path(__file__).resolve().parents[1] / "OrionisArtLab/Assets/ImportTests/HeroSaver"
 manifest = json.loads((root / "import-manifest.json").read_text())
 collection = bpy.data.collections["EXPERIMENT_FULLBODY"]
 rig = next(obj for obj in collection.objects if obj.type == "ARMATURE")

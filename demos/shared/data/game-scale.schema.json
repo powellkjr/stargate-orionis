@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "unityUnitsPerMetre", "rooms", "actors", "props"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "version": {"const": 1},
+    "unityUnitsPerMetre": {"const": 1},
+    "rooms": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cellSize", "wallHeight", "wallDepth", "junctionSize", "floorThickness"],
+      "properties": {
+        "cellSize": {"$ref": "#/$defs/positive"},
+        "wallHeight": {"$ref": "#/$defs/positive"},
+        "wallDepth": {"$ref": "#/$defs/positive"},
+        "junctionSize": {"$ref": "#/$defs/positive"},
+        "floorThickness": {"$ref": "#/$defs/positive"}
+      }
+    },
+    "actors": {
+      "type": "object", "additionalProperties": false,
+      "required": ["toonModelScale", "referenceHeight"],
+      "properties": {
+        "toonModelScale": {"$ref": "#/$defs/positive"},
+        "referenceHeight": {"$ref": "#/$defs/positive"}
+      }
+    },
+    "props": {
+      "type": "object", "additionalProperties": false,
+      "required": ["furnitureScale", "gateAutoPlacementScale"],
+      "properties": {
+        "furnitureScale": {"$ref": "#/$defs/positive"},
+        "gateAutoPlacementScale": {"$ref": "#/$defs/positive"}
+      }
+    }
+  },
+  "$defs": {"positive": {"type": "number", "exclusiveMinimum": 0}}
+}

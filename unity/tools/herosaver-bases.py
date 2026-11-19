@@ -2,7 +2,7 @@
 import json,hashlib,zipfile,sys
 from pathlib import Path
 from PIL import Image
-root=Path(__file__).resolve().parents[1]/'StargateOrionis/Assets/ImportTests/HeroSaver/BaseReview'
+root=Path(__file__).resolve().parents[1]/'OrionisArtLab/Assets/ImportTests/HeroSaver/BaseReview'
 if '--check' in sys.argv:
  count=0
  for base in json.loads((root/'manifest.json').read_text())['bases']:

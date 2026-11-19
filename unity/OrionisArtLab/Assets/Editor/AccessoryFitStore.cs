@@ -64,7 +64,7 @@ namespace Orionis.Editor
             var library=CharacterAppearanceLibrary.Load();library.accessories.fits=fits;
             EditorUtility.SetDirty(library.accessories);AssetDatabase.SaveAssetIfDirty(library.accessories);
             CharacterAppearanceBuilder.WriteDependencies(library);
-            PersonnelAppearanceWindow.RefreshAccessoryFits();
+            // Game Content Lab reloads the shared prepared library independently.
             var view=UnityEngine.Object.FindFirstObjectByType<GameActionPreview>();
             if(Application.isPlaying&&view?.parts?.headAccessories!=null)
                 foreach(string slot in HeadAccessoryPreview.Slots){string id=view.parts.headAccessories.Selected(slot);if(!string.IsNullOrEmpty(id))view.parts.headAccessories.Select(slot,id);}

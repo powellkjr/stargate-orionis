@@ -11,6 +11,187 @@ Use [REPO_MAP.md](REPO_MAP.md) for navigation and test commands.
 
 ## Current implementation scope
 
+- [x] Character Art Lab checkpoint commit (Complete, November19). Captured
+  HeroSaver imports/fitting, completed lab ownership and required scale/appearance
+  dependencies with curated review evidence. Scoped checks passed and unrelated
+  active mission implementation remains outside this checkpoint.
+
+
+- [x] Recolor pilot coverage follow-up (Complete). Added shared ear and
+  lower-body masks for both ears, legs and the lower-body overlay. Closed
+  the exposed base skin at the Arcane Machinist waistband. Unity confirmed
+  both ear and both lower meshes were masked and the front waist had no cyan
+  in the reported area. Left the sample open with Masks enabled.
+
+
+- [x] Modular skin and hair recolor pilot (Complete). Added three scripted
+  masks and live skin/hair color controls for the male face, exposed upper
+  body in the Arcane Machinist outfit, and the half ponytail with trim excluded.
+  Mask view shows cyan skin and magenta hair. Unity confirmed three active
+  masks, excluded hair pixels and unchanged shirt material. Left the sample
+  open in mask view. Reviewed personnel/NPC save flow and kept this pilot
+  preview-only. Future handoff needs stable HeroSaver part IDs, per-person
+  assignment and the existing portrait/game publishing workflow.
+
+
+- [x] HeroSaver representative alignment (Complete, November17). Verified
+  Sherwani clothing, Short Cut hair, shotgun and toolbox on both fixed bases
+  in Rest/Walk/Crouch. Installed missing Unity grip links for all14 new hand
+  options, applied/reset wrist poses in Rest and immediately hid deferred source
+  copies. Earlier broad clothing/hair offsets were stale rendering while the
+  background player loop was suspended. Six pose/base checks passed with zero
+  invalid vertices/foreign bones and maximum nearest hand/prop gap1.15mm. Four
+  Rest wrists reset; no temporary source props visible. Used isolated copies
+  because the recolor pilot was concurrently changing the live male. Removed
+  copies/restored background setting and preserved the newer live preview.
+  Evidence: artwork/herosaver-imports/alignment/summary.json and review.png.
+  Remaining: equipment-specific crouch overlap and review of other designs.
+
+
+- [x] Modular belt attachments (Complete). Reapplied captured hip transforms
+  and helper filtering to the catalog. Runtime forces both belt slots through
+  rigid hip attachment and opposite-side reflection. Audited 51 visible parts
+  with zero missing hip bindings or wrong-side native placements. Alien
+  crossbow passed both sides on both bases and stayed fixed to the hips
+  through crouch. Restored prior outfit. Unity bridge reachable, Blender MCP
+  add-on unreachable during this check.
+
+
+- [x] Modular Builder preview size and camera repair (Complete).
+  Apply the shared height using the scene's recorded calibration and restore
+  original scales on disable. Extend close zoom and use the default renderer
+  for the main, backdrop and thumbnail cameras. Live render verified both
+  models at maximum zoom and all four camera settings. Restored prior view.
+
+
+- [x] New HeroSaver capture import (Complete, November17). Seven new captures
+  installed in General with37 presets/454 IDs/313 canonical appearances and141
+  exact duplicate aliases. All361 previous IDs retained. All21 slots now show
+  each style once, with captured variants retained; clothing variant swap works
+  on both bases. General compiled; four new assemblies/eight actors passed
+  geometry/material/bone checks. Current outfit, pose, camera and paused state
+  restored. Checklist and batch README updated. Visual review still shows new
+  clothing/hair proportions/alignment and some held-prop placement problems;
+  fitting/art approval remains before production character replacement. Evidence
+  in artwork/herosaver-imports/completion-validation.json. Prior1172 source-file
+  hash checks passed. Next is fitting the representative new assemblies.
+
+
+- [x] Shared presentation scale (Complete). Authored scale in
+  demos/shared/data/game-scale.json and projected it into all three Unity
+  projects. Room shells, game/mission actors, Modular Builder reference height
+  and default furniture placement use the shared values. Animation and fitting
+  close-ups keep their established framing. Interior measurements account for
+  the shared furniture scale, and warehouse fitting applies it once. Saved
+  layouts, appearance data and authored size overrides remain intact.
+  Verified schema/projection freshness, compilation in all three projects,
+  and the existing Content Lab actor preview test (1 passed). General Art Lab
+  preview was compile-checked only.
+
+
+- [x] HeroSaver transition coverage checklist (Complete, November15). Audited
+  General catalog/scene binding and30 captures,361 option IDs/233 appearances.
+  All470 referenced source models exist. Compared all24 requested hair styles,
+  outfit candidates and16 priority props, distinguishing exact captures from
+  alternatives. Recorded full HeroSaver replacement direction and outstanding
+  coloring, saved appearance, portrait, runtime and animation work. See
+  docs/herosaver-transition-checklist-2026-11-15.md. Source/link and whitespace
+  checks passed. Next is capture prioritization and representative art approval.
+
+
+- [x] General Art Lab / Game Content Lab split (Complete).
+  General owns reusable characters, animations/rigs, accessory fitting, all25
+  prepared prop recolors and comparisons; HeroSaver moved out of the game with
+  original Unity metadata. Content owns personnel/NPC authoring, rooms/maps,
+  generation and mission movement. Added separate named Home screens, Editor
+  titles and Bash launchers; current tools, Maintenance and Legacy Experiments
+  are separated. Open no longer starts playback; Start Preview is explicit.
+  Capture import runs the existing parser and append/grip/alias workflow.
+  Existing project folders and authored/saved-data paths remain stable.
+  Personnel consumes the prepared General library with built-in shader support;
+  Content's room renderer remains unchanged. Publication paths/IDs retained.
+  Checks: all3 projects compile; main tools open;75 appearances/58 parts resolve;
+  150 animation entries,25 unique props and361 modular IDs/30 captures retained.
+  One crouch and modular/furniture/personnel renders pass with0 shader errors
+  or pink pixels. Original outfit/view restored. Authored data, saved layouts
+  and moved metadata hashes unchanged (only generated dependency report updated).
+  No broad suite, Test Runner, mission reset or desktop capture. Both labs open.
+  See lab READMEs, REPO_MAP and updated organization guide; compact evidence:
+  .testing/lab-split/validation.json. Next: use the two Home screens.
+
+
+- [x] Art-lab organization proposal (Complete; approved two-lab split implemented above).
+  Inventoried menu commands across the game, Character Art Lab and Room Art Lab.
+  Found HeroSaver's current modular viewer in the game project, older character
+  previews in Art Lab, mixed maintenance/legacy commands and inconsistent Open
+  behavior. Proposed shared Labs & Tools hub, task-based destinations, explicit
+  Open/Start Preview/Import/Rebuild/Check meanings and separate maintenance/
+  legacy access. Menu cleanup comes before any project/asset migration.
+  See docs/art-lab-organization-plan-2026-11-15.md. Read-only source inspection;
+  no builds/tests, asset moves, menu changes or live Editor operations.
+
+
+- [x] Character working-file cleanup (Complete).
+  Removed7343 redundant working files, freeing2,380,168,561 bytes: extracted
+  parser sources/deliveries, loose exports/Blender copies, generated scripts,
+  logs, scratch commands/snapshots and Python caches from this character work.
+  Retained all21 processed ZIPs after matching recorded hashes, original raw
+  Downloads captures, imported models/materials, reusable tools, manifests and
+  validation reports. Concurrent scratch files and the active Unity log/review
+  were left intact. Neutral-hand staging reuses existing lookup data after
+  intermediate cleanup. Archive/model/report existence checks passed; no game
+  tests needed. See artwork/herosaver-downloads-2026-11-14/cleanup-report.json.
+
+
+- [x] Gear/reflected-prop duplicate cleanup (Complete).
+  Binding.cs now groups gear by named style across compatible left/right
+  sources. ModulePanel.cs uses the existing1/N variant button for captured
+  appearance/grip/attachment differences. Main arrows show each style once;
+  current variants remain selected and native-side sources are preferred for
+  new choices. Source files, catalog IDs and genuine variants are unchanged.
+  Necessary checks passed: compilation, unique names in all5 gear lists,
+  coverage of all retained variants and one normal/reflected orb variant swap
+  on both bases. Hand lists28->19 styles each; belt lists28->18 each;
+  Back remains6. Saved outfit/view restored. Evidence: Batch20261114/
+  gear-list-validation.json. No asset reimport, broad tests or desktop capture.
+
+
+- [x] Modular character repair and review UI (Complete; garment edges provisional).
+  Added always-visible Head/Body/Gear/Currently equipped groups along the
+  bottom, copy/save output and an automatic Library/HeroSaverReview/
+  current-equipment.json report with exact source, slot, attachment and pose.
+  Matched module thigh/shin weights to the corrected base knees. The sampled
+  boot's incorrect average thigh weight0.398 now becomes shin weight0.402,
+  with thigh weight0; source geometry and rest placement are preserved.
+  Made belt props rigid hip attachments (including source-derived soccerball
+  and flashlight placement), and transferred-weight back props rigid at chest.
+  Nonvisual connect pegs are omitted. Hand and belt lists allow reflected
+  opposite-side choices; geometry, winding, placement, wrist and finger grip
+  are reflected together. No new left/right captures are required; asymmetric
+  markings mirror, and genuinely different grips still need suitable pose data.
+  Lowered review gloss to0.22 with a slider via temporary property blocks.
+  Hidden14 confirmed duplicate choices and one duplicate preset, retaining111
+  choices and8 presets, original sources and old option-index redirects.
+  Captures contain full skin geometry and no separate authored hide mask.
+  Garment replacement coverage is therefore inferred by projecting skin onto
+  selected garment geometry, preserving uncovered areas. This assumption is
+  explicit; unusual garment edges/loose layers may need authored refinement.
+  Focused native checks: boots/crouch, covered torso/legs, rigid soccerball and
+  flashlight (zero local drift), opposite-hand cane parented to hand.L; zero
+  invalid vertices, foreign bones and missing/pink materials. Native UI check
+  verified grouped lists/readout and 14 duplicate redirects; no broad suite or
+  Test Runner. Stop cleanup restored OneBone and zero temporary hand/body mesh
+  references. Whitespace check passed after source line-ending cleanup.
+  Restored the user's current outfit, pose and view. Main viewport now centers
+  animated head/feet above the bottom controls. Validation is in
+  Batch20261114/modular-repair-validation.json; duplicate-review.json records
+  aliases. Both computer-use runtimes were reset at user request; remaining
+  work used Unity's local API without desktop capture. Automatic approval
+  usage-limit failure was resolved on continuation; no blocker remains.
+  Next: user reviews the current lab and uses the equipped report to identify
+  remaining individual garment/attachment fit issues.
+
+
 - [x] Map-generator/registry commit and push (Complete). User authorized
   local commits and remote push of this chat's work. Commit ec5a22e contains
   hallway/M1b/M2, the profession schema/example and handoff documentation.
