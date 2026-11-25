@@ -51,8 +51,9 @@ namespace Orionis.PropArt.Editor
         }
         public static object Verify()
         {
-            PropPaint.Reload(); var entries = PropPaint.Entries;
+            PropPaint.Reload();
             string project = new DirectoryInfo(Application.dataPath).Parent.Name; int expected = project == "OrionisArtLab" ? 19 : 6;
+            var entries = AssetDatabase.LoadAssetAtPath<PropPaintCatalog>(Folder + "/catalog-" + project + ".asset")?.entries ?? Array.Empty<PropPaintEntry>();
             if (entries.Length != expected || entries.Any(e => !e.prefab || !e.material || !e.material.GetTexture("_RegionMask"))) throw new Exception("Incomplete prop color catalog");
             return new { passed = true, project, count = entries.Length, independentMaterials = entries.Select(e => e.material).Distinct().Count(), originalDefaults = true };
         }

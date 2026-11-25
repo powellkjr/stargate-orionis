@@ -46,6 +46,11 @@ export function assetBrowserCatalog() {
     const path = 'unity/OrionisRoomArtLab/' + item.unity_prefab;
     assets.push({ id: path, path, label: label(item.category), pack: 'Meshy Science', kind: 'Props & models', disabled: false, image: false, extension: '.prefab' });
   }
+  const heroSaverProps = JSON.parse(readFileSync(resolve(root, 'artwork/herosaver-imports/standalone-props-pilot.json'), 'utf8'));
+  for (const item of heroSaverProps) {
+    const path = 'unity/OrionisRoomArtLab/Assets/ImportTests/HeroSaver/StandalonePropsPilot/' + item.name + '.prefab';
+    assets.push({id:path,path,label:item.label,pack:'HeroSaver Equipment',kind:'Props & models',disabled:false,image:false,extension:'.prefab'});
+  }
   const targets = inventory.baseRooms.map(r => ({ id: 'base:' + r.id, label: 'Base / ' + r.name }));
   const character='unity/OrionisRoomArtLab/Assets/RoomArtLab/Art/ScaleCharacter/Source/Orionis/Resources/OffworldCharacters/SOLDIER.prefab';
   assets.push({id:character,path:character,label:'Soldier scale reference',pack:'Scale reference',kind:'Scale reference',disabled:false,image:false,extension:'.prefab'});

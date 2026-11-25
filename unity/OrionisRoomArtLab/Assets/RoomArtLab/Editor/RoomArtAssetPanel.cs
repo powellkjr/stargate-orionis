@@ -207,8 +207,24 @@ namespace Orionis.RoomArtLab
             entry.position = new Vector3(xz.x, 0, xz.y);
             entry.yaw = EditorGUILayout.FloatField("Rotation", entry.yaw);
             entry.scale = EditorGUILayout.Slider("Scale", entry.scale, .05f, 4);
-            string propId=System.IO.Path.GetFileNameWithoutExtension(catalog.assets.First(a=>a.id==entry.assetId).path);
-            if(Orionis.PropArt.PropPaint.Find(propId)!=null){entry.customPropColors=EditorGUILayout.Toggle("Local prop colors",entry.customPropColors);if(entry.customPropColors){entry.paintColor=EditorGUILayout.TextField("Paint (#hex / blank)",entry.paintColor??"");entry.accentColor=EditorGUILayout.TextField("Accent (#hex / blank)",entry.accentColor??"");}}
+            var asset = catalog.assets.First(a => a.id == entry.assetId);
+            var paintEntry = Orionis.PropArt.PropPaint.Find(System.IO.Path.GetFileNameWithoutExtension(asset.path));
+            string prefabPath = RoomArtPropLibrary.ImportPath(asset);
+            if (paintEntry == null && prefabPath != null)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+                if (prefab) paintEntry = Orionis.PropArt.PropPaint.Entries.FirstOrDefault(candidate => candidate.prefab == prefab);
+            }
+            if (paintEntry != null)
+            {
+                entry.customPropColors = EditorGUILayout.Toggle("Local prop colors", entry.customPropColors);
+                if (entry.customPropColors)
+                {
+                    entry.paintColor = EditorGUILayout.TextField("Primary (#hex / blank)", entry.paintColor ?? "");
+                    if (paintEntry.accent)
+                        entry.accentColor = EditorGUILayout.TextField("Secondary (#hex / blank)", entry.accentColor ?? "");
+                }
+            }
             if (EditorGUI.EndChangeCheck()) { try { Placements.Put(entry); PlacementsChanged?.Invoke(); } catch (Exception e) { error = e.Message; } }
             EditorGUILayout.BeginHorizontal();
             if (GUILayout.Button("Rotate 90°")) { entry.yaw += 90; Placements.Put(entry); PlacementsChanged?.Invoke(); }

@@ -20,7 +20,8 @@ test('all four pilot and twenty-one high-priority assets have owned nonempty UV 
  for(const project of ['OrionisArtLab','OrionisRoomArtLab','StargateOrionis'])assert.deepEqual(read(`unity/${project}/Assets/PropArt/Resources/PropColors/settings.json`),read('demos/shared/data/prop-colors.json'));
 });
 test('saved prop colors allow custom hex and original colors but reject gameplay fields or unknown identities',()=>{
- const ids=targets.map(t=>t.id),data=read('demos/shared/data/prop-colors.json');assert.doesNotThrow(()=>validatePropColors(data,ids));
+ const pilot=read('artwork/herosaver-imports/standalone-props-pilot.json');
+ const ids=[...targets,...pilot].map(t=>t.id),data=read('demos/shared/data/prop-colors.json');assert.doesNotThrow(()=>validatePropColors(data,ids));
  const changed=structuredClone(data);changed.assets.weapon_medigun={paint:'#F25C14',accent:''};assert.doesNotThrow(()=>validatePropColors(changed,ids));
  changed.assets.weapon_medigun.damage=20;assert.throws(()=>validatePropColors(changed,ids),/Unknown color/);delete changed.assets.weapon_medigun.damage;
  changed.assets.weapon_medigun.paint='orange';assert.throws(()=>validatePropColors(changed,ids),/Invalid prop color/);

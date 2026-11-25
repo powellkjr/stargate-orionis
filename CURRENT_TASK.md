@@ -11,6 +11,10 @@ Use [REPO_MAP.md](REPO_MAP.md) for navigation and test commands.
 
 ## Current implementation scope
 
+- [x] Standalone prop checkpoint. A focused checkpoint captures the 65 standalone HeroSaver props and their
+  Recoloring and Room Lab support. Two-channel masks are available for eight
+  props. Next checkpoint the remaining character work after Base Review.
+
 - [x] Character Art Lab checkpoint commit (Complete, November19). Captured
   HeroSaver imports/fitting, completed lab ownership and required scale/appearance
   dependencies with curated review evidence. Scoped checks passed and unrelated

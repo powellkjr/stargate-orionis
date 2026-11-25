@@ -1,0 +1,535 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d447f58bc209e2a458f586a54a8a2efa, type: 3}
+  m_Name: catalog-herosaver-pilot
+  m_EditorClassIdentifier: Orionis.PropArt::Orionis.PropArt.PropPaintCatalog
+  entries:
+  - id: herosaver-vintage-toolbox
+    prefab: {fileID: 1307631464818098358, guid: 813889408f238d44e94ac6df37b9078a, type: 3}
+    material: {fileID: 2100000, guid: 82c255432895c114c89adf28006d6034, type: 2}
+    meshNames:
+    - VintageToolbox
+    meshes:
+    - {fileID: 4300000, guid: 143f5728352c6ed429c570c338a6a8cd, type: 2}
+    accent: 1
+  - id: herosaver-scanner
+    prefab: {fileID: 4883562686868508996, guid: 5a6609fddd1a9d74f886ce78b3bf322e, type: 3}
+    material: {fileID: 2100000, guid: 0d40b9ca5740b544b99f2416c2503024, type: 2}
+    meshNames:
+    - Scanner
+    meshes:
+    - {fileID: 4300000, guid: 19ecde1e47c94e04db6eff0ea46e9b8d, type: 2}
+    accent: 1
+  - id: herosaver-belt-tool-pouch
+    prefab: {fileID: 2826428893555616700, guid: 32b2d69538bec24428813599b1821da5, type: 3}
+    material: {fileID: 2100000, guid: 36d26f87a923f5a4eace9b5fcfc587cd, type: 2}
+    meshNames:
+    - BeltToolPouch
+    meshes:
+    - {fileID: 4300000, guid: fe3426b81dc25a4419de56aa0d19e6d1, type: 2}
+    accent: 0
+  - id: herosaver-screwdriver
+    prefab: {fileID: 2264280137364160015, guid: 263c0d1bc43b8ca48851d79c9fb61a28, type: 3}
+    material: {fileID: 2100000, guid: 14e891a3a681aef42b3c99647a9d1638, type: 2}
+    meshNames:
+    - Screwdriver
+    meshes:
+    - {fileID: 4300000, guid: 6c5c06505c32ddf468bdf3a3add1b426, type: 2}
+    accent: 0
+  - id: herosaver-carpenters-square
+    prefab: {fileID: 5847465394686006719, guid: b9a31fb12822cc946b00f0b5df228333, type: 3}
+    material: {fileID: 2100000, guid: 3b37e00af2d322d468fb446eb3019f8e, type: 2}
+    meshNames:
+    - CarpentersSquare
+    meshes:
+    - {fileID: 4300000, guid: 5a938ce29f39c3b409bb1e63bb0746b0, type: 2}
+    accent: 0
+  - id: herosaver-field-radio
+    prefab: {fileID: 409489439756346230, guid: 52de3b78c876599448ed830dcc7fb0b7, type: 3}
+    material: {fileID: 2100000, guid: 74272763ea598d34f86194e329c9412b, type: 2}
+    meshNames:
+    - FieldRadio
+    meshes:
+    - {fileID: 4300000, guid: 71796e4c76d9af144bde5394038549bf, type: 2}
+    accent: 1
+  - id: herosaver-ruler
+    prefab: {fileID: 4733419597008290814, guid: 6d3c832caf797de429fa44855a810dec, type: 3}
+    material: {fileID: 2100000, guid: 3096ec59cfd445f41a0d5fd15feee188, type: 2}
+    meshNames:
+    - Ruler
+    meshes:
+    - {fileID: 4300000, guid: 30c6fd633c2df6341b88d021c0bec61e, type: 2}
+    accent: 0
+  - id: herosaver-claw-hammer
+    prefab: {fileID: 8131574258332181071, guid: 0f42610a985769e41aad75f092e9d330, type: 3}
+    material: {fileID: 2100000, guid: 57fafa5f0af4a8243bbe3a455401791f, type: 2}
+    meshNames:
+    - ClawHammer
+    meshes:
+    - {fileID: 4300000, guid: 07e3bafcc8f5b8247a9804e64972d185, type: 2}
+    accent: 0
+  - id: herosaver-cargo-case
+    prefab: {fileID: 7644201420045142634, guid: 9b4762ffb0415c7438dbfb6a829da9a6, type: 3}
+    material: {fileID: 2100000, guid: b735d5386baa2604aad46807999e65f8, type: 2}
+    meshNames:
+    - CargoCase
+    meshes:
+    - {fileID: 4300000, guid: ca65fd6b760e21545beb7e8e5b7b3a9b, type: 2}
+    accent: 1
+  - id: herosaver-compass-journal
+    prefab: {fileID: 7963969804863099951, guid: c6266df6ec0e8434684db3a5ad8f0b0c, type: 3}
+    material: {fileID: 2100000, guid: 6984715c3c881804dbcdc712a99befe4, type: 2}
+    meshNames:
+    - CompassJournal
+    meshes:
+    - {fileID: 4300000, guid: 174fef825f431154aa8bbff7d5529d94, type: 2}
+    accent: 0
+  - id: herosaver-waterskin
+    prefab: {fileID: 6536956067565751236, guid: e3e6e81c93da7904d8d62504c87c95f9, type: 3}
+    material: {fileID: 2100000, guid: 6af5db5037383fe4c80c3aeeabe7be56, type: 2}
+    meshNames:
+    - Waterskin
+    meshes:
+    - {fileID: 4300000, guid: 8ffcc416f8c9cf7429525d6fe0bb41c4, type: 2}
+    accent: 0
+  - id: herosaver-surgical-syringe
+    prefab: {fileID: 6744418723374813954, guid: db5977739be12414987119c056c8b7a1, type: 3}
+    material: {fileID: 2100000, guid: cc4d1e026ee3f5d4598c26056b048d90, type: 2}
+    meshNames:
+    - SurgicalSyringe
+    meshes:
+    - {fileID: 4300000, guid: 65c8500c9c87b07448e05a377732b7dd, type: 2}
+    accent: 0
+  - id: herosaver-rope-coil
+    prefab: {fileID: 8292467818923539273, guid: 387d4b61eb1a59a4cbdbeb5a2d020435, type: 3}
+    material: {fileID: 2100000, guid: d6d2b1e2ad64e5b4ba256bee8797d325, type: 2}
+    meshNames:
+    - RopeCoil
+    meshes:
+    - {fileID: 4300000, guid: fee4cecae0218dd45b73a01d86c75dad, type: 2}
+    accent: 0
+  - id: herosaver-steel-orb
+    prefab: {fileID: 904132314670154796, guid: e1d83d0ae4ac12a49afac8bd3ef6dca5, type: 3}
+    material: {fileID: 2100000, guid: 398e56d050d5a0b4a9d290043180b33d, type: 2}
+    meshNames:
+    - SteelOrb
+    meshes:
+    - {fileID: 4300000, guid: 398e4e9e36b387e48b42eafb1b559745, type: 2}
+    accent: 0
+  - id: herosaver-belt-lantern
+    prefab: {fileID: 4317582399067606905, guid: a433176b63b45b94db97e435b612c443, type: 3}
+    material: {fileID: 2100000, guid: adcb2891bc26bc44893d7cfb826aef65, type: 2}
+    meshNames:
+    - BeltLantern
+    meshes:
+    - {fileID: 4300000, guid: 7b8ab61223b42bf43a22a749ea2b7a00, type: 2}
+    accent: 1
+  - id: herosaver-machinist-flask
+    prefab: {fileID: 4439986909322054636, guid: 9e05a3d0c880ad44580331fd34d8c5fa, type: 3}
+    material: {fileID: 2100000, guid: fc189ed91cec924429689a26fb2fdc10, type: 2}
+    meshNames:
+    - MachinistFlask
+    meshes:
+    - {fileID: 4300000, guid: 1228ff0e5e1b7b941a11bf3c32b3880b, type: 2}
+    accent: 0
+  - id: herosaver-wasteland-canister
+    prefab: {fileID: 522726726389969134, guid: 00cdf321a82c3424aa835cd401a1d858, type: 3}
+    material: {fileID: 2100000, guid: 5d5ed57ec14121f49a484119f373987b, type: 2}
+    meshNames:
+    - WastelandCanister
+    meshes:
+    - {fileID: 4300000, guid: 62a77a66a88c60546b19f5654c180367, type: 2}
+    accent: 1
+  - id: herosaver-cold-weather-satchel
+    prefab: {fileID: 1875371461521448303, guid: 6ad482f752e6e7a4b9267164b333f2df, type: 3}
+    material: {fileID: 2100000, guid: d2cce35a04c02a245b2bf794b63e6c3e, type: 2}
+    meshNames:
+    - ColdWeatherSatchel
+    meshes:
+    - {fileID: 4300000, guid: 4fa4305f0b0ee4b429e6ce30f850845e, type: 2}
+    accent: 1
+  - id: herosaver-vial-bag
+    prefab: {fileID: 6046910381376455859, guid: 5244fc86adb5aab42be7cfc73ec0abcc, type: 3}
+    material: {fileID: 2100000, guid: 6b05523f1ede2c34a8fdc2fc3f7ea3fa, type: 2}
+    meshNames:
+    - VialBag
+    meshes:
+    - {fileID: 4300000, guid: 2b145034434a6a24ca71f3e981852e7e, type: 2}
+    accent: 0
+  - id: herosaver-open-compass-journal
+    prefab: {fileID: 4627370704852176890, guid: d7b0aa5361407da4da7a450d736f9e12, type: 3}
+    material: {fileID: 2100000, guid: 97b59df8b088df34fb0ce9bd01d96d32, type: 2}
+    meshNames:
+    - OpenCompassJournal
+    meshes:
+    - {fileID: 4300000, guid: 27a0850c3309d7942840746c036fb6c9, type: 2}
+    accent: 0
+  - id: herosaver-sci-fi-orb
+    prefab: {fileID: 9155623428574412691, guid: 856618067ac04834d8662b2835a588ee, type: 3}
+    material: {fileID: 2100000, guid: 48307db51b7d18746bafffd012a27f75, type: 2}
+    meshNames:
+    - SciFiOrb
+    meshes:
+    - {fileID: 4300000, guid: ae4e1556a64ffe44f978783cf3926363, type: 2}
+    accent: 0
+  - id: herosaver-forearm-crutch
+    prefab: {fileID: 393822307461008080, guid: f49885de08ec90f4388a5a83642147ed, type: 3}
+    material: {fileID: 2100000, guid: 25f67f47a53bdf044b9485e47b0c7934, type: 2}
+    meshNames:
+    - ForearmCrutch
+    meshes:
+    - {fileID: 4300000, guid: 6025dd8c015875c41ac9ac7425e8eae6, type: 2}
+    accent: 0
+  - id: herosaver-sci-fi-cane
+    prefab: {fileID: 1160598783466970660, guid: 6eef5eb1a0776724abbc1b78a4fd1b9e, type: 3}
+    material: {fileID: 2100000, guid: 23177401ebc690c4fbeabfd3b271c990, type: 2}
+    meshNames:
+    - SciFiCane
+    meshes:
+    - {fileID: 4300000, guid: 5985bf6fcf036cf42bb9b9e080456da2, type: 2}
+    accent: 0
+  - id: herosaver-soccer-ball
+    prefab: {fileID: 7081184803903565693, guid: bbcba159ff460c943a4f4c964516ee41, type: 3}
+    material: {fileID: 2100000, guid: 3f16beb949c1b694f8d5b423d896b12e, type: 2}
+    meshNames:
+    - SoccerBall
+    meshes:
+    - {fileID: 4300000, guid: a639dcdb99eaa664997b99df886fcabb, type: 2}
+    accent: 0
+  - id: herosaver-rough-crystal
+    prefab: {fileID: 2970728943877477932, guid: 7eddc2f26516d3846b66efdad95d98e2, type: 3}
+    material: {fileID: 2100000, guid: 63d33aba45fff2e41a9785c5a78e579c, type: 2}
+    meshNames:
+    - RoughCrystal
+    meshes:
+    - {fileID: 4300000, guid: 4d0cdf227a413054eb1cb6e940893ada, type: 2}
+    accent: 0
+  - id: herosaver-lionguard-pouch
+    prefab: {fileID: 7073360880329842196, guid: 291fdd623b411e2479eebdc7355ed3e7, type: 3}
+    material: {fileID: 2100000, guid: 9fe2fb622bea9364a98bf4a6de5b1e5c, type: 2}
+    meshNames:
+    - LionguardPouch
+    meshes:
+    - {fileID: 4300000, guid: 59e3c977c3479e84db96636d4406118c, type: 2}
+    accent: 0
+  - id: herosaver-empty-tool-pouch
+    prefab: {fileID: 7106208165491419144, guid: d71fd5d797e66934ebf6cf94b00546fd, type: 3}
+    material: {fileID: 2100000, guid: d118e8c83bce1824ba58a765f31bc609, type: 2}
+    meshNames:
+    - EmptyToolPouch
+    meshes:
+    - {fileID: 4300000, guid: 54e2db5c01a16f742935894f8ad18891, type: 2}
+    accent: 0
+  - id: herosaver-standard-crutch
+    prefab: {fileID: 474929166375188748, guid: 9e678979ed094924eb61dbd0b29bc458, type: 3}
+    material: {fileID: 2100000, guid: 10a18151e0d8bbb4fbd1843a22d5524a, type: 2}
+    meshNames:
+    - StandardCrutch
+    meshes:
+    - {fileID: 4300000, guid: 5328b4516d4310648bb8bae09a958cff, type: 2}
+    accent: 0
+  - id: herosaver-cyberpunk-flashlight
+    prefab: {fileID: 1193692353293180249, guid: ac0cfcaa4b27d39478d319387908a250, type: 3}
+    material: {fileID: 2100000, guid: 89e8a2126bdb1ac42943241806c4f07a, type: 2}
+    meshNames:
+    - CyberpunkFlashlight
+    meshes:
+    - {fileID: 4300000, guid: e8322bbf786a53842ae843a5fb4acdf4, type: 2}
+    accent: 0
+  - id: herosaver-belt-tool-set
+    prefab: {fileID: 1366482049331499292, guid: 82c6e169f1ed78448a37245f36d32b9d, type: 3}
+    material: {fileID: 2100000, guid: 01cdf7f049927624095c112acba83b32, type: 2}
+    meshNames:
+    - BeltToolSet
+    meshes:
+    - {fileID: 4300000, guid: dab8ce871766b7d4291fb7db63d8c76f, type: 2}
+    accent: 0
+  - id: herosaver-utility-belt-pack
+    prefab: {fileID: 6117451726774559580, guid: 32a47c47c2816224585ade5c7b8c83ad, type: 3}
+    material: {fileID: 2100000, guid: 265217b97a1415944b573481ce0e7e00, type: 2}
+    meshNames:
+    - UtilityBeltPack
+    meshes:
+    - {fileID: 4300000, guid: 08d4cfdde1ecd4b439c6957a911483bc, type: 2}
+    accent: 0
+  - id: herosaver-flat-gem
+    prefab: {fileID: 6937251309908654930, guid: 746e60e056108fb4783b9115bb63820d, type: 3}
+    material: {fileID: 2100000, guid: 0cbbdeeec1d8e224caa1821b177d000f, type: 2}
+    meshNames:
+    - FlatGem
+    meshes:
+    - {fileID: 4300000, guid: 0ac65ccba48aab44e962bdb586ec9b78, type: 2}
+    accent: 0
+  - id: herosaver-flat-gem-in-rock
+    prefab: {fileID: 7246984779027968826, guid: a25aff609c5e4ae4c8c944c7d75d3678, type: 3}
+    material: {fileID: 2100000, guid: 5819a62b818d3cd44abb74b6d6d1a496, type: 2}
+    meshNames:
+    - FlatGemInRock
+    meshes:
+    - {fileID: 4300000, guid: 503010954eb191a44a9742a58931755d, type: 2}
+    accent: 0
+  - id: herosaver-utility-deck
+    prefab: {fileID: 4827596598091457495, guid: a25f4829f2e6d0d47a87174156f2b9e4, type: 3}
+    material: {fileID: 2100000, guid: 8a6d1a5446c3f944983c3d7bb20005ee, type: 2}
+    meshNames:
+    - UtilityDeck
+    meshes:
+    - {fileID: 4300000, guid: 88d365c7ad368444ba1bf8925fe0de98, type: 2}
+    accent: 0
+  - id: herosaver-cyberdeck
+    prefab: {fileID: 4275959242875651612, guid: a779a6c9caa10da43976720e9af643da, type: 3}
+    material: {fileID: 2100000, guid: 4f9a554f48d711349bf34f39154ae184, type: 2}
+    meshNames:
+    - Cyberdeck
+    meshes:
+    - {fileID: 4300000, guid: c166275dd8f1dcc4182cafd33df3f000, type: 2}
+    accent: 0
+  - id: herosaver-sci-fi-cylinder
+    prefab: {fileID: 7739886925884962692, guid: 601ee7c74bc12ab449279cd0862dbb4c, type: 3}
+    material: {fileID: 2100000, guid: a1ea8bffea9f44547b20487526e7e010, type: 2}
+    meshNames:
+    - SciFiCylinder
+    meshes:
+    - {fileID: 4300000, guid: 6456f9dd0d9b51041bc3cae78f994d1b, type: 2}
+    accent: 0
+  - id: herosaver-stitched-cylinder
+    prefab: {fileID: 9053839303096688253, guid: 6bacb3e99afb5564a91e4896f2517b18, type: 3}
+    material: {fileID: 2100000, guid: ca72a21a91128214c948111a10848973, type: 2}
+    meshNames:
+    - StitchedCylinder
+    meshes:
+    - {fileID: 4300000, guid: 97961a959d0566c42a488ce898b16086, type: 2}
+    accent: 0
+  - id: herosaver-closed-scroll
+    prefab: {fileID: 6464432178269896560, guid: d137d606f69b146419b47a4d3d45378d, type: 3}
+    material: {fileID: 2100000, guid: e4fddcb5d0931084da3553fb4ace8fa2, type: 2}
+    meshNames:
+    - ClosedScroll
+    meshes:
+    - {fileID: 4300000, guid: 81c682e3222fa724fab87dea41dd838a, type: 2}
+    accent: 0
+  - id: herosaver-empty-pistol-holster
+    prefab: {fileID: 1786166261389442951, guid: 6c92807f4ddb9c841aad254c007dabb3, type: 3}
+    material: {fileID: 2100000, guid: 165686ac45831294ba3c974b2f38ceb2, type: 2}
+    meshNames:
+    - EmptyPistolHolster
+    meshes:
+    - {fileID: 4300000, guid: a50b97c30438db24199407365a95d79f, type: 2}
+    accent: 0
+  - id: herosaver-yakut-sheath
+    prefab: {fileID: 2789965137760140698, guid: 3c5e620fb4058794da473c8000d9eb99, type: 3}
+    material: {fileID: 2100000, guid: 1c74b158c983c924c8e7caaf9ce4487b, type: 2}
+    meshNames:
+    - YakutSheath
+    meshes:
+    - {fileID: 4300000, guid: 49fc9380790b0e042b31d8ad90880df0, type: 2}
+    accent: 0
+  - id: herosaver-assassin-sheath
+    prefab: {fileID: 7158322422253191107, guid: 80446b238f9dd0d4f835e887b12bd678, type: 3}
+    material: {fileID: 2100000, guid: bfe053b68f2fee244b76f78acce06eba, type: 2}
+    meshNames:
+    - AssassinSheath
+    meshes:
+    - {fileID: 4300000, guid: 19563620826f0604c9dc4a20327d13a0, type: 2}
+    accent: 0
+  - id: herosaver-airship-back-gear
+    prefab: {fileID: 3142890319941873797, guid: df793a8f863bcf7429c965897d10411a, type: 3}
+    material: {fileID: 2100000, guid: deee37a12c7f0334daf5fd77d479caa2, type: 2}
+    meshNames:
+    - AirshipBackGear
+    meshes:
+    - {fileID: 4300000, guid: 5bd192a1461c6aa4da8ce3383f3dca7d, type: 2}
+    accent: 0
+  - id: herosaver-carry-frame-pack
+    prefab: {fileID: 5293180521197175376, guid: 3e2275fb6942b6c45b78acaaa9d9e9c6, type: 3}
+    material: {fileID: 2100000, guid: 16139b5566d1e10498e5c7a0e2ff3ed2, type: 2}
+    meshNames:
+    - CarryFramePack
+    meshes:
+    - {fileID: 4300000, guid: c4a9b545696b5b844a8c6b9afd035a80, type: 2}
+    accent: 0
+  - id: herosaver-antenna-backpack
+    prefab: {fileID: 8706762078194005047, guid: cd909b029bfdf1048ac654c1fb3af496, type: 3}
+    material: {fileID: 2100000, guid: 93c92cb4f9281604eb21dab681e24178, type: 2}
+    meshNames:
+    - AntennaBackpack
+    meshes:
+    - {fileID: 4300000, guid: 1a2d57491365a024fb3c9a90a663206e, type: 2}
+    accent: 0
+  - id: herosaver-space-suit-pack
+    prefab: {fileID: 502797949713864558, guid: bca53c51c956f8344bcd8c15001356cc, type: 3}
+    material: {fileID: 2100000, guid: 54d34f497ee359a44ae21e8e2403d8aa, type: 2}
+    meshNames:
+    - SpaceSuitPack
+    meshes:
+    - {fileID: 4300000, guid: 4b7eb707ac5bd4644a2a1c06012ea9b7, type: 2}
+    accent: 0
+  - id: herosaver-mega-charge-pack
+    prefab: {fileID: 2037660787002379689, guid: 074a01ae017fbdd42b11f6e5f112a189, type: 3}
+    material: {fileID: 2100000, guid: eab82a838775995489299458df460f0d, type: 2}
+    meshNames:
+    - MegaChargePack
+    meshes:
+    - {fileID: 4300000, guid: bf0dcc8d1b1c2a44e9ffc5e4c8455e46, type: 2}
+    accent: 0
+  - id: herosaver-military-backpack
+    prefab: {fileID: 2068701196339457160, guid: 0d2c2af0636d7a74ebb247cf846d3fd5, type: 3}
+    material: {fileID: 2100000, guid: ceacf7f56e03c5c4b9c74e0cad68b737, type: 2}
+    meshNames:
+    - MilitaryBackpack
+    meshes:
+    - {fileID: 4300000, guid: 2b273569702fe2f46bee5c5bb2ee4ead, type: 2}
+    accent: 0
+  - id: herosaver-back-energy-cell
+    prefab: {fileID: 4182002217519317965, guid: c84658e8e477a544b906bac069aded60, type: 3}
+    material: {fileID: 2100000, guid: cabd2b572e303b14785c023039e50432, type: 2}
+    meshNames:
+    - BackEnergyCell
+    meshes:
+    - {fileID: 4300000, guid: a5405d3de0b6ea14592d9538775b8a0e, type: 2}
+    accent: 0
+  - id: herosaver-camping-backpack
+    prefab: {fileID: 7773616629658479482, guid: 8d1f5c7d4fcc060439cf629a70df856a, type: 3}
+    material: {fileID: 2100000, guid: 52f8e6dda66a20741b539e96b88814c0, type: 2}
+    meshNames:
+    - CampingBackpack
+    meshes:
+    - {fileID: 4300000, guid: b44edaefc5fe5ac46a7a3305f45ae9eb, type: 2}
+    accent: 1
+  - id: herosaver-flamethrower-pack
+    prefab: {fileID: 381641063780633978, guid: 80aa91c44549d5541a6f0c78c6497d6e, type: 3}
+    material: {fileID: 2100000, guid: f1268d8f38638db46abc5e79dd9b84f6, type: 2}
+    meshNames:
+    - FlamethrowerPack
+    meshes:
+    - {fileID: 4300000, guid: ff582a19a05191742b63d7dddcbd2f0d, type: 2}
+    accent: 0
+  - id: herosaver-sari-cape
+    prefab: {fileID: 6855036420539534587, guid: ef927722d3226754484c573f7cc38a23, type: 3}
+    material: {fileID: 2100000, guid: ca1a4c63152cfbb4ab083c5ef310712e, type: 2}
+    meshNames:
+    - SariCape
+    meshes:
+    - {fileID: 4300000, guid: 9a51a739b6648644182983f7d2854b8a, type: 2}
+    accent: 0
+  - id: herosaver-assault-dagger
+    prefab: {fileID: 5807667144498352392, guid: 1e30bc77f168275428a19dae7a84fdd3, type: 3}
+    material: {fileID: 2100000, guid: ae110730c614cbd468b6798ce2c6f865, type: 2}
+    meshNames:
+    - AssaultDagger
+    meshes:
+    - {fileID: 4300000, guid: 37da558e5a13be74d8d8c542b304e012, type: 2}
+    accent: 0
+  - id: herosaver-ritual-dagger
+    prefab: {fileID: 4295639151468995940, guid: dc1d203da969b694f92c647262b5c9c7, type: 3}
+    material: {fileID: 2100000, guid: 2c127afb8a815014281b49c4db0d9f07, type: 2}
+    meshNames:
+    - RitualDagger
+    meshes:
+    - {fileID: 4300000, guid: 24d27a3732ec86c4da3269fae43c1e58, type: 2}
+    accent: 0
+  - id: herosaver-modern-pistol
+    prefab: {fileID: 5293983184508357721, guid: e41d021b5e05d5d4cbb002a177dcb077, type: 3}
+    material: {fileID: 2100000, guid: ae647aac534126044a7ec635cfabd202, type: 2}
+    meshNames:
+    - ModernPistol
+    meshes:
+    - {fileID: 4300000, guid: f0f847a66d6001b4c90b4c879564c0f4, type: 2}
+    accent: 0
+  - id: herosaver-maximus-pistol
+    prefab: {fileID: 5578487618535651590, guid: 8f25ce9553be0b34482bf3692780ccae, type: 3}
+    material: {fileID: 2100000, guid: 264edbb153c80374f8775a31b78cf4b4, type: 2}
+    meshNames:
+    - MaximusPistol
+    meshes:
+    - {fileID: 4300000, guid: 22f8630a80e9ee14ba9b2f1633935f8e, type: 2}
+    accent: 0
+  - id: herosaver-pathfinder-rifle
+    prefab: {fileID: 6721361820799180698, guid: 2ed334b2bf7f32649b055ccdc1c83d67, type: 3}
+    material: {fileID: 2100000, guid: 6238a62dde53b33479fb4a75c3aa67e8, type: 2}
+    meshNames:
+    - PathfinderRifle
+    meshes:
+    - {fileID: 4300000, guid: e7352c4cf2c11a348ad5ef0e004fa84d, type: 2}
+    accent: 0
+  - id: herosaver-airship-shotgun
+    prefab: {fileID: 2599367339107227279, guid: 8e0223e7b5b35714cb48e78cf3215468, type: 3}
+    material: {fileID: 2100000, guid: 05ddd5d797a558443ab4c49d117a0d24, type: 2}
+    meshNames:
+    - AirshipShotgun
+    meshes:
+    - {fileID: 4300000, guid: 96eb58e02d45a4944a39cf590f8067bc, type: 2}
+    accent: 0
+  - id: herosaver-holstered-pistol
+    prefab: {fileID: 1695584567662334189, guid: 323f15031d8270d4eaae2496840c5908, type: 3}
+    material: {fileID: 2100000, guid: 09693d66cc825d942a6efa4b764766f2, type: 2}
+    meshNames:
+    - HolsteredPistol
+    meshes:
+    - {fileID: 4300000, guid: 18ba2ddf5e4346643ad2dfbfb30bb43e, type: 2}
+    accent: 0
+  - id: herosaver-exhaust-cannon
+    prefab: {fileID: 2630807905818611318, guid: fb6eebe53a8910f46b8e203f2534d1f3, type: 3}
+    material: {fileID: 2100000, guid: ee7a52d75313a134c80493c8f9d352b1, type: 2}
+    meshNames:
+    - ExhaustCannon
+    meshes:
+    - {fileID: 4300000, guid: 264214303c6bc80429bb5d7fc67f1e2b, type: 2}
+    accent: 0
+  - id: herosaver-plasma-thrower
+    prefab: {fileID: 2936853267102292662, guid: ecd6dc8f691e68f4ba1236ac602415d2, type: 3}
+    material: {fileID: 2100000, guid: c9c0c0be727063f479c60af4c89ffec2, type: 2}
+    meshNames:
+    - PlasmaThrower
+    meshes:
+    - {fileID: 4300000, guid: 1f0e4fdf7ce510249b0770bbf0a97830, type: 2}
+    accent: 0
+  - id: herosaver-heavy-railgun
+    prefab: {fileID: 7978550318956948231, guid: d7fd645df74817e47a3071f9f310e466, type: 3}
+    material: {fileID: 2100000, guid: 3aee09de7ec2063488766094024596c2, type: 2}
+    meshNames:
+    - HeavyRailgun
+    meshes:
+    - {fileID: 4300000, guid: 87440b55b375e2e4296848bb096bf37e, type: 2}
+    accent: 0
+  - id: herosaver-gyre
+    prefab: {fileID: 5384231663900087156, guid: 9ddd5a63f38c4ce41aa975b387b57c1a, type: 3}
+    material: {fileID: 2100000, guid: 6a2b7777601016246a3b199ada0526f2, type: 2}
+    meshNames:
+    - Gyre
+    meshes:
+    - {fileID: 4300000, guid: e1ca80f14d5e1b649a94f2c795c28530, type: 2}
+    accent: 0
+  - id: herosaver-alien-grenade
+    prefab: {fileID: 5986167000045919447, guid: 2e4ef71c4ca8fd54ebca860eed3ee30a, type: 3}
+    material: {fileID: 2100000, guid: ac043c236d57ce14b937fd27435452fa, type: 2}
+    meshNames:
+    - AlienGrenade
+    meshes:
+    - {fileID: 4300000, guid: f503f40587c86d9419976e56352f677b, type: 2}
+    accent: 0
+  - id: herosaver-alien-crossbow
+    prefab: {fileID: 8336888054732689727, guid: 3ec2c381fcfe12a46b39c6c1d643ca6c, type: 3}
+    material: {fileID: 2100000, guid: 356cbc6f8becc0540ae77509c0d745e7, type: 2}
+    meshNames:
+    - AlienCrossbow
+    meshes:
+    - {fileID: 4300000, guid: 93e7b4f9db3c5be45be38c4c3677ebcd, type: 2}
+    accent: 0
+  - id: herosaver-alien-pistol
+    prefab: {fileID: 4201427889693432493, guid: dbdafba8f75092c4794bd681c61e679b, type: 3}
+    material: {fileID: 2100000, guid: 2e0b059c5e16088429028b8fa7763e6d, type: 2}
+    meshNames:
+    - AlienPistol
+    meshes:
+    - {fileID: 4300000, guid: 7faf3a47e879b784ba03a0caf3200a04, type: 2}
+    accent: 0
