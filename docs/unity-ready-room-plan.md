@@ -1,5 +1,11 @@
 # Ready Room and persistent SG teams
 
+The [November 27 Communications design](communications-design.md#5-ready-rooms-and-assignment-interface)
+specifies the future shared Ready Room tabs **This Team**, **All Teams**, and
+**Mission Control**. Mission Control handles accepted assignments across teams.
+The implementation history below describes the existing team and deployment flow.
+
+
 ## Implemented contract — October 18
 
 The user's clarification resolves the room design: it follows the Response

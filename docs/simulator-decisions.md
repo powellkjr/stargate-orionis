@@ -218,6 +218,15 @@ cleans exact generated names and preserves custom names and work state.
 
 ## Communications and strategic map — deferred implementation
 
+The [November 27 Communications design](communications-design.md) governs future
+authoring. It specifies one Command room, one Focus Transceiver, and four initial
+Support Channels with a planned upper configuration of six. Haven needs supply
+opportunities. Communications selects and surfaces deduplicated leads, and the
+Ready Room's shared Mission Control tab handles accepted assignments. The two
+Core places documented below remain the current provisional catalog. Progression,
+Core definitions, sweep budgets, and migration still need resolution.
+
+
 October26 Unity follow-through: the user requests a Command room named
 **Communications**, whose Core places will receive missions. Shared room schema
 and catalog now contain a provisional Response-derived 1x1 envelope: CT1 two

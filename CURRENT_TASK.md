@@ -11,6 +11,18 @@ Use [REPO_MAP.md](REPO_MAP.md) for navigation and test commands.
 
 ## Current implementation scope
 
+- [ ] Communications and Haven opportunities (Deferred, November 27). Recorded
+  the [design](docs/communications-design.md) and linked the simulator, world map,
+  and Ready Room docs. The proposed starting milestone is five persistent Haven
+  fixtures with named NPCs, followed by one opportunity-selection sweep. Wait
+  for user authorization before starting authoring or implementation.
+
+- [x] Act 2 Haven simulator handoff (November 30, documentation only). Added the
+  [supplied design](docs/world-map/act2-haven-simulator-slice-handoff.md) and linked
+  it from the World Map, Communications and repository navigation. The first
+  proposed step is reconciling the five-Haven schema with existing catalogs.
+  Simulator implementation remains deferred.
+
 - [x] Standalone prop checkpoint. A focused checkpoint captures the 65 standalone HeroSaver props and their
   Recoloring and Room Lab support. Two-channel masks are available for eight
   props. Next checkpoint the remaining character work after Base Review.

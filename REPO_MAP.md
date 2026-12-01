@@ -875,6 +875,10 @@ operative departure, AT_GATE/EXTRACTED state and persistent returned-mission
 debrief. The party must physically return and redial to extract. **Reset mission**
 beside Save/Load clears the prototype attempt without writing the saved slot.
 SG team/Ready Room integration: [contract and workflow](docs/unity-ready-room-plan.md).
+
+Deferred Communications design: [room, Haven needs, opportunity sweeps, and Mission Control](docs/communications-design.md).
+This records the intended design alongside the provisional room catalog.
+
 `Domain/SGTeams.cs` and `Presentation/ReadyRoomPanel.cs` implement permanent,
 exclusive four-slot teams, physical Ready Room r6, saved designations/member order
 and team-based mission assignment. Membership locks offworld and survives return
@@ -1176,7 +1180,9 @@ explicit. Existing Mission Author and M2 reference admission stay authoritative.
 - [Theory simulator index](docs/theory/simulator/README.md): room prototype
   contracts and test-content documentation.
 - [World-map index](docs/world-map/README.md): simulator specification, Haven
-  population/resources/trade and glyph-address encoding.
+  population/resources/trade and glyph-address encoding. The deferred
+  [Act 2 Haven simulator slice](docs/world-map/act2-haven-simulator-slice-handoff.md)
+  describes persistent Haven state and its Communications-facing opportunity feed.
 - [Design consistency audit](docs/design-consistency-audit.md): design/demo
   alignment and remaining discrepancies.
 - [Campaign reconciliation](docs/campaign-context-reconciliation.md),
